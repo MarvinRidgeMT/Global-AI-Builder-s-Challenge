@@ -14,11 +14,13 @@ import { MOCK_ELIGIBILITY_DEFAULT } from "@/lib/mock";
 import {
   CONFIRM_THRESHOLD,
   type ConfirmedBill,
+  type EobDocument,
   type EligibilityData,
   type EligibilityStatus,
 } from "@/lib/types";
 import type { Benefits } from "./BenefitsQuestion";
 import { IncomeSlider } from "./IncomeSlider";
+import { InsuranceReview } from "./InsuranceReview";
 import { PolicyReceipt } from "./PolicyReceipt";
 import { ReadAloud } from "./ReadAloud";
 import { ResultExtras } from "./ResultExtras";
@@ -52,6 +54,7 @@ interface ResultStepProps {
   household: number;
   income: number;
   benefits?: Benefits;
+  eob?: EobDocument | null;
   onRetry: () => void;
   /** Back to the two questions, with the answers kept. */
   onEditAnswers?: () => void;
@@ -66,6 +69,7 @@ export function ResultStep({
   household,
   income,
   benefits = "skip",
+  eob = null,
   onRetry,
   onEditAnswers,
   onStartOver,
@@ -138,6 +142,7 @@ export function ResultStep({
           household={household}
           income={income}
           benefits={benefits}
+          eob={eob}
           reduce={reduce}
           onEditAnswers={onEditAnswers}
           onStartOver={onStartOver}
@@ -186,6 +191,7 @@ interface VerdictProps {
   household: number;
   income: number;
   benefits: Benefits;
+  eob: EobDocument | null;
   reduce: boolean;
   onEditAnswers?: () => void;
   onStartOver: () => void;
@@ -217,7 +223,7 @@ export function PacketStatus({ state, onRetry }: { state: PacketState; onRetry: 
   return null;
 }
 
-function Verdict({ data, sample, bill, household, income, benefits, reduce, onEditAnswers, onStartOver }: VerdictProps) {
+function Verdict({ data, sample, bill, household, income, benefits, eob, reduce, onEditAnswers, onStartOver }: VerdictProps) {
   const { t, lang } = useI18n();
   const stamp = stampText(data, t);
   const [stamped, setStamped] = useState(reduce);
@@ -439,6 +445,8 @@ function Verdict({ data, sample, bill, household, income, benefits, reduce, onEd
       )}
 
       <ResultExtras data={data} bill={bill} benefits={benefits} sample={sample} />
+
+      {eob && <InsuranceReview bill={bill} eob={eob} />}
 
       {caveats.length > 0 && (
         <>

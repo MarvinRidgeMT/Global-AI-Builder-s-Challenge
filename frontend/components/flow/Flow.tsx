@@ -9,11 +9,11 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/hero/Hero";
 import { Sky } from "@/components/hero/Sky";
-import { checkEligibility, manualPolicy, readBill, readPolicyFile, readPolicyUrl } from "@/lib/api";
+import { checkEligibility, manualPolicy, readBill, readEob, readPolicyFile, readPolicyUrl } from "@/lib/api";
 import type { LiveAction } from "@/lib/errors";
 import { useLiveMode } from "@/lib/hospitals";
 import { I18nProvider } from "@/lib/i18n";
-import { MOCK_BILL_READ } from "@/lib/mock";
+import { MOCK_BILL_READ, MOCK_EOB_READ } from "@/lib/mock";
 import { useParallax, useReducedMotionPref } from "@/lib/motion";
 import {
   FIELD_NAMES,
@@ -21,6 +21,8 @@ import {
   type ConfirmedBill,
   type EligibilityData,
   type EligibilityRequest,
+  type EobDocument,
+  type EobReadData,
   type FieldName,
   type Hospital,
   type ManualInitial,
@@ -33,19 +35,23 @@ import { LivePolicyStep } from "./LivePolicyStep";
 import { ManualEntry } from "./ManualEntry";
 import { emptyDraft, NotListed, type NotListedDraft, type NotListedFocus, type PolicyInput } from "./NotListed";
 import { EMPTY_DRAFT, QuestionsStep, type Answers, type AnswersDraft } from "./QuestionsStep";
+import { InsuranceStep } from "./InsuranceStep";
 import { ReadingStep } from "./ReadingStep";
 import { ResultStep } from "./ResultStep";
 import type { Entrance } from "./StepCard";
 import { UploadStep } from "./UploadStep";
 
-type Step = "hero" | "upload" | "reading" | "manual" | "notListed" | "livePolicy" | "questions" | "result";
+type Step = "hero" | "upload" | "reading" | "insurance" | "manual" | "notListed" | "livePolicy" | "questions" | "result";
 
 interface Reading {
   attempt: number;
   /** Kept in memory only, so "Try again" can resend it. Null for the sample reading. */
   file: File | null;
+  eobFile: File | null;
   promise: Promise<BillReadData>;
+  eobPromise: Promise<EobReadData> | null;
   sample: boolean;
+  sampleInsurance: boolean;
 }
 
 interface Checking {
@@ -90,6 +96,7 @@ function FlowInner() {
   const [entrance, setEntrance] = useState<Entrance>("hero");
   const [reading, setReading] = useState<Reading | null>(null);
   const [bill, setBill] = useState<ConfirmedBill | null>(null);
+  const [eob, setEob] = useState<EobDocument | null>(null);
   const [checking, setChecking] = useState<Checking | null>(null);
   // The manual form's starting point when the patient leaves a reading (everything read so far).
   const [manualInitial, setManualInitial] = useState<ManualInitial | null>(null);
@@ -125,18 +132,35 @@ function FlowInner() {
   }, [step, reduce]);
 
   const startReading = useCallback(
-    (file: File | null) => {
+    (file: File | null, eobFile: File | null = null) => {
       attempts.current += 1;
       setReading({
         attempt: attempts.current,
         file,
+        eobFile,
         sample: file === null,
+        sampleInsurance: false,
         promise: quiet(file ? readBill(file) : Promise.resolve(MOCK_BILL_READ)),
+        eobPromise: eobFile ? quiet(readEob(eobFile)) : null,
       });
       go("reading");
     },
     [go],
   );
+
+  const startSampleInsurance = useCallback(() => {
+    attempts.current += 1;
+    setReading({
+      attempt: attempts.current,
+      file: null,
+      eobFile: null,
+      sample: true,
+      sampleInsurance: true,
+      promise: Promise.resolve(MOCK_BILL_READ),
+      eobPromise: Promise.resolve(MOCK_EOB_READ),
+    });
+    go("reading");
+  }, [go]);
 
   const startChecking = useCallback(
     (request: EligibilityRequest, benefits: Benefits = "skip") => {
@@ -157,9 +181,9 @@ function FlowInner() {
     (confirmed: ConfirmedBill) => {
       setBill(confirmed);
       setBillFromPolicy(false);
-      go("questions");
+      go(reading?.eobPromise ? "insurance" : "questions");
     },
-    [go],
+    [go, reading],
   );
 
   const openManual = useCallback(
@@ -212,6 +236,29 @@ function FlowInner() {
     [go, pendingFields],
   );
 
+  const confirmInsurance = useCallback((confirmed: EobDocument) => {
+    setEob(confirmed);
+    go("questions");
+  }, [go]);
+
+  const skipInsurance = useCallback(() => {
+    setEob(null);
+    go("questions");
+  }, [go]);
+
+  const retryInsurance = useCallback(() => {
+    if (!reading?.eobFile) {
+      skipInsurance();
+      return;
+    }
+    attempts.current += 1;
+    setReading((current) => current ? {
+      ...current,
+      attempt: attempts.current,
+      eobPromise: quiet(readEob(current.eobFile as File)),
+    } : current);
+  }, [reading, skipInsurance]);
+
   const onAnswers = useCallback(
     ({ household, income, benefits }: Answers, draft: AnswersDraft) => {
       setAnswers(draft);
@@ -242,6 +289,7 @@ function FlowInner() {
   const startOver = useCallback(() => {
     setReading(null);
     setBill(null);
+    setEob(null);
     setChecking(null);
     setManualInitial(null);
     setPendingFields(null);
@@ -274,7 +322,20 @@ function FlowInner() {
                 entrance={entrance}
                 reduce={reduce}
                 onFile={startReading}
+                onSampleInsurance={startSampleInsurance}
                 onManual={() => openManual(null)}
+              />
+            )}
+            {step === "insurance" && reading?.eobPromise && (
+              <InsuranceStep
+                key={`insurance-${reading.attempt}`}
+                entrance={entrance}
+                reduce={reduce}
+                reading={reading.eobPromise}
+                sample={reading.sampleInsurance}
+                onConfirm={confirmInsurance}
+                onRetry={retryInsurance}
+                onSkip={skipInsurance}
               />
             )}
             {step === "reading" && reading && (
@@ -286,7 +347,7 @@ function FlowInner() {
                 sample={reading.sample}
                 onConfirm={onConfirm}
                 onNotListed={onNotListed}
-                onRetry={() => (reading.file ? startReading(reading.file) : go("upload"))}
+                onRetry={() => (reading.file ? startReading(reading.file, reading.eobFile) : go("upload"))}
                 onRetake={() => go("upload")}
                 onManual={(initial) => openManual(initial ?? null)}
                 onSample={() => startReading(null)}
@@ -354,6 +415,7 @@ function FlowInner() {
                 household={checking.household}
                 income={checking.request.annual_income}
                 benefits={checking.benefits}
+                eob={eob}
                 onRetry={() => startChecking(checking.request, checking.benefits)}
                 onEditAnswers={() => go("questions")}
                 onStartOver={startOver}
