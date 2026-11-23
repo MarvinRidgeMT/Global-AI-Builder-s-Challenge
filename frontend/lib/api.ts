@@ -18,6 +18,7 @@ import {
   type ImageQuality,
   type PolicyReadData,
   type ReconciliationData,
+  type ScheduleHCrosscheck,
 } from "./types";
 import { GROUNDED_FIELDS } from "./grounded";
 
@@ -274,6 +275,20 @@ export async function checkEligibility(body: EligibilityRequest): Promise<Eligib
 /** Policies read during this visit (live link, uploaded PDF or typed limits) live only in backend memory. */
 export function isSessionPolicy(slug: string): boolean {
   return slug.startsWith("live-");
+}
+
+/** Public filing context only. A missing match is expected and is not an error. */
+export async function getScheduleHCrosscheck(hospitalSlug: string): Promise<ScheduleHCrosscheck | null> {
+  try {
+    return await request<ScheduleHCrosscheck>(
+      `/api/schedule-h/${encodeURIComponent(hospitalSlug)}`,
+      { method: "GET" },
+      ELIGIBILITY_TIMEOUT_MS,
+    );
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  }
 }
 
 const STATUSES: readonly EligibilityStatus[] = [
