@@ -27,6 +27,7 @@ import { ReadAloud } from "./ReadAloud";
 import { ResultExtras } from "./ResultExtras";
 import { ScheduleHBadge } from "./ScheduleHBadge";
 import { NavigatorPanel } from "./NavigatorPanel";
+import { FollowUpKit } from "./FollowUpKit";
 import type { NavigatorCase } from "@/lib/navigator";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 import { FLIP_S, ScrapBurst } from "./ZeroFinale";
@@ -494,6 +495,8 @@ function Verdict({
       )}
 
       <ResultExtras data={data} bill={bill} benefits={benefits} sample={sample} />
+
+      {!sample && <FollowUpKit bill={bill} onAppeal={() => getPacket("appeal")} />}
 
       {navigator && onNavigatorDownloaded && (
         <NavigatorPanel cases={navigatorCases} onDownloaded={onNavigatorDownloaded} />
