@@ -17,6 +17,7 @@ import {
   type IncomeError,
 } from "@/lib/validation";
 import { BenefitsQuestion, type Benefits } from "./BenefitsQuestion";
+import { ReadAloud } from "./ReadAloud";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
 export interface Answers {
@@ -103,6 +104,15 @@ export function QuestionsStep({ entrance, reduce, initial = EMPTY_DRAFT, revealE
     <StepCard step={3} entrance={entrance} reduce={reduce}>
       <StepHeading>{t("questions.title")}</StepHeading>
       <p className="sub">{t("questions.sub")}</p>
+
+      <ReadAloud
+        summary={[
+          t("questions.read_household", { n: household }),
+          income ? t("questions.read_income", { amount: income }) : t("questions.read_income_empty"),
+          t("questions.read_instruction"),
+        ]}
+        script={[]}
+      />
 
       <form onSubmit={submit} noValidate>
         <div className="q">

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Stamp } from "@/components/hero/Stamp";
+import { Glossary } from "@/components/accessibility/Glossary";
 import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { ApiError, DEMO_MODE, downloadPacket, isSessionPolicy } from "@/lib/api";
@@ -447,6 +448,8 @@ function Verdict({ data, sample, bill, household, income, benefits, eob, reduce,
       <ResultExtras data={data} bill={bill} benefits={benefits} sample={sample} />
 
       {eob && <InsuranceReview bill={bill} eob={eob} />}
+
+      <Glossary />
 
       {caveats.length > 0 && (
         <>

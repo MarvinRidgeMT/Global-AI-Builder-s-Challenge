@@ -9,6 +9,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/hero/Hero";
 import { Sky } from "@/components/hero/Sky";
+import { AccessibilityProvider } from "@/lib/accessibility";
 import { checkEligibility, manualPolicy, readBill, readEob, readPolicyFile, readPolicyUrl } from "@/lib/api";
 import type { LiveAction } from "@/lib/errors";
 import { useLiveMode } from "@/lib/hospitals";
@@ -435,7 +436,9 @@ function FlowInner() {
 export function Flow() {
   return (
     <I18nProvider>
-      <FlowInner />
+      <AccessibilityProvider>
+        <FlowInner />
+      </AccessibilityProvider>
     </I18nProvider>
   );
 }
