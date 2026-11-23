@@ -36,6 +36,7 @@ interface UploadStepProps {
   onManual: () => void;
   /** Start with this message showing (the /states page). */
   initialError?: UploadError | null;
+  navigator?: boolean;
 }
 
 type UploadError = "upload.bad_file" | "upload.sample_failed";
@@ -51,6 +52,7 @@ export function UploadStep({
   onSampleInsurance = () => {},
   onManual,
   initialError = null,
+  navigator = false,
 }: UploadStepProps) {
   const t = useT();
   const input = useRef<HTMLInputElement>(null);
@@ -104,8 +106,8 @@ export function UploadStep({
 
   return (
     <StepCard step={1} entrance={entrance} reduce={reduce}>
-      <StepHeading>{t("upload.title")}</StepHeading>
-      <p className="sub">{t("upload.sub")}</p>
+      <StepHeading>{t(navigator ? "navigator.upload_title" : "upload.title")}</StepHeading>
+      <p className="sub">{t(navigator ? "navigator.upload_sub" : "upload.sub")}</p>
 
       <div className="optional-upload">
         <p className="mb-1 font-medium">{t("upload.eob_title")}</p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Stamp } from "@/components/hero/Stamp";
 import { Glossary } from "@/components/accessibility/Glossary";
@@ -26,6 +26,8 @@ import { PolicyReceipt } from "./PolicyReceipt";
 import { ReadAloud } from "./ReadAloud";
 import { ResultExtras } from "./ResultExtras";
 import { ScheduleHBadge } from "./ScheduleHBadge";
+import { NavigatorPanel } from "./NavigatorPanel";
+import type { NavigatorCase } from "@/lib/navigator";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 import { FLIP_S, ScrapBurst } from "./ZeroFinale";
 
@@ -61,6 +63,11 @@ interface ResultStepProps {
   /** Back to the two questions, with the answers kept. */
   onEditAnswers?: () => void;
   onStartOver: () => void;
+  navigator?: boolean;
+  navigatorCases?: NavigatorCase[];
+  onResult?: (data: EligibilityData) => void;
+  onPacketDownloaded?: () => void;
+  onNavigatorDownloaded?: (ids: string[]) => void;
 }
 
 export function ResultStep({
@@ -75,14 +82,28 @@ export function ResultStep({
   onRetry,
   onEditAnswers,
   onStartOver,
+  navigator = false,
+  navigatorCases = [],
+  onResult,
+  onPacketDownloaded,
+  onNavigatorDownloaded,
 }: ResultStepProps) {
   const t = useT();
   const [state, setState] = useState<State>({ phase: "loading" });
+  const onResultRef = useRef(onResult);
+
+  useEffect(() => {
+    onResultRef.current = onResult;
+  }, [onResult]);
 
   useEffect(() => {
     let live = true;
     checking.then(
-      (data) => live && setState({ phase: "ready", data, sample: false }),
+      (data) => {
+        if (!live) return;
+        setState({ phase: "ready", data, sample: false });
+        onResultRef.current?.(data);
+      },
       (err: unknown) => {
         if (!live) return;
         const error = asApiError(err);
@@ -148,6 +169,10 @@ export function ResultStep({
           reduce={reduce}
           onEditAnswers={onEditAnswers}
           onStartOver={onStartOver}
+          navigator={navigator}
+          navigatorCases={navigatorCases}
+          onPacketDownloaded={onPacketDownloaded}
+          onNavigatorDownloaded={onNavigatorDownloaded}
         />
       )}
     </StepCard>
@@ -197,6 +222,10 @@ interface VerdictProps {
   reduce: boolean;
   onEditAnswers?: () => void;
   onStartOver: () => void;
+  navigator: boolean;
+  navigatorCases: NavigatorCase[];
+  onPacketDownloaded?: () => void;
+  onNavigatorDownloaded?: (ids: string[]) => void;
 }
 
 export type PacketState = "idle" | "working" | "failed" | "done";
@@ -225,7 +254,22 @@ export function PacketStatus({ state, onRetry }: { state: PacketState; onRetry: 
   return null;
 }
 
-function Verdict({ data, sample, bill, household, income, benefits, eob, reduce, onEditAnswers, onStartOver }: VerdictProps) {
+function Verdict({
+  data,
+  sample,
+  bill,
+  household,
+  income,
+  benefits,
+  eob,
+  reduce,
+  onEditAnswers,
+  onStartOver,
+  navigator,
+  navigatorCases,
+  onPacketDownloaded,
+  onNavigatorDownloaded,
+}: VerdictProps) {
   const { t, lang } = useI18n();
   const stamp = stampText(data, t);
   const [stamped, setStamped] = useState(reduce);
@@ -283,6 +327,7 @@ function Verdict({ data, sample, bill, household, income, benefits, eob, reduce,
         },
         lang: lang === "es" ? "es" : "en",
       });
+      onPacketDownloaded?.();
       setPacket("done");
     } catch {
       setPacket("failed");
@@ -335,11 +380,11 @@ function Verdict({ data, sample, bill, household, income, benefits, eob, reduce,
           {finale && <ScrapBurst delay={stampDelayMs / 1000} />}
         </motion.div>
         <div>
-          <StepHeading key={data.status}>{t(TITLES[data.status])}</StepHeading>
+          <StepHeading key={data.status}>{t(navigator ? (`navigator.${TITLES[data.status]}` as MessageKey) : TITLES[data.status])}</StepHeading>
           <p className="sub mb-0!">
             {sample
               ? t("result.sample_note")
-              : t(household === 1 ? "result.fpl_one" : "result.fpl_other", {
+              : t(navigator ? "navigator.result_fpl" : household === 1 ? "result.fpl_one" : "result.fpl_other", {
                   pct: Math.round(data.percent_of_fpl),
                   n: household,
                 })}
@@ -449,6 +494,10 @@ function Verdict({ data, sample, bill, household, income, benefits, eob, reduce,
       )}
 
       <ResultExtras data={data} bill={bill} benefits={benefits} sample={sample} />
+
+      {navigator && onNavigatorDownloaded && (
+        <NavigatorPanel cases={navigatorCases} onDownloaded={onNavigatorDownloaded} />
+      )}
 
       {eob && <InsuranceReview bill={bill} eob={eob} />}
 
