@@ -1,5 +1,7 @@
+import { currentSimulation, withSimulation } from "./demoTriggers";
 import { isDecision } from "./decisionRecord";
 import { sentence } from "./format";
+import { attachProvenance, provenanceOf } from "./provenance";
 import { normalizeCalendarDate } from "./date";
 import { recordBillRead, recordTiming } from "./timings";
 import {
@@ -77,7 +79,8 @@ async function request<T>(path: string, init: RequestInit, timeoutMs: number): P
 
   if (res.ok) {
     const envelope = body as Envelope<T> | null;
-    if (envelope && envelope.success === true && envelope.data != null) return envelope.data;
+    // `source` / `cached` (rubric R1) ride along on the data, so screens can say when a saved result was used.
+    if (envelope && envelope.success === true && envelope.data != null) return attachProvenance(envelope.data, provenanceOf(envelope));
     throw new ApiError("failed", res.status);
   }
 
@@ -119,7 +122,7 @@ function detailOf(body: unknown): string {
 export async function readBill(file: File): Promise<BillReadData> {
   const form = new FormData();
   form.append("file", file, file.name);
-  const data = await request<BillReadData>("/api/bill/read", { method: "POST", body: form }, READ_TIMEOUT_MS);
+  const data = await request<BillReadData>(withSimulation("/api/bill/read", currentSimulation()), { method: "POST", body: form }, READ_TIMEOUT_MS);
   const raw = data.fields as Record<string, Partial<BillField> | null | undefined> | null | undefined;
   const complete =
     raw &&
@@ -431,7 +434,7 @@ export async function downloadPacket(body: PacketRequest): Promise<void> {
 
 /** POST /api/policy/read with a pasted link (only when GET /api/config says live_mode). */
 export function readPolicyUrl(url: string): Promise<PolicyReadData> {
-  return policyRequest("/api/policy/read", {
+  return policyRequest(withSimulation("/api/policy/read", currentSimulation()), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ url }),
@@ -442,7 +445,7 @@ export function readPolicyUrl(url: string): Promise<PolicyReadData> {
 export function readPolicyFile(file: File): Promise<PolicyReadData> {
   const form = new FormData();
   form.append("file", file, file.name);
-  return policyRequest("/api/policy/read", { method: "POST", body: form });
+  return policyRequest(withSimulation("/api/policy/read", currentSimulation()), { method: "POST", body: form });
 }
 
 export interface ManualPolicyRequest {
@@ -479,6 +482,7 @@ async function policyRequest(path: string, init: RequestInit): Promise<PolicyRea
     seconds: typeof data.seconds === "number" ? data.seconds : 0,
     beta: data.beta === true,
     injection: injectionOf(data.injection),
+    provenance: data.provenance ?? null,
   };
 }
 

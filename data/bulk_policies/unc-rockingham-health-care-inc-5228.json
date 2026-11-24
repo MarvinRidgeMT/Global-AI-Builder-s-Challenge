@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "340060"
+ ],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601249349301820"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:29+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.uncrockingham.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "340060",
+  "ein": "823745228",
+  "facility_indexes": "1",
+  "facility_name": "UNC ROCKINGHAM HEALTH CARE INC",
+  "object_id": "202601249349301820",
+  "org_name": "UNC ROCKINGHAM HEALTH CARE INC",
+  "rank": "141",
+  "raw_fap_url": "https://www.uncrockingham.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2024",
+  "url": "https://www.uncrockingham.org/patients-visitors/billing-financial-assistance/financial-assistance/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

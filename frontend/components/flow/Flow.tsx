@@ -11,6 +11,7 @@ import { TranslationNotice } from "@/components/TranslationNotice";
 import { Hero } from "@/components/hero/Hero";
 import { Sky } from "@/components/hero/Sky";
 import { Button } from "@/components/ui/button";
+import { StatusBanner } from "@/components/ui/StatusBanner";
 import { AccessibilityProvider } from "@/lib/accessibility";
 import type { BatchRow } from "@/lib/batch";
 import { checkEligibility, manualPolicy, readBill, readEob, readPolicyFile, readPolicyUrl } from "@/lib/api";
@@ -37,6 +38,7 @@ import { nextNotListedDraft } from "@/lib/notListedDraft";
 import { stateFromAddress } from "@/lib/validation";
 import type { Benefits } from "./BenefitsQuestion";
 import { BatchStep } from "./BatchStep";
+import { SimulationNotice } from "./DemoTools";
 import { LivePolicyStep } from "./LivePolicyStep";
 import { ManualEntry } from "./ManualEntry";
 import { emptyDraft, NotListed, type NotListedDraft, type NotListedFocus, type PolicyInput } from "./NotListed";
@@ -442,7 +444,14 @@ function FlowInner() {
           setNavigatorMode(value);
         }} />
         <TranslationNotice />
-        {navigatorMode && <p className="navigator-notice">{t("navigator.active_note")}</p>}
+        <SimulationNotice />
+        {navigatorMode && (
+          <div className="navigator-notice">
+            <StatusBanner variant="info" title={t("navigator.active_title")}>
+              <p>{t("navigator.active_note")}</p>
+            </StatusBanner>
+          </div>
+        )}
         {batch.rows.length > 0 && step !== "batch" && (
           <div className="batch-return">
             <Button variant="ghost" onClick={openBatch}>{t("batch.return", { n: batch.rows.length })}</Button>
@@ -557,6 +566,7 @@ function FlowInner() {
                 reduce={reduce}
                 reading={policyJob.promise}
                 kind={policyJob.input.kind}
+                policyUrl={policyJob.input.kind === "url" ? policyJob.input.url : null}
                 fallbackName={notListedDraft.hospital || pendingFields?.hospital_name || ""}
                 fallbackState={notListedDraft.state || stateFromAddress(pendingFields?.hospital_address)}
                 onContinue={onPolicyReady}

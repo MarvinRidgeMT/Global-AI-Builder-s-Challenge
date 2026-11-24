@@ -1,0 +1,151 @@
+{
+ "bytes": 258384,
+ "cms_ids": [
+  "380056"
+ ],
+ "cost_usd": 0.04251,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:28+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://santiamhospital.org/wp-content/uploads/2026/10/Santiam-Financial-Assistance_Final_1012026.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://santiamhospital.org/PATIENTS-VISITORS-INFO-2/PATIENT-BILLING-FINANCIAL-ASSI",
+ "final_url": "https://santiamhospital.org/wp-content/uploads/2026/10/Santiam-Financial-Assistance_Final_1012026.pdf",
+ "input_tokens": 15828,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202533189349315668"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1085,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:32+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "other",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.6,
+    "page": 4,
+    "quote": "Coverage will begin 240 days prior to Santiam Hospital and Clinics receiving the signed financial assistance application and end the last day of the twelfth month from which the approval is processed.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 3,
+    "quote": "301-400% Income as a Percentage of Federal Poverty Level | Greater of 50% or AGB**",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "75% discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 201.0,
+     "value": 75.0
+    },
+    {
+     "description": "Greater of 50% discount or AGB (patient pays no more than AGB)",
+     "discount_type": "other",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 301.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 3,
+    "quote": "0-200% Income as a Percentage of Federal Poverty Level | 100%",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Santiam Hospital and Clinics",
+  "hospital_state": "OR",
+  "how_to_apply": "Online via MyChart or https://santiamhospital.org/santiam-financial-assistance-form/; mail: Santiam Hospital Financial Counselors, PO BOX 577 Stayton, OR 97383; phone 503-769-9231; email patientaccounts@santiamhospital.org; available in ED and registration areas.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "October 2026",
+  "presumptive_eligibility": "Oregon-resident patients without insurance, enrolled in state medical assistance, or owing $1500 or more are screened for presumptive charity discounts per the financial matrix, prior to billing and before collections.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 8,
+   "retrieved_at": "2026-11-24",
+   "sha256": "0a756335ac5e6d7b884818f5fc624152eb6d7c8e6866cf4527174df01c12ab0c",
+   "url": "https://santiamhospital.org/wp-content/uploads/2026/10/Santiam-Financial-Assistance_Final_1012026.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "The 240-day window is not stated as an explicit application deadline; it is inferred from the coverage lookback and appeal language ('240-day application window'), and the start point is the date the hospital receives the application (coverage lookback), not clearly defined.",
+   "Residency is not stated as an eligibility requirement for financial assistance; only presumptive screening mentions patients residing in Oregon. Elective procedures consider the patient's zip code.",
+   "Assets are not mentioned as part of eligibility; the revision note says net worth references were removed.",
+   "The 301-400% tier is the greater of 50% or AGB-based minimum discount; the revision history mentions a 50% discount at 300-350% FPL.",
+   "Catastrophic discount: 100% of balances greater than 20% of gross family income, not included as an FPL tier.",
+   "Policy does not apply to Salem Health Salem and West Valley locations, which have a separate policy."
+  ]
+ },
+ "seconds": 7.29,
+ "sha256": "0a756335ac5e6d7b884818f5fc624152eb6d7c8e6866cf4527174df01c12ab0c",
+ "source_url": "https://santiamhospital.org/PATIENTS-VISITORS-INFO-2/PATIENT-BILLING-FINANCIAL-ASSI",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "380056",
+  "ein": "930415219",
+  "facility_indexes": "1",
+  "facility_name": "SANTIAM MEMORIAL HOSPITAL",
+  "object_id": "202533189349315668",
+  "org_name": "SANTIAM MEMORIAL HOSPITAL",
+  "rank": "150",
+  "raw_fap_url": "SANTIAMHOSPITAL.ORG/PATIENTS-VISITORS-INFO-2/PATIENT-BILLING-FINANCIAL-ASSI",
+  "reason": "a: presumptive-eligibility state OR",
+  "state": "OR",
+  "tax_year": "2024",
+  "url": "https://santiamhospital.org/PATIENTS-VISITORS-INFO-2/PATIENT-BILLING-FINANCIAL-ASSI"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

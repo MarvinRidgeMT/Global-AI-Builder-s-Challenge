@@ -1,0 +1,68 @@
+{
+ "cms_ids": [
+  "440018",
+  "440063",
+  "440176",
+  "440184",
+  "441304",
+  "490002",
+  "491309"
+ ],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202611339349302256"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202611339349302256"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202611339349302256"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202611339349302256"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202611339349302256"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202611339349302256"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202611339349302256"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202611339349302256"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:45+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://balladhealth.org/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "440018 440063 440176 440184 441304 490002 491309",
+  "ein": "620476282",
+  "facility_indexes": "1 2 3 4 5 6 7 8",
+  "facility_name": "Johnson City Medical Center",
+  "object_id": "202611339349302256",
+  "org_name": "Mountain States Health Alliance",
+  "rank": "161",
+  "raw_fap_url": "balladhealth.org",
+  "reason": "b: system with 7 linked CMS hospitals",
+  "state": "TN",
+  "tax_year": "2024",
+  "url": "https://balladhealth.org/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

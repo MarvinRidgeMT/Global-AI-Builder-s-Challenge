@@ -1,0 +1,184 @@
+{
+ "bytes": 277620,
+ "cms_ids": [
+  "490040",
+  "490063",
+  "490101",
+  "490122"
+ ],
+ "cost_usd": 0.04237,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:57+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.inova.org/sites/default/files/patient_visitor/financial_assistance/2026/2026-Financial-Assistance-Policy-English.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.inova.org/patient-and-visitor-information/financial-assistance",
+ "final_url": "https://www.inova.org/sites/default/files/patient_visitor/financial_assistance/2026/2026-Financial-Assistance-Policy-English.pdf",
+ "input_tokens": 14416,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202543159349304194"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202543159349304194"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202543159349304194"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202543159349304194"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202543159349304194"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202543159349304194"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202543159349304194"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202543159349304194"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202543159349304194"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202543159349304194"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1354,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:05+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 365,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 6,
+    "quote": "Applications for financial assistance should be submitted as soon as possible and will be accepted for up to 365 days from the date of the first post-discharge billing statement.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Assistance is based on an assessment of FAP-eligible income, available assets, and eligibility for government programs. No asset thresholds are given.",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 4,
+    "quote": "Inova provides financial assistance for individuals based on an assessment of their FAP-eligible income available assets, and eligibility for government sponsored or government subsidized health insurance programs.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.6,
+    "page": 5,
+    "quote": "In such circumstances, the patient responsibility will be limited to the lesser of the Amounts Generally Billed or 15% of FAP-eligible Income.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": null,
+   "tiers": [
+    {
+     "description": "Catastrophic assistance for incomes over 400% FPL when the remaining balance exceeds 15% of FAP-eligible income; patient responsibility limited to the lesser of AGB or 15% of FAP-eligible income.",
+     "discount_type": "other",
+     "fpl_max_percent": null,
+     "fpl_min_percent": 400.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 4,
+    "quote": "A 100% financial assistance discount (free care) is available for uninsured patients with FAP-eligible income at or below 400% of the current Federal Poverty Guidelines (FPG).",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0
+  },
+  "hospital_name": "Inova Health System",
+  "hospital_state": "VA",
+  "how_to_apply": "Submit the Application via MyChart (https://mychart.inova.org/mychart), fax 571-665-6895, mail to Inova Patient Financial Services, 8095 Innovation Park Drive, Fairfax, VA 22031, or drop off at Inova Partnership for Healthier Communities offices (Fairfax, Annandale, Herndon).",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "6/25/2026",
+  "presumptive_eligibility": "Inova may deem patients presumptively eligible (100% discount) via third-party review or conditions such as homelessness, deceased with no estate, SNAP, Medicaid, or local county indigent programs.",
+  "residency": {
+   "area": "Lives in Virginia with residency established for 30 days or longer before first date of service; not required for Inova Cares for Women, Children and Families; tourist-visa patients considered only for emergency admissions.",
+   "evidence": {
+    "confidence": 0.9,
+    "page": 4,
+    "quote": "Financial assistance for emergency medical conditions or non- emergent, medically necessary services is available for individuals who live in Virginia and have established residency for thirty (30) days or longer prior to the date eligible services are first rendered.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "discount"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 9,
+   "retrieved_at": "2026-11-24",
+   "sha256": "af5e149380bb8edc7bcbf1ce94446a21625638e4f52645885afade44c80872c6",
+   "url": "https://www.inova.org/sites/default/files/patient_visitor/financial_assistance/2026/2026-Financial-Assistance-Policy-English.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Discount.fpl_max_percent left null: above 400% FPL, catastrophic assistance has no upper income limit and is conditional on balance exceeding 15% of income.",
+   "Underinsured free care at or below 400% FPL requires the insurer to allow Inova to discount balances after insurance.",
+   "Residency not required for Inova Cares for Women, Children and Families; tourist-visa patients only considered for emergency care.",
+   "Policy lists multiple facilities (Inova Alexandria, Fair Oaks, Fairfax, Loudoun, Mount Vernon, etc.); rules appear the same across them.",
+   "Policy lists a revised date of 6/25/2026; effective date taken as latest revision.",
+   "Exceptions up to 100% of charges may be granted case-by-case.",
+   "Patients with pre-negotiated package pricing are not eligible."
+  ]
+ },
+ "seconds": 9.16,
+ "sha256": "af5e149380bb8edc7bcbf1ce94446a21625638e4f52645885afade44c80872c6",
+ "source_url": "https://www.inova.org/patient-and-visitor-information/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "490040 490063 490101 490122",
+  "ein": "540620889",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10",
+  "facility_name": "INOVA FAIRFAX HOSPITAL",
+  "object_id": "202543159349304194",
+  "org_name": "INOVA HEALTH CARE SERVICES",
+  "rank": "178",
+  "raw_fap_url": "https://www.inova.org/patient-and-visitor-information/financial-assistance",
+  "reason": "b: system with 4 linked CMS hospitals",
+  "state": "VA",
+  "tax_year": "2024",
+  "url": "https://www.inova.org/patient-and-visitor-information/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

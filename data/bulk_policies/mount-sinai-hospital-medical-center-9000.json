@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631349349312173"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:08+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.sinaichicago.org/en/patients-visitors/insurance/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "361509000",
+  "facility_indexes": "1",
+  "facility_name": "MOUNT SINAI HOSPITAL",
+  "object_id": "202631349349312173",
+  "org_name": "MOUNT SINAI HOSPITAL MEDICAL CENTER",
+  "rank": "52",
+  "raw_fap_url": "https://www.sinaichicago.org/en/patients-visitors/insurance/",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.sinaichicago.org/en/patients-visitors/insurance/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

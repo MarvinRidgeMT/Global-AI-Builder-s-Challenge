@@ -1,0 +1,183 @@
+{
+ "bytes": 152831,
+ "cms_ids": [
+  "180002",
+  "180020",
+  "180029",
+  "180050",
+  "180069",
+  "181307",
+  "181331",
+  "510062",
+  "511310"
+ ],
+ "cost_usd": 0.12343,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:24+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.arh.org/wp-content/uploads/2023/06/FAP-policy.pdf"
+ },
+ "extraction_warnings": [
+  "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable"
+ ],
+ "fetched_url": "https://www.arh.org/FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.arh.org/wp-content/uploads/2023/06/FAP-policy.pdf",
+ "input_tokens": 56497,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202611279349303381"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202611279349303381"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202611279349303381"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202611279349303381"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202611279349303381"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202611279349303381"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202611279349303381"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202611279349303381"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202611279349303381"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1044,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:41+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 8,
+    "quote": "A patient may apply for Financial Assistance during the patient registration process or any time after, up to 240 days from the date on which ARH issues its first, post-discharge billing statement.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "ARH reviews some or all of listed information including savings accounts, CDs, stocks or bonds, property, vehicles, checking account, investment income, annuities, 401K, IRA and other significant assets when assessing eligibility.",
+   "evidence": {
+    "confidence": 0.75,
+    "page": 7,
+    "quote": "ARH will assess patient eligibility based on a review including some or all of the following information:",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 5,
+    "quote": "The Sliding Fee Scale is based on household income compared to the FPG for the current year.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Appalachian Regional Healthcare, Inc. (ARH)",
+  "hospital_state": "KY",
+  "how_to_apply": "Complete the Financial Assistance Application Form (Appendix I), available at http://www.arh.org/patients_visitors/financial_assistance.aspx, at patient admission or registration areas, or by mail from the Collections Department; return or mail completed applications to the Revenue Cycle Manager at the applicable facility (addresses in Appendix IV).",
+  "income_basis": "unclear",
+  "insured_patients_eligible": false,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "Patients may be presumed eligible for a 100% discount based on factors such as WIC, SNAP, homelessness, subsidized housing, state-funded prescription program eligibility, or a prior 100% determination within six months.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "asset_test"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 17,
+   "retrieved_at": "2026-11-24",
+   "sha256": "d2f247f051d151b4f0fd852fb17d1830f21552db039227ac60bc57d47743341d",
+   "url": "https://www.arh.org/wp-content/uploads/2023/06/FAP-policy.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable",
+   "The Sliding Fee Scale, which sets free-care and discount FPL thresholds, is linked to the policy but not included in the text provided; no FPL percentages or tiers could be extracted.",
+   "Policy requires patients to be Uninsured to qualify (Section 4.A), so insured patients are not eligible.",
+   "Uninsured patients automatically get a Self-Pay Discount of up to 40% of charges, separate from the FAP sliding scale.",
+   "Appendices I, III and IV (application form, approval form, facility contact list) have no readable text; facility addresses and phone numbers are not available.",
+   "Policy effective/adopted date is blank.",
+   "Asset review is stated as 'some or all' of the listed items; how assets affect eligibility is not specified.",
+   "Residency requirements are not stated in the policy.",
+   "Appendix IV is labeled Provider List but referenced as facility contact information."
+  ]
+ },
+ "seconds": 8.58,
+ "sha256": "d2f247f051d151b4f0fd852fb17d1830f21552db039227ac60bc57d47743341d",
+ "source_url": "https://www.arh.org/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "180002 180020 180029 180050 180069 181307 181331 510062 511310",
+  "ein": "520795508",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9",
+  "facility_name": "HAZARD ARH REGIONAL MEDICAL CENTER",
+  "object_id": "202611279349303381",
+  "org_name": "APPALACHIAN REGIONAL HEALTHCARE",
+  "rank": "158",
+  "raw_fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+  "reason": "b: system with 9 linked CMS hospitals",
+  "state": "KY",
+  "tax_year": "2024",
+  "url": "https://www.arh.org/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,161 @@
+{
+ "cms_ids": [
+  "450082",
+  "450163",
+  "450828"
+ ],
+ "cost_usd": 0.02504,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:34+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.christushealth.org/plan-care/bill-pay/financial-assistance"
+ },
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "https://www.christushealth.org/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.christushealth.org/plan-care/bill-pay/financial-assistance",
+ "input_tokens": 9040,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621269349303667"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202621269349303667"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202621269349303667"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202621269349303667"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202621269349303667"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202621269349303667"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 696,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:19+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.6,
+    "page": 1,
+    "quote": "Patients with family incomes at or below 300 percent of applicable federal poverty guidelines are eligible for charity care.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "CHRISTUS Health",
+  "hospital_state": null,
+  "how_to_apply": "Talk with a financial counselor at a local CHRISTUS hospital; Alamogordo applications may be mailed to CHRISTUS Southern New Mexico, 2669 Scenic Drive, Alamogordo, NM 88310; Patient Financial Services 575-443-7400.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "f9e982a07c39a17d1b94bb026f9415da581fe1315d305edb2c3bce7e2229f08b",
+   "url": "https://www.christushealth.org/plan-care/bill-pay/financial-assistance"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "This is a web landing page, not the full FAP; the policy document itself is not included, so free-care threshold, discount tiers, assets, residency, and application window are not available.",
+   "Page says patients at or below 300% FPL are eligible for charity care but does not say whether that care is 100% free or discounted, so free_care is left null and the discount maximum is a best reading.",
+   "Patients above 300% FPL with significant medical bills may also be eligible, but no threshold is given.",
+   "Covers many facilities in TX, LA, and NM; state cannot be assigned to a single value.",
+   "Policy effective date not stated."
+  ]
+ },
+ "seconds": 5.51,
+ "sha256": "f9e982a07c39a17d1b94bb026f9415da581fe1315d305edb2c3bce7e2229f08b",
+ "source_url": "https://www.christushealth.org/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "450082 450163 450828",
+  "ein": "741109836",
+  "facility_indexes": "1 2 3 4 5 6",
+  "facility_name": "CHRISTUS SPOHN HOSPITAL SHORELINE",
+  "object_id": "202621269349303667",
+  "org_name": "Christus Spohn Health System Corporation",
+  "rank": "186",
+  "raw_fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE",
+  "reason": "b: system with 3 linked CMS hospitals",
+  "state": "TX",
+  "tax_year": "2024",
+  "url": "https://www.christushealth.org/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

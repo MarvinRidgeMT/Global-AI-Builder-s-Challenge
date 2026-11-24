@@ -1,0 +1,101 @@
+{
+ "cms_ids": [
+  "520034",
+  "520035",
+  "520038",
+  "520059",
+  "520102",
+  "520138",
+  "520139",
+  "520189",
+  "520198",
+  "520206",
+  "520207",
+  "524000"
+ ],
+ "detail": "the website returned HTTP 404",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_404",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 11,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 12,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 13,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 14,
+   "object_id": "202503219349327730"
+  },
+  {
+   "facility_index": 15,
+   "object_id": "202503219349327730"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:40+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.aurorahealthcare.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+ "status": "failed",
+ "target": {
+  "cms_ids": "520034 520035 520038 520059 520102 520138 520139 520189 520198 520206 520207 524000",
+  "ein": "611649250",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15",
+  "facility_name": "AURORA ST LUKE'S MEDICAL CENTER",
+  "object_id": "202503219349327730",
+  "org_name": "AURORA HEALTH CARE INC GROUP RETURN",
+  "rank": "157",
+  "raw_fap_url": "WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+  "reason": "b: system with 12 linked CMS hospitals",
+  "state": "WI",
+  "tax_year": "2024",
+  "url": "https://www.aurorahealthcare.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

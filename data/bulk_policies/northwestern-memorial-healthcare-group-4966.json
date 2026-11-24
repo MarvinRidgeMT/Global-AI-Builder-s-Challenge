@@ -1,0 +1,178 @@
+{
+ "bytes": 629398,
+ "cms_ids": [
+  "140062",
+  "140130",
+  "140281",
+  "140286"
+ ],
+ "cost_usd": 0.07777,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:13+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.nm.org/-/media/northwestern/resources/patients-and-visitors/billing-and-insurance/financial-assistance/english/nmhc-financial-assistance-policy.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.nm.org/patients-and-visitors/billing-and-insurance/financial-assistance",
+ "final_url": "https://www.nm.org/-/media/northwestern/resources/patients-and-visitors/billing-and-insurance/financial-assistance/english/nmhc-financial-assistance-policy.pdf",
+ "input_tokens": 31140,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601949349301305"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202601949349301305"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202601949349301305"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202601949349301305"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202601949349301305"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202601949349301305"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202601949349301305"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202601949349301305"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202601949349301305"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1549,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:36+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 8,
+    "quote": "the Application Period begins on the date the care is provided to the individual and ends on the 240th day after the date the NMHC Hospital Affiliate provides (i.e. mails, sends electronically, or delivers by hand) the individual with the first post-discharge billing statement for the care.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "If there is reason to believe the applicant has assets in excess of 600% of the FPG that are available to pay for medical services, NMHC may require asset information and the Free Care Committee may consider those assets in deciding whether and to what extent to extend Free or Discounted Care.",
+   "evidence": {
+    "confidence": 0.8,
+    "page": 15,
+    "quote": "if there is reason to believe that an Applicant may have assets in excess of 600% of the then current Federal Poverty Guideline applicable to the Applicant\u2019s Family Size and that are available to pay for medical services, NMHC may require the Applicant to provide information about such assets",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 15,
+    "quote": "Cost of Care Discount: An Applicant with Household Income more than 250% and up to and including 600% of the then current Federal Poverty Guideline applicable to the Applicant\u2019s Family Size shall be eligible for a Cost-of-Care Discount.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "Above 250% up to and including 600% FPL: uninsured get a Cost-of-Care Discount (equal to or greater than the Amount Generally Billed Discount); insured get a discount equal or greater than the Amount Generally Billed Discount. Catastrophic cap: total payment not more than 20% (uninsured) or 25% (insured) of household income in any 12 months.",
+     "discount_type": "amount_generally_billed",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": 250.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 15,
+    "quote": "Free Care: An Applicant with Household Income equal to or less than 250% of the then current Federal Poverty Guideline applicable to the Applicant\u2019s Family Size shall be eligible for Free Care.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 250.0
+  },
+  "hospital_name": "Northwestern Memorial HealthCare (Northwestern Medicine)",
+  "hospital_state": "IL",
+  "how_to_apply": "Complete a Financial Assistance Application with supporting documentation; contact the NMHC Financial Counseling Department (no address or phone given in the policy).",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "02/06/2025",
+  "presumptive_eligibility": "Uninsured Illinois residents who are homeless, deceased with no estate, mentally incapacitated with no one to act for them, Medicaid-eligible (not on date of service), or enrolled in programs such as WIC, SNAP, free lunch, or LIHEAP are presumed eligible for Free Care.",
+  "residency": {
+   "area": "Illinois resident (not required for patients receiving Emergency Services; Lab Testing assistance has no residency requirement)",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 15,
+    "quote": "Free Care and Discounted Care shall be available for those Uninsured Patients who are Illinois Residents.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 25,
+   "retrieved_at": "2026-11-24",
+   "sha256": "530a375798e664ddd8a836ec7edda7096e567e1a09c2c760adc2288bd520b44a",
+   "url": "https://www.nm.org/-/media/northwestern/resources/patients-and-visitors/billing-and-insurance/financial-assistance/english/nmhc-financial-assistance-policy.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Insured patients: free care at or below 250% FPL, discount above 250% up to 600% FPL, per Appendix B (insured Illinois residents, medically necessary services not covered by insurance, plus co-insurance and deductibles at free-care level).",
+   "Policy covers many NM hospitals and affiliates; the same rules apply across affiliates but each affiliate calculates its own Amounts Generally Billed Discount.",
+   "Residency is not required for Emergency Services. Non-residents are not eligible otherwise.",
+   "Patients are instructed to apply within 60 days of discharge under the Illinois Fair Patient Billing Act, but applications are processed through the 240-day Application Period.",
+   "Appendix H (lab testing): 100% discount below 250% FPL and 90% discount on balances over $75 below 600% FPL, with no residency requirement.",
+   "Policy header shows effective date 02/06/2025 and appendices show differing effective dates.",
+   "Asset consideration is discretionary (may require/consider) and only triggered when assets exceed 600% of FPG."
+  ]
+ },
+ "seconds": 11.22,
+ "sha256": "530a375798e664ddd8a836ec7edda7096e567e1a09c2c760adc2288bd520b44a",
+ "source_url": "https://www.nm.org/patients-and-visitors/billing-and-insurance/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "140062 140130 140281 140286",
+  "ein": "364724966",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9",
+  "facility_name": "Northwestern Memorial Hospital",
+  "object_id": "202601949349301305",
+  "org_name": "Northwestern Memorial HealthCare Group",
+  "rank": "74",
+  "raw_fap_url": "https://www.nm.org/patients-and-visitors/billing-and-insurance/financial-assistance",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.nm.org/patients-and-visitors/billing-and-insurance/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,241 @@
+{
+ "bytes": 235872,
+ "cms_ids": [
+  "310001",
+  "310003",
+  "310034",
+  "310039",
+  "310112",
+  "310113"
+ ],
+ "cost_usd": 0.0612,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:48+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.hackensackmeridianhealth.org/-/media/project/hmh/hmh/shared/financial-assistance-policy-plain-language-102022_arabic-final-3-3-2023.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.hackensackmeridianhealth.org/en/pay-bill/financial-assistance",
+ "final_url": "https://www.hackensackmeridianhealth.org/-/media/project/hmh/hmh/shared/financial-assistance-policy-plain-language-102022_arabic-final-3-3-2023.pdf",
+ "input_tokens": 17442,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 11,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 12,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 13,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 14,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 15,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 16,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 17,
+   "object_id": "202523199349302402"
+  },
+  {
+   "facility_index": 18,
+   "object_id": "202523199349302402"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 2632,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:49+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": "Policy says determination is based only on family income and FPG, but a note says other criteria (cash availability, other assets convertible to cash, net monthly income exceeding expenses) are also considered and may lead to exceptions.",
+   "evidence": {
+    "confidence": 0.4,
+    "page": 4,
+    "quote": "\u0646\ufedb\ufee3\ufbfe \ufef2\ufe97\ufedf\u0627 \u0649\u0631\ufea7\ufef7\u0627 \u0644\u0648\ufebb\ufef7\u0627 \u0648\u0623 \u062f\ufed8\ufee7\ufedf\u0627 \u0631\ufed3\u0648\ufe97 \u0644\ufe9b\ufee3) \ufe94\ufbfe\ufedf\u0627\u0631\u062f\ufbfe\ufed4\ufedf\u0627 \u0631\ufed8\ufed4\ufedf\u0627 \u062a\u0627\u062f\ufe8e\ufeb7\u0631\u0625 \u0632\u0648\ufe8e\ufe9f\ufe97\ufe97 \u0649\u0631\ufea7\u0623 \u0631\ufbfe\ufbfe\ufe8e\ufecc\ufee3 \ufe8e\ufebf\u064b \ufbfe\u0623 \u0631\ufe8e\ufe91\ufe97\ufecb\ufefb\u0627 \ufef2\ufed3 \u0630\ufea7\u0624\u064f\ufe97 \u2013 \ufe94\u0638\ufea3\ufefc\ufee3",
+    "status": "unclear",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.4,
+    "page": 1,
+    "quote": "%225 \u064a\u0648\ufe8e\ufeb4\ufbfe \u0648\u0623 \ufee6\ufee3 \ufede\ufed7\u0623 \ufee6\ufedc\ufedf\u0648 %200 \ufee6\ufee3 \ufeae\ufe9c\ufedb\u0623 | %20",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0,
+   "tiers": [
+    {
+     "description": "Patient share 20% (table column is garbled; unclear what the percentage is of). Policy says more than 200% up to 225%.",
+     "discount_type": "other",
+     "fpl_max_percent": 225.0,
+     "fpl_min_percent": 200.0,
+     "value": 20.0
+    },
+    {
+     "description": "Patient share 40% (more than 225% up to 250%); base of percentage unclear.",
+     "discount_type": "other",
+     "fpl_max_percent": 250.0,
+     "fpl_min_percent": 225.0,
+     "value": 40.0
+    },
+    {
+     "description": "Patient share 60% (more than 250% up to 275%); base of percentage unclear.",
+     "discount_type": "other",
+     "fpl_max_percent": 275.0,
+     "fpl_min_percent": 250.0,
+     "value": 60.0
+    },
+    {
+     "description": "Patient share 80% (more than 275% up to 300%); base of percentage unclear.",
+     "discount_type": "other",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 275.0,
+     "value": 80.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.6,
+    "page": 1,
+    "quote": "%200 \u064a\u0648\ufe8e\ufeb4\ufbfe \u0648\u0623 \ufee6\ufee3 \ufede\ufed7\u0623 | %0",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Hackensack Meridian Health",
+  "hospital_state": "NJ",
+  "how_to_apply": "Request or submit the application by mail, phone, or in person at the Financial Assistance Department address of the relevant hospital (Monday-Friday, 8:00 am to 4:00 pm); form also printable at https://www.hackensackmeridianhealth.org/en/Pay-Bill/Financial-Assistance",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "asset_test",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 4,
+   "retrieved_at": "2026-11-24",
+   "sha256": "dabc5d05bfab7e7d74ce2983d9274aa6cb6ec6239cd72429165e6d0f1357093f",
+   "url": "https://www.hackensackmeridianhealth.org/-/media/project/hmh/hmh/shared/financial-assistance-policy-plain-language-102022_arabic-final-3-3-2023.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "The policy text is in Arabic with garbled, reversed character encoding, so extraction is uncertain; this is a translated version.",
+   "Page 1 table gives patient share bands from 0% (at or below 200% FPG) to 100% (above 300%), but page 4 says eligibility applies at income up to 600% FPG and amounts are limited to AGB up to 500% FPG; these conflict. The table was used for the discount tiers.",
+   "Table column header is garbled, so the meaning of the 20/40/60/80% values is unclear.",
+   "Policy covers many hospitals; some (Carrier Clinic, LTACH) are listed as non-charity care facilities.",
+   "Residency proof (NJ license or utility bill) is requested with the application, but no residency requirement is stated.",
+   "Effective date and application deadline not found."
+  ]
+ },
+ "seconds": 18.64,
+ "sha256": "dabc5d05bfab7e7d74ce2983d9274aa6cb6ec6239cd72429165e6d0f1357093f",
+ "source_url": "https://www.hackensackmeridianhealth.org/en/pay-bill/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "310001 310003 310034 310039 310112 310113",
+  "ein": "010649794",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18",
+  "facility_name": "JERSEY SHORE UNIVERSITY MEDICAL CTR",
+  "object_id": "202523199349302402",
+  "org_name": "Hackensack Meridian Health Inc-Subordinates",
+  "rank": "164",
+  "raw_fap_url": "https://www.hackensackmeridianhealth.org/en/pay-bill/financial-assistance",
+  "reason": "b: system with 6 linked CMS hospitals",
+  "state": "NJ",
+  "tax_year": "2024",
+  "url": "https://www.hackensackmeridianhealth.org/en/pay-bill/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,176 @@
+{
+ "cms_ids": [
+  "180013",
+  "180066",
+  "181314",
+  "181324",
+  "181333"
+ ],
+ "cost_usd": 0.02198,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:31+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://medcenterhealth.org/cfr/billing-policies/financial-assistance/financial-assistance-hospital/"
+ },
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "https://medcenterhealth.org/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+ "final_url": "https://medcenterhealth.org/cfr/billing-policies/financial-assistance/financial-assistance-hospital/",
+ "input_tokens": 6699,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202640479349301299"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202640479349301299"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202640479349301299"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202640479349301299"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202640479349301299"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202640479349301299"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 858,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:56+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 1,
+    "quote": "Patients with household incomes between 201% and 300% of the federal poverty limit may be eligible for a 50% discount, and those with household incomes between 301% and 400% may be eligible for a 25% discount.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "May be eligible for a 50% discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 201.0,
+     "value": 50.0
+    },
+    {
+     "description": "May be eligible for a 25% discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 301.0,
+     "value": 25.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 1,
+    "quote": "Those with household incomes less than or equal to 200% of this limit may be eligible for 100% discounts of their bill.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Med Center Health",
+  "hospital_state": "KY",
+  "how_to_apply": "Print the application forms and mail with required documentation or drop off at Customer Service, 800 Park Street, PO Box 9577, Bowling Green, KY 42102-9577; phone 270-745-1100 or 800-786-1581.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "3ac2769666a5468fd702ae5147530ea0d9ff6225d909e526612de75d328ebab6",
+   "url": "https://medcenterhealth.org/cfr/billing-policies/financial-assistance/financial-assistance-hospital/"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "This is a web summary page, not the full policy; asset, residency, application window and effective date details may be in the linked full Financial Assistance Policy.",
+   "Discounts are described as 'may be eligible'.",
+   "The page also describes a separate 20% self-pay discount and 10% Quick Pay discount, which are not income-based tiers.",
+   "Policy covers several hospitals, all with the same stated tiers; Commonwealth Regional Specialty Hospital discontinued operations effective 3/31/26.",
+   "Maximum amount charged to eligible patients is AGB (AGB percentages listed by hospital)."
+  ]
+ },
+ "seconds": 5.92,
+ "sha256": "3ac2769666a5468fd702ae5147530ea0d9ff6225d909e526612de75d328ebab6",
+ "source_url": "https://medcenterhealth.org/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "180013 180066 181314 181324 181333",
+  "ein": "610920842",
+  "facility_indexes": "1 2 3 4 5 6",
+  "facility_name": "THE MEDICAL CENTER AT BOWLING GREEN",
+  "object_id": "202640479349301299",
+  "org_name": "Bowling Green Warren County Community Hospital Corporation",
+  "rank": "172",
+  "raw_fap_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+  "reason": "b: system with 5 linked CMS hospitals",
+  "state": "KY",
+  "tax_year": "2024",
+  "url": "https://medcenterhealth.org/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631289349303273"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:07+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "http://www.medstarfranklinsquare.org/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "520608007",
+  "facility_indexes": "1",
+  "facility_name": "FRANKLIN SQUARE HOSPITAL CENTER",
+  "object_id": "202631289349303273",
+  "org_name": "FRANKLIN SQUARE HOSPITAL CENTER INC",
+  "rank": "113",
+  "raw_fap_url": "HTTP://WWW.MEDSTARFRANKLINSQUARE.ORG",
+  "reason": "a: presumptive-eligibility state MD",
+  "state": "MD",
+  "tax_year": "2024",
+  "url": "http://www.medstarfranklinsquare.org/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

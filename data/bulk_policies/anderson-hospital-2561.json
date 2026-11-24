@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "140289"
+ ],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202502749349301755"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:46+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.andersonhospital.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+ "status": "failed",
+ "target": {
+  "cms_ids": "140289",
+  "ein": "370662561",
+  "facility_indexes": "1",
+  "facility_name": "ANDERSON HOSPITAL",
+  "object_id": "202502749349301755",
+  "org_name": "ANDERSON HOSPITAL",
+  "rank": "84",
+  "raw_fap_url": "HTTPS://WWW.ANDERSONHOSPITAL.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.andersonhospital.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}
