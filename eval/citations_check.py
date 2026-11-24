@@ -123,23 +123,38 @@ def ask(client, pdf: bytes) -> dict[str, Any]:
             "cost_usd": round(cost, 5), "seconds": round(time.perf_counter() - t0, 2), "model": resp.model}
 
 
+_LABEL = re.compile(r"\b(FREE|DISCOUNT)\s*:", re.I)
+_FIRST_ANSWER = re.compile(r"^\s*\**\s*(NONE|[^\n]*?(\d{2,3}(?:\.\d+)?)\s*%)", re.I)
+
+
 def parse(blocks: list[dict[str, Any]]) -> dict[str, Any]:
-    """Split the answer into the FREE and DISCOUNT lines; attach each block's citations to the line it belongs to."""
-    out = {"free_care": {"percent": None, "pages": [], "cited": []}, "discount": {"percent": None, "pages": [], "cited": []}}
-    current = None
+    """Split the joined answer into the FREE and DISCOUNT lines and attach each block's citations to the line it falls
+    in. The API often returns the label ("FREE: ") and the cited value ("200%") as separate text blocks."""
+    out = {"free_care": {"percent": None, "all_percents": [], "pages": [], "cited": []},
+           "discount": {"percent": None, "all_percents": [], "pages": [], "cited": []}}
+    full = "".join(b["text"] for b in blocks)
+    labels = [(m.start(), "free_care" if m.group(1).upper() == "FREE" else "discount", m.end()) for m in _LABEL.finditer(full)]
+    for i, (_, key, after) in enumerate(labels):
+        line_end = labels[i + 1][0] if i + 1 < len(labels) else len(full)
+        line = full[after:line_end]
+        out[key]["all_percents"] = [int(round(float(x))) for x in re.findall(r"(\d{2,3}(?:\.\d+)?)\s*%", line)]
+        first = _FIRST_ANSWER.match(line)
+        if first and first.group(1).upper() != "NONE" and first.group(2):
+            out[key]["percent"] = int(round(float(first.group(2))))
+    offset = 0
     for b in blocks:
-        text = b["text"]
-        for key, label in (("free_care", "FREE"), ("discount", "DISCOUNT")):
-            m = re.search(rf"\b{label}\s*:\s*(NONE|\d{{2,3}}(?:\.\d+)?)\s*%?", text, re.I)
-            if m:
-                current = key
-                out[key]["percent"] = None if m.group(1).upper() == "NONE" else int(round(float(m.group(1))))
-        if current is None:
+        owner = None
+        end = offset + len(b["text"])
+        for start, key, _ in labels:
+            if start < end:  # the last label that starts before this block ends owns its citations
+                owner = key
+        offset = end
+        if owner is None:
             continue
         for c in b["citations"]:
             if c["start_page_number"] is not None:
-                out[current]["pages"].extend(range(c["start_page_number"], (c["end_page_number"] or c["start_page_number"] + 1)))
-            out[current]["cited"].append(c["cited_text"])
+                out[owner]["pages"].extend(range(c["start_page_number"], (c["end_page_number"] or c["start_page_number"] + 1)))
+            out[owner]["cited"].append(c["cited_text"])
     for v in out.values():
         v["pages"] = sorted(set(v["pages"]))
     return out

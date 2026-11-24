@@ -37,3 +37,21 @@ def test_both_none_counts_as_not_comparable():
     reader = {k: {"percent": None, "page": None, "verified": None, "quote": None} for k in ("free_care", "discount")}
     s = score(reader, parse([{"text": "FREE: NONE\nDISCOUNT: NONE", "citations": []}]))
     assert s["free_care"]["comparable"] is False and s["free_care"]["same_page"] is None
+
+
+def test_label_and_value_in_separate_blocks_as_the_api_returns_them():
+    blocks = [{"text": "FREE: ", "citations": []},
+              {"text": "200%", "citations": [_cite("100% discount at or below 200% of FPL", 2, 3)]},
+              {"text": " (policy)\nDISCOUNT: ", "citations": []},
+              {"text": "400%", "citations": [_cite("67% discount for 201%-400%", 2, 3)]}]
+    parsed = parse(blocks)
+    assert parsed["free_care"]["percent"] == 200 and parsed["free_care"]["pages"] == [2]
+    assert parsed["discount"]["percent"] == 400 and parsed["discount"]["pages"] == [2]
+
+
+def test_first_stated_value_is_the_answer_and_all_values_are_kept():
+    blocks = [{"text": "FREE: under 200% of FPL outside Colorado; up to 250% of FPL in Colorado\nDISCOUNT: NONE",
+               "citations": []}]
+    parsed = parse(blocks)
+    assert parsed["free_care"]["percent"] == 200 and parsed["free_care"]["all_percents"] == [200, 250]
+    assert parsed["discount"]["percent"] is None
