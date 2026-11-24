@@ -1,6 +1,6 @@
 # IRS filing vs the hospital's own policy (G1b)
 
-Generated 2026-11-24T12:01:35+00:00 · commit 52211d4 · no AI in this comparison (plain code).
+Generated 2026-11-24T12:17:32+00:00 · commit 581c735 · no AI in this comparison (plain code).
 
 **IRS filing agrees with the hospital's own policy: 11/13 (free care), 5/8 (discounted care).**
 

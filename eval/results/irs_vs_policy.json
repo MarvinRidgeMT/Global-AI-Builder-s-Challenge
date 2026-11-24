@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-24T12:01:35+00:00",
+  "generated_at": "2026-11-24T12:17:32+00:00",
   "model": "none (plain code; the policy values were read earlier by the policy reader)",
-  "git_commit": "52211d4",
+  "git_commit": "581c735",
   "policy_links_source": "/tmp/billback_irs/pr17/cms_policy_links.json",
   "policies": 22,
   "by_source": {
@@ -768,7 +768,7 @@
           "free_care_fpl_percent": null,
           "discounted_care_fpl_percent": null,
           "other_text": null,
-          "value_level": "facility",
+          "value_level": "none",
           "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202611959349300411/IRS990ScheduleH"
         },
         {
@@ -780,7 +780,7 @@
           "free_care_fpl_percent": null,
           "discounted_care_fpl_percent": null,
           "other_text": null,
-          "value_level": "facility",
+          "value_level": "none",
           "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202611959349300411/IRS990ScheduleH"
         },
         {
@@ -792,7 +792,7 @@
           "free_care_fpl_percent": null,
           "discounted_care_fpl_percent": null,
           "other_text": null,
-          "value_level": "facility",
+          "value_level": "none",
           "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202621969349300747/IRS990ScheduleH"
         },
         {
@@ -804,7 +804,7 @@
           "free_care_fpl_percent": null,
           "discounted_care_fpl_percent": null,
           "other_text": null,
-          "value_level": "facility",
+          "value_level": "none",
           "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202621969349300747/IRS990ScheduleH"
         }
       ],
