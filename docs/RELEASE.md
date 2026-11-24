@@ -3,7 +3,8 @@
 **Anish's one place to look.** Updated after every step. Freeze **Wed Nov 25, 11:59pm ET** · Thu fixes only ·
 Fri video + write-up · submit **Sat Nov 28 by 1:00pm ET**. Claude Code doesn't merge, deploy, post or submit; you do.
 
-_Last update: Tue Nov 24, 8:55am ET · `main` = `4ba42ff` (PR #43)._
+_Last update: Tue Nov 24, 9:50am ET · `main` = `f5ecd27` (PR #47). My PRs: #48 deploy runbook (**merge first**), #49 this
+dashboard, #50 people queue._
 
 ## 1. Merge queue (top = merge first)
 
@@ -12,8 +13,8 @@ merge (pytest, tsc, lint, node tests, build, Playwright + axe, `run_all --offlin
 
 | # | PR | Owner (session) | Merges onto `main` | CI | Verdict | Unblocks it |
 |---|---|---|---|---|---|---|
-| 1 | #48 R2 deploy runbook + smoke test | 7 (me) | clean | running | **merge now** (deploy is the top risk) | Anish |
-| 2 | #46 security daily report (docs) | 3 | clean | 5/6 green | **merge now** | Anish |
+| 1 | #48 R2 deploy runbook + smoke test | 7 (me) | clean | 6/6 green | **merge now** (deploy is the top risk) | Anish |
+| 2 | #50 R3 people queue + review pages | 7 (me) | clean | running | **merge after CI** (B can start the key without it) | CI |
 | 3 | #40 G5 outreach kit (docs) | 6 | clean | 6/6 green | **merge now** | Anish |
 | 4 | #44 G6 pitch kit (docs) | 6 | clean | 6/6 green | **merge now** | Anish |
 | 5 | #35 L3 /navigators | 5 | clean | not reported yet | **merge after CI** | CI |
@@ -59,8 +60,14 @@ incomplete" locally (CI has it); the diff below compares like with like.
 | Step | Merge | pytest | tsc / lint / build | Playwright + axe | run_all --offline | check_numbers | Headline diff |
 |---|---|---|---|---|---|---|---|
 | earlier run, `main` 5fac1c1 | – | 796 passed, 5 skipped | ✓ ✓ ✓ | 51 passed, 1 skipped | ✓ | ✓ | – |
-| + #29 (now merged) | clean | 796 passed | ✓ ✓ ✓ | 51 passed | ✓ | ✓ | none |
-| `main` 4ba42ff and the queue above | running | | | | | | |
+| + #29 (merged since) | clean | 796 passed | ✓ ✓ ✓ | 51 passed | ✓ | ✓ | none |
+| **`main` 4ba42ff** (base) | – | 904 passed, 5 skipped, 1 xfailed | ✓ ✓ ✓ | 78 passed, 1 failed*, 3 skipped; axe 0 serious/critical | ✓ | ✓ | – |
+| + #46 (merged since) | clean | 904 passed | ✓ ✓ ✓ | 79 passed, 3 skipped | ✓ | ✓ | none |
+| + #40 | clean | 904 passed | ✓ ✓ ✓ | 79 passed, 3 skipped | ✓ | ✓ | none |
+| + #44, #35, #48, #39, #19, #26, then the conflicting ones | running | | | | | | |
+
+\* a browser-launch flake (`browserType.launch: Target page… closed` after 1 ms, while a second build ran on the same
+machine); the same specs passed on the next steps.
 
 ## 4. #45: does the packet state the application window?
 
@@ -103,10 +110,21 @@ and B: check those 2 by hand; if #32's rule finds real extra filers, feed them t
 | Function size | ≈ 205 MB of the 500 MB Python limit |
 | After the deploy | `make smoke URL=…`, header grade (S3 TODO), Lighthouse → `eval/results/lighthouse.json` |
 
-## 7. People queue (R3, this afternoon)
+## 7. People queue (R3: PR #50)
 
-`scripts/people_queue.py` → `docs/PEOPLE_QUEUE.md` with minutes per task. Biggest pending number: the policy answer
-key (102 rows, B).
+`python scripts/people_queue.py` → `docs/PEOPLE_QUEUE.md` (17 tasks; done/not done read from the files). The spot
+checks and the stopwatch have keyboard pages: `.venv/bin/python scripts/review_serve.py` → http://127.0.0.1:8766/.
+Top of the queue (minutes are estimates; basis in the doc):
+
+| # | Who | Task | Rubric | Minutes | Done |
+|---|---|---|---|---|---|
+| 1 | B | Policy answer key: `.venv/bin/python -m eval.verify_serve` → http://127.0.0.1:8765/eval/verify/ | A3 (8 pts) | ≈ 26–34 | 0/102 |
+| 2 | B, A, C | Stopwatch, 3 people × 3 policies (`/timer`) | V2 (5 pts) | ≈ 10 a policy | 0/9 |
+| 3 | B | Re-check the 10 household expectations; decide E2E-10 | A3 | ≈ 15 | 0/1 |
+| 4 | Anish | G3 chatbot person scoring (after #39) | pitch, A3 | ≈ 30 | not started |
+| 5 | A | Live-mode hand check (16 fields) | R2 | ≈ 10 | 0/16 |
+| 6 | A, B | IRS ↔ CMS link spot check (30) | G1 claim | ≈ 10 | 0/30 |
+| 7 | B | Bulk-read spot check (20) | G2 claim | ≈ 20 | 0/20 |
 
 ## 8. Final checks (R4, Wed after the last merge, again Thu)
 
