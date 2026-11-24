@@ -1,0 +1,601 @@
+{
+  "generated_at": "2026-11-24T05:29:24+00:00",
+  "model": "claude-sonnet-5-5",
+  "git_commit": "ec90175+uncommitted",
+  "method_a": "AI policy reader (backend/policy_reader), saved reads in cache/policies/ (no new model call)",
+  "method_b": "keyword + regex baseline (eval/baselines/policy_regex.py) on the same extracted text the AI reader gets",
+  "fields": [
+    "free_care",
+    "discount_max"
+  ],
+  "summary": {
+    "policies": 22,
+    "policies_compared": 19,
+    "skipped": [
+      {
+        "policy": "los-angeles-county-department-of-health-services",
+        "reason": "policy PDF not saved in the repo"
+      },
+      {
+        "policy": "mercy-mercy-revenue-cycle",
+        "reason": "policy PDF not saved in the repo"
+      },
+      {
+        "policy": "ochsner-health",
+        "reason": "policy PDF not saved in the repo"
+      }
+    ],
+    "fields_compared": 38,
+    "agree": 24,
+    "by_field": {
+      "free_care": {
+        "agree": 12,
+        "total": 19,
+        "baseline_found": 14,
+        "ai_found": 16
+      },
+      "discount_max": {
+        "agree": 12,
+        "total": 19,
+        "baseline_found": 12,
+        "ai_found": 18
+      }
+    },
+    "disagreements": [
+      {
+        "policy": "banner-health",
+        "field": "free_care",
+        "ai": 200.0,
+        "baseline": 300.0,
+        "baseline_sentence": "\u2026Underinsured < 200% of 100% discount off AGB 100% discount off BAI FPL 200% - 75% discount off AGB 75% discount off BAI 300% FPL > 300% - 50% discount off AGB 50% discount off BAI 400% FPL 4 [TABLES]",
+        "ai_quote": "< 200% of 100% discount off AGB 100% discount off BAI"
+      },
+      {
+        "policy": "baptist-health-south-florida",
+        "field": "free_care",
+        "ai": 300.0,
+        "baseline": 200.0,
+        "baseline_sentence": "| State or federally qualified2 | Vice President of Revenue Management | Family income of 200% FPL or less (not to exceed $75,000) | 100% |",
+        "ai_quote": "Special needs financial assistance Vice President of Revenue Management Family income of 200 to 300% FPL (not to exceed $75,000) 100%"
+      },
+      {
+        "policy": "baycare-health-system",
+        "field": "free_care",
+        "ai": 250.0,
+        "baseline": null,
+        "baseline_sentence": "",
+        "ai_quote": "Patients who have submitted a financial assistance application with complete information and who have qualified for financial assistance will receive a 100 percent discount."
+      },
+      {
+        "policy": "baycare-health-system",
+        "field": "discount_max",
+        "ai": 250.0,
+        "baseline": null,
+        "baseline_sentence": "",
+        "ai_quote": "Hardship charity, under guidelines established by BayCare, extends beyond AHCA charity limits and includes patients with gross family income up to 250 percent of the federal poverty level."
+      },
+      {
+        "policy": "boys-town-national-research-hospital",
+        "field": "free_care",
+        "ai": 200.0,
+        "baseline": 400.0,
+        "baseline_sentence": "\u2026uals that do not have the necessary available funds to pay for services, with annual household incomes between 201% and 400% FPG will be eligible for up to a 75% discount of gross charges, as illustrated by the table below. boystownhospital",
+        "ai_quote": "have a household income at or below 200% of Federal Poverty Guidelines (FPG) (shown in the table below) may receive free care (an 100% discount.)"
+      },
+      {
+        "policy": "children-s-hospital-colorado",
+        "field": "discount_max",
+        "ai": 250.0,
+        "baseline": null,
+        "baseline_sentence": "",
+        "ai_quote": "Federal Poverty Level below 250%; accounting for household size, income, and liquid assets"
+      },
+      {
+        "policy": "emory-healthcare",
+        "field": "discount_max",
+        "ai": 350.0,
+        "baseline": null,
+        "baseline_sentence": "",
+        "ai_quote": "If Family Income of a patient who is not enrolled in Medicaid and is uninsured is at least 201% but less than or equal to 350% of the Federal Poverty Guidelines, the patient will receive 100% financial assistance for the patient\u2019s personal responsibility for Eligible Health Care Services."
+      },
+      {
+        "policy": "heartland-health-services",
+        "field": "discount_max",
+        "ai": 200.0,
+        "baseline": null,
+        "baseline_sentence": "",
+        "ai_quote": "In order to qualify for the program, patients must provide proof of income below 200% of the current federal poverty level."
+      },
+      {
+        "policy": "marshfield-clinic-health-system",
+        "field": "discount_max",
+        "ai": 400.0,
+        "baseline": 600.0,
+        "baseline_sentence": "\u2026 a catastrophic discount of 100% on guarantor balances that exceed 10% of income when the calculated FPL is at or below 600%. \uf0a0 Payment Expectations: Financial Assistance eligible applicants are expected to comply with MCHS Billing and Coll",
+        "ai_quote": "Clinics (Marshfield Clinic- freestanding clinic locations | 100% | 75% | 65% |"
+      },
+      {
+        "policy": "novant-health-north-carolina-hospitals-provider-based-clinic",
+        "field": "free_care",
+        "ai": 300.0,
+        "baseline": 200.0,
+        "baseline_sentence": "\u2026der this Policy will obtain a discount on the applicable patient responsibility (minus copays) as follows: Income below 200% of FPL: 100% discount.",
+        "ai_quote": "Uninsured Patients meeting the requirements above and any uninsured patients presumed to be eligible to receive Financial Assistance under this Policy will obtain a 100% adjustment to any charges for services covered under this Policy."
+      },
+      {
+        "policy": "texas-health-resources-texas-health",
+        "field": "free_care",
+        "ai": 250.0,
+        "baseline": 500.0,
+        "baseline_sentence": "\u2026 Guidelines issued Jan 2026 Tier 1 Medically Indigent Tier 2 Medically Indigent Financially Indigent Annual income 251%\u2013500% FPL and balance Annual income > 500% FPL and balance Annual income \u2264 250% FPL due \u2265 5% of annual income due \u2265 20% o",
+        "ai_quote": "Discount: 100% of balance due"
+      },
+      {
+        "policy": "usa-health",
+        "field": "discount_max",
+        "ai": 400.0,
+        "baseline": null,
+        "baseline_sentence": "",
+        "ai_quote": "300-400% 75% FAP adjustment applied"
+      },
+      {
+        "policy": "washington-hospital-healthcare-system",
+        "field": "free_care",
+        "ai": 400.0,
+        "baseline": null,
+        "baseline_sentence": "",
+        "ai_quote": "(b) The patient\u2019s family income does not exceed 400% of the FPL; and"
+      },
+      {
+        "policy": "washington-hospital-healthcare-system",
+        "field": "discount_max",
+        "ai": 400.0,
+        "baseline": null,
+        "baseline_sentence": "",
+        "ai_quote": "A patient who satisfies all the following criteria shall receive a 100% charity discount on all Eligible Hospital Services provided by Washington Hospital:"
+      }
+    ]
+  },
+  "accuracy": {
+    "status": "pending",
+    "verified_fields": 0
+  },
+  "rows": [
+    {
+      "policy": "adena-health-system",
+      "hospital": "Adena Health System",
+      "pdf": "data/policies/adena-health-oh.pdf",
+      "baseline_seconds": 0.277,
+      "fields": {
+        "free_care": {
+          "ai": 200.0,
+          "baseline": 200.0,
+          "agree": true,
+          "baseline_sentence": "The patient' s individual or family, if applicable, income is at or below 200% of the current Federal Poverty Income Guidelines for a 100% CCP discount.",
+          "ai_quote": "The patient' s individual or family, if applicable, income is at or below 200% of the current Federal Poverty Income Guidelines for a 100% CCP discount."
+        },
+        "discount_max": {
+          "ai": 400.0,
+          "baseline": 400.0,
+          "agree": true,
+          "baseline_sentence": "The patient's individual or family, if applicable, income is 201%-400% of the current Federal Poverty Income Guidelines for a 67% CCP discount.",
+          "ai_quote": "The patient's individual or family, if applicable, income is 201%-400% of the current Federal Poverty Income Guidelines for a 67% CCP discount."
+        }
+      }
+    },
+    {
+      "policy": "banner-health",
+      "hospital": "Banner Health",
+      "pdf": "data/policies/banner-health.pdf",
+      "baseline_seconds": 0.395,
+      "fields": {
+        "free_care": {
+          "ai": 200.0,
+          "baseline": 300.0,
+          "agree": false,
+          "baseline_sentence": "\u2026Underinsured < 200% of 100% discount off AGB 100% discount off BAI FPL 200% - 75% discount off AGB 75% discount off BAI 300% FPL > 300% - 50% discount off AGB 50% discount off BAI 400% FPL 4 [TABLES]",
+          "ai_quote": "< 200% of 100% discount off AGB 100% discount off BAI"
+        },
+        "discount_max": {
+          "ai": 400.0,
+          "baseline": 400.0,
+          "agree": true,
+          "baseline_sentence": "\u2026ff BAI FPL 200% - 75% discount off AGB 75% discount off BAI 300% FPL > 300% - 50% discount off AGB 50% discount off BAI 400% FPL 4 [TABLES]",
+          "ai_quote": "(1) their household income is 400% of the FPL or less;"
+        }
+      }
+    },
+    {
+      "policy": "baptist-health-south-florida",
+      "hospital": "Baptist Health South Florida",
+      "pdf": "data/policies/baptist-health-south-florida.pdf",
+      "baseline_seconds": 0.677,
+      "fields": {
+        "free_care": {
+          "ai": 300.0,
+          "baseline": 200.0,
+          "agree": false,
+          "baseline_sentence": "| State or federally qualified2 | Vice President of Revenue Management | Family income of 200% FPL or less (not to exceed $75,000) | 100% |",
+          "ai_quote": "Special needs financial assistance Vice President of Revenue Management Family income of 200 to 300% FPL (not to exceed $75,000) 100%"
+        },
+        "discount_max": {
+          "ai": 300.0,
+          "baseline": 300.0,
+          "agree": true,
+          "baseline_sentence": "\u2026ement (not to exceed $75,000) Special needs financial Vice President of Family income of 200 100% assistance Revenue to 300% FPL (not to Management exceed $75,000) 1 The federal poverty levels are the base eligibility criteria for this poli",
+          "ai_quote": "Patients qualifying for financial assistance under this policy receive a 100% discount (i.e., free care)."
+        }
+      }
+    },
+    {
+      "policy": "baptist-memorial-health-care-corporation",
+      "hospital": "Baptist Memorial Health Care Corporation",
+      "pdf": "data/policies/och-ms.pdf",
+      "baseline_seconds": 0.582,
+      "fields": {
+        "free_care": {
+          "ai": 200.0,
+          "baseline": 200.0,
+          "agree": true,
+          "baseline_sentence": "| < 200% | | 100% | | [FPL table]",
+          "ai_quote": "< 200% 100%"
+        },
+        "discount_max": {
+          "ai": 400.0,
+          "baseline": 400.0,
+          "agree": true,
+          "baseline_sentence": "\u2026unts: Baptist FAP Discount Summary FPG Income Range FAP Discount < 200% 100% 201-250% 95% 251-300% 90% 301-350% 85% 351-400% 80% > 400% Varies by Facility (b) The income levels for the Discount Table are established by the United States Fed",
+          "ai_quote": "351-400% 80%"
+        }
+      }
+    },
+    {
+      "policy": "baycare-health-system",
+      "hospital": "BayCare Health System",
+      "pdf": "data/policies/baycare-health-system.pdf",
+      "baseline_seconds": 0.252,
+      "fields": {
+        "free_care": {
+          "ai": 250.0,
+          "baseline": null,
+          "agree": false,
+          "baseline_sentence": "",
+          "ai_quote": "Patients who have submitted a financial assistance application with complete information and who have qualified for financial assistance will receive a 100 percent discount."
+        },
+        "discount_max": {
+          "ai": 250.0,
+          "baseline": null,
+          "agree": false,
+          "baseline_sentence": "",
+          "ai_quote": "Hardship charity, under guidelines established by BayCare, extends beyond AHCA charity limits and includes patients with gross family income up to 250 percent of the federal poverty level."
+        }
+      }
+    },
+    {
+      "policy": "boys-town-national-research-hospital",
+      "hospital": "Boys Town National Research Hospital",
+      "pdf": "data/policies/boys-town-ne.pdf",
+      "baseline_seconds": 0.221,
+      "fields": {
+        "free_care": {
+          "ai": 200.0,
+          "baseline": 400.0,
+          "agree": false,
+          "baseline_sentence": "\u2026uals that do not have the necessary available funds to pay for services, with annual household incomes between 201% and 400% FPG will be eligible for up to a 75% discount of gross charges, as illustrated by the table below. boystownhospital",
+          "ai_quote": "have a household income at or below 200% of Federal Poverty Guidelines (FPG) (shown in the table below) may receive free care (an 100% discount.)"
+        },
+        "discount_max": {
+          "ai": 400.0,
+          "baseline": 400.0,
+          "agree": true,
+          "baseline_sentence": "\u2026uals that do not have the necessary available funds to pay for services, with annual household incomes between 201% and 400% FPG will be eligible for up to a 75% discount of gross charges, as illustrated by the table below. boystownhospital",
+          "ai_quote": "Individuals that do not have the necessary available funds to pay for services, with annual household incomes between 201% and 400% FPG will be eligible for up to a 75% discount of gross charges, as illustrated by the table below."
+        }
+      }
+    },
+    {
+      "policy": "children-s-hospital-colorado",
+      "hospital": "Children's Hospital Colorado",
+      "pdf": "data/policies/children-s-hospital-colorado.pdf",
+      "baseline_seconds": 0.061,
+      "fields": {
+        "free_care": {
+          "ai": null,
+          "baseline": null,
+          "agree": true,
+          "baseline_sentence": "",
+          "ai_quote": ""
+        },
+        "discount_max": {
+          "ai": 250.0,
+          "baseline": null,
+          "agree": false,
+          "baseline_sentence": "",
+          "ai_quote": "Federal Poverty Level below 250%; accounting for household size, income, and liquid assets"
+        }
+      }
+    },
+    {
+      "policy": "deaconess-regional-healthcare-services-illinois-inc-heartlan",
+      "hospital": "Deaconess Regional Healthcare Services Illinois, Inc. (Heartland Regional Medical Center)",
+      "pdf": "data/policies/deaconess-regional-healthcare-services-illinois-inc-heartlan.pdf",
+      "baseline_seconds": 0.178,
+      "fields": {
+        "free_care": {
+          "ai": 200.0,
+          "baseline": 200.0,
+          "agree": true,
+          "baseline_sentence": "Patients whose family income is at or below 200% of the FPL are eligible to receive free care.",
+          "ai_quote": "Patients whose family income is at or below 200% of the FPL are eligible to receive free care."
+        },
+        "discount_max": {
+          "ai": 350.0,
+          "baseline": 350.0,
+          "agree": true,
+          "baseline_sentence": "Patients whose family income is above 200% and up to 350% of the FPL are eligible to receive services at a discount rate.",
+          "ai_quote": "Patients whose family income is above 200% and up to 350% of the FPL are eligible to receive services at a discount rate."
+        }
+      }
+    },
+    {
+      "policy": "duke-university-health-system",
+      "hospital": "Duke University Health System",
+      "pdf": "data/policies/duke-university-health-system.pdf",
+      "baseline_seconds": 0.066,
+      "fields": {
+        "free_care": {
+          "ai": null,
+          "baseline": null,
+          "agree": true,
+          "baseline_sentence": "",
+          "ai_quote": ""
+        },
+        "discount_max": {
+          "ai": null,
+          "baseline": null,
+          "agree": true,
+          "baseline_sentence": "",
+          "ai_quote": ""
+        }
+      }
+    },
+    {
+      "policy": "emory-healthcare",
+      "hospital": "Emory Healthcare",
+      "pdf": "data/policies/emory-healthcare.pdf",
+      "baseline_seconds": 0.476,
+      "fields": {
+        "free_care": {
+          "ai": 200.0,
+          "baseline": 200.0,
+          "agree": true,
+          "baseline_sentence": "If Family Income of a patient not enrolled in Medicaid is less than or equal to 200% of the Federal Poverty Guidelines, the patient will receive 100% charity care adjustment for Eligible Health Care Services (consistent with Indigent Care T",
+          "ai_quote": "If Family Income of a patient not enrolled in Medicaid is less than or equal to 200% of the Federal Poverty Guidelines, the patient will receive 100% charity care adjustment for Eligible Health Care Services (consistent with Indigent Care Trust Fund requirements)."
+        },
+        "discount_max": {
+          "ai": 350.0,
+          "baseline": null,
+          "agree": false,
+          "baseline_sentence": "",
+          "ai_quote": "If Family Income of a patient who is not enrolled in Medicaid and is uninsured is at least 201% but less than or equal to 350% of the Federal Poverty Guidelines, the patient will receive 100% financial assistance for the patient\u2019s personal responsibility for Eligible Health Care Services."
+        }
+      }
+    },
+    {
+      "policy": "fort-healthcare-inc",
+      "hospital": "Fort HealthCare, Inc.",
+      "pdf": "data/policies/fort-healthcare-wi.pdf",
+      "baseline_seconds": 0.621,
+      "fields": {
+        "free_care": {
+          "ai": 200.0,
+          "baseline": 200.0,
+          "agree": true,
+          "baseline_sentence": "This facility provides free health care services up to 200% of the FPL.",
+          "ai_quote": "Persons whose income is at or up to 200% of the guidelines will be considered for complete forgiveness of their outstanding bill."
+        },
+        "discount_max": {
+          "ai": 400.0,
+          "baseline": 400.0,
+          "agree": true,
+          "baseline_sentence": "Persons whose income is greater than 200% of the guidelines, but not more than 400% of the guidelines, shall be eligible for Community Care on a reduced basis.",
+          "ai_quote": "Persons whose income is greater than 200% of the guidelines, but not more than 400% of the guidelines, shall be eligible for Community Care on a reduced basis."
+        }
+      }
+    },
+    {
+      "policy": "heartland-health-services",
+      "hospital": "Heartland Health Services",
+      "pdf": "data/policies/heartland-health-services.pdf",
+      "baseline_seconds": 0.163,
+      "fields": {
+        "free_care": {
+          "ai": null,
+          "baseline": null,
+          "agree": true,
+          "baseline_sentence": "",
+          "ai_quote": ""
+        },
+        "discount_max": {
+          "ai": 200.0,
+          "baseline": null,
+          "agree": false,
+          "baseline_sentence": "",
+          "ai_quote": "In order to qualify for the program, patients must provide proof of income below 200% of the current federal poverty level."
+        }
+      }
+    },
+    {
+      "policy": "los-angeles-county-department-of-health-services",
+      "hospital": "Los Angeles County Department of Health Services",
+      "pdf": null,
+      "skipped": "policy PDF not saved in the repo"
+    },
+    {
+      "policy": "marshfield-clinic-health-system",
+      "hospital": "Marshfield Clinic Health System",
+      "pdf": "data/policies/marshfield-clinic-wi.pdf",
+      "baseline_seconds": 0.614,
+      "fields": {
+        "free_care": {
+          "ai": 200.0,
+          "baseline": 200.0,
+          "agree": true,
+          "baseline_sentence": "\u2026ross (undiscounted) charge amount for eligible services will be waived for applicants whose total Income is at or below 200% of the current federal poverty level, shown on Appendix A. \uf0a0 Discounted Care: Applicants whose total Income is grea",
+          "ai_quote": "Free Care: The gross (undiscounted) charge amount for eligible services will be waived for applicants whose total Income is at or below 200% of the current federal poverty level, shown on Appendix A."
+        },
+        "discount_max": {
+          "ai": 400.0,
+          "baseline": 600.0,
+          "agree": false,
+          "baseline_sentence": "\u2026 a catastrophic discount of 100% on guarantor balances that exceed 10% of income when the calculated FPL is at or below 600%. \uf0a0 Payment Expectations: Financial Assistance eligible applicants are expected to comply with MCHS Billing and Coll",
+          "ai_quote": "Clinics (Marshfield Clinic- freestanding clinic locations | 100% | 75% | 65% |"
+        }
+      }
+    },
+    {
+      "policy": "mercy-mercy-revenue-cycle",
+      "hospital": "Mercy (Mercy Revenue Cycle)",
+      "pdf": null,
+      "skipped": "policy PDF not saved in the repo"
+    },
+    {
+      "policy": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "hospital": "Novant Health (North Carolina Hospitals, Provider-based clinics)",
+      "pdf": "data/policies/novant-health-north-carolina-hospitals-provider-based-clinic.pdf",
+      "baseline_seconds": 0.403,
+      "fields": {
+        "free_care": {
+          "ai": 300.0,
+          "baseline": 200.0,
+          "agree": false,
+          "baseline_sentence": "\u2026der this Policy will obtain a discount on the applicable patient responsibility (minus copays) as follows: Income below 200% of FPL: 100% discount.",
+          "ai_quote": "Uninsured Patients meeting the requirements above and any uninsured patients presumed to be eligible to receive Financial Assistance under this Policy will obtain a 100% adjustment to any charges for services covered under this Policy."
+        },
+        "discount_max": {
+          "ai": 300.0,
+          "baseline": 300.0,
+          "agree": true,
+          "baseline_sentence": "Income between 250%-300% FPL: 50% discount.",
+          "ai_quote": "Income between 200%-250% of FPL: 75% discount. Income between 250%-300% FPL: 50% discount."
+        }
+      }
+    },
+    {
+      "policy": "ochsner-health",
+      "hospital": "Ochsner Health",
+      "pdf": null,
+      "skipped": "policy PDF not saved in the repo"
+    },
+    {
+      "policy": "texas-health-resources-texas-health",
+      "hospital": "Texas Health Resources (Texas Health)",
+      "pdf": "data/policies/texas-health-resources-texas-health.pdf",
+      "baseline_seconds": 0.703,
+      "fields": {
+        "free_care": {
+          "ai": 250.0,
+          "baseline": 500.0,
+          "agree": false,
+          "baseline_sentence": "\u2026 Guidelines issued Jan 2026 Tier 1 Medically Indigent Tier 2 Medically Indigent Financially Indigent Annual income 251%\u2013500% FPL and balance Annual income > 500% FPL and balance Annual income \u2264 250% FPL due \u2265 5% of annual income due \u2265 20% o",
+          "ai_quote": "Discount: 100% of balance due"
+        },
+        "discount_max": {
+          "ai": 500.0,
+          "baseline": 500.0,
+          "agree": true,
+          "baseline_sentence": "\u2026 Guidelines issued Jan 2026 Tier 1 Medically Indigent Tier 2 Medically Indigent Financially Indigent Annual income 251%\u2013500% FPL and balance Annual income > 500% FPL and balance Annual income \u2264 250% FPL due \u2265 5% of annual income due \u2265 20% o",
+          "ai_quote": "These Medically Indigent patients are eligible for a 95% discount as set forth in Attachment B."
+        }
+      }
+    },
+    {
+      "policy": "uchealth",
+      "hospital": "UCHealth",
+      "pdf": "data/policies/uchealth.pdf",
+      "baseline_seconds": 0.427,
+      "fields": {
+        "free_care": {
+          "ai": 250.0,
+          "baseline": 250.0,
+          "agree": true,
+          "baseline_sentence": "Patients approved for Financial Assistance with an annual Family Income of 250% of FPL guidelines or less will receive a 100% discount on gross charges for care covered by this policy.",
+          "ai_quote": "Patients approved for Financial Assistance with an annual Family Income of 250% of FPL guidelines or less will receive a 100% discount on gross charges for care covered by this policy."
+        },
+        "discount_max": {
+          "ai": 400.0,
+          "baseline": 400.0,
+          "agree": true,
+          "baseline_sentence": "Patients approved for Financial Assistance with an annual Family Income between 251% and 400% of FPL guidelines will receive a discount on gross charges as outlined in Appendix A.",
+          "ai_quote": "Patients approved for Financial Assistance with an annual Family Income between 251% and 400% of FPL guidelines will receive a discount on gross charges as outlined in Appendix A."
+        }
+      }
+    },
+    {
+      "policy": "usa-health",
+      "hospital": "USA Health",
+      "pdf": "data/policies/usa-health-al.pdf",
+      "baseline_seconds": 0.223,
+      "fields": {
+        "free_care": {
+          "ai": 200.0,
+          "baseline": 200.0,
+          "agree": true,
+          "baseline_sentence": "\u2026ast the date of service Federal Poverty Level (FPL)/house hold Percentage of assistance COconsideration PYgranted up to 200% 100% FAP adjustment applied 200-300% 85% FAP adjustment applied 300-400% 75% FAP adjustment applied C.",
+          "ai_quote": "up to 200% 100% FAP adjustment applied"
+        },
+        "discount_max": {
+          "ai": 400.0,
+          "baseline": null,
+          "agree": false,
+          "baseline_sentence": "",
+          "ai_quote": "300-400% 75% FAP adjustment applied"
+        }
+      }
+    },
+    {
+      "policy": "uw-medicine-harborview-medical-center-uw-medical-center-airl",
+      "hospital": "UW Medicine (Harborview Medical Center, UW Medical Center, Airlift Northwest, UW Physicians, UW Medicine Primary Care)",
+      "pdf": "data/policies/uw-medicine-harborview-medical-center-uw-medical-center-airl.pdf",
+      "baseline_seconds": 0.347,
+      "fields": {
+        "free_care": {
+          "ai": 300.0,
+          "baseline": 300.0,
+          "agree": true,
+          "baseline_sentence": "0% - 300% of the Federal Poverty Level (FPL) for a 100% financial assistance discount For facility services only with discharge dates on or after July 1, 2022, at Harborview Medical Center and UW Medical Center:",
+          "ai_quote": "0% - 300% of the Federal Poverty Level (FPL) for a 100% financial assistance discount"
+        },
+        "discount_max": {
+          "ai": 400.0,
+          "baseline": 400.0,
+          "agree": true,
+          "baseline_sentence": "351% - 400% of the Federal Poverty Level (FPL) for a 50% financial assistance discount PROCEDURE Responsible Parties: Financial Counseling or Patient Financial Services A.",
+          "ai_quote": "351% - 400% of the Federal Poverty Level (FPL) for a 50% financial assistance discount"
+        }
+      }
+    },
+    {
+      "policy": "washington-hospital-healthcare-system",
+      "hospital": "Washington Hospital Healthcare System",
+      "pdf": "data/policies/washington-hospital-healthcare-system.pdf",
+      "baseline_seconds": 0.317,
+      "fields": {
+        "free_care": {
+          "ai": 400.0,
+          "baseline": null,
+          "agree": false,
+          "baseline_sentence": "",
+          "ai_quote": "(b) The patient\u2019s family income does not exceed 400% of the FPL; and"
+        },
+        "discount_max": {
+          "ai": 400.0,
+          "baseline": null,
+          "agree": false,
+          "baseline_sentence": "",
+          "ai_quote": "A patient who satisfies all the following criteria shall receive a 100% charity discount on all Eligible Hospital Services provided by Washington Hospital:"
+        }
+      }
+    }
+  ]
+}
