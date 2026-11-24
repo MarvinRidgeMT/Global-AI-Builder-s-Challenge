@@ -20,7 +20,7 @@ from typing import Any, Optional
 from backend import fpl, pricing
 from backend.bill_reader.reader import read_bill
 from backend.eligibility import load_fpl_table_from_json, run_eligibility
-from backend.policy_reader.reader import read_policy
+from backend.policy_reader.reader import read_policy, read_policy_text
 from backend.policy_reader.schema import EVIDENCE_FIELDS, PolicyRules
 from eval.common import REPO, content_type, load_bill_truths, load_result, run_meta, save_result
 
@@ -108,57 +108,90 @@ def _eligibility(rules: PolicyRules, state: str, resolver, year: int) -> list[st
             for h in HOUSEHOLDS]
 
 
-def repeat_policies(n: int) -> list[dict[str, Any]]:
+def _repeat_one(label: str, read, state: Optional[str], n: int, resolver, year: int) -> dict[str, Any]:
+    """`read()` makes one fresh model call (nothing cached or saved) and returns a ReadResult."""
+    decisions, full, elig, secs, costs = [], [], [], [], []
+    for _ in range(n):
+        start = time.perf_counter()
+        res = read()
+        secs.append(time.perf_counter() - start)
+        costs.append(res.estimated_cost_usd())
+        decisions.append(decision_values(res.rules))
+        full.append(json.dumps(res.rules.model_dump(mode="json", exclude=set(VOLATILE)), sort_keys=True))
+        elig.append({f"household_{i + 1}": s for i, s in enumerate(_eligibility(res.rules, state or res.rules.hospital_state or "WI", resolver, year))})
+    d_diff, e_diff = _differences(decisions), _differences(elig)
+    out = {
+        "policy": label, "runs": n,
+        "decision_values_identical_runs": sum(d == decisions[0] for d in decisions),
+        "engine_values_identical_runs": sum(_engine(d) == _engine(decisions[0]) for d in decisions),
+        "decision_values_per_run": decisions,
+        "full_json_identical_runs": sum(f == full[0] for f in full),
+        "eligibility_identical_runs": sum(e == elig[0] for e in elig),
+        "decision_differences": d_diff, "eligibility_differences": e_diff,
+        "eligibility_first_run": elig[0],
+        "avg_seconds": sum(secs) / len(secs), "avg_cost_usd": sum(c or 0 for c in costs) / len(costs),
+    }
+    print(f"policy {label}: engine values {out['engine_values_identical_runs']}/{n} same, full JSON "
+          f"{out['full_json_identical_runs']}/{n}, eligibility {out['eligibility_identical_runs']}/{n}; {d_diff or ''}")
+    return out
+
+
+def _resolver() -> tuple[Any, int]:
     table = fpl.load_table()
-    resolver, year = load_fpl_table_from_json(table), int(table["year"])
+    return load_fpl_table_from_json(table), int(table["year"])
+
+
+def repeat_policies(n: int) -> list[dict[str, Any]]:
+    resolver, year = _resolver()
     out = []
     for slug, pdf_name in POLICIES.items():
         pdf = (REPO / "data" / "policies" / pdf_name).read_bytes()
-        decisions, full, elig, secs, costs = [], [], [], [], []
-        for _ in range(n):
-            start = time.perf_counter()
-            res = read_policy(pdf, use_cache=False, persist=False)  # fresh model call, nothing written
-            secs.append(time.perf_counter() - start)
-            costs.append(res.estimated_cost_usd())
-            decisions.append(decision_values(res.rules))
-            full.append(json.dumps(res.rules.model_dump(mode="json", exclude=set(VOLATILE)), sort_keys=True))
-            elig.append({f"household_{i + 1}": s for i, s in enumerate(_eligibility(res.rules, res.rules.hospital_state or "WI", resolver, year))})
-        d_diff, e_diff = _differences(decisions), _differences(elig)
-        out.append({
-            "policy": slug, "runs": n,
-            "decision_values_identical_runs": sum(d == decisions[0] for d in decisions),
-            "engine_values_identical_runs": sum(_engine(d) == _engine(decisions[0]) for d in decisions),
-            "decision_values_per_run": decisions,
-            "full_json_identical_runs": sum(f == full[0] for f in full),
-            "eligibility_identical_runs": sum(e == elig[0] for e in elig),
-            "decision_differences": d_diff, "eligibility_differences": e_diff,
-            "eligibility_first_run": elig[0],
-            "avg_seconds": sum(secs) / len(secs), "avg_cost_usd": sum(c or 0 for c in costs) / len(costs),
-        })
-        print(f"policy {slug}: decisions {out[-1]['decision_values_identical_runs']}/{n} same, full JSON "
-              f"{out[-1]['full_json_identical_runs']}/{n}, eligibility {out[-1]['eligibility_identical_runs']}/{n}; {d_diff or ''}")
+        out.append(_repeat_one(slug, lambda pdf=pdf: read_policy(pdf, use_cache=False, persist=False), None, n, resolver, year))
+    return out
+
+
+def repeat_unseen(n: int) -> list[dict[str, Any]]:
+    """Live-mode hospitals we had never seen (eval/live_mode_check.py): fetched once, then read n times in memory."""
+    from backend.policy_reader.fetch import FetchError, fetch_policy
+    from eval.live_mode_check import UNSEEN_POLICY_URLS
+
+    resolver, year = _resolver()
+    out = []
+    for url in UNSEEN_POLICY_URLS:
+        try:
+            got = fetch_policy(url)
+        except FetchError as exc:
+            out.append({"policy": url, "skipped": f"{exc.code}: {exc}"})
+            print(f"skip {url}: {exc.code}")
+            continue
+        if got.kind == "pdf":
+            read = lambda b=got.pdf_bytes, u=got.url: read_policy(b, url=u, use_cache=False, persist=False)  # noqa: E731
+        else:
+            read = lambda t=got.text, u=got.url: read_policy_text(t, url=u)  # noqa: E731
+        out.append({**_repeat_one(url, read, None, n, resolver, year), "url": url})
     return out
 
 
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--runs", type=int, default=5)
-    ap.add_argument("--only", choices=("bills", "policies"))
+    ap.add_argument("--only", choices=("bills", "policies", "unseen"),
+                    help="run one part and keep the others from the last run (unseen = live-mode hospitals, ~$0.15/run)")
     args = ap.parse_args(argv)
     previous = load_result("repeat_runs") or {}
     now = run_meta()["generated_at"]
-    if args.only == "policies":  # keep the other half from the last run, with its own timestamp
-        bills, bills_at = previous.get("bills", []), previous.get("bills_generated_at", previous.get("generated_at"))
-    else:
-        bills, bills_at = repeat_bills(args.runs), now
-    if args.only == "bills":
-        pols, pols_at = previous.get("policies", []), previous.get("policies_generated_at", previous.get("generated_at"))
-    else:
-        pols, pols_at = repeat_policies(args.runs), now
-    save_result("repeat_runs", run_meta(runs=args.runs, bills=bills, policies=pols, households=HOUSEHOLDS,
-                                        bills_generated_at=bills_at, policies_generated_at=pols_at,
-                                        pricing_source=pricing.PRICING_SOURCE,
-                                        determinism_note="Claude Sonnet 5.5 rejects temperature/seed; JSON schema output on every call."))
+    out = dict(previous)  # keep parts (and their timestamps) that this run doesn't redo
+    if args.only in (None, "bills"):
+        out.update(bills=repeat_bills(args.runs), bills_generated_at=now)
+    if args.only in (None, "policies"):
+        out.update(policies=repeat_policies(args.runs), policies_generated_at=now)
+    if args.only == "unseen":
+        out.update(unseen_policies=repeat_unseen(args.runs), unseen_runs=args.runs, unseen_generated_at=now)
+    if args.only != "unseen":
+        out["runs"] = args.runs
+    out.update(run_meta(), households=HOUSEHOLDS, pricing_source=pricing.PRICING_SOURCE,
+               determinism_note="Claude Sonnet 5.5 rejects temperature/seed; JSON schema output on every call.")
+    save_result("repeat_runs", out)
     return 0
 
 

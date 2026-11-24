@@ -263,11 +263,22 @@ def repeat_identical(rep: dict[str, Any]) -> tuple[int, int, int, int]:
     return same, total, elig, n * len(rep["policies"])
 
 
+def unseen_identical(rep: dict[str, Any]) -> Optional[tuple[int, int, int, int]]:
+    done = [p for p in rep.get("unseen_policies") or [] if "skipped" not in p]
+    if not done:
+        return None
+    return (sum(p["engine_values_identical_runs"] for p in done), sum(p["runs"] for p in done),
+            sum(p["eligibility_identical_runs"] for p in done), sum(p["runs"] for p in done))
+
+
 def repeat_summary_row(rep: dict[str, Any]) -> tuple[str, str]:
     same, total, elig, elig_total = repeat_identical(rep)
     n = rep["runs"]
-    return (f"Repeat runs identical ({n}× each, {len(rep['bills'])} bills + {len(rep['policies'])} policies; values the app uses)",
-            f"{same}/{total} runs; eligibility {elig}/{elig_total}")
+    text = f"{same}/{total} runs; eligibility {elig}/{elig_total}"
+    unseen = unseen_identical(rep)
+    if unseen:
+        text += f". Unseen live-mode hospitals ({rep['unseen_runs']}× each): {unseen[0]}/{unseen[1]} runs; eligibility {unseen[2]}/{unseen[3]}"
+    return (f"Repeat runs identical ({n}× each, {len(rep['bills'])} bills + {len(rep['policies'])} policies; values the app uses)", text)
 
 
 def repeat_section(rep: Optional[dict[str, Any]]) -> list[str]:
@@ -300,6 +311,25 @@ def repeat_section(rep: Optional[dict[str, Any]]) -> list[str]:
               f"{len(vals)} values: {', '.join(f'`{v}`' for v in vals)}" for where, key, vals in diffs]
     lines += ["", "Full-JSON differences are wording (quotes, tier descriptions, warnings); the table above separates them "
               "from the values the rules engine uses.", ""]
+    unseen = rep.get("unseen_policies") or []
+    if unseen:
+        m = rep.get("unseen_runs", "?")
+        lines += ["", f"### Hospitals live mode had never seen ({m} fresh reads each, run {rep.get('unseen_generated_at', '?')})", "",
+                  "The same check on the live-mode hospitals from section 9 (policy fetched once, then read in memory each time).", "",
+                  "| Policy | Identical rule values the engine uses | Identical full rules JSON | Identical eligibility (3 households) | Cost per read |",
+                  "|---|---|---|---|---|"]
+        for p in unseen:
+            if "skipped" in p:
+                lines.append(f"| {p['policy']} | not run ({p['skipped']}) | — | — | — |")
+                continue
+            lines.append(f"| {p['url']} | {p['engine_values_identical_runs']}/{m} | {p['full_json_identical_runs']}/{m} | "
+                         f"{p['eligibility_identical_runs']}/{m} | {money(p['avg_cost_usd'])} |")
+        lines += ["", "What differed:", ""]
+        lines += [f"- {p['url']}: `{k}` took {len(v)} values: {', '.join(f'`{x}`' for x in v)}"
+                  for p in unseen if "skipped" not in p for k, v in {**p["decision_differences"], **p["eligibility_differences"]}.items()]
+        lines += ["", "A field that flips to “unclear” is flagged “needs checking” and shown to the patient, never used "
+                  "silently; that is why eligibility can stay identical while a rule's status changes. These hospitals were "
+                  "not used to tune the prompt.", ""]
     before = rep.get("policies_before_prompt_fix")
     if before:
         lines += ["### Before and after fixing the prompt", "",
@@ -455,6 +485,34 @@ def summary_table(bench_stats, g, rep, hh, pt, pb=None) -> list[str]:
     return ["| Measure | Result |", "|---|---|", *[f"| {k} | {v} |" for k, v in rows], ""]
 
 
+def live_section(live: Optional[dict[str, Any]]) -> list[str]:
+    if not (live and live.get("rows")):
+        return [f"Pending: {TODO} add 2–3 policy links for hospitals not in our set to `eval/live_mode_check.py`, run it, "
+                "and fill in the hand-check column.", ""]
+    from eval.live_mode_check import hand_check_status
+
+    hc = hand_check_status()
+    ok = [r for r in live["rows"] if "error" not in r]
+    lines = [stamp(live), "", f"Read in memory only (nothing cached), the way the app does it: {len(ok)} of {len(live['rows'])} "
+             "links worked. Extracted rules for a person to check: `eval/results/live_mode_check.csv` (columns "
+             "`hand_check_value`, `reader_right`, `checked_by`).", "",
+             "**Hand-checked by the team: " + (f"{hc['right']}/{hc['checked']} fields right ✓ ({hc['checked']} of {hc['fields']} checked)**"
+                                               if hc["checked"] else f"not yet checked** ({TODO}, A)"), ""]
+    for r in live["rows"]:
+        if "error" in r:
+            lines += [f"- **Did not work:** {r['url']}: `{r.get('code', '')}`: {r['error']}", ""]
+            continue
+        mine = (hc.get("by_url") or {}).get(r["url"], {})
+        check = f"{mine['right']}/{mine['checked']} right" if mine.get("checked") else "not yet checked"
+        lines += [f"**{r['hospital']}** ({r.get('state') or '?'}), {'a hospital web page; the reader found the policy PDF on it' if r.get('kind') == 'pdf' and not r['url'].lower().split('?')[0].endswith('.pdf') else 'a direct PDF link' if r.get('kind') == 'pdf' else 'policy text on a web page'}, "
+                  f"read in {secs(r.get('seconds'))} for {money(r.get('cost_usd'))} from {r['url']}. Hand check: {check}.", "",
+                  "| Rule | What the reader found | Page | Quote found in the document | Needs checking |",
+                  "|---|---|---|---|---|",
+                  *[f"| {k} | {f['value']} | {f['page'] or '—'} | {f['verified'] if f['verified'] is not None else '—'} | "
+                    f"{'yes' if f['needs_checking'] else 'no'} |" for k, f in r["fields"].items()], ""]
+    return lines
+
+
 def write_results(step_errors: dict[str, Optional[str]]) -> str:
     bench, g, rep = load_result("bench_bill_reader"), load_result("policy_grounding"), load_result("repeat_runs")
     hh, pt, live = load_result("households_e2e"), load_result("pytest"), load_result("live_mode_check")
@@ -468,21 +526,7 @@ def write_results(step_errors: dict[str, Optional[str]]) -> str:
              *timing_section(bench_stats, rep, hh), *low_conf_section(bench_stats, g), *tests_section(pt),
              "## 8. How fields are compared", "", compare.RULES_TEXT + " (Code: `eval/compare.py`, tests: `backend/tests/test_compare.py`.)", "",
              "## 9. Live mode on hospitals we hadn't seen", ""]
-    if live and live.get("rows"):
-        lines += [stamp(live), "", "Extracted rules for a person to check: `eval/results/live_mode_check.csv`.", ""]
-        for r in live["rows"]:
-            if "error" in r:
-                lines += [f"- {r['url']}: error `{r.get('code', '')}`: {r['error']}", ""]
-                continue
-            lines += [f"**{r['hospital']}** ({r.get('state') or '?'}), read in {secs(r.get('seconds'))} for {money(r.get('cost_usd'))} "
-                      f"from {r['url']}", "",
-                      "| Rule | What the reader found | Page | Quote found in the document | Needs checking | Checked by a person |",
-                      "|---|---|---|---|---|---|",
-                      *[f"| {k} | {f['value']} | {f['page'] or '—'} | {f['verified'] if f['verified'] is not None else '—'} | "
-                        f"{'yes' if f['needs_checking'] else 'no'} | {TODO} |" for k, f in r["fields"].items()], ""]
-    else:
-        lines += [f"Pending: {TODO} add 2–3 policy links for hospitals not in our set to `eval/live_mode_check.py`, run it, "
-                  "and fill in the hand-check column.", ""]
+    lines += live_section(live)
     failed = {k: v for k, v in step_errors.items() if v}
     if failed:
         lines += ["", "## Steps that failed on the last run", "", *[f"- {k}: {v}" for k, v in failed.items()]]
