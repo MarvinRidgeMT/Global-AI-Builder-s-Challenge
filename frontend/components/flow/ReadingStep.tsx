@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
+import { Glossary } from "@/components/accessibility/Glossary";
 import { ApiError, DEMO_MODE } from "@/lib/api";
 import { asApiError } from "@/lib/errorText";
 import { confidencePercent, displayField } from "@/lib/format";
@@ -21,6 +22,7 @@ import {
 import { HospitalSearch, type HospitalPick } from "./HospitalSearch";
 import { InjectionWarning } from "./InjectionWarning";
 import { BlurryBanner, ReadErrorBanner, UnreadableBanner } from "./ReadingBanners";
+import { ReadAloud } from "./ReadAloud";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
 const REVEAL_GAP_S = 0.42;
@@ -298,6 +300,13 @@ function Confirm({
           );
         })}
       </div>
+
+      <ReadAloud
+        key={`bill-read-${lang}`}
+        summary={FIELD_NAMES.map((name) => `${t(`field.${name}`)}: ${valueOf(name) || t("reading.not_found")}.`)}
+        script={[]}
+      />
+      <Glossary />
 
       <motion.div
         initial={reduce ? false : { opacity: 0 }}
