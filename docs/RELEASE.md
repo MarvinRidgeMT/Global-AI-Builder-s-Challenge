@@ -3,49 +3,52 @@
 **Anish's one place to look.** Updated after every step. Freeze **Wed Nov 25, 11:59pm ET** · Thu fixes only ·
 Fri video + write-up · submit **Sat Nov 28 by 1:00pm ET**. Claude Code doesn't merge, deploy, post or submit; you do.
 
-_Last update: Tue Nov 24, 9:50am ET · `main` = `f5ecd27` (PR #47). My PRs: #48 deploy runbook (**merge first**), #49 this
-dashboard, #50 people queue._
+_Last update: Tue Nov 24, 9:25am ET · `main` = `1d7fbb2` (PR #51). My PRs: #48 deploy runbook (**merge first**), #52 sample
+bills from cache (your yes), #49 this dashboard, #50 people queue._
 
 ## 1. Merge queue (top = merge first)
 
-Dry-run merge of each PR head onto `main` 4ba42ff (`git merge` in a throwaway worktree). The full check list per
-merge (pytest, tsc, lint, node tests, build, Playwright + axe, `run_all --offline`, `check_numbers`) is in §3.
+Dry-run merge of each PR head onto `main` 1d7fbb2, then **all nine "merge now" PRs merged together in this order
+onto `main`: no conflicts, pytest 985 passed, 5 skipped, 1 xfailed.** Full per-merge check list in §3.
 
 | # | PR | Owner (session) | Merges onto `main` | CI | Verdict | Unblocks it |
 |---|---|---|---|---|---|---|
-| 1 | #48 R2 deploy runbook + smoke test | 7 (me) | clean | 6/6 green | **merge now** (deploy is the top risk) | Anish |
-| 2 | #50 R3 people queue + review pages | 7 (me) | clean | running | **merge after CI** (B can start the key without it) | CI |
-| 3 | #40 G5 outreach kit (docs) | 6 | clean | 6/6 green | **merge now** | Anish |
-| 4 | #44 G6 pitch kit (docs) | 6 | clean | 6/6 green | **merge now** | Anish |
-| 5 | #35 L3 /navigators | 5 | clean | not reported yet | **merge after CI** | CI |
-| 6 | #19 E4 OCR second opinion (rebased) | 4 | clean | 5/6 green | **merge after CI** | CI |
-| 7 | #26 U7 batch mode (rebased) | 4 | clean | 3/6 green, 3 running | **merge after CI** | CI |
-| 8 | #39 G3 chatbot vs BillBack (rebased) | 6 | clean | running | **merge after CI, before #45** | CI |
-| 9 | #45 packet deadline line (rebased) | Anish's commit | clean | running | **merge right after #39** (§4) | CI |
-| 10 | #33 L2 auto-screening | 5 | conflicts: `backend/app.py`, `backend/packet.py`, `StatesGallery.tsx` | security ✗ (old CI scanned all branches; a rebase fixes it) | **needs rebase by session 5**, after #45 | session 5 |
-| 11 | #25 L1 Medicaid date | 5 | conflicts: `SESSIONS.md`, `globals.css`, `FollowUpKit.tsx`, `ResultStep.tsx`, `en.json`, `es.json` | none on the new base | **needs rebase by session 5** | session 5 |
-| 12 | #14 messy bills (EvoHacks judges' ask) | week-2 | 14 files (below) | none on the new base | **needs rebase by week-2** | week-2 |
-| 13 | #17 nationwide CMS (stacked on #14; judges' ask) | week-2 | same as #14 + `rate_limit.py`, `errors.ts` | 6/6 green on its old base | **after #14**, rebase by week-2 | week-2 |
-| 14 | #32 Schedule H 8 states | week-2 | `backend/app.py` (2 hunks); base is `codex/expansion` | none | **don't merge as is** (§5): fold into #37's data | week-2 + Anish |
+| 1 | #48 R2 deploy runbook + smoke test | 7 (me) | clean (main merged in) | running | **merge now** (deploy is the top risk) | Anish |
+| 2 | #52 sample bills from their saved reading | 7 (me, your yes) | clean | 3/6 green, running | **merge after CI, before the deploy** | CI |
+| 3 | #50 R3 people queue + review pages | 7 (me) | clean | green | **merge now** | Anish |
+| 4 | #49 this dashboard | 7 (me) | clean | green | **merge now** | Anish |
+| 5 | #44 G6 pitch kit (docs) | 6 | clean | 6/6 green | **merge now** | Anish |
+| 6 | #40 G5 outreach kit (docs) | 6 | clean | 6/6 green | **merge now** | Anish |
+| 7 | #35 L3 /navigators | 5 | clean | not reported | **merge after CI** | CI |
+| 8 | #39 G3 chatbot vs BillBack | 6 | clean | 6/6 green | **merge now, then #45** | Anish |
+| 9 | #45 packet deadline line | Anish's commit | clean | 6/6 green | **merge right after #39** (§4) | Anish |
+| 10 | #14 messy bills (EvoHacks judges' ask) | week-2 | conflicts: `backend/app.py`, `UploadStep.tsx`, `StatesGallery.tsx` | none on the new base | **needs rebase by week-2** (down from 14 files) | week-2 |
+| 11 | #17 nationwide CMS (stacked on #14; judges' ask) | week-2 | same 3 files | unstable | **after #14**, rebase by week-2 | week-2 |
+| 12 | #33 L2 auto-screening | 5 | `backend/app.py`, `packet.py`, `test_policy_page.py`, `StatesGallery.tsx` | old run red (old CI scanned all branches) | **needs rebase by session 5, after #45** | session 5 |
+| 13 | #25 L1 Medicaid date | 5 | `SESSIONS.md`, `globals.css`, `FollowUpKit.tsx`, `ResultStep.tsx`, `StatesGallery.tsx`, `en.json`, `es.json` | none | **needs rebase by session 5** | session 5 |
+| 14 | #32 Schedule H 8 states | week-2 | `backend/app.py` | none | **don't merge as is** (§5): #37's data is the source of truth | week-2 + Anish |
+
+Merged since this morning: #18, #19, #26, #29, #37, #38, #41, #42, #43, #46, #47, #51.
 
 **Exact conflicts and the fix I recommend** (the owner rebases; I don't touch their branches):
-- **Generated files** (`docs/RESULTS.md`, `eval/results/*.json`) in #14/#17: always take `main`'s version, then
-  rerun `python eval/run_all.py --offline` and commit what it writes. Never hand-merge them.
-- **#14 / #17** code conflicts with the merged S4/S5/R1 work: `backend/app.py` (bill_read: keep S5's upload check +
-  S4's spend reservation + R1's `_photo_check_only`, add triage around them), `backend/bill_reader/image_prep.py` (2),
-  `reader.py` (5), `UploadStep.tsx`, `StatesGallery.tsx`, `lib/api.ts`, `en.json`/`es.json` (keep both sides' keys),
-  #17 also `rate_limit.py` (keep S4's limiter; add the match endpoint's key to `LIMITS`) and `lib/errors.ts`.
-- **#33**: `app.py` / `packet.py` are the same kwarg-on-the-same-line shape as #45 (keep both arguments); rebase
-  **after #45** lands so it's done once.
-- **#25**: UI + messages only; keep both sides' keys in `en.json`/`es.json` (2 hunks each).
+- **Generated files** (`docs/RESULTS.md`, `eval/results/*.json`): always take `main`'s version, then rerun
+  `python eval/run_all.py --offline` and commit what it writes. Never hand-merge them.
+- **#14 / #17**: `backend/app.py` bill_read: keep S5's upload check, S4's spend reservation, R1's `_photo_check_only`
+  and (after #52) the sample-bill early return, then add triage around them. `UploadStep.tsx` and `StatesGallery.tsx`
+  each have a new section on both sides: keep both.
+- **#33**: `app.py` / `packet.py` are new keyword arguments on the same lines as #45's (keep both). Rebase **after #45**.
+- **#25**: UI + messages; keep both sides' keys in `en.json` / `es.json`.
+- **Env vars:** #48 adds a test that fails when the code reads an undocumented variable. It already documents
+  `CHATBOT_EVAL_BUDGET_USD` (#39), `OCR_SECOND_OPINION` (#19) and classifies `IRS_ESTIMATES` (#32), so no open PR goes
+  red because of it. A new variable goes in `.env.example` and `scripts/env_audit.py`.
 
 ## 2. Decisions for Anish (blocking the deploy)
 
 1. **Deploy path:** `docs/DEPLOY.md` (PR #48). Option A (connect the two existing Vercel projects to this repo) keeps
    `billback-ten.vercel.app`; needs the Vercel GitHub App on the `MarvinRidgeMT` org.
-2. **Sample bill in production** calls the model on every click (≈ $0.01, no saved-result badge) unless
-   `BILL_CACHE_ONLY=1`, which blocks real uploads. Recommendation: serve the known sample bills from the cache first in
-   `bill_read` (backend, owner A = you; ~10 lines). Say the word and I'll open it as a small PR.
+2. ~~Sample bill in production calls the model on every click.~~ **Done in #52** (your yes): the site's own sample
+   bills come from their saved reading in every mode, badged, no model call, no budget. Eval bills still reach the
+   reader. A video shot that needs a *live* bill read must upload a different file.
 3. **Uploads over 4.5 MB fail on Vercel** (measured: 5 MB → Vercel's plain-text 413 before the app; the app allows
    15/25 MB). Phone photos are often 3–8 MB. Needs a front-end photo shrink before upload (owner: front end / C or
    rubric-gaps). Until then the README "Limits" should say 4 MB.
@@ -60,14 +63,24 @@ incomplete" locally (CI has it); the diff below compares like with like.
 | Step | Merge | pytest | tsc / lint / build | Playwright + axe | run_all --offline | check_numbers | Headline diff |
 |---|---|---|---|---|---|---|---|
 | earlier run, `main` 5fac1c1 | – | 796 passed, 5 skipped | ✓ ✓ ✓ | 51 passed, 1 skipped | ✓ | ✓ | – |
-| + #29 (merged since) | clean | 796 passed | ✓ ✓ ✓ | 51 passed | ✓ | ✓ | none |
-| **`main` 4ba42ff** (base) | – | 904 passed, 5 skipped, 1 xfailed | ✓ ✓ ✓ | 78 passed, 1 failed*, 3 skipped; axe 0 serious/critical | ✓ | ✓ | – |
-| + #46 (merged since) | clean | 904 passed | ✓ ✓ ✓ | 79 passed, 3 skipped | ✓ | ✓ | none |
-| + #40 | clean | 904 passed | ✓ ✓ ✓ | 79 passed, 3 skipped | ✓ | ✓ | none |
-| + #44, #35, #48, #39, #19, #26, then the conflicting ones | running | | | | | | |
+| **`main` 4ba42ff** (base) | – | 904 passed, 5 skipped, 1 xfailed | ✓ ✓ ✓ | 78 passed, 1 flake¹, 3 skipped; axe 0 serious/critical | ✓ | ✓ | – |
+| + #46 (merged since) | clean | 904 passed | ✓ ✓ ✓ | 79 passed | ✓ | ✓ | none |
+| + #40 | clean | 904 passed | ✓ ✓ ✓ | 79 passed | ✓ | ✓ | none |
+| + #44 | clean | 904 passed | ✓ ✓ ✓ | 79 passed | ✓ | ✓ | none |
+| + #35 | clean | 904 passed | ✓ ✓ ✓ | 83 passed (+4 navigator specs) | ✓ | ✓ | none |
+| + #48 | clean | 913 passed | ✓ ✓ ✓ | 83 passed | ✓ | ✓ | none |
+| + #39 | clean | 920 passed, **1 failed²** | ✓ ✓ ✓ | 83 passed | step failed² | ✓ | none |
+| + #19 (merged since) | `.env.example` conflict with #48 → fixed in #48 | | | | | | |
+| + #26 (merged since) | clean | 923 passed, 1 failed² | ✓ ✓ ✓ | 86 passed, 1 flake³ | failed² | ✓ | none |
+| + #45 | clean | 931 passed, 1 failed² | ✓ ✓ ✓ | 87 passed | failed² | ✓ | none |
+| #14, #17, #32, #25, #33 | conflicts (§1) | | | | | | |
+| **`main` 1d7fbb2 + #48 #52 #50 #49 #44 #40 #35 #39 #45 together** | clean | **985 passed**, 5 skipped, 1 xfailed | not rerun yet | not rerun yet | not rerun yet | | |
 
-\* a browser-launch flake (`browserType.launch: Target page… closed` after 1 ms, while a second build ran on the same
-machine); the same specs passed on the next steps.
+¹ browser-launch flake (`browserType.launch: Target page… closed` after 1 ms, while a second build ran on this
+machine). ² my own new guard in #48: #39 reads `CHATBOT_EVAL_BUDGET_USD` without documenting it. Fixed in #48 (now
+documented and classified; #48 + #39 merged → test passes). ³ `batch.spec.ts` on phone-390: "Check several bills at
+once" not found within 5 s on first load under `next dev`; passed on the next step. Engineering: consider a longer
+first-load timeout. "Headline diff" = RESULTS' first table vs the base run, ignoring the test count.
 
 ## 4. #45: does the packet state the application window?
 
