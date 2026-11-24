@@ -288,6 +288,11 @@ Adds one registration line per eval to `eval/run_all.py`; never edits `billback/
   that filer). **Week-2:** to mark these hospitals "policy read", `scripts/link_cms_to_policies.py` can take `cms_ids`
   from each `read_ok` record. I haven't edited your script; tell me here if you want the regenerated outputs in a PR.
   These policies are not in `cache/policies/` and not person-checked (`eval/bulk_spotcheck_TODO.csv`, B).
+- **Proposal for Anish (G4, not built)**: the Citations API second read agreed with the production reader on 67/70
+  free-care and 55/68 discount limits (`eval/results/citations_check.md`) for about $0.06 a policy. Most disagreements
+  are real ambiguities (Emory: uninsured 201–350% get 100% off; is that "free" or "discount"?). Option: run it as a
+  background second opinion on live-mode reads and send a disagreement to the patient as "please confirm" (the < 0.8
+  path), never as an override. It needs a separate call, because Citations can't be combined with structured outputs.
 - Dependency requests: none (stdlib + the system `unzip` for the IRS Deflate64 zips; `rapidfuzz` is already pinned via #17).
 - Fixtures: synthetic Schedule H XML snippets in `backend/tests/fixtures/irs/` (no real people, public-filing shapes only).
 - Requests to other sessions:
