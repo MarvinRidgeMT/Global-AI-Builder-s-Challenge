@@ -27,7 +27,7 @@ Each control has code and a test. "PR" means the control is in review and lands 
 | The AI decides eligibility | It doesn't: the AI only extracts; plain code decides; under 0.8 confidence the patient confirms | [`billback/eligibility.py`](billback/eligibility.py), [`backend/policy_reader/validate.py`](backend/policy_reader/validate.py) | `backend/tests/test_rules_edges.py`, `test_grounding.py` |
 | Someone can't check how a result was reached | "How this was decided" block with policy SHA-256, QR code to the policy, engine version and FPL year on every PDF; a decision record built in the browser; `scripts/verify_decision.py` re-runs the engine and prints MATCH / MISMATCH. **S2, PR #24** | `backend/decision.py`, `backend/packet_receipt.py`, `scripts/verify_decision.py` | `test_decision.py`, `test_packet_receipt.py`, `test_verify_decision.py` |
 | Cross-site scripting, clickjacking, data sent to other sites | Nonce-based Content-Security-Policy (`default-src 'self'`, `connect-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`), `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, COOP, HSTS in production; the API sends `default-src 'none'`. **S3, PR #22** | `frontend/proxy.ts`, `frontend/lib/securityHeaders.ts`, `backend/security/headers.py` | `test_security_headers.py`, `security-headers.spec.ts` (fails on any CSP violation) |
-| Cost abuse of the public demo | Per-IP limits on the AI endpoints with `Retry-After`; a daily AI budget and a kill switch fall back to saved demo results and typing the details by hand. **S4** | `backend/rate_limit.py`, `backend/spend.py` | `test_rate_limit.py`, `test_spend_cap.py` |
+| Cost abuse of the public demo | Per-IP token bucket on every AI endpoint (bill, insurance statement, policy reads; 10 per 10 min) with 429 + `Retry-After`; a daily AI budget (`DAILY_AI_BUDGET_USD`, default $5, reserved before each call and settled from real token counts) and `AI_KILL_SWITCH=1` return `ai_paused` before any model call, while the sample bill, saved policies and typing the details in keep working. **S4, PR #28** | `backend/rate_limit.py`, `backend/spend.py` | `test_rate_limit.py`, `test_spend_cap.py`, `security-abuse.spec.ts` |
 | Server-side request forgery through a policy link | Only `http`/`https` on ports 80/443; every resolved address must be public (`ip.is_global`); the connection goes to the IP that was checked (no DNS rebinding); redirects are followed by hand and every hop is re-checked; size and time caps | [`backend/policy_reader/fetch.py`](backend/policy_reader/fetch.py) | `test_fetch_and_api.py::test_fetch_blocks_private_and_non_http` (127.0.0.1, localhost, 169.254.169.254, `file://`, `ftp://`) |
 | Malicious or oversized uploads | Type from the file's bytes, not its name; EXIF/GPS and PDF metadata stripped before anything goes to the model; decompression-bomb cap; 30-page cap; locked, JavaScript and (on bills) attachment PDFs refused; 25 MB request cap while streaming, never spooled to disk. **S5, PR #18** | `backend/security/uploads.py`, [`backend/body_limit.py`](backend/body_limit.py), [`backend/bill_reader/image_prep.py`](backend/bill_reader/image_prep.py) | `test_uploads.py` |
 | Patient data in logs | No bill value, income or account number is logged; pdfminer/pdfplumber/pypdf debug logging is pinned off (it printed bill text at DEBUG). **S5, PR #18** | `backend/security/log_policy.py` | `test_privacy_logs.py`; `eval/results/privacy_logs.json`: 0 patient values in 33 log records at DEBUG |
@@ -52,6 +52,14 @@ checked Nov 24, 2026). Details and exceptions are in [`docs/THREAT_MODEL.md`](do
   and `npm audit` run in CI (PR #15) along with CodeQL.
 - No GPL dependencies (the repo is MIT). New packages go through `requirements.in` / the lockfile, owned by the
   engineering session (`docs/SESSIONS.md`).
+
+## Deployment checklist
+
+- `TODO(team, A)`: check how the deployed API sees client IPs. If `/api` reaches FastAPI through the Next.js rewrite,
+  every visitor may share one rate-limit bucket unless the proxy forwards the client IP and
+  `RATE_LIMIT_CLIENT_IP_HEADER` names that header.
+- `TODO(team, A)`: set a monthly spend limit in the Anthropic console as well; the in-app budget is per server instance.
+- Build the front end with `BACKEND_URL` set: the rewrite is fixed at build time.
 
 ## Live headers grade
 

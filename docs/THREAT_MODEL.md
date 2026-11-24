@@ -64,7 +64,7 @@ source URL, retrieval date and SHA-256.
 | **Information disclosure** (uploads) | GPS location in a phone photo sent to the model | EXIF/GPS/comment and PDF metadata stripped before the model call | `test_uploads.py` (S5) |
 | **Information disclosure** (SSRF) | A policy link to `http://169.254.169.254/` | Public IPs only, pinned connection, every redirect re-checked | `test_fetch_and_api.py::test_fetch_blocks_private_and_non_http` |
 | **Information disclosure** (browser) | Referrer leaks, another site framing the page | `Referrer-Policy: no-referrer`, `frame-ancestors 'none'`, `connect-src 'self'` | `test_security_headers.py`, `security-headers.spec.ts` (S3) |
-| **Denial of service / cost** | A script calls `/api/bill/read` thousands of times | Per-IP limits with `Retry-After`; daily AI budget and kill switch with an honest fallback (S4); request-size cap while streaming | `test_rate_limit.py`, `test_spend_cap.py` (S4); `test_failures.py` |
+| **Denial of service / cost** | A script calls `/api/bill/read` thousands of times | Per-IP token bucket with `Retry-After`; daily AI budget reserved before each call, and a kill switch, both answering `ai_paused` with the sample bill and typing-in still working (S4); request-size cap while streaming | `test_rate_limit.py`, `test_spend_cap.py`, `security-abuse.spec.ts` (S4); `test_failures.py` |
 | **Denial of service** (files) | Decompression bomb, 500-page PDF | Pixel cap before decoding, 30-page cap, 25 MB request cap | `test_uploads.py` (S5) |
 | **Elevation of privilege** | XSS runs script in the page; a PDF's JavaScript runs | Nonce CSP with `'strict-dynamic'`, no inline script without the nonce, `object-src 'none'`; PDFs are never rendered with their JavaScript, and JavaScript PDFs are refused | `security-headers.spec.ts` (S3), `test_uploads.py` (S5) |
 
@@ -79,8 +79,10 @@ source URL, retrieval date and SHA-256.
   model as a PDF, so their hidden text reaches it; they are still flagged and every field goes to the patient.
 - **Paraphrased injections:** the phrase lists catch common wordings in English and Spanish, not every paraphrase. The
   real defense is structural: the AI only extracts, plain code decides, and the patient checks.
-- **Rate limits are per server instance** (memory). On serverless, each warm instance has its own counters, so the real
-  limit is higher than configured; the daily budget is the backstop.
+- **Rate limits and the daily budget are per server instance** (memory). On serverless, each warm instance has its own
+  counters, so the real limits are higher than configured. A spend limit in the Anthropic console is the backstop
+  (`TODO(team, A)`). Behind the Next.js rewrite, all visitors may share one bucket unless the client IP is forwarded
+  (`RATE_LIMIT_CLIENT_IP_HEADER`).
 - **CSRF:** the API has no cookies or sessions, so there is no ambient authority to ride; `form-action 'self'` and
   same-origin `connect-src` limit cross-site forms.
 - We have not had an outside security review. `TODO(team, A)`: grade the live headers (see `SECURITY.md`).
