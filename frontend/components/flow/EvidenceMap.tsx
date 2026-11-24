@@ -14,7 +14,8 @@ export interface InjectionFlag {
   flagged: boolean;
   reasons: string[];
   spans?: unknown[];
-  notes?: string[];
+  /** S1 sends {reason, page, text} objects here; the map only needs `flagged`. */
+  notes?: unknown[];
 }
 
 /** Who stands behind a step. Never "verified" for something only the patient confirmed. */
