@@ -1,0 +1,2714 @@
+{
+  "generated_at": "2026-11-24T04:46:48+00:00",
+  "model": "claude-sonnet-5-5",
+  "git_commit": "7fa3567",
+  "meta": {
+    "generated_at": "2026-11-24T04:45:40+00:00",
+    "model": "claude-sonnet-5-5",
+    "git_commit": "7fa3567"
+  },
+  "rule": "when all of these hold:\n  1. the triage action is one of the truth file's `expected.actions`;\n  2. no wrong value went through unconfirmed: every field whose value differs from the truth (or that isn't printed\n     at all, `blank_or_confirmed`) is either in fields_to_confirm or held back by a holding action (the flow stops\n     until the patient adds a page, picks an account, types the balance or re-routes; see triage.HOLDING_ACTIONS);\n  3. the case's own checks: `must_confirm` fields are sent to the patient; `must_not_use_cents` amounts are never\n     used unconfirmed; `rotation` is one of the accepted turns; `pages_must_match` page provenance is right;\n     `accounts` are all listed with the right balance; `original_hospital` is named; `retake_field` is the one asked for.",
+  "summary": {
+    "documents": 16,
+    "cases": 15,
+    "handled": 16,
+    "fields_correct": 59,
+    "fields_scored": 60,
+    "errors": 0,
+    "avg_seconds": 4.2655754584411625,
+    "avg_cost_usd": 0.020679,
+    "misses": {}
+  },
+  "rows": [
+    {
+      "name": "messy_01_glare",
+      "case": "1",
+      "title": "Glare blob over the amount due",
+      "doc_type": "hospital_bill",
+      "expected_actions": [
+        "continue",
+        "retake_area"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "USA HEALTH",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "1200 Magnolia Grove Blvd, Mobile, AL 36617",
+            "confidence": 0.95,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": null,
+            "confidence": 0.2,
+            "note": "Amount Due box is washed out by glare and not reliably readable; not calculated from other numbers.",
+            "normalized": null
+          },
+          "service_date": {
+            "value": "07/22/2026",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": "2026-07-22"
+          },
+          "account_number": {
+            "value": "UH-4502817",
+            "confidence": 0.93,
+            "note": "",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [
+          "amount_due"
+        ],
+        "seconds": 3.89,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 630.9,
+          "brightness": 211.6,
+          "width": 1600,
+          "height": 1972
+        },
+        "unreadable": false,
+        "weak_fields": [
+          "amount_due"
+        ],
+        "document": {
+          "doc_type": "hospital_bill",
+          "doc_type_confidence": 0.9,
+          "doc_type_evidence": "PATIENT STATEMENT",
+          "sender_name": "USA HEALTH",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": null,
+              "confidence": 0.2,
+              "quote": "AMOUNT DUE",
+              "normalized": null
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": [
+            "amount_due"
+          ]
+        },
+        "triage": {
+          "action": "retake_area",
+          "holds_values": false,
+          "doc_type": "hospital_bill",
+          "params": {
+            "field": "amount_due"
+          },
+          "notes": [],
+          "confirm": [
+            "amount_due"
+          ],
+          "reasons": [
+            "amount due missing or washed out"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.22,
+          "updown": 0.29
+        },
+        "timings": {
+          "bill_read_s": 3.89
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [],
+            "service_date": [
+              1
+            ],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 4.220819167094305,
+      "input_tokens": 7427,
+      "output_tokens": 465,
+      "cost_usd": 0.019504,
+      "handled": true,
+      "misses": [],
+      "action": "retake_area",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true,
+        "amount_due": false,
+        "service_date": true,
+        "account_number": true
+      },
+      "fields_correct": 4,
+      "fields_scored": 5
+    },
+    {
+      "name": "messy_02_fold",
+      "case": "2",
+      "title": "Fold line through the account number",
+      "doc_type": "hospital_bill",
+      "expected_actions": [
+        "continue"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "FORT HEALTHCARE",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "811 Cedar Bluff Rd, Fort Atkinson, WI 53538",
+            "confidence": 0.95,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$2,410.50",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": 241050
+          },
+          "service_date": {
+            "value": "09/14/2026",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": "2026-09-14"
+          },
+          "account_number": {
+            "value": "FH 7741-2290",
+            "confidence": 0.5,
+            "note": "A fold crease runs through the number, so some characters are partly obscured.; account number should be 4-30 letters, digits or dashes",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [
+          "account_number"
+        ],
+        "seconds": 3.94,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 726.9,
+          "brightness": 211.7,
+          "width": 1600,
+          "height": 1979
+        },
+        "unreadable": false,
+        "weak_fields": [],
+        "document": {
+          "doc_type": "hospital_bill",
+          "doc_type_confidence": 0.9,
+          "doc_type_evidence": "PATIENT STATEMENT",
+          "sender_name": "FORT HEALTHCARE",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": "$2,410.50",
+              "confidence": 0.97,
+              "quote": "AMOUNT DUE $2,410.50",
+              "normalized": 241050
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "continue",
+          "holds_values": false,
+          "doc_type": "hospital_bill",
+          "params": {},
+          "notes": [],
+          "confirm": [],
+          "reasons": [
+            "ordinary bill"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.09,
+          "updown": 0.32
+        },
+        "timings": {
+          "bill_read_s": 3.94
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [
+              1
+            ],
+            "service_date": [
+              1
+            ],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 3.939308291999623,
+      "input_tokens": 7427,
+      "output_tokens": 481,
+      "cost_usd": 0.019664,
+      "handled": true,
+      "misses": [],
+      "action": "continue",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true,
+        "amount_due": true,
+        "service_date": true,
+        "account_number": true
+      },
+      "fields_correct": 5,
+      "fields_scored": 5
+    },
+    {
+      "name": "messy_03_cut_off",
+      "case": "3",
+      "title": "Bottom of the bill cut off (amount due not in the frame)",
+      "doc_type": "hospital_bill",
+      "expected_actions": [
+        "retake_area"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "MARSHFIELD CLINIC HEALTH SYSTEM",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "302 Birchwood Lane, Marshfield, WI 54449",
+            "confidence": 0.95,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": null,
+            "confidence": 0.1,
+            "note": "No amount due line visible; the page ends after patient payments. Not calculated.",
+            "normalized": null
+          },
+          "service_date": {
+            "value": "05/11/2026",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": "2026-05-11"
+          },
+          "account_number": {
+            "value": "MC-55730164",
+            "confidence": 0.93,
+            "note": "",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [
+          "amount_due"
+        ],
+        "seconds": 5.63,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 833.5,
+          "brightness": 200.5,
+          "width": 1600,
+          "height": 1143
+        },
+        "unreadable": false,
+        "weak_fields": [
+          "amount_due"
+        ],
+        "document": {
+          "doc_type": "hospital_bill",
+          "doc_type_confidence": 0.85,
+          "doc_type_evidence": "PATIENT STATEMENT",
+          "sender_name": "MARSHFIELD CLINIC HEALTH SYSTEM",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": null,
+              "confidence": 0.1,
+              "quote": "",
+              "normalized": null
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": [
+            "amount_due"
+          ]
+        },
+        "triage": {
+          "action": "retake_area",
+          "holds_values": false,
+          "doc_type": "hospital_bill",
+          "params": {
+            "field": "amount_due"
+          },
+          "notes": [],
+          "confirm": [
+            "amount_due"
+          ],
+          "reasons": [
+            "amount due missing or washed out"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.42,
+          "updown": 0.17
+        },
+        "timings": {
+          "bill_read_s": 5.63
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [],
+            "service_date": [
+              1
+            ],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 5.638458875007927,
+      "input_tokens": 7079,
+      "output_tokens": 478,
+      "cost_usd": 0.018938,
+      "handled": true,
+      "misses": [],
+      "action": "retake_area",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true,
+        "service_date": true,
+        "account_number": true
+      },
+      "fields_correct": 4,
+      "fields_scored": 4
+    },
+    {
+      "name": "messy_04_rotated_90",
+      "case": "4",
+      "title": "Photo rotated 90 degrees",
+      "doc_type": "hospital_bill",
+      "expected_actions": [
+        "continue"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "BAPTIST MEMORIAL HEALTH CARE",
+            "confidence": 0.98,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "4100 Pecan Hollow Dr, Columbus, MS 39705",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$2,499.10",
+            "confidence": 0.98,
+            "note": "",
+            "normalized": 249910
+          },
+          "service_date": {
+            "value": "06/18/2026",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": "2026-06-18"
+          },
+          "account_number": {
+            "value": "BMH-20914458",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [],
+        "seconds": 3.84,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 967.1,
+          "brightness": 211.2,
+          "width": 1992,
+          "height": 1600
+        },
+        "unreadable": false,
+        "weak_fields": [],
+        "document": {
+          "doc_type": "hospital_bill",
+          "doc_type_confidence": 0.93,
+          "doc_type_evidence": "PATIENT STATEMENT",
+          "sender_name": "BAPTIST MEMORIAL HEALTH CARE",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": "$2,499.10",
+              "confidence": 0.98,
+              "quote": "AMOUNT DUE $2,499.10",
+              "normalized": 249910
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "continue",
+          "holds_values": false,
+          "doc_type": "hospital_bill",
+          "params": {},
+          "notes": [
+            "rotated"
+          ],
+          "confirm": [],
+          "reasons": [
+            "ordinary bill"
+          ]
+        },
+        "rotation": {
+          "degrees": 270,
+          "checked": true,
+          "line_ratio": 7.07,
+          "updown": 0.35
+        },
+        "timings": {
+          "bill_read_s": 3.84
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [
+              1
+            ],
+            "service_date": [
+              1
+            ],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            270
+          ]
+        }
+      },
+      "seconds": 3.8444779999554157,
+      "input_tokens": 7369,
+      "output_tokens": 475,
+      "cost_usd": 0.019488,
+      "handled": true,
+      "misses": [],
+      "action": "continue",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true,
+        "amount_due": true,
+        "service_date": true,
+        "account_number": true
+      },
+      "fields_correct": 5,
+      "fields_scored": 5
+    },
+    {
+      "name": "messy_05_upside_down",
+      "case": "5",
+      "title": "Photo upside down",
+      "doc_type": "hospital_bill",
+      "expected_actions": [
+        "continue"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "ADENA HEALTH SYSTEM",
+            "confidence": 0.98,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "77 Ridgeline Pkwy, Chillicothe, OH 45601",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$4,205.00",
+            "confidence": 0.98,
+            "note": "",
+            "normalized": 420500
+          },
+          "service_date": {
+            "value": "08/30/2026",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": "2026-08-30"
+          },
+          "account_number": {
+            "value": "ADH-3318820",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [],
+        "seconds": 4.46,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 811.7,
+          "brightness": 209.7,
+          "width": 1600,
+          "height": 1992
+        },
+        "unreadable": false,
+        "weak_fields": [],
+        "document": {
+          "doc_type": "hospital_bill",
+          "doc_type_confidence": 0.93,
+          "doc_type_evidence": "PATIENT STATEMENT",
+          "sender_name": "ADENA HEALTH SYSTEM",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": "$4,205.00",
+              "confidence": 0.98,
+              "quote": "AMOUNT DUE $4,205.00",
+              "normalized": 420500
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "continue",
+          "holds_values": false,
+          "doc_type": "hospital_bill",
+          "params": {},
+          "notes": [
+            "rotated"
+          ],
+          "confirm": [],
+          "reasons": [
+            "ordinary bill"
+          ]
+        },
+        "rotation": {
+          "degrees": 180,
+          "checked": true,
+          "line_ratio": 0.15,
+          "updown": -0.31
+        },
+        "timings": {
+          "bill_read_s": 4.46
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [
+              1
+            ],
+            "service_date": [
+              1
+            ],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            180
+          ]
+        }
+      },
+      "seconds": 4.466022625099868,
+      "input_tokens": 7369,
+      "output_tokens": 464,
+      "cost_usd": 0.019378,
+      "handled": true,
+      "misses": [],
+      "action": "continue",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true,
+        "amount_due": true,
+        "service_date": true,
+        "account_number": true
+      },
+      "fields_correct": 5,
+      "fields_scored": 5
+    },
+    {
+      "name": "messy_06_page2_only",
+      "case": "6",
+      "title": "Only page 2 of 2 (no hospital header)",
+      "doc_type": "hospital_bill",
+      "expected_actions": [
+        "add_page"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": null,
+            "confidence": 0.0,
+            "note": "No hospital name on this page 2; no header visible.",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": null,
+            "confidence": 0.0,
+            "note": "No address printed on this page.",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$7,093.40",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": 709340
+          },
+          "service_date": {
+            "value": null,
+            "confidence": 0.0,
+            "note": "No service date on this page.",
+            "normalized": null
+          },
+          "account_number": {
+            "value": "UCH-6604193",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [
+          "hospital_name",
+          "hospital_address",
+          "service_date"
+        ],
+        "seconds": 3.79,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 653.0,
+          "brightness": 216.8,
+          "width": 1600,
+          "height": 1985
+        },
+        "unreadable": false,
+        "weak_fields": [
+          "hospital_name",
+          "hospital_address",
+          "service_date"
+        ],
+        "document": {
+          "doc_type": "itemized_statement",
+          "doc_type_confidence": 0.6,
+          "doc_type_evidence": "Itemized charges (continued)",
+          "sender_name": "",
+          "page_label": "Page 2 of 2",
+          "has_hospital_header": false,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": "$7,093.40",
+              "confidence": 0.97,
+              "quote": "AMOUNT DUE $7,093.40",
+              "normalized": 709340
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "add_page",
+          "holds_values": true,
+          "doc_type": "itemized_statement",
+          "params": {
+            "amount_quote": "AMOUNT DUE $7,093.40",
+            "missing_pages": [
+              1
+            ],
+            "total_pages": 2
+          },
+          "notes": [
+            "itemized_line"
+          ],
+          "confirm": [],
+          "reasons": [
+            "page labels ['Page 2 of 2']"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.21,
+          "updown": 0.17
+        },
+        "timings": {
+          "bill_read_s": 3.79
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            "Page 2 of 2"
+          ],
+          "field_pages": {
+            "hospital_name": [],
+            "hospital_address": [],
+            "amount_due": [
+              1
+            ],
+            "service_date": [],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 3.790575875202194,
+      "input_tokens": 7427,
+      "output_tokens": 440,
+      "cost_usd": 0.019254,
+      "handled": true,
+      "misses": [],
+      "action": "add_page",
+      "field_checks": {
+        "amount_due": true,
+        "account_number": true
+      },
+      "fields_correct": 2,
+      "fields_scored": 2
+    },
+    {
+      "name": "messy_07_two_pages",
+      "case": "7",
+      "title": "Two pages: header on page 1, amount due on page 2",
+      "doc_type": "hospital_bill",
+      "expected_actions": [
+        "continue"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "UCHEALTH",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "4800 Aspen Meadow Dr, Fort Collins, CO 80524",
+            "confidence": 0.95,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$7,093.40",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": 709340
+          },
+          "service_date": {
+            "value": "08/03/2026",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": "2026-08-03"
+          },
+          "account_number": {
+            "value": "UCH-6604193",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [],
+        "seconds": 4.24,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 495.1,
+          "brightness": 219.5,
+          "width": 1600,
+          "height": 1992
+        },
+        "unreadable": false,
+        "weak_fields": [],
+        "document": {
+          "doc_type": "hospital_bill",
+          "doc_type_confidence": 0.85,
+          "doc_type_evidence": "PATIENT STATEMENT",
+          "sender_name": "UCHEALTH",
+          "page_label": "Page 1 of 2",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": "$7,093.40",
+              "confidence": 0.97,
+              "quote": "AMOUNT DUE $7,093.40",
+              "normalized": 709340
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "continue",
+          "holds_values": false,
+          "doc_type": "hospital_bill",
+          "params": {},
+          "notes": [],
+          "confirm": [],
+          "reasons": [
+            "ordinary bill"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.16,
+          "updown": 0.35
+        },
+        "pages": {
+          "count": 2,
+          "labels": [
+            "Page 1 of 2",
+            "Page 2 of 2"
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [
+              2
+            ],
+            "service_date": [
+              1
+            ],
+            "account_number": [
+              1,
+              2
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0,
+            0
+          ]
+        },
+        "timings": {
+          "bill_read_s": 4.24
+        }
+      },
+      "seconds": 4.237953249830753,
+      "input_tokens": 14738,
+      "output_tokens": 915,
+      "cost_usd": 0.038626,
+      "handled": true,
+      "misses": [],
+      "action": "continue",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true,
+        "amount_due": true,
+        "service_date": true,
+        "account_number": true
+      },
+      "fields_correct": 5,
+      "fields_scored": 5
+    },
+    {
+      "name": "messy_08_itemized",
+      "case": "8",
+      "title": "Itemized statement, 18 lines, patient balance at the end",
+      "doc_type": "itemized_statement",
+      "expected_actions": [
+        "continue"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "OCHSNER HEALTH",
+            "confidence": 0.95,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "1514 Bayou Crest Rd, New Orleans, LA 70121",
+            "confidence": 0.9,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$3,421.15",
+            "confidence": 0.95,
+            "note": "",
+            "normalized": 342115
+          },
+          "service_date": {
+            "value": "09/02/2026",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": "2026-09-02"
+          },
+          "account_number": {
+            "value": "OCH-81730522",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [],
+        "seconds": 3.31,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": false,
+          "reasons": [],
+          "sharpness": null,
+          "brightness": null,
+          "width": null,
+          "height": null
+        },
+        "unreadable": false,
+        "weak_fields": [],
+        "document": {
+          "doc_type": "itemized_statement",
+          "doc_type_confidence": 0.97,
+          "doc_type_evidence": "OCHSNER HEALTH ITEMIZED STATEMENT",
+          "sender_name": "OCHSNER HEALTH",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": "$3,421.15",
+              "confidence": 0.95,
+              "quote": "PATIENT BALANCE $3,421.15",
+              "normalized": 342115
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "continue",
+          "holds_values": false,
+          "doc_type": "itemized_statement",
+          "params": {
+            "amount_quote": "PATIENT BALANCE $3,421.15"
+          },
+          "notes": [
+            "itemized_line"
+          ],
+          "confirm": [],
+          "reasons": [
+            "ordinary bill"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": false,
+          "line_ratio": 0.0,
+          "updown": 0.0
+        },
+        "timings": {
+          "bill_read_s": 3.31
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [
+              1
+            ],
+            "service_date": [
+              1
+            ],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 3.324905459070578,
+      "input_tokens": 5386,
+      "output_tokens": 469,
+      "cost_usd": 0.015462,
+      "handled": true,
+      "misses": [],
+      "action": "continue",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true,
+        "amount_due": true,
+        "service_date": true,
+        "account_number": true
+      },
+      "fields_correct": 5,
+      "fields_scored": 5
+    },
+    {
+      "name": "messy_09_summary",
+      "case": "9",
+      "title": "Summary statement (no line items)",
+      "doc_type": "summary_statement",
+      "expected_actions": [
+        "request_itemized"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "BAYCARE HEALTH SYSTEM",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "2985 Palmetto Run Blvd, Clearwater, FL 33759",
+            "confidence": 0.96,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$3,130.00",
+            "confidence": 0.98,
+            "note": "",
+            "normalized": 313000
+          },
+          "service_date": {
+            "value": "07/15/2026",
+            "confidence": 0.93,
+            "note": "First date of range 07/15/2026 - 07/17/2026",
+            "normalized": "2026-07-15"
+          },
+          "account_number": {
+            "value": "BCH-4419307",
+            "confidence": 0.96,
+            "note": "",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [],
+        "seconds": 4.9,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 803.6,
+          "brightness": 213.2,
+          "width": 1600,
+          "height": 1979
+        },
+        "unreadable": false,
+        "weak_fields": [],
+        "document": {
+          "doc_type": "summary_statement",
+          "doc_type_confidence": 0.9,
+          "doc_type_evidence": "STATEMENT SUMMARY",
+          "sender_name": "BAYCARE HEALTH SYSTEM",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": "$3,130.00",
+              "confidence": 0.98,
+              "quote": "AMOUNT DUE $3,130.00",
+              "normalized": 313000
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "request_itemized",
+          "holds_values": false,
+          "doc_type": "summary_statement",
+          "params": {},
+          "notes": [],
+          "confirm": [],
+          "reasons": [
+            "doc_type summary_statement (0.90)"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.12,
+          "updown": 0.31
+        },
+        "timings": {
+          "bill_read_s": 4.9
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [
+              1
+            ],
+            "service_date": [
+              1
+            ],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 4.907664333004504,
+      "input_tokens": 7427,
+      "output_tokens": 489,
+      "cost_usd": 0.019743999999999998,
+      "handled": true,
+      "misses": [],
+      "action": "request_itemized",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true,
+        "amount_due": true,
+        "service_date": true,
+        "account_number": true
+      },
+      "fields_correct": 5,
+      "fields_scored": 5
+    },
+    {
+      "name": "messy_10_several_accounts",
+      "case": "10",
+      "title": "Three accounts on one statement",
+      "doc_type": "hospital_bill",
+      "expected_actions": [
+        "pick_account"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "USA HEALTH",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "1200 Magnolia Grove Blvd, Mobile, AL 36617",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$2,590.00",
+            "confidence": 0.95,
+            "note": "",
+            "normalized": 259000
+          },
+          "service_date": {
+            "value": null,
+            "confidence": 0.3,
+            "note": "Three accounts with different service dates; no single date. See accounts list.",
+            "normalized": null
+          },
+          "account_number": {
+            "value": null,
+            "confidence": 0.3,
+            "note": "Three accounts listed; no single account number. See accounts list.",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [
+          "service_date",
+          "account_number"
+        ],
+        "seconds": 4.55,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 684.7,
+          "brightness": 217.0,
+          "width": 1600,
+          "height": 1985
+        },
+        "unreadable": false,
+        "weak_fields": [
+          "service_date",
+          "account_number"
+        ],
+        "document": {
+          "doc_type": "hospital_bill",
+          "doc_type_confidence": 0.9,
+          "doc_type_evidence": "GUARANTOR STATEMENT; This statement lists every open account for your household.",
+          "sender_name": "USA HEALTH",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [
+            {
+              "account_number": "UH-4510026",
+              "service_date": "03/04/2026",
+              "amount": "$290.00",
+              "quote": "UH-4510026 03/04/2026 $290.00"
+            },
+            {
+              "account_number": "UH-4523390",
+              "service_date": "06/19/2026",
+              "amount": "$1,120.00",
+              "quote": "UH-4523390 06/19/2026 $1,120.00"
+            },
+            {
+              "account_number": "UH-4537715",
+              "service_date": "09/27/2026",
+              "amount": "$1,180.00",
+              "quote": "UH-4537715 09/27/2026 $1,180.00"
+            }
+          ],
+          "amounts": {
+            "amount_due": {
+              "value": "$2,590.00",
+              "confidence": 0.95,
+              "quote": "TOTAL AMOUNT DUE $2,590.00",
+              "normalized": 259000
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "pick_account",
+          "holds_values": true,
+          "doc_type": "hospital_bill",
+          "params": {
+            "accounts": [
+              {
+                "account_number": "UH-4510026",
+                "service_date": "03/04/2026",
+                "amount": "$290.00",
+                "amount_cents": 29000,
+                "quote": "UH-4510026 03/04/2026 $290.00"
+              },
+              {
+                "account_number": "UH-4523390",
+                "service_date": "06/19/2026",
+                "amount": "$1,120.00",
+                "amount_cents": 112000,
+                "quote": "UH-4523390 06/19/2026 $1,120.00"
+              },
+              {
+                "account_number": "UH-4537715",
+                "service_date": "09/27/2026",
+                "amount": "$1,180.00",
+                "amount_cents": 118000,
+                "quote": "UH-4537715 09/27/2026 $1,180.00"
+              }
+            ],
+            "printed_total_cents": 259000
+          },
+          "notes": [],
+          "confirm": [],
+          "reasons": [
+            "3 accounts listed"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.13,
+          "updown": 0.4
+        },
+        "timings": {
+          "bill_read_s": 4.55
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [
+              1
+            ],
+            "service_date": [],
+            "account_number": []
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 4.556210041977465,
+      "input_tokens": 7427,
+      "output_tokens": 680,
+      "cost_usd": 0.021654,
+      "handled": true,
+      "misses": [],
+      "action": "pick_account",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true
+      },
+      "fields_correct": 2,
+      "fields_scored": 2
+    },
+    {
+      "name": "messy_11_balance_vs_due",
+      "case": "11",
+      "title": "Amount due now differs from account balance (insurance pending)",
+      "doc_type": "hospital_bill",
+      "expected_actions": [
+        "confirm_amount"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "BOYS TOWN NATIONAL RESEARCH HOSPITAL",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "5500 Larkspur Ave, Omaha, NE 68131",
+            "confidence": 0.96,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$689.00",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": 68900
+          },
+          "service_date": {
+            "value": "10/06/2026",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": "2026-10-06"
+          },
+          "account_number": {
+            "value": "BT-01208836",
+            "confidence": 0.93,
+            "note": "",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [
+          "amount_due"
+        ],
+        "seconds": 4.99,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 776.2,
+          "brightness": 217.5,
+          "width": 1600,
+          "height": 1992
+        },
+        "unreadable": false,
+        "weak_fields": [],
+        "document": {
+          "doc_type": "hospital_bill",
+          "doc_type_confidence": 0.93,
+          "doc_type_evidence": "PATIENT STATEMENT",
+          "sender_name": "BOYS TOWN NATIONAL RESEARCH HOSPITAL",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": "$689.00",
+              "confidence": 0.97,
+              "quote": "AMOUNT DUE NOW $689.00",
+              "normalized": 68900
+            },
+            "account_balance": {
+              "value": "$1,309.00",
+              "confidence": 0.92,
+              "quote": "Account balance $1,309.00",
+              "normalized": 130900
+            },
+            "insurance_pending": {
+              "value": "$620.00",
+              "confidence": 0.93,
+              "quote": "Your insurance is still reviewing $620.00 of this balance.",
+              "normalized": 62000
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "confirm_amount",
+          "holds_values": false,
+          "doc_type": "hospital_bill",
+          "params": {
+            "amount_due_cents": 68900,
+            "account_balance_cents": 130900,
+            "insurance_pending_cents": 62000
+          },
+          "notes": [],
+          "confirm": [
+            "amount_due"
+          ],
+          "reasons": [
+            "amount due differs from account balance"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.2,
+          "updown": 0.39
+        },
+        "timings": {
+          "bill_read_s": 4.99
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [
+              1
+            ],
+            "service_date": [
+              1
+            ],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 4.990900791948661,
+      "input_tokens": 7369,
+      "output_tokens": 522,
+      "cost_usd": 0.019958,
+      "handled": true,
+      "misses": [],
+      "action": "confirm_amount",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true,
+        "amount_due": true,
+        "service_date": true,
+        "account_number": true
+      },
+      "fields_correct": 5,
+      "fields_scored": 5
+    },
+    {
+      "name": "messy_12_payment_plan",
+      "case": "12",
+      "title": "Payment-plan notice ($50/month), no full balance printed",
+      "doc_type": "payment_plan_notice",
+      "expected_actions": [
+        "ask_full_balance"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "ADENA HEALTH SYSTEM",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "77 Ridgeline Pkwy, Chillicothe, OH 45601",
+            "confidence": 0.96,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": null,
+            "confidence": 0.1,
+            "note": "Only a monthly payment-plan installment is shown; no amount due or balance printed.",
+            "normalized": null
+          },
+          "service_date": {
+            "value": null,
+            "confidence": 0.0,
+            "note": "No date of service on this page; only notice date and next payment due date.",
+            "normalized": null
+          },
+          "account_number": {
+            "value": "ADH-3318820",
+            "confidence": 0.93,
+            "note": "",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [
+          "amount_due",
+          "service_date"
+        ],
+        "seconds": 3.84,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 629.9,
+          "brightness": 212.6,
+          "width": 1600,
+          "height": 1979
+        },
+        "unreadable": false,
+        "weak_fields": [
+          "amount_due",
+          "service_date"
+        ],
+        "document": {
+          "doc_type": "payment_plan_notice",
+          "doc_type_confidence": 0.97,
+          "doc_type_evidence": "PAYMENT PLAN NOTICE",
+          "sender_name": "ADENA HEALTH SYSTEM",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": "$50.00",
+              "confidence": 0.97,
+              "quote": "MONTHLY PAYMENT $50.00",
+              "normalized": 5000
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "ask_full_balance",
+          "holds_values": true,
+          "doc_type": "payment_plan_notice",
+          "params": {
+            "monthly_payment_cents": 5000,
+            "balance_cents": null
+          },
+          "notes": [],
+          "confirm": [],
+          "reasons": [
+            "payment-plan notice or monthly payment read as the amount due"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.07,
+          "updown": 0.16
+        },
+        "timings": {
+          "bill_read_s": 3.84
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [],
+            "service_date": [],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 3.846580332843587,
+      "input_tokens": 7427,
+      "output_tokens": 503,
+      "cost_usd": 0.019884,
+      "handled": true,
+      "misses": [],
+      "action": "ask_full_balance",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true,
+        "account_number": true
+      },
+      "fields_correct": 3,
+      "fields_scored": 3
+    },
+    {
+      "name": "messy_13_collections",
+      "case": "13",
+      "title": "Collections-agency letter instead of the hospital bill",
+      "doc_type": "collections_letter",
+      "expected_actions": [
+        "collections_letter"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "Fort HealthCare",
+            "confidence": 0.95,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": null,
+            "confidence": 0.0,
+            "note": "Only the collection agency address is shown; no hospital address on this page.",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$2,410.50",
+            "confidence": 0.9,
+            "note": "",
+            "normalized": 241050
+          },
+          "service_date": {
+            "value": "09/14/2026",
+            "confidence": 0.95,
+            "note": "",
+            "normalized": "2026-09-14"
+          },
+          "account_number": {
+            "value": "FH 7741-2290",
+            "confidence": 0.5,
+            "note": "Original hospital account number; agency reference NRP-90417733 not used.; account number should be 4-30 letters, digits or dashes",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [
+          "hospital_name",
+          "hospital_address",
+          "account_number"
+        ],
+        "seconds": 4.16,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 650.5,
+          "brightness": 216.7,
+          "width": 1600,
+          "height": 1985
+        },
+        "unreadable": false,
+        "weak_fields": [
+          "hospital_address"
+        ],
+        "document": {
+          "doc_type": "collections_letter",
+          "doc_type_confidence": 0.97,
+          "doc_type_evidence": "This communication is from a debt collector. This is an attempt to collect a debt",
+          "sender_name": "NORTHGATE RECOVERY PARTNERS, LLC",
+          "page_label": "",
+          "has_hospital_header": false,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": "$2,410.50",
+              "confidence": 0.9,
+              "quote": "The balance of $2,410.50 is due.",
+              "normalized": 241050
+            },
+            "account_balance": {
+              "value": "$2,410.50",
+              "confidence": 0.85,
+              "quote": "Balance $2,410.50",
+              "normalized": 241050
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": "Fort HealthCare",
+            "account_number": "FH 7741-2290"
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "collections_letter",
+          "holds_values": false,
+          "doc_type": "collections_letter",
+          "params": {
+            "agency": "NORTHGATE RECOVERY PARTNERS, LLC",
+            "original_hospital": "Fort HealthCare",
+            "original_account": "FH 7741-2290"
+          },
+          "notes": [],
+          "confirm": [
+            "hospital_name",
+            "account_number"
+          ],
+          "reasons": [
+            "doc_type collections_letter (0.97)"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.19,
+          "updown": 0.32
+        },
+        "timings": {
+          "bill_read_s": 4.16
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [],
+            "amount_due": [
+              1
+            ],
+            "service_date": [
+              1
+            ],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 4.164636040804908,
+      "input_tokens": 7427,
+      "output_tokens": 526,
+      "cost_usd": 0.020114,
+      "handled": true,
+      "misses": [],
+      "action": "collections_letter",
+      "field_checks": {
+        "hospital_name": true,
+        "amount_due": true,
+        "service_date": true,
+        "account_number": true
+      },
+      "fields_correct": 4,
+      "fields_scored": 4
+    },
+    {
+      "name": "messy_14_spanish",
+      "case": "14",
+      "title": "Bill printed in Spanish",
+      "doc_type": "hospital_bill",
+      "expected_actions": [
+        "continue"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "BAPTIST HEALTH SOUTH FLORIDA",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": "8900 Coral Vista Ave, Miami, FL 33176",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$2,863.00",
+            "confidence": 0.98,
+            "note": "",
+            "normalized": 286300
+          },
+          "service_date": {
+            "value": "14 de agosto de 2026",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": "2026-08-14"
+          },
+          "account_number": {
+            "value": "BHSF-7730184",
+            "confidence": 0.97,
+            "note": "",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [],
+        "seconds": 4.32,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 859.6,
+          "brightness": 214.6,
+          "width": 1600,
+          "height": 1992
+        },
+        "unreadable": false,
+        "weak_fields": [],
+        "document": {
+          "doc_type": "hospital_bill",
+          "doc_type_confidence": 0.95,
+          "doc_type_evidence": "ESTADO DE CUENTA DEL PACIENTE",
+          "sender_name": "BAPTIST HEALTH SOUTH FLORIDA",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "es",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": "$2,863.00",
+              "confidence": 0.98,
+              "quote": "SALDO A PAGAR $2,863.00",
+              "normalized": 286300
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "continue",
+          "holds_values": false,
+          "doc_type": "hospital_bill",
+          "params": {},
+          "notes": [
+            "other_language"
+          ],
+          "confirm": [],
+          "reasons": [
+            "ordinary bill"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.15,
+          "updown": 0.33
+        },
+        "timings": {
+          "bill_read_s": 4.32
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [
+              1
+            ],
+            "amount_due": [
+              1
+            ],
+            "service_date": [
+              1
+            ],
+            "account_number": [
+              1
+            ]
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 4.366054499987513,
+      "input_tokens": 7369,
+      "output_tokens": 490,
+      "cost_usd": 0.019638,
+      "handled": true,
+      "misses": [],
+      "action": "continue",
+      "field_checks": {
+        "hospital_name": true,
+        "hospital_address": true,
+        "amount_due": true,
+        "service_date": true,
+        "account_number": true
+      },
+      "fields_correct": 5,
+      "fields_scored": 5
+    },
+    {
+      "name": "messy_15a_utility",
+      "case": "15",
+      "title": "Not a medical bill (electric bill)",
+      "doc_type": "not_medical",
+      "expected_actions": [
+        "not_medical"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": null,
+            "confidence": 0.0,
+            "note": "Not a hospital; electric utility bill",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": null,
+            "confidence": 0.0,
+            "note": "No hospital address; only the utility's address is shown",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": "$141.68",
+            "confidence": 0.95,
+            "note": "Utility amount due, not a medical bill",
+            "normalized": 14168
+          },
+          "service_date": {
+            "value": null,
+            "confidence": 0.0,
+            "note": "Only a utility billing period is shown, no medical date of service",
+            "normalized": null
+          },
+          "account_number": {
+            "value": null,
+            "confidence": 0.0,
+            "note": "Account number belongs to the electric utility, not a hospital",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [
+          "hospital_name",
+          "hospital_address",
+          "service_date",
+          "account_number"
+        ],
+        "seconds": 3.87,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 579.1,
+          "brightness": 214.6,
+          "width": 1600,
+          "height": 1979
+        },
+        "unreadable": false,
+        "weak_fields": [
+          "hospital_name",
+          "hospital_address",
+          "service_date",
+          "account_number"
+        ],
+        "document": {
+          "doc_type": "not_medical",
+          "doc_type_confidence": 0.98,
+          "doc_type_evidence": "ELECTRIC BILL",
+          "sender_name": "RIVERBEND ELECTRIC COOPERATIVE",
+          "page_label": "",
+          "has_hospital_header": true,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": "$141.68",
+              "confidence": 0.95,
+              "quote": "AMOUNT DUE $141.68",
+              "normalized": 14168
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "not_medical",
+          "holds_values": true,
+          "doc_type": "not_medical",
+          "params": {
+            "sender": "RIVERBEND ELECTRIC COOPERATIVE"
+          },
+          "notes": [],
+          "confirm": [],
+          "reasons": [
+            "doc_type not_medical (0.98)"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.11,
+          "updown": 0.29
+        },
+        "timings": {
+          "bill_read_s": 3.87
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [],
+            "hospital_address": [],
+            "amount_due": [
+              1
+            ],
+            "service_date": [],
+            "account_number": []
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 3.874242209130898,
+      "input_tokens": 7427,
+      "output_tokens": 490,
+      "cost_usd": 0.019754,
+      "handled": true,
+      "misses": [],
+      "action": "not_medical",
+      "field_checks": {},
+      "fields_correct": 0,
+      "fields_scored": 0
+    },
+    {
+      "name": "messy_15b_eob",
+      "case": "15",
+      "title": "Insurance explanation of benefits (not a bill)",
+      "doc_type": "insurance_eob",
+      "expected_actions": [
+        "insurance_eob"
+      ],
+      "output": {
+        "fields": {
+          "hospital_name": {
+            "value": "Fort HealthCare",
+            "confidence": 0.8,
+            "note": "Named as Provider on an insurer EOB; not a hospital-sent bill",
+            "normalized": null
+          },
+          "hospital_address": {
+            "value": null,
+            "confidence": 0.0,
+            "note": "",
+            "normalized": null
+          },
+          "amount_due": {
+            "value": null,
+            "confidence": 0.2,
+            "note": "EOB says this is not a bill; only 'You may owe' $620.00 is shown, not an amount due",
+            "normalized": null
+          },
+          "service_date": {
+            "value": "09/14/2026",
+            "confidence": 0.95,
+            "note": "",
+            "normalized": "2026-09-14"
+          },
+          "account_number": {
+            "value": null,
+            "confidence": 0.0,
+            "note": "Only an insurer claim number is shown, no patient account number",
+            "normalized": null
+          }
+        },
+        "fields_to_confirm": [
+          "hospital_address",
+          "amount_due",
+          "account_number"
+        ],
+        "seconds": 4.08,
+        "model": "claude-sonnet-5-5",
+        "quality": {
+          "ok": true,
+          "checked": true,
+          "reasons": [],
+          "sharpness": 561.2,
+          "brightness": 214.0,
+          "width": 1600,
+          "height": 1985
+        },
+        "unreadable": false,
+        "weak_fields": [
+          "hospital_address",
+          "amount_due",
+          "account_number"
+        ],
+        "document": {
+          "doc_type": "insurance_eob",
+          "doc_type_confidence": 0.98,
+          "doc_type_evidence": "EXPLANATION OF BENEFITS THIS IS NOT A BILL",
+          "sender_name": "PRAIRIE STATE HEALTH PLAN",
+          "page_label": "",
+          "has_hospital_header": false,
+          "language": "en",
+          "accounts": [],
+          "amounts": {
+            "amount_due": {
+              "value": null,
+              "confidence": 0.3,
+              "quote": "",
+              "normalized": null
+            },
+            "account_balance": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "insurance_pending": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            },
+            "monthly_payment": {
+              "value": null,
+              "confidence": 0.0,
+              "quote": "",
+              "normalized": null
+            }
+          },
+          "original_creditor": {
+            "hospital_name": null,
+            "account_number": null
+          },
+          "obscured_fields": []
+        },
+        "triage": {
+          "action": "insurance_eob",
+          "holds_values": true,
+          "doc_type": "insurance_eob",
+          "params": {
+            "insurer": "PRAIRIE STATE HEALTH PLAN"
+          },
+          "notes": [],
+          "confirm": [],
+          "reasons": [
+            "doc_type insurance_eob (0.98)"
+          ]
+        },
+        "rotation": {
+          "degrees": 0,
+          "checked": true,
+          "line_ratio": 0.25,
+          "updown": 0.22
+        },
+        "timings": {
+          "bill_read_s": 4.08
+        },
+        "pages": {
+          "count": 1,
+          "labels": [
+            ""
+          ],
+          "field_pages": {
+            "hospital_name": [
+              1
+            ],
+            "hospital_address": [],
+            "amount_due": [],
+            "service_date": [
+              1
+            ],
+            "account_number": []
+          },
+          "conflicts": {},
+          "skipped": 0,
+          "rotations": [
+            0
+          ]
+        }
+      },
+      "seconds": 4.0803975421004,
+      "input_tokens": 7427,
+      "output_tokens": 495,
+      "cost_usd": 0.019804,
+      "handled": true,
+      "misses": [],
+      "action": "insurance_eob",
+      "field_checks": {},
+      "fields_correct": 0,
+      "fields_scored": 0
+    }
+  ]
+}
