@@ -82,7 +82,7 @@ Results (from `docs/RESULTS.md`; bills and households are fictional):
 | Policy income limits, AI reader vs. regex baseline | agree on 24/38 fields (19 policies); which is right: pending (no person-verified key yet) |
 | Repeat runs identical (5× each, 3 bills + 3 policies; values the app uses) | 30/30 runs; eligibility 15/15. Unseen live-mode hospitals (3× each): 6/9 runs; eligibility 9/9 |
 | Households correct end to end | 9/10 |
-| Tests | 501 passed, 5 skipped in 7.37s |
+| Tests | 516 passed, 5 skipped in 22.01s |
 
 Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
 
@@ -148,14 +148,22 @@ What changed, by day (generated from `git log`; regenerate with `python scripts/
 - `bf6a64f` feat: add financial assistance follow-up kit
 - `4425e18` feat: add verified Ohio Medicaid referral
 - `c6f0e0e` fix: harden insurance review after code review
+- `a06846c` feat(R1): every AI-backed response says whether it's live or a saved reading
+- `b633281` feat(A3): faster policy verification page for B (keys, page image with the quote boxed, progress)
 - `39f6833` fix: integrate expansion with merged main
 - `8dc4b03` eval(A1): policy reader vs a plain-code regex baseline (free-care and top discount limits)
 - `e01f7bf` eval(A1): policy baseline in run_all.py and RESULTS (agreement until B's key; every disagreement listed)
 - `ef62a0d` eval(A1, A2): benchmark card for the video; RESULTS row for what the patient is asked to confirm
 - `52f60d2` fix(live mode): pick the policy PDF on a hospital page, not the application form listed first; 3 unseen hospitals
 - `0a9279a` eval(R2): unseen live-mode hospitals in the repeat check; hand-check status from the CSV
+- `c722b02` feat(R3): ?simulate=ai_down (DEMO_TRIGGERS=1 only) runs the real retry path, then ai_unavailable
 
-Plus 21 docs, results and chore commits. Full list: `git log --since=2026-11-23 --no-merges`.
+**2026-11-24**
+
+- `371fa5d` eval(R3, V2): failure table (detection rule, message, tests; checks the tests exist); cost vs the $0.05 target; person vs BillBack line
+- `86e25f2` test: R1 bill-read stub accepts the client argument from the R3 trigger
+
+Plus 27 docs, results and chore commits. Full list: `git log --since=2026-11-23 --no-merges`.
 <!-- changes:end -->
 
 ## AI disclosure
