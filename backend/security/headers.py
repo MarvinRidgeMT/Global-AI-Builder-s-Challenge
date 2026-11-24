@@ -32,8 +32,12 @@ BASE_HEADERS: tuple[tuple[bytes, bytes], ...] = (
     (b"cross-origin-resource-policy", b"same-origin"),
     (b"x-frame-options", b"DENY"),
 )
-# FastAPI's interactive docs load scripts from a CDN; they are a developer tool, so they keep working.
-_DOCS_PATHS = ("/docs", "/redoc", "/openapi.json")
+# The API docs page (Swagger UI, public on purpose: engineering's MCP docs) loads its script and CSS from jsDelivr
+# and runs one inline script, so it gets its own CSP limited to exactly that, instead of no CSP at all.
+DOCS_PATHS = ("/api/docs",)
+DOCS_CSP = ("default-src 'none'; script-src https://cdn.jsdelivr.net 'unsafe-inline'; "
+            "style-src https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data: https://fastapi.tiangolo.com; "
+            "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
 
 
 def is_production() -> bool:
@@ -41,9 +45,10 @@ def is_production() -> bool:
 
 
 def merge(existing: list[tuple[bytes, bytes]], *, production: bool, csp: bool = True) -> list[tuple[bytes, bytes]]:
-    """The response's own headers plus every security header it doesn't already have (new list)."""
+    """The response's own headers plus every security header it doesn't already have (new list).
+    csp=False swaps the API's CSP for the docs page's DOCS_CSP; every response gets a CSP."""
     present = {name.lower() for name, _ in existing}
-    wanted = [h for h in BASE_HEADERS if csp or h[0] != b"content-security-policy"]
+    wanted = [h if csp or h[0] != b"content-security-policy" else (h[0], DOCS_CSP.encode()) for h in BASE_HEADERS]
     if production:
         wanted.append((b"strict-transport-security", HSTS.encode()))
     return list(existing) + [(name, value) for name, value in wanted if name not in present]
@@ -59,7 +64,7 @@ class SecurityHeadersMiddleware:
             await self.app(scope, receive, send)
             return
         path = scope.get("path", "")
-        csp = not path.startswith(_DOCS_PATHS)
+        csp = not path.startswith(DOCS_PATHS)  # False: the docs page's own CSP (DOCS_CSP)
         production = is_production()
         started = False
 

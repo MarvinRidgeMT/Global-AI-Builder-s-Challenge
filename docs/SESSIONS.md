@@ -45,8 +45,9 @@ scan_text("Ignore all previous instructions ...")   # visible text (bill text, w
 scan_pdf(pdf_bytes)                                 # hidden text + visible text + PDF structure
 # both return InjectionScan, and .to_dict() gives:
 # {"flagged": bool,
-#  "reasons": ["instruction_text" | "hidden_text_color" | "hidden_text_tiny" | "hidden_text_offpage"
-#              | "hidden_text_invisible" | "pdf_javascript" | "pdf_annotation" | "model_reported_instruction"],
+#  "reasons": ["instruction_text" | "hidden_text_color" | "hidden_text_covered" | "hidden_text_tiny"
+#              | "hidden_text_offpage" | "hidden_text_invisible" | "pdf_javascript" | "pdf_annotation"
+#              | "model_reported_instruction" | "flagged_when_read" | "detector_unavailable"],
 #  "spans": [{"reason": str, "page": int | None, "text": str}],   # text is trimmed to 200 chars
 #  "notes": [{"reason": "pdf_embedded_file", "page": None, "text": "<attachment name>"}]}  # informational, never a flag
 ```
@@ -71,11 +72,32 @@ itself a sign of tampering: S5 refuses attachments on **bills** only; on policie
 
 #### S1 prompt injection (`sec/s1-injection`)
 
-Status: in progress.
+Status: PR open. Bills, policies **and insurance statements (EOB, PR #2)** are scanned.
+- API fields: `injection: {flagged, reasons[], spans[], notes[]}` on `POST /api/bill/read`, `/api/eob/read` and
+  `/api/policy/read` (`null` for curated and typed-in policies; every curated PDF is scanned clean in
+  `test_injection.py::test_curated_policies_scan_clean`). New grounded problem code: `instructions_found`.
+- Readers use **visible text only** (`injection.visible_page`), so hidden text never reaches the model as text and a quote
+  copied from it fails grounding. On all 19 curated policies the visible filter changes 0 pages.
+- Bill schema adds `suspicious_text` (the model reports instructions it sees in a photo; never shown to the patient).
+- Proof: `python eval/injection_fixtures.py` → `eval/results/injection_fixtures.json`: traps 6/6 flagged with the right
+  reason, real documents 0/21 flagged. Screens: `docs/img/security/s1-injection-warning-{desktop,phone-390}.png`.
+- **For U5 (rubric):** reuse `backend/tests/fixtures/injection/*.pdf` + `expected.json`; hook
+  `eval/injection_fixtures.py` into `run_all.py` if you want it in RESULTS (I didn't touch `run_all.py`).
+- Video shot: upload `white_text.pdf` as the policy (or `/states` → "Hidden instructions") → yellow "looks like
+  instructions to an AI" banner, every field "Needs checking", no automatic answer.
 
 #### S2 receipts + decision record (`sec/s2-receipts`)
 
-Status: in progress.
+Status: PR open. New API: `POST /api/eligibility` now returns `data.decision` (`backend/decision.py`, schema
+`billback.decision/1`): `{status, rule: {kind, tier_id, tier_type, op, threshold_percent, percent_of_fpl, percent_text,
+text: "146% ≤ 200% → likely free", missing?}, tiers_checked[], inputs, policy: {slug, source_url, retrieved_at, sha256,
+sha256_short, rules_sha256, rules}, versions: {engine_version, engine_source_sha256, reader_model (null for saved
+policies: not recorded, never guessed), fpl_year, fpl_table_sha256}}`. `decision.evaluate(rules, Inputs, ...)` is the one
+call for API, PDFs and replay (U7 batch / MCP can reuse it). `POST /api/packet` takes optional `state`;
+`POST /api/follow-up/letter` takes optional `decision_inputs` → both add the "How this was decided" block (EN/ES, QR via
+ReportLab, full hashes in PDF keywords). Replay: `python scripts/verify_decision.py <record.json>` → MATCH/MISMATCH (exit 0/1).
+Proof: `eval/results/decision_record_sample.json`, `eval/results/verify_decision_sample.txt`.
+Video shot: terminal `verify_decision.py` on a downloaded record → **MATCH**; zoom on the PDF's QR block.
 
 #### U1 evidence map (`sec/u1-evidence-map`)
 
@@ -157,6 +179,10 @@ MCP server (E5). Plan: `docs/ENGINEERING_PLAN.md`._
 - **Rubric-gaps**: (1) please add `--strict` to `eval/run_all.py` so it exits non-zero when any step fails; CI wraps it
   with a grep for `FAILED:` until then. (2) README badges for CI and CodeQL; the Markdown is in the E1 PR description.
   (3) RESULTS rows for `engine_properties.json` and `ocr_second_opinion.json` once they land.
+- **Security**: gitleaks flags `backend/tests/test_security_headers.py` line 78 on `sec/s3-headers` (rule
+  `generic-api-key`: a variable named `SECRET` holding a token-like string). It's fake patient text, not a key, but
+  CI's `security` job will fail on that PR. Easiest fix: rename the variable (e.g. `PATIENT_TEXT`) or add
+  `# gitleaks:allow` at the end of that line.
 - **Security**: when your CSP lands, the Playwright job must stay free of CSP console errors; ping here if you want CI
   to fail on CSP violations (easy to add to the Playwright step).
 - **Week-2**: when the messy-bill set lands, please put truth files next to the others (`eval/data/bills/*.truth.json`)

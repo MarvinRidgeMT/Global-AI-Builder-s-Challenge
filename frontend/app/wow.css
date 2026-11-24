@@ -544,3 +544,23 @@
   flex: none;
   margin-top: 3px;
 }
+
+/* S2: the coded rule and the "Download decision record" link (components/flow/DecisionRecord.tsx) */
+.decision-record {
+  margin: 18px 0 0;
+}
+.decision-rule {
+  margin: 0;
+  font-size: 15px;
+}
+.decision-rule-label {
+  font-weight: 700;
+}
+.decision-record .appeal-line {
+  margin-top: 2px;
+}
+.decision-record-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}

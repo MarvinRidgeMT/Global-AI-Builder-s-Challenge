@@ -1,3 +1,4 @@
+import { isDecision } from "./decisionRecord";
 import { sentence } from "./format";
 import { normalizeCalendarDate } from "./date";
 import { recordBillRead, recordTiming } from "./timings";
@@ -17,6 +18,7 @@ import {
   type GroundedField,
   type Hospital,
   type ImageQuality,
+  type InjectionScan,
   type PolicyReadData,
   type ReconciliationData,
   type ScheduleHCrosscheck,
@@ -138,12 +140,33 @@ export async function readBill(file: File): Promise<BillReadData> {
     seconds,
     quality: qualityOf(data.quality),
     unreadable: data.unreadable === true,
+    injection: injectionOf(data.injection),
     weak_fields: strings(data.weak_fields),
   };
 }
 
 function strings(v: unknown): string[] {
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+}
+
+type InjectionSpan = InjectionScan["spans"][number];
+
+function spansOf(v: unknown): InjectionSpan[] {
+  if (!Array.isArray(v)) return [];
+  return v
+    .filter((x): x is Record<string, unknown> => !!x && typeof x === "object")
+    .map((x) => ({
+      reason: typeof x.reason === "string" ? x.reason : "",
+      page: typeof x.page === "number" ? x.page : null,
+      text: typeof x.text === "string" ? x.text : "",
+    }));
+}
+
+/** S1: the backend's hidden-instruction scan. Missing or malformed means "not scanned" (null), never "clean". */
+export function injectionOf(raw: unknown): InjectionScan | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  return { flagged: r.flagged === true, reasons: strings(r.reasons), spans: spansOf(r.spans), notes: spansOf(r.notes) };
 }
 
 /** Missing quality means "not checked" (PDFs, older backends): never a warning by itself. */
@@ -164,7 +187,11 @@ export async function readEob(file: File): Promise<EobReadData> {
   if (!data.document || !Array.isArray(data.document.claims) || data.document.claims.length === 0) {
     throw new ApiError("failed", 200);
   }
-  return { ...data, fields_to_confirm: Array.isArray(data.fields_to_confirm) ? data.fields_to_confirm : [] };
+  return {
+    ...data,
+    fields_to_confirm: Array.isArray(data.fields_to_confirm) ? data.fields_to_confirm : [],
+    injection: injectionOf(data.injection),
+  };
 }
 
 function cents(value: string): number | null {
@@ -239,6 +266,8 @@ export interface FollowUpLetterRequest {
   service_date: string;
   application_date: string;
   documents: Array<"income" | "residency" | "tax" | "bank" | "insurance" | "benefits">;
+  /** Optional: adds the same "How this was decided" block as the application (re-run on the server). */
+  decision_inputs?: { hospital_slug: string; household_size: number; annual_income: number; state: string };
 }
 
 export async function downloadFollowUpLetter(body: FollowUpLetterRequest): Promise<void> {
@@ -301,6 +330,7 @@ export async function checkEligibility(body: EligibilityRequest): Promise<Eligib
     caveats: Array.isArray(data.caveats) ? data.caveats.filter((c) => typeof c === "string") : [],
     disclaimer: typeof data.disclaimer === "string" ? data.disclaimer : "",
     source_url: typeof data.source_url === "string" ? data.source_url : null,
+    decision: isDecision(data.decision) ? data.decision : undefined,
   };
 }
 
@@ -343,6 +373,8 @@ export interface PacketRequest {
   kind?: "application" | "appeal";
   /** Optional SNAP/Medicaid/WIC answer: adds the benefit letter to the checklist. */
   benefits?: boolean;
+  /** The state the eligibility check used; the PDF's "How this was decided" block re-runs the same rule. */
+  state?: string;
 }
 
 /** POST /api/packet. The PDF is built in memory on the backend and handed straight to the browser. */
@@ -434,6 +466,7 @@ async function policyRequest(path: string, init: RequestInit): Promise<PolicyRea
     needs_checking: strings(data.needs_checking),
     seconds: typeof data.seconds === "number" ? data.seconds : 0,
     beta: data.beta === true,
+    injection: injectionOf(data.injection),
   };
 }
 

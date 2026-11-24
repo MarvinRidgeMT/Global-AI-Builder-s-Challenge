@@ -109,23 +109,23 @@ def test_unhandled_500_has_hsts_in_production(boom_route, monkeypatch: pytest.Mo
     assert resp.status_code == 500 and resp.headers["strict-transport-security"] == headers.HSTS
 
 
-def test_docs_are_off_in_production(monkeypatch: pytest.MonkeyPatch):
-    import importlib
-
-    monkeypatch.setenv("VERCEL_ENV", "production")
-    prod = importlib.reload(app_module)
-    try:
-        c = TestClient(prod.app)
-        for path in ("/docs", "/redoc", "/openapi.json"):
-            assert c.get(path).status_code == 404, path
-        assert c.get("/api/health").status_code == 200
-    finally:
-        monkeypatch.delenv("VERCEL_ENV")
-        importlib.reload(app_module)
+def test_api_docs_page_gets_its_own_narrow_csp():
+    """The docs are public on purpose (engineering's MCP docs): covered by a CSP that allows only jsDelivr."""
+    resp = client.get("/api/docs")
+    assert resp.status_code == 200
+    csp = resp.headers["content-security-policy"]
+    assert csp == headers.DOCS_CSP and "frame-ancestors 'none'" in csp and "*" not in csp
+    assert resp.headers["x-content-type-options"] == "nosniff"
 
 
-def test_docs_stay_on_outside_production():
-    assert client.get("/openapi.json").status_code == 200
+def test_openapi_json_gets_the_api_csp():
+    resp = client.get("/api/openapi.json")
+    assert resp.status_code == 200 and resp.headers["content-security-policy"] == headers.API_CSP
+
+
+def test_old_docs_paths_are_gone():
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        assert client.get(path).status_code == 404, path
 
 
 def test_existing_header_is_not_overwritten():
