@@ -65,8 +65,10 @@ If a check is flaky during the freeze, Anish can remove it from the ruleset for 
 - `pip-tools`: `requirements.in` (runtime, lower bounds only where the code needs them) → `requirements.txt` with
   `--generate-hashes`; `requirements-dev.in` (`-c requirements.txt` + pytest, hypothesis, pip-audit) →
   `requirements-dev.txt`. Compiled for Python 3.12 (Vercel's default Python runtime and the team's venv).
-- Vercel: check that its Python builder installs a hashed file. If it doesn't, ship exact pins without hashes in
-  `requirements.txt` and keep the hashed file for CI, and say why here.
+- Vercel: its Python builder converts `requirements.txt` with `uv add --active -r requirements.txt`
+  (`packages/python/src/uv.ts`, vercel/vercel). Running that command locally on the hashed file keeps all 51 exact pins
+  (uv drops the hashes into its own lock, which re-records index hashes). So the hashed file ships as `requirements.txt`.
+  Not verified on a real deploy: `TODO(team, A)` check the next deploy log. Fallback: unhashed exact pins for Vercel.
 - npm: versions are already exact and the lockfile is committed; fix the 4 moderate findings with `overrides` or
   upgrades, or write down why one doesn't apply.
 - Re-test the README's clean-clone setup in a temp dir; send corrections to the rubric session (README is theirs).
@@ -99,5 +101,12 @@ See `docs/SESSIONS.md` (engineering section). Daily report at the bottom of this
 
 ## Daily log
 
-### Mon Nov 23
-- Read `main`, PR list, RUBRIC_PLAN, UPGRADE_PLAN. Wrote this plan.
+### Mon Nov 23 – Tue Nov 24 (overnight)
+- Read `main`, PR list, RUBRIC_PLAN, UPGRADE_PLAN. Wrote this plan (#12).
+- E1 #15: CI green in 3.6 min (Playwright 8/8, axe 0). First run caught an OS-dependent SSRF check (fixed + test),
+  `tsc` failing on a clean clone (typegen step), and Playwright not installing on `ubuntu-latest` = 26.04 (pinned 24.04).
+- E2 #20 (stacked on #15): 51 hashed pins; Vercel's `uv add -r` conversion accepts them (checked locally, not on a real
+  deploy). npm audit 4 moderate → 0 (shadcn CLI's minimatch override). No GPL dependencies.
+- E3 #21 (stacked on #20): 2,236 Hypothesis cases, 6/7 properties hold; property 6 reported to B.
+- E4 #19: OCR second opinion built + measured; 0 AI errors to catch, 8 false alarms on 12 bills → off by default.
+- PR #2 merged Nov 24 → U7 unblocked.
