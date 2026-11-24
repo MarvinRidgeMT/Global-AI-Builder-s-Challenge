@@ -78,6 +78,7 @@ def run_steps(offline: bool, runs: int) -> dict[str, Optional[str]]:
         errors["live_mode"] = _step("live mode check", _main_of("live_mode_check"), [])
     errors["irs_coverage"] = _step("IRS Schedule H coverage (committed data)", _main_of("irs_coverage"), [])
     errors["irs_link_check"] = _step("IRS -> CMS link checks", _main_of("irs_link_check"), [])
+    errors["irs_vs_policy"] = _step("IRS filing vs read policy", _main_of("irs_vs_policy"), [])
     return errors
 
 
