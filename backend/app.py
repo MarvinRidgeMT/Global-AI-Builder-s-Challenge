@@ -16,6 +16,7 @@ import hashlib
 
 from backend import demo_mode, errors, follow_up, fpl, hospital_form, packet, policies, schedule_h
 from backend.body_limit import BodyLimitMiddleware, BodyLimitState
+from backend.security.headers import SecurityHeadersMiddleware
 from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
@@ -41,6 +42,8 @@ app = FastAPI(title="BillBack API")
 errors.install(app)
 body_limit_state = BodyLimitState(max_bytes=MAX_REQUEST_BYTES)
 app.add_middleware(BodyLimitMiddleware, state=body_limit_state)
+# Added last = outermost: every response gets the security headers, even BodyLimitMiddleware's 413 (S3).
+app.add_middleware(SecurityHeadersMiddleware)
 MAX_HOUSEHOLD = 20  # API and UI agree: 1-20 people
 
 

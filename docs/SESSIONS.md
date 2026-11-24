@@ -65,7 +65,27 @@ Status: in progress.
 
 #### S3 security headers (`sec/s3-headers`)
 
-Status: in progress.
+Status: PR open. **Engineering (CI, MCP/API) and anyone adding a page or a third-party script: read this.**
+
+- Pages: `frontend/proxy.ts` sets a per-request nonce CSP (`frontend/lib/securityHeaders.ts`):
+  `default-src 'self'; script-src 'self' 'nonce-<per request>' 'strict-dynamic'; style-src 'self' 'unsafe-inline';
+  img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:;
+  frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`
+  (`'unsafe-eval'` added in `next dev` only). `next.config.ts` adds nosniff, `Referrer-Policy: no-referrer`,
+  `Permissions-Policy: camera=(self), microphone=(), geolocation=()`, COOP `same-origin`, `X-Frame-Options: DENY`, and
+  HSTS when `VERCEL_ENV=production`.
+- Consequences: pages render per request (`app/layout.tsx`: `await connection()` + `instant = false`), because a
+  prerendered shell has no nonce. No third-party script, font, image host or `fetch` to another origin works unless
+  its host is added to the CSP. Inline `<script>` needs `nonce` from `(await headers()).get("x-nonce")`.
+- API: `backend/security/headers.py` (outermost middleware, so it also covers the 413 from `body_limit.py`):
+  `default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`, nosniff, no-referrer, COOP, CORP
+  `same-origin`, DENY, HSTS when `VERCEL_ENV=production` or `BILLBACK_ENV=production`. `/docs` and `/openapi.json`
+  keep working (no CSP there). New MCP/API routes on the FastAPI app get these headers automatically.
+- Tests: `backend/tests/test_security_headers.py`, `frontend/tests/security-headers.spec.ts` (headers on `/` and
+  `/api/health`, a nonce on every script, zero CSP violations through sample bill → result → policy page → PDF →
+  read-aloud, and `/states`).
+- `TODO(team, A)`: after deploying, run securityheaders.com or Mozilla Observatory on the live URL; paste the grade in
+  `SECURITY.md`.
 
 #### S4 rate limits + spend cap (`sec/s4-abuse`)
 
