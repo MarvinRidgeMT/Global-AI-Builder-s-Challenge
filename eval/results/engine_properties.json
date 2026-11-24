@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-11-24T05:08:31+00:00",
+  "model": "claude-sonnet-5-5",
+  "git_commit": "6ae3040",
+  "engine": "billback/eligibility.py via backend/eligibility.py (plain code, no AI)",
+  "fpl_table": "data/fpl_2026.json",
+  "examples_per_property": 300,
+  "cached_policies": 22,
+  "properties": 7,
+  "total_cases": 2236,
+  "failures": 1,
+  "unexpected_failures": [],
+  "rows": [
+    {
+      "property": "monotonic",
+      "description": "More income never gives a better status (free > discounted > not eligible).",
+      "cases_checked": 300,
+      "passed": true,
+      "known_failure_reported_to_B": false,
+      "minimal_failing_example": null,
+      "seconds": 0.33
+    },
+    {
+      "property": "exact_boundary",
+      "description": "Income exactly at an inclusive X% limit gets that tier; $1 more does not.",
+      "cases_checked": 300,
+      "passed": true,
+      "known_failure_reported_to_B": false,
+      "minimal_failing_example": null,
+      "seconds": 0.19
+    },
+    {
+      "property": "free_le_discount",
+      "description": "Free limit <= every discount limit in any policy used without a flag.",
+      "cases_checked": 300,
+      "passed": true,
+      "known_failure_reported_to_B": false,
+      "minimal_failing_example": null,
+      "seconds": 0.13
+    },
+    {
+      "property": "household_increment",
+      "description": "Households over 8 add the HHS per-person increment (contiguous, AK, HI).",
+      "cases_checked": 300,
+      "passed": true,
+      "known_failure_reported_to_B": false,
+      "minimal_failing_example": null,
+      "seconds": 0.15
+    },
+    {
+      "property": "deterministic",
+      "description": "The same input always gives the same output.",
+      "cases_checked": 300,
+      "passed": true,
+      "known_failure_reported_to_B": false,
+      "minimal_failing_example": null,
+      "seconds": 0.19
+    },
+    {
+      "property": "flagged_never_free",
+      "description": "A free-care limit the reader flagged never gives 'likely free' by itself.",
+      "cases_checked": 436,
+      "passed": false,
+      "known_failure_reported_to_B": true,
+      "minimal_failing_example": "AssertionError: free_care flagged (unclear, confidence 0.95, verified True) but $0 for 1 in AL -> likely_free\nFailing test case: test_a_flagged_free_care_limit_never_gives_likely_free_by_itself(\n    data=data(...),\n    size=1,\n    state='AL',\n)\nDraw 1: PolicyRules(schema_version='1.0', hospital_name='Property Test Hospital', hospital_state='AL', source=None, policy_effective_date=None, free_care=FreeCare(fpl_max_percent=110.0, evidence=Evidence(quote='Patients with income at or below the limit receive free care.', page=1, confidence=0.95, status='unclear', verified=True)), discount=Discount(fpl_max_percent=None, tiers=[], evidence=Evidence(quote='', page=None, confidence=0.9, status='not_stated', verified=None)), asset_test=AssetTest(applies=None, details=None, evidence=Evidence(quote='', page=None, confidence=0.9, status='not_stated', verified=None)), residency=Residency(required=None, area=None, evidence=Evidence(quote='', page=None, confidence=0.9, status='not_stated', verified=None)), application_window=ApplicationWindow(days=240, counted_from='first_post_discharge_billing_statement', evidence=Evidence(quote='Applications are accepted for 240 days after the first bill.', page=1, confidence=0.95, status='stated', verified=True)), income_basis='fpl_percent', uses_income_table=False, insured_patients_eligible=None, presumptive_eligibility=None, how_to_apply=None, needs_human_review=True, review_fields=['free_care', 'discount'], warnings=[])\nDraw 2: 0",
+      "seconds": 0.84
+    },
+    {
+      "property": "flagged_is_named",
+      "description": "A flagged free-care limit is always named in the answer's caveats.",
+      "cases_checked": 300,
+      "passed": true,
+      "known_failure_reported_to_B": false,
+      "minimal_failing_example": null,
+      "seconds": 0.31
+    }
+  ]
+}
