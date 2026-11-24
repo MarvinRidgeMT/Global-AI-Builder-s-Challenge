@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202641359349306724"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:45+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.cedars-sinai.org/billing-insurance-records/help-paying-your-bill.html",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "951644036",
+  "facility_indexes": "1",
+  "facility_name": "HUNTINGTON HEALTH",
+  "object_id": "202641359349306724",
+  "org_name": "Pasadena Hospital Association Ltd",
+  "rank": "29",
+  "raw_fap_url": "https://www.cedars-sinai.org/billing-insurance-records/help-paying-your-bill.html",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.cedars-sinai.org/billing-insurance-records/help-paying-your-bill.html"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

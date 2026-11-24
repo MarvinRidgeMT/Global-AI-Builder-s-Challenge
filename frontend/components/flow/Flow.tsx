@@ -10,7 +10,10 @@ import { Nav } from "@/components/Nav";
 import { TranslationNotice } from "@/components/TranslationNotice";
 import { Hero } from "@/components/hero/Hero";
 import { Sky } from "@/components/hero/Sky";
+import { Button } from "@/components/ui/button";
+import { StatusBanner } from "@/components/ui/StatusBanner";
 import { AccessibilityProvider } from "@/lib/accessibility";
+import type { BatchRow } from "@/lib/batch";
 import { checkEligibility, manualPolicy, readBill, readEob, readPolicyFile, readPolicyUrl } from "@/lib/api";
 import type { LiveAction } from "@/lib/errors";
 import { useLiveMode } from "@/lib/hospitals";
@@ -34,6 +37,8 @@ import {
 import { nextNotListedDraft } from "@/lib/notListedDraft";
 import { stateFromAddress } from "@/lib/validation";
 import type { Benefits } from "./BenefitsQuestion";
+import { BatchStep } from "./BatchStep";
+import { SimulationNotice } from "./DemoTools";
 import { LivePolicyStep } from "./LivePolicyStep";
 import { ManualEntry } from "./ManualEntry";
 import { emptyDraft, NotListed, type NotListedDraft, type NotListedFocus, type PolicyInput } from "./NotListed";
@@ -44,8 +49,9 @@ import type { InjectionFlag } from "./EvidenceMap";
 import { ResultStep } from "./ResultStep";
 import type { Entrance } from "./StepCard";
 import { UploadStep } from "./UploadStep";
+import { useBatch } from "./useBatch";
 
-type Step = "hero" | "upload" | "reading" | "insurance" | "manual" | "notListed" | "livePolicy" | "questions" | "result";
+type Step = "hero" | "upload" | "batch" | "reading" | "insurance" | "manual" | "notListed" | "livePolicy" | "questions" | "result";
 
 interface Reading {
   attempt: number;
@@ -120,6 +126,7 @@ function FlowInner() {
   const caseCount = useRef(0);
   const attempts = useRef(0);
   const visited = useRef(false);
+  const batch = useBatch();
 
   const go = useCallback((next: Step) => {
     setStep((current) => {
@@ -157,7 +164,8 @@ function FlowInner() {
   }, [step, reduce]);
 
   useEffect(() => {
-    if (navigatorMode && step !== "hero") ensureNavigatorCase();
+    // The batch table isn't one case: each of its bills gets its own (addBatchCases).
+    if (navigatorMode && step !== "hero" && step !== "batch") ensureNavigatorCase();
   }, [ensureNavigatorCase, navigatorMode, step]);
 
   const startReading = useCallback(
@@ -372,6 +380,57 @@ function FlowInner() {
     setNavigatorCases((items) => items.map((item) => item.id === id ? { ...item, status: "packet_downloaded" } : item));
   }, []);
 
+  /** One navigator case per batch bill, labelled with its file name. Returns the new case ids in order. */
+  const addBatchCases = useCallback((fileNames: string[]) => {
+    const ids = fileNames.map(() => {
+      caseCount.current += 1;
+      return `case-${caseCount.current}`;
+    });
+    const first = caseCount.current - fileNames.length + 1;
+    setNavigatorCases((items) => [...items, ...fileNames.map((name, i) => ({
+      id: ids[i],
+      label: `${t("navigator.case_label", { n: first + i })} · ${name}`,
+      status: "started" as const,
+      packet: null,
+      hospital: "",
+      result: "",
+    }))]);
+    return ids;
+  }, [t]);
+
+  const openBatch = useCallback(() => {
+    // Leaving a case nothing was done for yet (e.g. the upload screen) drops it, so it isn't left as "Started".
+    const id = activeCase.current;
+    activeCase.current = null;
+    if (id && !batch.rows.some((row) => row.caseId === id)) {
+      setNavigatorCases((items) => items.filter((item) => item.id !== id || item.status !== "started" || item.packet));
+      if (id === `case-${caseCount.current}` && !navigatorCases.some((c) => c.id === id && c.status !== "started")) {
+        caseCount.current -= 1;
+      }
+    }
+    go("batch");
+  }, [batch.rows, go, navigatorCases]);
+
+  /** "Review" on a batch row: the normal confirm flow for that bill, tracked as that row's case. */
+  const reviewBatchRow = useCallback((row: BatchRow) => {
+    activeCase.current = row.caseId;
+    if (!row.read) {
+      openManual(null);
+      return;
+    }
+    attempts.current += 1;
+    setReading({
+      attempt: attempts.current,
+      file: row.file,
+      eobFile: null,
+      sample: false,
+      sampleInsurance: false,
+      promise: Promise.resolve(row.read),
+      eobPromise: null,
+    });
+    go("reading");
+  }, [go, openManual]);
+
   const navigatorAllDownloaded = useCallback((ids: string[]) => {
     const downloaded = new Set(ids);
     setNavigatorCases((items) => items.map((item) => downloaded.has(item.id) ? { ...item, status: "packet_downloaded" } : item));
@@ -385,7 +444,19 @@ function FlowInner() {
           setNavigatorMode(value);
         }} />
         <TranslationNotice />
-        {navigatorMode && <p className="navigator-notice">{t("navigator.active_note")}</p>}
+        <SimulationNotice />
+        {navigatorMode && (
+          <div className="navigator-notice">
+            <StatusBanner variant="info" title={t("navigator.active_title")}>
+              <p>{t("navigator.active_note")}</p>
+            </StatusBanner>
+          </div>
+        )}
+        {batch.rows.length > 0 && step !== "batch" && (
+          <div className="batch-return">
+            <Button variant="ghost" onClick={openBatch}>{t("batch.return", { n: batch.rows.length })}</Button>
+          </div>
+        )}
         <main>
           <AnimatePresence mode="wait">
             {step === "hero" && (
@@ -411,6 +482,26 @@ function FlowInner() {
                   openManual(null);
                 }}
                 navigator={navigatorMode}
+                onBatch={navigatorMode ? openBatch : undefined}
+              />
+            )}
+            {step === "batch" && (
+              <BatchStep
+                key="batch"
+                entrance={entrance}
+                reduce={reduce}
+                rows={batch.rows}
+                counts={batch.counts}
+                leftOut={batch.leftOut}
+                paused={batch.paused}
+                running={batch.running}
+                cases={navigatorCases}
+                onFiles={(files) => batch.start(files, addBatchCases)}
+                onReview={reviewBatchRow}
+                onRetry={batch.retry}
+                onClear={batch.clear}
+                onBack={() => go("upload")}
+                onDownloaded={navigatorAllDownloaded}
               />
             )}
             {step === "insurance" && reading?.eobPromise && (
@@ -475,6 +566,7 @@ function FlowInner() {
                 reduce={reduce}
                 reading={policyJob.promise}
                 kind={policyJob.input.kind}
+                policyUrl={policyJob.input.kind === "url" ? policyJob.input.url : null}
                 fallbackName={notListedDraft.hospital || pendingFields?.hospital_name || ""}
                 fallbackState={notListedDraft.state || stateFromAddress(pendingFields?.hospital_address)}
                 onContinue={onPolicyReady}

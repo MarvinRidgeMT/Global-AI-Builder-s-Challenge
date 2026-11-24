@@ -1,0 +1,137 @@
+{
+ "bytes": 679205,
+ "cms_ids": [
+  "050231"
+ ],
+ "cost_usd": 0.08329,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:17+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.pvhmc.org/documents/paybill/Charity-Care-Policy.English).pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.pvhmc.org/documents/paybill/Charity-Care-Policy.English).pdf",
+ "final_url": "https://www.pvhmc.org/documents/paybill/Charity-Care-Policy.English).pdf",
+ "input_tokens": 37201,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202523189349316257"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 889,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:43+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Denial may be based on income plus monetary assets; the hospital may require waivers to verify assets. Asset information is not used for collection activities.",
+   "evidence": {
+    "confidence": 0.8,
+    "page": 11,
+    "quote": "Patient is not eligible for Charity Care based on amount of income plus monetary assets;",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.7,
+    "page": 9,
+    "quote": "A patient is not eligible for Charity Care when the patient\u2019s family income is greater than 400% of the established Federal Poverty Level.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 6,
+    "quote": "All patients who are eligible for Charity Care within this policy will receive full free when the patient\u2019s family income is at or less than 400% of the Federal Poverty Level.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0
+  },
+  "hospital_name": "Pomona Valley Hospital Medical Center",
+  "hospital_state": "CA",
+  "how_to_apply": "Submit the Charity Care application and supporting documents to the Patient Financial Services department at PVHMC; contact Customer Service at 909-865-9100.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "01/01/2025",
+  "presumptive_eligibility": "Applications may not be required for patients who are homeless, receiving General Relief, CalWORKs or CalFresh, Medi-Cal eligible, incarcerated, deceased with limited assets, and similar circumstances.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 29,
+   "retrieved_at": "2026-11-24",
+   "sha256": "99ef00e6a14d5a2e93e20462d6b8891a44af4e8c6ef935dfca54338cebfd0d88",
+   "url": "https://www.pvhmc.org/documents/paybill/Charity-Care-Policy.English).pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Discount tiers not provided: the policy refers patients above 400% FPL to a separate Discount Payment Policy that is not included.",
+   "Insured patients qualify only if they meet the 'Out-of-pocket costs' definition (out-of-pocket costs exceeding 10% of family income).",
+   "Patients may be required to re-apply at least every 180 days; this is a re-application interval, not an application deadline.",
+   "No application deadline is stated; the 30-day period applies to the collections notice.",
+   "Policy mentions the hospital may deny based on income plus monetary assets, but no detailed asset test is described.",
+   "Emergency physician groups bill separately and have their own discount policies (Addendum A)."
+  ]
+ },
+ "seconds": 7.21,
+ "sha256": "99ef00e6a14d5a2e93e20462d6b8891a44af4e8c6ef935dfca54338cebfd0d88",
+ "source_url": "https://www.pvhmc.org/documents/paybill/Charity-Care-Policy.English).pdf",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "050231",
+  "ein": "951115230",
+  "facility_indexes": "1",
+  "facility_name": "POMONA VALLEY HOSPITAL MEDICAL CENTER",
+  "object_id": "202523189349316257",
+  "org_name": "Pomona Valley Hospital Medical Center",
+  "rank": "26",
+  "raw_fap_url": "https://www.pvhmc.org/documents/paybill/Charity-Care-Policy.English).pdf",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.pvhmc.org/documents/paybill/Charity-Care-Policy.English).pdf"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

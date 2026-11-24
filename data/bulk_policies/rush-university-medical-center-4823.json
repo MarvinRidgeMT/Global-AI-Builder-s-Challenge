@@ -1,0 +1,150 @@
+{
+ "bytes": 315008,
+ "cms_ids": [
+  "140119"
+ ],
+ "cost_usd": 0.04541,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:25+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.rush.edu/sites/default/files/media-documents/RUMC_ROPH_RCMC_FINANCIAL_ASSISTANCE_POLICY_20250701_CLEAN.PDF"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.rush.edu/patient-billing-policy",
+ "final_url": "https://www.rush.edu/sites/default/files/media-documents/RUMC_ROPH_RCMC_FINANCIAL_ASSISTANCE_POLICY_20250701_CLEAN.PDF",
+ "input_tokens": 15549,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631349349312808"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1431,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:21+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 3,
+    "quote": "Patients may submit an application up to 240 days from the date on which Rush issues its first, post-discharge billing statement.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 2,
+    "quote": "Hospital bill and professional bill is reduced by 80%, on an episodic basis, for patients who are uninsured and whose family income is equal to or below 600% of the Federal Poverty Guidelines.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "Underinsured Discount Program: 80% off for underinsured patients with family income greater than 300% and equal to or below 400% FPG. Uninsured patients get 80% off up to 600% FPG.",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 300.0,
+     "value": 80.0
+    },
+    {
+     "description": "Uninsured Patient Discount: 80% off for uninsured patients with family income at or below 600% FPG (insured/underinsured patients are not covered above 400%).",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": 400.0,
+     "value": 80.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 2,
+    "quote": "Hospital bill and professional bill is reduced by 100%, on an episodic basis, subject to submission of all required documentation (as described below) for patients who are uninsured or insured and whose family income is equal to or below 300% of the Federal Poverty Guidelines.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0
+  },
+  "hospital_name": "Rush University Medical Center",
+  "hospital_state": "IL",
+  "how_to_apply": "Application at www.rush.edu/financial-assistance; return to Rush University Medical Center, 1653 W. Congress Pkwy, 415 Atrium Building - Financial Counselors, Chicago, IL 60612, (312) 942-5967, or financial_counselor@rush.edu. Rush Copley: 2000 Ogden Avenue, Aurora, IL 60504, (630) 978-4990.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "07/01/2025",
+  "presumptive_eligibility": "Uninsured patients with family income 0-200% FPG, Medicaid eligibility, enrollment in low-income assistance programs, homelessness, or incarceration qualify for 100% charity care without an application.",
+  "residency": {
+   "area": "Illinois residents, including the 3 Indiana collar counties of Lake, LaPorte and Porter; exceptions: Self-Pay Discount, Non-covered Discount, and ultra-rare disease clinical trial patients",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 2,
+    "quote": "Except as noted below, proof of Illinois residency (including 3 Indiana collar counties of Lake, LaPorte and Porter) is required for qualification for any of the programs described in this policy.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 10,
+   "retrieved_at": "2026-11-24",
+   "sha256": "9bd479d1f22c6e2ca6ab66439ff42b77d492906d40362decd3c90db3f9facae5",
+   "url": "https://www.rush.edu/sites/default/files/media-documents/RUMC_ROPH_RCMC_FINANCIAL_ASSISTANCE_POLICY_20250701_CLEAN.PDF"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy covers RUMC, Rush Oak Park, Rush Copley and Rush Medical Group with the same rules.",
+   "The 100% free care at 300% FPG requires documentation and covers deductibles and coinsurance only for insured patients; copayments are not eligible. Presumptive free care for uninsured is 0-200% FPG.",
+   "The 80% discount at 300-400% FPG applies to underinsured patients; the 80% Uninsured Patient Discount extends to 600% FPG for uninsured only.",
+   "Self-Pay Discount of 50% for uninsured patients not otherwise qualifying, regardless of state residency.",
+   "Catastrophic Balance Program caps bills at 20% of household income; no FPL range stated.",
+   "Residency exceptions exist for Self-Pay Discount, Non-covered Discount and ultra-rare disease clinical trial patients.",
+   "Out-of-network care is excluded except for emergent services."
+  ]
+ },
+ "seconds": 9.35,
+ "sha256": "9bd479d1f22c6e2ca6ab66439ff42b77d492906d40362decd3c90db3f9facae5",
+ "source_url": "https://www.rush.edu/patient-billing-policy",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "140119",
+  "ein": "362174823",
+  "facility_indexes": "1",
+  "facility_name": "Rush University Medical Center",
+  "object_id": "202631349349312808",
+  "org_name": "Rush University Medical Center",
+  "rank": "63",
+  "raw_fap_url": "https://www.rush.edu/patient-billing-policy",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.rush.edu/patient-billing-policy"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

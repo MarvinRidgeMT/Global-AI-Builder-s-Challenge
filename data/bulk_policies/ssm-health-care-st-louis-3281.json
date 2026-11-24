@@ -1,0 +1,58 @@
+{
+ "cms_ids": [
+  "260005",
+  "260081",
+  "260091",
+  "260104",
+  "260200"
+ ],
+ "detail": "robots.txt disallows this path for our user agent",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "blocked_robots",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202513219349322931"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202513219349322931"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202513219349322931"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202513219349322931"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202513219349322931"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202513219349322931"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:56+00:00",
+ "robots": "robots.txt disallows this path for our user agent",
+ "source_url": "https://www.ssmhealth.com/RESOURCES/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+ "status": "failed",
+ "target": {
+  "cms_ids": "260005 260081 260091 260104 260200",
+  "ein": "431343281",
+  "facility_indexes": "1 2 3 4 5 6",
+  "facility_name": "SSM HEALTH DEPAUL HOSPITAL - ST LOUIS",
+  "object_id": "202513219349322931",
+  "org_name": "SSM HEALTH CARE ST LOUIS",
+  "rank": "171",
+  "raw_fap_url": "WWW.SSMHEALTH.COM/RESOURCES/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+  "reason": "b: system with 5 linked CMS hospitals",
+  "state": "MO",
+  "tax_year": "2024",
+  "url": "https://www.ssmhealth.com/RESOURCES/PAY-MY-BILL/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

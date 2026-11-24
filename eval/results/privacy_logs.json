@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-11-24T05:20:35+00:00",
+  "model": "claude-sonnet-5-5",
+  "git_commit": "8c70368",
+  "check": "no patient value in any log record with the root logger at DEBUG (PDF parsers pinned to WARNING by backend/security/log_policy.py), whole flow on fictional data",
+  "level": "DEBUG",
+  "steps": [
+    {
+      "step": "bill photo read",
+      "http_status": 200
+    },
+    {
+      "step": "bill text-PDF read (pdfplumber/pdfminer at DEBUG)",
+      "http_status": 200
+    },
+    {
+      "step": "bill read: model busy once, then answers (retry path)",
+      "http_status": 200
+    },
+    {
+      "step": "bill read: invalid output twice (schema-retry + error path)",
+      "http_status": 502
+    },
+    {
+      "step": "bill read: refused file",
+      "http_status": 400
+    },
+    {
+      "step": "insurance statement text-PDF read",
+      "http_status": 200
+    },
+    {
+      "step": "insurance statement: invalid output twice",
+      "http_status": 502
+    },
+    {
+      "step": "eligibility",
+      "http_status": 200
+    },
+    {
+      "step": "eligibility: invalid input",
+      "http_status": 422
+    },
+    {
+      "step": "application packet (EN)",
+      "http_status": 200
+    },
+    {
+      "step": "application packet (ES)",
+      "http_status": 200
+    },
+    {
+      "step": "appeal letter",
+      "http_status": 200
+    },
+    {
+      "step": "packet: invalid input",
+      "http_status": 422
+    },
+    {
+      "step": "hospital match from the bill",
+      "http_status": 200
+    }
+  ],
+  "log_records": 33,
+  "loggers_seen": [
+    "asyncio",
+    "backend.bill_reader.reader",
+    "backend.eob_reader.reader",
+    "backend.llm_retry",
+    "billback",
+    "httpx2"
+  ],
+  "fields_checked": [
+    "account_number",
+    "amount_due",
+    "annual_income",
+    "hospital_address",
+    "patient_name",
+    "service_date"
+  ],
+  "leaks": [],
+  "passed": true,
+  "limits": "in-process TestClient: a web server's access log (method + path) is not included; patient values travel only in POST bodies, never in URLs"
+}

@@ -1,0 +1,200 @@
+{
+ "bytes": 130921,
+ "cms_ids": [
+  "030038",
+  "030087",
+  "030092",
+  "030121",
+  "030123",
+  "030146"
+ ],
+ "cost_usd": 0.03867,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": true,
+  "notes": [],
+  "reasons": [
+   "hidden_text_covered"
+  ],
+  "scanned_at": "2026-11-24T13:17:52+00:00",
+  "sha256_matches_read": true,
+  "spans": [
+   {
+    "page": 8,
+    "reason": "hidden_text_covered",
+    "text": "COPY"
+   }
+  ],
+  "status": "scanned",
+  "url": "https://www.honorhealth.com/sites/default/files/2026-06/financial-assistance-policy-english-26.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.honorhealth.com/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+ "final_url": "https://www.honorhealth.com/sites/default/files/2026-06/financial-assistance-policy-english-26.pdf",
+ "input_tokens": 13156,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202523189349309567"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202523189349309567"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202523189349309567"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202523189349309567"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202523189349309567"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202523189349309567"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202523189349309567"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202523189349309567"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202523189349309567"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202523189349309567"
+  },
+  {
+   "facility_index": 11,
+   "object_id": "202523189349309567"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1236,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:55+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 5,
+    "quote": "HonorHealth will accept and process applications for financial assistance under this policy for 240 days after the date of the first billing statement of the eligible services.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "In extraordinary cases where assets appear disproportionately large compared to income or amount due, HonorHealth reserves the right to treat assets as income.",
+   "evidence": {
+    "confidence": 0.75,
+    "page": 4,
+    "quote": "In extraordinary cases, where patients\u2019 assets appear to be disproportionately large compared to income or the amount due to the hospital, HonorHealth reserves the right to treat assets as income for purposes of qualifying for assistance and will communicate with",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 4,
+    "quote": "A patient will receive an 87% discount against gross charges if he or she can demonstrate family income above 200% but less than 400% of FPG which can",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "87% discount against gross charges for family income above 200% but less than 400% of FPG; Medically Indigent Households pay 13% of patient liability.",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 200.0,
+     "value": 87.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 4,
+    "quote": "A patient will receive a full (100%) discount against Covered Services charges if he or she can demonstrate Family Income at or below 200% of FPG, or is qualified under the Federal Emergency Services Program (FESP) as specified under",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "HonorHealth",
+  "hospital_state": "AZ",
+  "how_to_apply": "Call HonorHealth Customer Service at 623-300-9044, visit hospital Admitting/Emergency areas, Patient Financial Services at 2500 W. Utopia, Suite 100 Phoenix, Arizona 85027, or HonorHealth.com/FinancialAssistance; apply in person, by mail, or through MyChart.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "4/17/2026",
+  "presumptive_eligibility": "Presumptive charity may be used, evaluating accounts through credit reporting algorithms, and no application is needed for deceased, homeless, AHCCCS-eligible and certain other patients.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "asset_test"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 8,
+   "retrieved_at": "2026-11-24",
+   "sha256": "389f66029f9cf4c0577b13849c3ca3ed2cc9057c427bd30c62705af503508494",
+   "url": "https://www.honorhealth.com/sites/default/files/2026-06/financial-assistance-policy-english-26.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Free care also applies to patients qualified under the Federal Emergency Services Program (FESP), for services not covered by FESP.",
+   "Asset treatment is discretionary in extraordinary cases only.",
+   "Uninsured patients may use an attestation of income instead of a full application; additional discounts are mentioned for income below 200% FPG but not specified.",
+   "Medically Indigent Households (medical expenses over 50% of income) pay 13% of patient liability regardless of FPL.",
+   "Policy states a 120-day notification period and a 240-day application period, both from the first post-discharge billing statement.",
+   "Policy does not apply where HonorHealth has lien rights under A.R.S. \u00a7 33-931.",
+   "Discount band boundaries: above 200% but less than 400%.",
+   "Insured patients are eligible for the Medically Indigent provision; the attestation process is only for uninsured patients.",
+   "Residency requirement is not addressed in the policy."
+  ]
+ },
+ "seconds": 7.6,
+ "sha256": "389f66029f9cf4c0577b13849c3ca3ed2cc9057c427bd30c62705af503508494",
+ "source_url": "https://www.honorhealth.com/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "030038 030087 030092 030121 030123 030146",
+  "ein": "860181654",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10 11",
+  "facility_name": "HONORHEALTH JOHN C LINCOLN MED CTR",
+  "object_id": "202523189349309567",
+  "org_name": "HONORHEALTH",
+  "rank": "169",
+  "raw_fap_url": "HTTPS://WWW.HONORHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+  "reason": "b: system with 6 linked CMS hospitals",
+  "state": "AZ",
+  "tax_year": "2024",
+  "url": "https://www.honorhealth.com/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,158 @@
+{
+ "bytes": 228208,
+ "cms_ids": [
+  "360086",
+  "361312"
+ ],
+ "cost_usd": 0.06003,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:36+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.mercy.com/-/media/mercy/patient-resources/financial-assistance/hfa-policy-502/english.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.mercy.com/patient-resources/financial-assistance",
+ "final_url": "https://www.mercy.com/-/media/mercy/patient-resources/financial-assistance/hfa-policy-502/english.pdf",
+ "input_tokens": 22510,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202543179349305474"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202543179349305474"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1501,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:43+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "For individuals with no reported income but significant assets, BSMH may evaluate and require documented proof of assets convertible to cash and unnecessary for essential daily living expenses. Presumptive eligibility does not require meeting asset criteria.",
+   "evidence": {
+    "confidence": 0.75,
+    "page": 4,
+    "quote": "In these situations, BSMH may evaluate and require documented proof of any assets that are categorized as convertible to cash and unnecessary for the patient\u2019s essential daily living expenses.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 4,
+    "quote": "HFA eligibility is based upon expanded income levels of up to 400% of FPG and is prorated on a sliding scale applicable to the respective market area.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Discounted care per Attachment 2 chart; percentage varies by hospital (e.g., 59% to 91% off) and is updated annually. Patient not charged more than AGB.",
+     "discount_type": "other",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 201.0,
+     "value": null
+    },
+    {
+     "description": "Discounted care per Attachment 2 chart; percentage varies by hospital (same as the 201%-300% band at each hospital) and is updated annually. Patient not charged more than AGB.",
+     "discount_type": "other",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 301.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 4,
+    "quote": "Individuals with an income level at 200% FPG or below receive free care.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Bon Secours Mercy Health (BSMH) \u2013 Healthcare Financial Assistance Policy",
+  "hospital_state": null,
+  "how_to_apply": "Mercy Health hospitals: 1-855-732-0138, www.bsmhealth.org/financial-assistance, www.mercy.com/financial-assistance, Mercy Health Public Benefits Dept, PO Box 631774, Cincinnati, OH 45263-1774. Bon Secours hospitals: 804-342-1500 or 877-342-1500, www.fa.bonsecours.com, Bon Secours Mercy Health Financial Aid, P.O. Box 631360, Cincinnati, OH 45263-1360. Forms also available at Pre-Admission/Registration.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "3/1/2026",
+  "presumptive_eligibility": "Patients are presumed eligible for 100% assistance based on circumstances such as income below 200% FPG and self-pay, SNF discharge, homelessness, WIC, food stamp eligibility, or deceased with no estate.",
+  "residency": {
+   "area": "Patients living in the community served by BSMH Healthcare Facilities; those outside the community need documented extenuating circumstances approved by the PFS Manager and care must be medically necessary or emergent. Ohio HCAP requires Ohio residency.",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 5,
+    "quote": "Patients who live in the community served by BSMH Healthcare Facilities will be offered HFA.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "asset_test",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 14,
+   "retrieved_at": "2026-11-24",
+   "sha256": "67ad9b8d0921ee8c64a191b16db77a5a228004ac7ca8f22f24c612a6364c7be1",
+   "url": "https://www.mercy.com/-/media/mercy/patient-resources/financial-assistance/hfa-policy-502/english.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy covers many hospitals in OH, KY, VA, SC; no single hospital or state named, so hospital_state left blank. Discount percentages differ by hospital in Attachment 2 and are not given as one value.",
+   "Discount tiers are typed as other because the percent off varies by hospital; Bon Secours Harbour View discounts for 201%-400% are case-by-case.",
+   "No application deadline stated for general HFA; only approved applications are honored 240 days from the date of service, and an Ohio HCAP application period is 3 years from first follow-up notice.",
+   "Uninsured/self-pay discount (40% or 70% at some Virginia hospitals) applies to uninsured patients who do not qualify for assistance and is not means-tested.",
+   "Asset review is conditional (may be evaluated when no reported income).",
+   "Patients who may be Medicaid-eligible must apply for Medicaid and be denied to receive HFA.",
+   "Maryland patients must file a different application under state law."
+  ]
+ },
+ "seconds": 10.11,
+ "sha256": "67ad9b8d0921ee8c64a191b16db77a5a228004ac7ca8f22f24c612a6364c7be1",
+ "source_url": "https://www.mercy.com/patient-resources/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "360086 361312",
+  "ein": "310785684",
+  "facility_indexes": "1 2",
+  "facility_name": "MERCY HEALTH - SPRINGFIELD REGIONAL MEDICAL CENTER",
+  "object_id": "202543179349305474",
+  "org_name": "Community Mercy Health Partners",
+  "rank": "199",
+  "raw_fap_url": "https://www.mercy.com/patient-resources/financial-assistance",
+  "reason": "b: system with 2 linked CMS hospitals",
+  "state": "OH",
+  "tax_year": "2024",
+  "url": "https://www.mercy.com/patient-resources/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

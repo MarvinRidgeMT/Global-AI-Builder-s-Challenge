@@ -7,7 +7,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Literal, Optional
 
-from fastapi import FastAPI, HTTPException, Request, Response, UploadFile
+from fastapi import Depends, FastAPI, HTTPException, Request, Response, UploadFile
 from starlette.formparsers import MultiPartParser
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
@@ -16,27 +16,34 @@ import hashlib
 
 from backend import decision, demo_mode, demo_triggers, errors, follow_up, hospital_form, packet, policies, schedule_h
 from backend.body_limit import BodyLimitMiddleware, BodyLimitState
+from backend.security.headers import SecurityHeadersMiddleware
 from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
+from backend.bill_reader import quality as bill_quality
 from backend.bill_reader import reader as bill_reader
+from backend.bill_reader import second_opinion
+from backend.bill_reader.schema import FIELD_NAMES as BILL_FIELD_NAMES
 from backend.eob_reader import reader as eob_reader
 from backend.eob_reader.compare import BillSnapshot, reconcile
 from backend.eob_reader.letters import build_insurance_letter
 from backend.eob_reader.schema import EobDocument
-from backend import live_session, manual_policy, rate_limit
+from backend import live_session, manual_policy, rate_limit, spend, upload_precheck
 from backend.policy_reader import grounding
 from backend.security import injection
 from backend.policy_reader.extract_text import DocumentError
 from backend.policy_reader.fetch import MAX_BYTES, FetchError, fetch_policy
 from backend.policy_reader.reader import PolicyReaderError, read_policy, read_policy_text
+from backend.security import log_policy, uploads
 
 log = logging.getLogger("billback")
+log_policy.apply()  # PDF parsers echo document text at DEBUG; keep them at WARNING
 MAX_REQUEST_BYTES = MAX_BYTES + 1024 * 1024  # 25 MB file + form overhead; enforced while the body streams in
 # Uploads stay in memory: Starlette spools multipart parts over 1 MB to a temp file on disk by default. The spool
 # threshold is above the request cap, and BodyLimitMiddleware stops reading at the cap (even for chunked uploads).
 MultiPartParser.spool_max_size = MAX_REQUEST_BYTES + 1024 * 1024
 
+# Public API docs on purpose (engineering, MCP docs). S3 gives /api/docs its own narrow CSP: backend/security/headers.py.
 app = FastAPI(
     title="BillBack API",
     summary="Hospital bill -> charity-care eligibility (plain-code rules engine) -> application packet.",
@@ -54,6 +61,8 @@ app = FastAPI(
 errors.install(app)
 body_limit_state = BodyLimitState(max_bytes=MAX_REQUEST_BYTES)
 app.add_middleware(BodyLimitMiddleware, state=body_limit_state)
+# Added last = outermost: every response gets the security headers, even BodyLimitMiddleware's 413 (S3).
+app.add_middleware(SecurityHeadersMiddleware)
 MAX_HOUSEHOLD = 20  # API and UI agree: 1-20 people
 
 
@@ -64,6 +73,35 @@ def _envelope(data: Any = None, error: str | None = None, *, cached: Optional[li
     if cached is not None:
         out.update(source="cache" if cached else "live", cached=cached)
     return out
+
+
+_PAUSED_MESSAGES = {
+    "kill_switch": "AI reading is turned off right now. You can still type the details in, or try a sample bill.",
+    "budget": "This free demo has used today's AI reading budget. You can still type the details in, or try a sample bill.",
+}
+
+
+def _reserve_ai(kind: str) -> spend.Reservation:
+    """Hold this read's estimated cost (backend/spend.py), or answer 503 ai_paused before any model is called."""
+    try:
+        return spend.reserve(kind)
+    except spend.AiPaused as exc:
+        raise AppError("ai_paused", _PAUSED_MESSAGES[exc.reason], extra={"reason": exc.reason}) from None
+
+
+def _settle_ai(reservation: Optional[spend.Reservation], result: Any) -> None:
+    """Swap the held estimate for the read's cost from its token counts (missing counts: the estimate stays).
+    Model errors after the call keep the full hold: we don't know what they cost, so we assume the worst case."""
+    if reservation is None:
+        return
+    spend.settle(reservation, getattr(result, "model", "") or "", getattr(result, "input_tokens", 0) or 0,
+                 getattr(result, "output_tokens", 0) or 0)
+
+
+def _release_ai(reservation: Optional[spend.Reservation]) -> None:
+    """The reader refused the file before calling any model: give the hold back."""
+    if reservation is not None:
+        spend.release(reservation)
 
 
 def _policy_cached(slug: str) -> list[str]:
@@ -95,6 +133,14 @@ class _PolicyInput:
     curated_slug: Optional[str] = None  # a link to a policy we already read: no download, no model call
 
 
+def _check_policy_pdf(data: bytes) -> None:
+    """Magic bytes, page cap, password, JavaScript (backend/security/uploads.py)."""
+    try:
+        uploads.check_policy_pdf(data)
+    except uploads.UploadRejected as exc:
+        raise AppError(exc.code, str(exc)) from exc
+
+
 async def _policy_input(request: Request) -> _PolicyInput:
     ctype = request.headers.get("content-type", "")
     if ctype.startswith("multipart/form-data"):
@@ -105,7 +151,7 @@ async def _policy_input(request: Request) -> _PolicyInput:
         data = await upload.read(MAX_BYTES + 1)
         if len(data) > MAX_BYTES:
             raise AppError("too_large", "file is larger than 25 MB")
-        if not data.startswith(b"%PDF"):
+        if uploads.sniff(data) != "pdf":  # the bytes decide, not the file name or Content-Type
             raise AppError("bad_file", "file is not a PDF")
         return _PolicyInput(pdf_bytes=data)
     if ctype.startswith("application/json"):
@@ -168,12 +214,11 @@ def _curated_slug_for_sha(sha: str) -> Optional[str]:
     return None
 
 
-@app.post("/api/policy/read")
+@app.post("/api/policy/read", dependencies=[Depends(rate_limit.rate_limited("policy_read"))])
 async def policy_read(request: Request) -> dict[str, Any]:
     """Live mode: a policy link or PDF -> grounded rules, kept in memory for this session only (never on disk).
     A policy we already read and checked is served from the curated cache instead."""
     started = time.perf_counter()
-    rate_limit.check(request, "policy_read")
     got = await _policy_input(request)
     beta = got.url is not None
     sha = policy_cache.sha256_bytes(got.pdf_bytes) if got.pdf_bytes else None
@@ -183,6 +228,9 @@ async def policy_read(request: Request) -> dict[str, Any]:
         return _envelope(_curated(curated, time.perf_counter() - started, beta), cached=["saved_policy"])
     if demo_mode.demo_cache_only() and outage is None:
         raise AppError("demo_only", "demo mode: this policy isn't cached, so it can't be read right now")
+    if got.pdf_bytes:  # uploaded or downloaded: checked before anything parses it (curated files are known-good)
+        _check_policy_pdf(got.pdf_bytes)  # S5; before the reservation, so refused files never touch the budget
+    reservation = None if outage else _reserve_ai("policy_read")  # a simulated outage calls no real model
     try:
         if got.pdf_bytes:
             result = await run_in_threadpool(lambda: read_policy(got.pdf_bytes, url=got.url, persist=False, client=outage,
@@ -190,6 +238,7 @@ async def policy_read(request: Request) -> dict[str, Any]:
         else:
             result = await run_in_threadpool(lambda: read_policy_text(got.text, url=got.url, client=outage))
     except DocumentError as exc:
+        _release_ai(reservation)  # the document was refused before any model call
         raise AppError(exc.code, str(exc)) from exc
     except ModelUnavailable as exc:
         log.warning("policy reader: model unavailable after retries: %s", exc)
@@ -198,8 +247,11 @@ async def policy_read(request: Request) -> dict[str, Any]:
     except PolicyReaderError as exc:
         log.exception("policy reader failed")
         raise AppError("ai_invalid", "could not read that policy; try the PDF or enter the limits by hand") from exc
+    _settle_ai(reservation, result)
     key = (sha or policy_cache.sha256_bytes(got.text.encode("utf-8")))[: live_session.SLUG_HEX]
     slug = live_session.put(f"{live_session.PREFIX}{key}", result.rules, meta={"reader_model": result.model or None})
+    if got.pdf_bytes:  # memory only, same TTL: lets the review screen box the quotes on the real page
+        live_session.put_pdf(slug, got.pdf_bytes)
     return _envelope(_policy_payload(result.rules, slug, source="live", cached=False, seconds=result.seconds, beta=beta,
                                      scan=result.injection), cached=[])
 
@@ -211,10 +263,9 @@ class ManualPolicyRequest(BaseModel):
     discount_max_percent: Optional[float] = Field(None, ge=100, le=600, description="Some discount up to this %")
 
 
-@app.post("/api/policy/manual")
-def policy_manual(req: ManualPolicyRequest, request: Request) -> dict[str, Any]:
+@app.post("/api/policy/manual", dependencies=[Depends(rate_limit.rate_limited("policy_manual"))])
+def policy_manual(req: ManualPolicyRequest) -> dict[str, Any]:
     """The patient types the limits from the hospital's policy (when the link or PDF can't be read). Memory only."""
-    rate_limit.check(request, "policy_manual")
     if req.discount_max_percent is not None and req.discount_max_percent < req.free_max_percent:
         raise AppError("invalid_input", "the discount limit can't be lower than the free-care limit",
                        extra={"fields": ["discount_max_percent"]})
@@ -223,7 +274,21 @@ def policy_manual(req: ManualPolicyRequest, request: Request) -> dict[str, Any]:
     return _envelope(_policy_payload(rules, slug, source="manual", cached=False, seconds=0.0, beta=False), cached=[])
 
 
-@app.post("/api/bill/read")
+def _photo_check_only(data: bytes) -> Optional[dict[str, Any]]:
+    """Demo mode (BILL_CACHE_ONLY) has no AI for a photo it hasn't saved. If the plain-code photo check fails, answer
+    with that check and nothing read, the same shape as a live unreadable read; otherwise None (still demo_only)."""
+    if data.startswith(b"%PDF"):
+        return None
+    q = bill_quality.check_image(data)
+    if q.ok:
+        return None
+    names = list(BILL_FIELD_NAMES)
+    return {"fields": {n: {"value": None, "confidence": 0.0, "note": "", "normalized": None} for n in names},
+            "fields_to_confirm": names, "seconds": 0.0, "model": "none (demo mode: photo check only)",
+            "quality": q.to_dict(), "unreadable": True, "weak_fields": names, "timings": {"bill_read_s": 0.0}}
+
+
+@app.post("/api/bill/read", dependencies=[Depends(rate_limit.rate_limited("bill_read"))])
 async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[str, Any]:
     """Multipart 'file' (photo or PDF). Read into memory only; never saved.
     `simulate=ai_down` only works with DEMO_TRIGGERS=1 (backend/demo_triggers.py): the real retry path, then ai_unavailable."""
@@ -232,14 +297,22 @@ async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[st
     if demo_mode.bill_cache_only() and outage is None:
         hit = demo_mode.cached_bill(hashlib.sha256(data).hexdigest())
         if hit is None:
+            checked = _photo_check_only(data)  # plain code, no AI: a blurry photo still gets the real answer
+            if checked is not None:
+                return _envelope(checked, cached=[])
             raise AppError("demo_only", "demo mode: only the sample bills can be read right now")
         return _envelope({**hit, "cached": True}, cached=["sample_bill"])
-    if len(data) > bill_reader.MAX_BILL_BYTES:
-        raise AppError("too_large", "file is larger than 15 MB")
+    upload_precheck.precheck(data, bill_reader.MAX_BILL_BYTES, what="bill")  # junk never reaches the budget
+    if spend.paused_reason():  # AI is paused: the sample bills still work from their saved reading
+        hit = demo_mode.cached_bill(hashlib.sha256(data).hexdigest())
+        if hit is not None:
+            return _envelope({**hit, "cached": True, "ai_paused": True}, cached=["sample_bill"])
+    reservation = None if outage else _reserve_ai("bill_read")  # a simulated outage calls no real model
     try:
         result = await run_in_threadpool(lambda: bill_reader.read_bill(data, file.content_type or "", client=outage))
     except bill_reader.BillReadError as exc:
-        raise AppError("bad_file", str(exc)) from exc
+        _release_ai(reservation)  # refused before any model call
+        raise AppError(exc.code, str(exc)) from exc
     except ModelUnavailable as exc:
         log.warning("bill reader: model unavailable after retries: %s", exc)
         raise AppError("ai_unavailable", "the bill reader is busy right now; type the details in instead",
@@ -247,20 +320,33 @@ async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[st
     except PolicyReaderError as exc:
         log.exception("bill reader failed")
         raise AppError("ai_invalid", "could not read that bill; please try again") from exc
-    return _envelope(result.to_dict(), cached=[])
+    _settle_ai(reservation, result)
+    # OCR_SECOND_OPINION=1 + tesseract installed: a second reader checks money, dates, account numbers (off on Vercel).
+    # Local OCR, no AI call: it doesn't touch the spend budget settled above.
+    payload = await run_in_threadpool(second_opinion.apply, result.to_dict(), data)
+    return _envelope(payload, cached=[])
 
 
-@app.post("/api/eob/read")
+@app.post("/api/eob/read", dependencies=[Depends(rate_limit.rate_limited("eob_read"))])
 async def eob_read(file: UploadFile) -> dict[str, Any]:
     """Read an insurer's statement in memory. Patient/member identifiers are not extracted."""
     data = await file.read(eob_reader.MAX_EOB_BYTES + 1)
+    if demo_mode.bill_cache_only():  # demo mode means no model calls at all (same flag as the bill reader)
+        raise AppError("demo_only", "demo mode: insurance statements can't be read right now; try the sample")
+    upload_precheck.precheck(data, eob_reader.MAX_EOB_BYTES, what="insurance statement")
+    reservation = _reserve_ai("eob_read")
     try:
         result = await run_in_threadpool(eob_reader.read_eob, data, file.content_type or "")
     except eob_reader.EobReadError as exc:
-        raise HTTPException(400, str(exc)) from exc
+        _release_ai(reservation)  # refused before any model call
+        raise AppError(exc.code, str(exc)) from exc
+    except ModelUnavailable as exc:
+        log.warning("insurance statement reader: model unavailable after retries: %s", exc)
+        raise AppError("ai_unavailable", "the insurance statement reader is busy right now; try again soon") from exc
     except PolicyReaderError as exc:
         log.exception("insurance statement reader failed")
         raise HTTPException(502, "could not read that insurance statement; please try again") from exc
+    _settle_ai(reservation, result)
     return _envelope(result.to_dict())
 
 
@@ -507,8 +593,9 @@ def packet_pdf(req: PacketRequest) -> Response:
 
 @app.get("/api/config")
 def config() -> dict[str, Any]:
-    """What the UI may offer. live_mode=False hides "paste a link to the policy"."""
-    return _envelope({"live_mode": demo_mode.live_mode()})
+    """What the UI may offer. live_mode=False hides "paste a link to the policy"; ai_paused=True (backend/spend.py)
+    means AI reads are off: the UI says so up front and leads with the sample bill and typing it in."""
+    return _envelope({"live_mode": demo_mode.live_mode(), "ai_paused": spend.paused_reason() is not None})
 
 
 @app.get("/api/hospitals")

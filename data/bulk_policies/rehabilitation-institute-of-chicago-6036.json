@@ -1,0 +1,147 @@
+{
+ "bytes": 125022,
+ "cms_ids": [],
+ "cost_usd": 0.03833,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:25+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.sralab.org/sites/default/files/downloads/2025-03/B1_Charity%20Care%20Financial%20Assistance%20Policy_Nov%202024.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.sralab.org/charity-care-financial-assistance",
+ "final_url": "https://www.sralab.org/sites/default/files/downloads/2025-03/B1_Charity%20Care%20Financial%20Assistance%20Policy_Nov%202024.pdf",
+ "input_tokens": 12443,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621929349300507"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1344,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:26+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.85,
+    "page": 6,
+    "quote": "SRAlab will accept and promptly review all Program Applications for at least two-hundred forty (240) calendar days from the date of the patient's first billing statement.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Assets may be considered if they appear disproportionate to reported income; primary residence, personal property exempt under 735 ILCS 12-1001, and pension/retirement plan amounts are excluded from evaluation.",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 5,
+    "quote": "Except where prohibited by law, SRAlab may consider those Assets in deciding whether, and to what extent, the patient may participate in the Program.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 4,
+    "quote": "Under the Program, a sliding scale discount for Medically Necessary services is available to Illinois residents who submit a Program Application and whose Household Income is at or below six hundred percent (600%) of the federal poverty level.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "75% discount for household income 251%-400% of FPL",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 251.0,
+     "value": 75.0
+    },
+    {
+     "description": "64% discount for household income 401%-600% of FPL; discount adjusted annually so patients are not charged more than AGB",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": 401.0,
+     "value": 64.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 5,
+    "quote": "0-250% 100%",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 250.0
+  },
+  "hospital_name": "Shirley Ryan AbilityLab",
+  "hospital_state": "IL",
+  "how_to_apply": "Contact the Charity Care Coordinator at 312-238-6039 or 355 E. Erie Street, Chicago, Illinois 60611; submit a Program Application with supporting documentation.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "11/2024",
+  "presumptive_eligibility": "Uninsured patients with Illinois residency proof are presumptively eligible for up to 100% discount if homeless, deceased with no estate, enrolled in WIC/SNAP/LIHEAP and similar programs, or determined by an Electronic Scoring Model.",
+  "residency": {
+   "area": "Illinois resident (lives in Illinois and intends to remain indefinitely); relocating solely to receive health care benefits does not qualify",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 3,
+    "quote": "SRAlab will provide financial assistance by fully or partially waiving patient financial obligations for Medically Necessary services for patients who are Illinois Residents and who: (i) are presumptively eligible as described in Section II.A below; or (ii) complete the Program Application, provide necessary supporting documentation, and are found eligible based on Household Income and other criteria in accordance with this policy.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 8,
+   "retrieved_at": "2026-11-24",
+   "sha256": "1647c44656e20b20f23b070fa75c139023ad194249b4d15059ab61160c137e3a",
+   "url": "https://www.sralab.org/sites/default/files/downloads/2025-03/B1_Charity%20Care%20Financial%20Assistance%20Policy_Nov%202024.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy describes the whole 0-600% FPL program as a sliding scale; the table gives fixed discounts of 100%, 75% and 64%, and states discounts are adjusted annually so patients pay no more than AGB.",
+   "Insured patients' discount applies to out-of-pocket balance; out-of-network costs are not eligible.",
+   "An additional 100% discount applies when out-of-pocket balance exceeds 20% of yearly gross household income in a 12-month period.",
+   "Exceptions may be waived where extenuating circumstances exist; asset review is discretionary.",
+   "Patients primarily covered by non-Illinois Medicaid or eligible for third-party funding are not eligible.",
+   "The 240-day window is stated as 'at least' 240 days from the first billing statement."
+  ]
+ },
+ "seconds": 9.14,
+ "sha256": "1647c44656e20b20f23b070fa75c139023ad194249b4d15059ab61160c137e3a",
+ "source_url": "https://www.sralab.org/charity-care-financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "362256036",
+  "facility_indexes": "1",
+  "facility_name": "Shirley Ryan AbilityLab",
+  "object_id": "202621929349300507",
+  "org_name": "Rehabilitation Institute of Chicago",
+  "rank": "69",
+  "raw_fap_url": "https://www.sralab.org/charity-care-financial-assistance",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.sralab.org/charity-care-financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

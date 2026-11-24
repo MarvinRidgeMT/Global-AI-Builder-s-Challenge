@@ -178,3 +178,26 @@ def test_api_bill_read_rejects_wrong_type():
 def test_live_fake_bill():
     result = reader.read_bill((BILLS / "bill_b_photo.png").read_bytes(), "image/png")
     assert result.fields["amount_due"].normalized == 38910
+
+
+def test_api_bill_read_with_ocr_second_opinion_sends_a_disagreement_to_the_patient(monkeypatch):
+    from backend.bill_reader import second_opinion
+
+    monkeypatch.setattr(reader, "default_client", lambda: FakeClient(model_json()))
+    monkeypatch.setenv("OCR_SECOND_OPINION", "1")
+    monkeypatch.setattr(second_opinion, "ocr_available", lambda: True)
+    monkeypatch.setattr(second_opinion, "_ocr_fields", lambda data: {
+        "amount_due": "$1,234.58", "service_date": "03/14/2026", "account_number": "ZZ-TEST-0001"})
+    pdf = (BILLS / "bill_a_text.pdf").read_bytes()
+    data = client.post("/api/bill/read", files={"file": ("bill.pdf", pdf, "application/pdf")}).json()["data"]
+    checks = data["second_opinion"]["fields"]
+    assert checks["amount_due"]["reason"] == "readers_disagree" and "amount_due" in data["fields_to_confirm"]
+    assert checks["service_date"]["reason"] == checks["account_number"]["reason"] == "two_readers_agree"
+
+
+def test_api_bill_read_has_no_second_opinion_by_default(monkeypatch):
+    monkeypatch.setattr(reader, "default_client", lambda: FakeClient(model_json()))
+    monkeypatch.delenv("OCR_SECOND_OPINION", raising=False)
+    pdf = (BILLS / "bill_a_text.pdf").read_bytes()
+    data = client.post("/api/bill/read", files={"file": ("bill.pdf", pdf, "application/pdf")}).json()["data"]
+    assert "second_opinion" not in data

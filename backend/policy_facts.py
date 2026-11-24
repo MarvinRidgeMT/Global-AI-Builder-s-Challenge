@@ -73,6 +73,9 @@ def facts(slug: str) -> dict[str, Any]:
         "state_law": state_law(state),
         "application_window": {"days": window.days, "counted_from": window.counted_from, **_evidence(window.evidence)},
         "presumptive_eligibility": rules.presumptive_eligibility,
+        # What the policy says about insured patients (True / False / None = it doesn't say). Informational only:
+        # it is not one of the engine's inputs, and the UI says it comes from the policy.
+        "insured_patients_eligible": rules.insured_patients_eligible,
         "has_page_images": policy_page.pdf_path_for(slug) is not None,
         "own_form": hospital_form.form_for(slug, "en") is not None,
         "source_url": policies.source_url_for(rules),

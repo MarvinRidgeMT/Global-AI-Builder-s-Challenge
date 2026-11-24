@@ -3,11 +3,14 @@
 import { useState, type ReactNode } from "react";
 import { DevPanel } from "@/components/DevPanel";
 import { TranslationNotice } from "@/components/TranslationNotice";
+import { DemoSampleButtons, SimulationNotice } from "@/components/flow/DemoTools";
 import { FollowUpKit } from "@/components/flow/FollowUpKit";
 import { InsuranceReview } from "@/components/flow/InsuranceReview";
 import { InsuranceStep } from "@/components/flow/InsuranceStep";
-import { LiveErrorBanner, LivePolicyStep } from "@/components/flow/LivePolicyStep";
+import { GroundedRows, LiveErrorBanner, LivePolicyStep } from "@/components/flow/LivePolicyStep";
+import { LiveReview } from "@/components/flow/LiveReview";
 import { MedicaidReferral } from "@/components/flow/MedicaidReferral";
+import { BatchStep } from "@/components/flow/BatchStep";
 import { NavigatorPanel } from "@/components/flow/NavigatorPanel";
 import { NotListed, type PolicyInput } from "@/components/flow/NotListed";
 import { QuestionsStep } from "@/components/flow/QuestionsStep";
@@ -15,13 +18,15 @@ import { EvidenceMap } from "@/components/flow/EvidenceMap";
 import { BlurryBanner } from "@/components/flow/ReadingBanners";
 import { ReadingStep } from "@/components/flow/ReadingStep";
 import { PacketStatus, ResultStep } from "@/components/flow/ResultStep";
+import { SavedResultsBadge } from "@/components/flow/SavedResultsBadge";
 import { ScheduleHBadge } from "@/components/flow/ScheduleHBadge";
 import { UploadStep } from "@/components/flow/UploadStep";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { I18nProvider, useT, type Lang, type MessageKey } from "@/lib/i18n";
-import { MOCK_BILL_READ, MOCK_DECISION, MOCK_ELIGIBILITY_DEFAULT, MOCK_EOB_READ } from "@/lib/mock";
+import { countRows, newRow, type BatchRow } from "@/lib/batch";
+import { MOCK_BILL_READ, MOCK_DECISION, MOCK_ELIGIBILITY, MOCK_ELIGIBILITY_DEFAULT, MOCK_EOB_READ } from "@/lib/mock";
 import type { NavigatorCase } from "@/lib/navigator";
 import type {
   BillReadData,
@@ -34,7 +39,8 @@ import type {
 } from "@/lib/types";
 import type { TimingSnapshot } from "@/lib/timings";
 
-// Everything on this page is sample data. Nothing here calls the backend: every promise is made up front.
+// Everything on this page is sample data. Every promise is made up front; only the completion screen's optional
+// extras (Schedule H, policy facts, income slider) ask the backend, and they hide themselves when it isn't there.
 
 function quiet<T>(p: Promise<T>): Promise<T> {
   p.catch(() => {});
@@ -55,6 +61,12 @@ const UNREADABLE: BillReadData = {
 };
 const UNREADABLE_READ = Promise.resolve(UNREADABLE);
 const AI_DOWN_READ = quiet<BillReadData>(Promise.reject(new ApiError("unavailable", 503, "", "ai_unavailable")));
+const AI_PAUSED_READ = quiet<BillReadData>(
+  Promise.reject(new ApiError("unavailable", 503, "", "ai_paused")),
+);
+const RATE_LIMITED_READ = quiet<BillReadData>(
+  Promise.reject(new ApiError("rejected", 429, "", "rate_limited", 45)),
+);
 const INSURANCE_READ: Promise<EobReadData> = Promise.resolve({
   ...MOCK_EOB_READ,
   fields_to_confirm: ["claims.0.patient_responsibility"],
@@ -194,6 +206,25 @@ const FLAGGED_BILL_READ = Promise.resolve<BillReadData>({
   fields_to_confirm: ["hospital_name", "hospital_address", "amount_due", "service_date", "account_number"],
   injection: { flagged: true, reasons: ["hidden_text_color"], spans: [FLAGGED_SPAN] },
 });
+// Split-screen review: a real render (backend/policy_page.py) of page 2 of the fictional test policy in
+// backend/tests/pdf_factory, with the box the backend drew around this quote.
+const REVIEW_QUOTE = "Patients with household income at or below 200% of the Federal Poverty Guidelines will receive a 100% discount.";
+const REVIEW_POLICY: PolicyReadData = {
+  ...SAMPLE_POLICY,
+  hospital_name: "Unseen Valley Hospital (fictional)",
+  grounded: {
+    ...SAMPLE_POLICY.grounded,
+    free_care: { ...SAMPLE_POLICY.grounded.free_care, source_quote: REVIEW_QUOTE, page: 2 },
+  },
+};
+const REVIEW_PAGE = {
+  image: "/samples/policy-page-sample.png",
+  width: 1224,
+  height: 1584,
+  boxes: [{ x0: 97.0, y0: 111.6, x1: 1209.6, y1: 139.6 }],
+  page: 2,
+  found: true,
+};
 
 const LIVE_ERRORS: { code: string; kind: PolicyInput["kind"] }[] = [
   { code: "live_off", kind: "url" },
@@ -206,6 +237,8 @@ const LIVE_ERRORS: { code: string; kind: PolicyInput["kind"] }[] = [
   { code: "pdf_empty", kind: "file" },
   { code: "too_short", kind: "file" },
   { code: "not_policy", kind: "file" },
+  { code: "too_many_pages", kind: "file" },
+  { code: "pdf_active_content", kind: "file" },
   { code: "bad_file", kind: "file" },
   { code: "too_large", kind: "file" },
   { code: "ai_unavailable", kind: "file" },
@@ -258,6 +291,11 @@ const NAVIGATOR_CASES: NavigatorCase[] = [
     packet: null,
   },
 ];
+// The completion screen, from sample data. A saved policy reading, so the R1 badge shows on it too.
+const DONE_READ = Promise.resolve<EligibilityData>({
+  ...MOCK_ELIGIBILITY.likely_discounted,
+  provenance: { source: "cache", cached: ["saved_policy"] },
+});
 const RULES_DOWN = quiet<EligibilityData>(Promise.reject(new ApiError("rejected", 404, "", "not_found")));
 
 const DEV_SAMPLE: TimingSnapshot = {
@@ -272,6 +310,21 @@ const DEV_SAMPLE: TimingSnapshot = {
   lowConfidence: 3,
   fields: 10,
 };
+
+// Batch mode: one row in each state the table can show. Fictional files; nothing is read.
+const FAKE_FILE = (name: string) => ({ name }) as File;
+const BATCH_DEADLINE = { kind: "at_least" as const, date: new Date(Date.UTC(2027, 3, 18)), days: 240, service: null, daysLeft: 145 };
+const BATCH_ROWS: BatchRow[] = [
+  { ...newRow(FAKE_FILE("bill_01_clean.jpg"), 0, "case-1"), status: "ready", read: MOCK_BILL_READ, hospital: BILL.hospital,
+    deadline: BATCH_DEADLINE, toConfirm: [], insuredCanApply: true },
+  { ...newRow(FAKE_FILE("bill_04_angled_blur.jpg"), 1, "case-2"), status: "ready", read: MOCK_BILL_READ, hospital: null,
+    deadline: null, toConfirm: ["amount_due", "account_number"], insuredCanApply: null },
+  { ...newRow(FAKE_FILE("bill_05_crumpled.jpg"), 2, "case-3"), status: "retrying", retryInSeconds: 15 },
+  { ...newRow(FAKE_FILE("bill_06_crumpled.jpg"), 3, "case-4"), status: "reading" },
+  { ...newRow(FAKE_FILE("bill_07_dim.jpg"), 4, "case-5"), status: "failed", errorCode: "ai_unavailable" },
+  { ...newRow(FAKE_FILE("bill_08_dim_angled.jpg"), 5, "case-6"), status: "paused" },
+  { ...newRow(FAKE_FILE("bill_09_text.pdf"), 6, "case-7"), status: "waiting" },
+];
 
 function Section({ title, children }: { title: MessageKey; children: ReactNode }) {
   const t = useT();
@@ -310,6 +363,26 @@ function Column() {
           <StatusBanner variant="info" size="compact">
             {t("hospital.not_listed_hint")}
           </StatusBanner>
+          <StatusBanner variant="warning" size="compact">
+            {t("reading.check_first")}
+          </StatusBanner>
+          <StatusBanner variant="success" size="compact">
+            {t("upload.bill_selected", { name: "sample-bill.jpg" })}
+          </StatusBanner>
+        </Card>
+      </Section>
+
+      <Section title="states.saved_badge">
+        <Card>
+          <SavedResultsBadge provenance={{ source: "cache", cached: ["sample_bill"] }} />
+          <SavedResultsBadge provenance={{ source: "cache", cached: ["saved_policy"] }} />
+        </Card>
+      </Section>
+
+      <Section title="states.demo_tools">
+        <Card>
+          <SimulationNotice force />
+          <DemoSampleButtons force onTry={noop} disabled={false} />
         </Card>
       </Section>
 
@@ -353,6 +426,37 @@ function Column() {
           entrance="step"
           reduce
           reading={AI_DOWN_READ}
+          sample={false}
+          onConfirm={noop}
+          onNotListed={noop}
+          onRetry={noop}
+          onRetake={noop}
+          onManual={noop}
+          onSample={noop}
+        />
+      </Section>
+
+      <Section title="states.ai_paused">
+        <UploadStep entrance="step" reduce onFile={noop} onManual={noop} forceAiPaused />
+        <ReadingStep
+          entrance="step"
+          reduce
+          reading={AI_PAUSED_READ}
+          sample={false}
+          onConfirm={noop}
+          onNotListed={noop}
+          onRetry={noop}
+          onRetake={noop}
+          onManual={noop}
+          onSample={noop}
+        />
+      </Section>
+
+      <Section title="states.rate_limited">
+        <ReadingStep
+          entrance="step"
+          reduce
+          reading={RATE_LIMITED_READ}
           sample={false}
           onConfirm={noop}
           onNotListed={noop}
@@ -460,6 +564,20 @@ function Column() {
         />
       </Section>
 
+      <Section title="states.live_review">
+        <Card>
+          <LiveReview
+            data={REVIEW_POLICY}
+            policyUrl={null}
+            hospital={REVIEW_POLICY.hospital_name}
+            initialPage={REVIEW_PAGE}
+            initialHandCheck={null}
+          >
+            <GroundedRows data={REVIEW_POLICY} shown={["free_care", "discount", "asset_test", "residency", "application_window"]} manual={false} />
+          </LiveReview>
+        </Card>
+      </Section>
+
       <Section title="states.live_errors">
         <Card>
           {LIVE_ERRORS.map(({ code, kind }) => (
@@ -552,12 +670,32 @@ function Column() {
       <Section title="states.navigator">
         <Card>
           <NavigatorPanel cases={NAVIGATOR_CASES} onDownloaded={noop} />
+          <NavigatorPanel cases={NAVIGATOR_CASES} onDownloaded={noop} initialFailed />
         </Card>
+      </Section>
+
+      <Section title="states.batch">
+        <BatchStep
+          entrance="step"
+          reduce
+          rows={BATCH_ROWS}
+          counts={countRows(BATCH_ROWS)}
+          leftOut={2}
+          paused
+          running
+          cases={NAVIGATOR_CASES}
+          onFiles={noop}
+          onReview={noop}
+          onRetry={noop}
+          onClear={noop}
+          onBack={noop}
+          onDownloaded={noop}
+        />
       </Section>
 
       <Section title="states.follow_up">
         <Card>
-          <FollowUpKit bill={BILL} onAppeal={async () => {}} />
+          <FollowUpKit bill={BILL} onAppeal={async () => {}} initialFailed />
         </Card>
       </Section>
 
@@ -581,6 +719,20 @@ function Column() {
           <PacketStatus state="failed" onRetry={noop} />
           <p className="result-live-note">{t("result.live_note")}</p>
         </Card>
+      </Section>
+
+      <Section title="states.result_ready">
+        <ResultStep
+          entrance="step"
+          reduce
+          checking={DONE_READ}
+          bill={BILL}
+          household={4}
+          income={99000}
+          onRetry={noop}
+          onEditAnswers={noop}
+          onStartOver={noop}
+        />
       </Section>
 
       <Section title="states.dev">

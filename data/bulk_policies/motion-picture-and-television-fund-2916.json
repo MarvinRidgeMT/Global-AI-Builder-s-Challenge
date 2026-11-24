@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202543179349306239"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:48+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.mptf.com/SERVICES/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "951652916",
+  "facility_indexes": "1",
+  "facility_name": "MOTION PICTURE AND TELEVISION HOSPITAL",
+  "object_id": "202543179349306239",
+  "org_name": "MOTION PICTURE AND TELEVISION FUND",
+  "rank": "32",
+  "raw_fap_url": "HTTPS://WWW.MPTF.COM/SERVICES/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.mptf.com/SERVICES/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

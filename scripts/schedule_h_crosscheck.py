@@ -29,6 +29,9 @@ from pathlib import Path
 from typing import BinaryIO, Iterable
 from xml.etree import ElementTree as ET
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # runnable as a script
+from scripts.irs.schedule_h_xml import extract_thresholds, local, number, truthy  # noqa: F401  (re-exported)
+
 ROOT = Path(__file__).resolve().parents[1]
 POLICY_INDEX = ROOT / "cache" / "policies" / "index.json"
 OUTPUT = ROOT / "data" / "schedule_h.json"
@@ -262,59 +265,10 @@ def _single_member_zip(info: zipfile.ZipInfo, compressed: bytes) -> bytes:
     return local + compressed + central + end
 
 
-def _local(tag: str) -> str:
-    return tag.rsplit("}", 1)[-1]
-
-
-def _truthy(value: str) -> bool:
-    return value.strip().casefold() in {"1", "true", "x", "yes"}
-
-
-def _number(value: str) -> int | None:
-    try:
-        number = float(value.strip().replace("%", ""))
-    except ValueError:
-        return None
-    if number == 0 or number > 1000:
-        return None
-    return int(round(number))
-
-
-def extract_thresholds(xml: bytes) -> dict:
-    """Parse Schedule H Part I/Part V FPG fields across schema-year tag variants."""
-    root = ET.fromstring(xml)
-    free: list[dict] = []
-    discounted: list[dict] = []
-
-    def walk(node: ET.Element, parents: tuple[str, ...] = ()) -> None:
-        tag = _local(node.tag)
-        path = "/".join((*parents, tag))
-        compact = re.sub(r"[^a-z0-9]", "", tag.casefold())
-        text = (node.text or "").strip()
-        destination = free if "freecare" in compact else discounted if ("discount" in compact or "dscnt" in compact) else None
-        if destination is not None and ("fpg" in compact or "poverty" in compact):
-            value = _number(text)
-            if value is None and _truthy(text):
-                match = re.search(r"pct(100|150|200|250|300|350|400)", compact)
-                value = int(match.group(1)) if match else None
-            if value is not None:
-                destination.append({"percent": value, "xml_path": path, "verbatim": text})
-        for child in node:
-            walk(child, (*parents, tag))
-
-    walk(root)
-
-    def unique(values: list[dict]) -> list[dict]:
-        seen: set[tuple[int, str]] = set()
-        result = []
-        for item in values:
-            key = (item["percent"], item["xml_path"])
-            if key not in seen:
-                seen.add(key)
-                result.append(item)
-        return result
-
-    return {"free_care": unique(free), "discounted_care": unique(discounted)}
+# Shared Schedule H parsing lives in scripts/irs/schedule_h_xml.py (also used by the nationwide IRS dataset).
+_local = local
+_truthy = truthy
+_number = number
 
 
 class _ScheduleHHTMLParser(HTMLParser):

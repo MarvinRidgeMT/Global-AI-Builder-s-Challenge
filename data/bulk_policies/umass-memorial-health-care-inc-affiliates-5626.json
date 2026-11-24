@@ -1,0 +1,163 @@
+{
+ "bytes": 441394,
+ "cms_ids": [
+  "220001",
+  "220019",
+  "220049"
+ ],
+ "cost_usd": 0.07271,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:37+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.ummhealth.org/sites/default/files/2026-05/FAP-ADA-2025-english.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.ummhealth.org/patients-visitors/financial-counseling",
+ "final_url": "https://www.ummhealth.org/sites/default/files/2026-05/FAP-ADA-2025-english.pdf",
+ "input_tokens": 30058,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202642259349302954"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202642259349302954"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202642259349302954"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202642259349302954"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202642259349302954"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1259,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:27+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.85,
+    "page": 12,
+    "quote": "Initiate the application process within 240 days from the date of the first bill/statement.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.8,
+    "page": 14,
+    "quote": "Currently, the amount being charged to patients who are deemed eligible to benefit under the UMass Memorial Health Care Financial Assistance Program is 27% of gross charges.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "Eligible patients (income and family size 0-600% FPL) are charged 27% of gross charges (the AGB percentage); no separate tiers are given.",
+     "discount_type": "pays_percent_of_charges",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": 0.0,
+     "value": 27.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.6,
+    "page": null,
+    "quote": "",
+    "status": "unclear",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "UMass Memorial Health (UMass Memorial Medical Center, Harrington, HealthAlliance-Clinton, Marlborough, Milford Regional)",
+  "hospital_state": "MA",
+  "how_to_apply": "Submit a completed, signed UMass Memorial Health Care Financial Assistance Application with income verification to UMMH Patient Financial Counseling, 67 Millbrook Street, Worcester, MA 01606; phone 508-334-9300; email needinsurance@umassmemorial.org.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "7/11/2025",
+  "presumptive_eligibility": "For Health Safety Net, the hospital may determine a patient to be a Low-Income Patient on a presumptive basis using self-attested information for a limited period.",
+  "residency": {
+   "area": "Massachusetts residency required for Health Safety Net; the hospital's own Financial Assistance Program (0-600% FPL) does not state a residency requirement.",
+   "evidence": {
+    "confidence": 0.65,
+    "page": 7,
+    "quote": "Massachusetts law provides coverage for healthcare services via the Health Safety Net for low income patients based on Massachusetts residency, verification of identity, and documented MassHealth Modified Adjusted Gross Income (MAGI) or Medical Hardship Family Countable Income equal to or less than 300% of the federal poverty level (FPL).",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "free_care",
+   "residency"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 24,
+   "retrieved_at": "2026-11-24",
+   "sha256": "34b63647da99d94953091cb78f061388715dd46df5af4522cbf5fc64d1bdd543",
+   "url": "https://www.ummhealth.org/sites/default/files/2026-05/FAP-ADA-2025-english.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "The policy does not state a 100% free-care income threshold for the hospital's own program; eligible patients (0-600% FPL) are charged 27% of gross charges (AGB). Free care is mentioned only for ground ambulance services at UMass Memorial Medical Center for approved Low Income Patients.",
+   "Health Safety Net (state program, up to 300% FPL) is separate: income 0-150% FPL has no deductible and 150.01-300% has an annual deductible. The exact 'free' limit for Health Safety Net is not stated as free care.",
+   "Residency is explicitly required for Health Safety Net and Medical Hardship; the hospital's own program criteria do not mention residency.",
+   "Applicants must also apply for any state or government medical assistance they may be eligible for.",
+   "Policy covers five hospitals (Harrington, HealthAlliance-Clinton, Marlborough, Milford, Medical Center) with the same rules. Physician services are not covered.",
+   "Prompt-pay discount of 20% may be granted to any income level."
+  ]
+ },
+ "seconds": 9.61,
+ "sha256": "34b63647da99d94953091cb78f061388715dd46df5af4522cbf5fc64d1bdd543",
+ "source_url": "https://www.ummhealth.org/patients-visitors/financial-counseling",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "220001 220019 220049",
+  "ein": "912155626",
+  "facility_indexes": "1 2 3 4 5",
+  "facility_name": "UMASS MEMORIAL HEALTH - MILFORD REGIONAL MEDICAL CENTER INC",
+  "object_id": "202642259349302954",
+  "org_name": "UMASS MEMORIAL HEALTH CARE INC & AFFILIATES",
+  "rank": "190",
+  "raw_fap_url": "https://www.ummhealth.org/patients-visitors/financial-counseling",
+  "reason": "b: system with 3 linked CMS hospitals",
+  "state": "MA",
+  "tax_year": "2024",
+  "url": "https://www.ummhealth.org/patients-visitors/financial-counseling"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

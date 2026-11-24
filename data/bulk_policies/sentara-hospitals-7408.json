@@ -1,0 +1,95 @@
+{
+ "cms_ids": [
+  "340109",
+  "490007",
+  "490044",
+  "490046",
+  "490057",
+  "490093"
+ ],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 11,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 12,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 13,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 14,
+   "object_id": "202533109349303188"
+  },
+  {
+   "facility_index": 15,
+   "object_id": "202533109349303188"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:53+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.sentara.com/BILLING/FINANCIAL-ASSISTANCE",
+ "status": "failed",
+ "target": {
+  "cms_ids": "340109 490007 490044 490046 490057 490093",
+  "ein": "541547408",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15",
+  "facility_name": "SENTARA NORFOLK GENERAL HOSP",
+  "object_id": "202533109349303188",
+  "org_name": "SENTARA HOSPITALS",
+  "rank": "167",
+  "raw_fap_url": "WWW.SENTARA.COM/BILLING/FINANCIAL-ASSISTANCE",
+  "reason": "b: system with 6 linked CMS hospitals",
+  "state": "VA",
+  "tax_year": "2024",
+  "url": "https://www.sentara.com/BILLING/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}
