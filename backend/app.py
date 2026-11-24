@@ -16,6 +16,7 @@ import hashlib
 
 from backend import decision, demo_mode, demo_triggers, errors, follow_up, hospital_form, packet, policies, schedule_h
 from backend.body_limit import BodyLimitMiddleware, BodyLimitState
+from backend.security.headers import SecurityHeadersMiddleware
 from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
@@ -37,6 +38,7 @@ MAX_REQUEST_BYTES = MAX_BYTES + 1024 * 1024  # 25 MB file + form overhead; enfor
 # threshold is above the request cap, and BodyLimitMiddleware stops reading at the cap (even for chunked uploads).
 MultiPartParser.spool_max_size = MAX_REQUEST_BYTES + 1024 * 1024
 
+# Public API docs on purpose (engineering, MCP docs). S3 gives /api/docs its own narrow CSP: backend/security/headers.py.
 app = FastAPI(
     title="BillBack API",
     summary="Hospital bill -> charity-care eligibility (plain-code rules engine) -> application packet.",
@@ -54,6 +56,8 @@ app = FastAPI(
 errors.install(app)
 body_limit_state = BodyLimitState(max_bytes=MAX_REQUEST_BYTES)
 app.add_middleware(BodyLimitMiddleware, state=body_limit_state)
+# Added last = outermost: every response gets the security headers, even BodyLimitMiddleware's 413 (S3).
+app.add_middleware(SecurityHeadersMiddleware)
 MAX_HOUSEHOLD = 20  # API and UI agree: 1-20 people
 
 
