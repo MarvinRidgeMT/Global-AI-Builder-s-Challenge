@@ -26,7 +26,9 @@ def test_totals_equal_coverage_json():
 
 def test_saved_counts_are_current():
     """Fails when policies, CMS rows or links changed and scripts/map_data.py wasn't run again."""
-    assert SAVED["states"] == map_data.build_states()
+    states = map_data.build_states()
+    assert SAVED["states"] == states
+    assert SAVED["meta"]["totals"] == map_data.totals(states)
 
 
 def test_every_policy_has_one_point_inside_the_us():
@@ -57,7 +59,8 @@ def test_best_free_is_the_most_generous_limit_that_applies():
 
 def test_every_law_state_exists_in_state_laws_json():
     laws = {s["state"] for s in json.loads((REPO / "data/state_laws.json").read_text())["states"]}
-    assert {code for code, s in SAVED["states"].items() if s["law"]} == laws
+    assert {code for code, s in SAVED["states"].items() if s["law"]} == laws == set(SAVED["laws"])
+    assert SAVED["laws"] == map_data.build_laws()
 
 
 def test_main_hospital_rule():

@@ -624,7 +624,13 @@ function FlowInner() {
         </main>
       </div>
       <HowItWorks />
-      <CharityMap />
+      <CharityMap
+        onCheckBill={() => {
+          if (step !== "hero") return;
+          ensureNavigatorCase();
+          go("upload");
+        }}
+      />
       <Footer />
       <DevPanel />
     </MotionConfig>

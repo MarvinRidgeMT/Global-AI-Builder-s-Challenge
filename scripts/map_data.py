@@ -10,6 +10,8 @@ What it writes:
           linked to a read policy), `policies` (slugs whose `states` include it), `best_free` (the most generous
           free-care limit among those policies, a percent of the poverty line, or null when none states one) and
           `law` (the state has an entry in data/state_laws.json).
+  laws    the entries of data/state_laws.json, keyed by state (summary in English and Spanish, citation, link, the
+          day it was checked), so the panel can show them without another request.
   points  one per read policy, at its main hospital: `slug`, `name`, `city`, `state`, `lon`, `lat`, `source`.
   meta    sources, totals and `generated_on`.
 
@@ -81,8 +83,13 @@ def _links() -> dict[str, dict[str, str]]:
     return json.loads((REPO / "data/cms_policy_links.json").read_text())["links"]
 
 
+def build_laws() -> dict[str, dict[str, str]]:
+    keep = ("summary_en", "summary_es", "citation", "url", "checked_on")
+    return {s["state"]: {k: s[k] for k in keep} for s in json.loads((REPO / "data/state_laws.json").read_text())["states"]}
+
+
 def law_states() -> set[str]:
-    return {s["state"] for s in json.loads((REPO / "data/state_laws.json").read_text())["states"]}
+    return set(build_laws())
 
 
 def build_states() -> dict[str, dict[str, Any]]:
@@ -112,9 +119,12 @@ def build_states() -> dict[str, dict[str, Any]]:
     return out
 
 
-def totals(states: dict[str, dict[str, Any]]) -> dict[str, int]:
+def totals(states: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    free = [h["free_max_percent"] for h in policies.list_hospitals() if h["free_max_percent"] is not None]
     return {
         "policies": len(policies.load_index()),
+        "free_min": min(free),
+        "free_max": max(free),
         "searchable": sum(s["searchable"] for s in states.values()),
         "covered": sum(s["covered"] for s in states.values()),
     }
@@ -229,6 +239,7 @@ def build(census_dir: Path) -> dict[str, Any]:
             },
         },
         "states": states,
+        "laws": build_laws(),
         "points": build_points(census_dir),
     }
 
@@ -242,7 +253,7 @@ def main() -> int:
     if args.check:
         saved = json.loads(OUT.read_text())
         states = build_states()
-        if saved["states"] != states or saved["meta"]["totals"] != totals(states):
+        if saved["states"] != states or saved["meta"]["totals"] != totals(states) or saved["laws"] != build_laws():
             print("frontend/lib/map_data.json is out of date: run scripts/map_data.py")
             return 1
         print("frontend/lib/map_data.json matches the data files")

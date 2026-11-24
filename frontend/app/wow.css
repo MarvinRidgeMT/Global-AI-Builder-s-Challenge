@@ -373,139 +373,418 @@
   }
 }
 
-/* Charity-care tile map (home page) */
+/* "Same bill, very different rules": the US map (home page). Design: docs/MAP_REDESIGN.md */
 .charity-map {
   border-top: 0;
   padding-top: 0;
+  overflow-x: clip;
+  /* Forest -> coral, each at least 3:1 against the page so the fill is readable on its own. */
+  --map-200: light-dark(#0e3b2e, #d5f0e2);
+  --map-250: light-dark(#2f7d5c, #6fc79c);
+  --map-300: light-dark(#b0700f, #e0a84a);
+  --map-400: light-dark(#e0583a, #ff8a6c);
+  --map-none: light-dark(#6f837b, #8ea69c);
+  --map-empty: var(--mint);
 }
-.map-lead {
-  margin: 0 0 20px;
+.charity-map .map-lead {
+  margin: 0 0 18px;
   color: var(--ink-2);
   max-width: 60ch;
 }
-.tile-map {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: repeat(8, auto);
-  gap: clamp(3px, 0.6vw, 6px);
-  max-width: 760px;
-}
-.tile {
-  position: relative;
-  aspect-ratio: 1;
-  border-radius: clamp(4px, 1vw, 10px);
-  background: color-mix(in srgb, var(--mint) 45%, transparent);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  font-size: clamp(8px, 1.4vw, 13px);
-  font-weight: 600;
-  color: var(--ink-2);
-}
-.tile.has {
-  background: var(--card);
-  color: var(--ink);
-  box-shadow: 0 4px 10px -6px rgba(14, 59, 46, 0.45);
-}
-.tile-dots {
+.map-stats {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 2px;
+  gap: 6px 36px;
+  margin: 0;
 }
-.dot-wrap {
-  position: relative;
-  display: inline-flex;
+.map-stats div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
 }
-.map-dot {
-  width: clamp(10px, 1.6vw, 14px);
-  height: clamp(10px, 1.6vw, 14px);
-  border-radius: 50%;
-  border: 2px solid var(--card);
-  padding: 0;
+.map-stats dd {
+  order: -1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.map-stats dt {
+  color: var(--ink-2);
+  font-size: 16px;
+}
+.charity-map .map-source {
+  max-width: none;
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.map-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 24px 0 8px;
+}
+.map-pick label {
+  font-weight: 600;
+}
+.map-pick select {
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px 40px 10px 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
   cursor: pointer;
-  box-shadow: 0 0 0 1px rgba(14, 59, 46, 0.25);
 }
-/* A bigger invisible tap target around each small dot. */
-.map-dot:not(.static) {
-  position: relative;
-}
-.map-dot:not(.static)::after {
-  content: "";
-  position: absolute;
-  inset: -8px;
-}
-.map-dot:focus-visible {
+.map-pick select:focus-visible {
   outline: 3px solid var(--coral);
   outline-offset: 2px;
 }
-.map-dot.static {
-  display: inline-block;
-  vertical-align: -1px;
-  cursor: default;
+
+.map-stage {
+  display: flex;
+  align-items: flex-start;
+  /* Never taller than the screen: the map is 975 x 610. */
+  max-width: min(1080px, 118vh);
+  margin-inline: auto;
 }
-.band-200 {
-  background: #2f9e6e;
+.map-frame {
+  flex: none;
+  width: 100%;
+  min-width: 0;
 }
-.band-250 {
-  background: #7cc47f;
+.us-map {
+  position: relative;
+  aspect-ratio: 975 / 610;
 }
-.band-300 {
-  background: #f2b84b;
+.us-map.is-waiting {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--mint) 35%, transparent);
 }
-.band-400 {
-  background: #ff6b4a;
+.us-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-.band-none {
-  background: #9aa8a2;
+.map-state {
+  stroke: var(--card);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  outline: none;
+  transition:
+    opacity 220ms var(--ease-out),
+    filter 160ms var(--ease-out);
 }
-.map-tip {
+.fill-200 {
+  fill: var(--map-200);
+  background: var(--map-200);
+}
+.fill-250 {
+  fill: var(--map-250);
+  background: var(--map-250);
+}
+.fill-300 {
+  fill: var(--map-300);
+  background: var(--map-300);
+}
+.fill-400 {
+  fill: var(--map-400);
+  background: var(--map-400);
+}
+.fill-none {
+  fill: var(--map-none);
+  background: var(--map-none);
+}
+.fill-empty {
+  fill: var(--map-empty);
+}
+.fill-unknown {
+  background: var(--card);
+}
+@media (hover: hover) and (pointer: fine) {
+  .map-state:hover {
+    filter: brightness(1.14) saturate(1.08);
+  }
+  .map-state.fill-empty:hover {
+    filter: brightness(0.95) saturate(1.3);
+  }
+}
+/* A state is open: the others step back, further when zoomed in. */
+.us-map[data-selected] .map-state:not(.is-selected) {
+  opacity: 0.45;
+}
+.us-map[data-zoomed] .map-state:not(.is-selected) {
+  opacity: 0.22;
+}
+.map-rings path {
+  fill: none;
+  pointer-events: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.map-rings g {
+  transition: opacity 220ms var(--ease-out);
+}
+.map-rings g.is-dim {
+  opacity: 0.4;
+}
+/* A light line under the forest one, so the law outline shows on a forest fill too. */
+.ring-law-under {
+  stroke: var(--card);
+  stroke-width: 5;
+}
+.ring-law {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.ring-hover {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.ring-selected {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.ring-focus-under {
+  stroke: var(--card);
+  stroke-width: 8;
+}
+.ring-focus {
+  stroke: var(--coral);
+  stroke-width: 4;
+}
+.map-hover {
   position: absolute;
-  z-index: 5;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  translate: -50% 0;
-  width: max-content;
-  max-width: min(260px, 70vw);
+  z-index: 3;
+  translate: -50% calc(-100% - 14px);
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
+  gap: 1px;
+  width: max-content;
+  max-width: 240px;
+  margin: 0;
+  padding: 8px 12px;
   border-radius: 10px;
   background: var(--ink);
   color: var(--card);
   font-size: 14px;
-  font-weight: 400;
-  line-height: 1.35;
-  text-align: left;
-  box-shadow: 0 10px 24px -10px rgba(14, 59, 46, 0.6);
+  line-height: 1.3;
+  pointer-events: none;
+  box-shadow: 0 10px 24px -12px rgba(14, 59, 46, 0.7);
 }
-.map-tip .text-link {
+.charity-map .map-hover {
+  max-width: 240px;
   color: var(--card);
 }
+
+/* One dot per read policy, at its main hospital. Shown when zoomed in to a state. */
+.map-dot {
+  position: absolute;
+  z-index: 2;
+  translate: -50% -50%;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 3px 10px -2px rgba(14, 59, 46, 0.55);
+}
+.map-dot.fill-unknown {
+  border-color: var(--ink);
+}
+/* A 44px tap target around the small dot. */
+.map-dot::after {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+}
+.map-dot:focus-visible,
+.map-dot.is-open {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+.map-dot-city {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  translate: 0 -50%;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px -4px rgba(14, 59, 46, 0.5);
+}
+
+/* The side panel: 40% beside the map, a bottom sheet on phones. */
+.map-panel {
+  flex: none;
+  width: 40%;
+  box-sizing: border-box;
+  margin-left: 0;
+  padding: 20px 22px 22px;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: 0 18px 40px -26px rgba(14, 59, 46, 0.55);
+  font-size: 16px;
+}
+.charity-map .map-panel p {
+  max-width: none;
+  color: var(--ink);
+}
+.charity-map .map-panel li {
+  counter-increment: none;
+  border-top: 0;
+  padding-top: 0;
+}
+.charity-map .map-panel li::before {
+  content: none;
+}
+.map-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: -8px 0 4px -6px;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.map-back:focus-visible,
+.map-panel-title:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.charity-map .map-panel-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 3.2vw, 40px);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+.charity-map .map-panel-title.is-policy {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.map-panel-counts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.charity-map .map-panel-sub {
+  margin: 20px 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.map-policies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.charity-map .map-policies li {
+  padding-top: 12px;
+  border-top: 1.5px solid var(--line);
+}
+.map-policies b {
+  display: block;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+.charity-map .map-limit {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.charity-map .map-none,
+.charity-map .map-window {
+  margin: 14px 0 0;
+}
+.charity-map .map-window {
+  margin-top: 0;
+}
+.charity-map .map-where {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-weight: 500;
+}
+.charity-map .map-fine {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.map-policy-limits {
+  margin-top: 12px;
+}
+.map-quote {
+  margin: 10px 0 0;
+}
+.map-quote blockquote {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--mint) 30%, transparent);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.map-panel .status {
+  margin: 8px 0;
+}
+.map-panel .extra-box {
+  margin-top: 18px;
+}
+.map-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
 .map-legend {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  justify-content: center;
+  gap: 8px 20px;
   padding: 0;
-  margin: 18px 0 0;
+  margin: 22px 0 0;
   font-size: 15px;
   color: var(--ink-2);
-}
-.tile[data-edge="left"] .map-tip {
-  left: -8px;
-  translate: 0 0;
-}
-.tile[data-edge="right"] .map-tip {
-  left: auto;
-  right: -8px;
-  translate: 0 0;
-}
-.charity-map .map-lead {
-  max-width: 60ch;
 }
 .charity-map .map-legend li {
   counter-increment: none;
@@ -513,10 +792,60 @@
   padding-top: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 .charity-map .map-legend li::before {
   content: none;
+}
+.map-swatch {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+.map-swatch.is-law {
+  box-sizing: border-box;
+  background: var(--map-empty);
+  border: 2.5px solid var(--ink);
+}
+
+@media (max-width: 899px) {
+  .map-stage {
+    display: block;
+  }
+  .us-map {
+    scroll-margin-top: 12px;
+  }
+  .map-frame {
+    scroll-margin-top: 12px;
+  }
+  .map-panel {
+    position: fixed;
+    z-index: 40;
+    inset: auto 0 0;
+    width: auto;
+    max-height: 75dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    /* The second shadow fills the gap when the sheet's spring overshoots upward. */
+    box-shadow:
+      0 -14px 40px -18px rgba(14, 59, 46, 0.6),
+      0 80px 0 var(--card);
+  }
+  .map-legend {
+    justify-content: flex-start;
+  }
+  .map-dot-city {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-state,
+  .map-rings g {
+    transition: none;
+  }
 }
 
 .appeal-line {
