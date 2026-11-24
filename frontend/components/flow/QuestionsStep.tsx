@@ -17,6 +17,7 @@ import {
   type IncomeError,
 } from "@/lib/validation";
 import { BenefitsQuestion, type Benefits } from "./BenefitsQuestion";
+import { ReadAloud } from "./ReadAloud";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
 export interface Answers {
@@ -55,6 +56,7 @@ interface QuestionsStepProps {
   revealErrors?: boolean;
   onSubmit: (answers: Answers, draft: AnswersDraft) => void;
   onBack?: (draft: AnswersDraft) => void;
+  navigator?: boolean;
 }
 
 /** "41000" or "-41000" -> "41,000" / "-41,000": the minus is kept so we can say why it won't work. */
@@ -64,7 +66,15 @@ function formatIncomeTyping(raw: string): string {
 }
 
 /** The two things hospitals decide on: household size and yearly income. */
-export function QuestionsStep({ entrance, reduce, initial = EMPTY_DRAFT, revealErrors = false, onSubmit, onBack }: QuestionsStepProps) {
+export function QuestionsStep({
+  entrance,
+  reduce,
+  initial = EMPTY_DRAFT,
+  revealErrors = false,
+  onSubmit,
+  onBack,
+  navigator = false,
+}: QuestionsStepProps) {
   const t = useT();
   const id = useId();
   const [household, setHousehold] = useState(initial.household);
@@ -101,8 +111,17 @@ export function QuestionsStep({ entrance, reduce, initial = EMPTY_DRAFT, revealE
 
   return (
     <StepCard step={3} entrance={entrance} reduce={reduce}>
-      <StepHeading>{t("questions.title")}</StepHeading>
-      <p className="sub">{t("questions.sub")}</p>
+      <StepHeading>{t(navigator ? "navigator.questions_title" : "questions.title")}</StepHeading>
+      <p className="sub">{t(navigator ? "navigator.questions_sub" : "questions.sub")}</p>
+
+      <ReadAloud
+        summary={[
+          t("questions.read_household", { n: household }),
+          income ? t("questions.read_income", { amount: income }) : t("questions.read_income_empty"),
+          t("questions.read_instruction"),
+        ]}
+        script={[]}
+      />
 
       <form onSubmit={submit} noValidate>
         <div className="q">
