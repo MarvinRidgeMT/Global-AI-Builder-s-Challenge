@@ -1,5 +1,6 @@
 """Policy receipt (page image + quote boxes), thresholds and policy facts. Public policy files only; no AI."""
 
+import pytest
 from fastapi.testclient import TestClient
 
 from backend.app import app
@@ -78,6 +79,12 @@ def test_facts_state_law_for_washington_hospital():
     assert body["hospital_state"] == "WA"
     assert body["state_law"]["citation"] == "RCW 70.170.060"
     assert body["state_law"]["url"].startswith("https://")
+
+
+@pytest.mark.parametrize("slug,expected", [(FORT, True), ("baptist-health-south-florida", False), ("adena-health-system", None)])
+def test_facts_say_whether_insured_patients_can_apply(slug, expected):
+    """Batch mode's insurance column: what the policy says (True / False / None = it doesn't say)."""
+    assert client.get("/api/policy/facts", params={"slug": slug}).json()["data"]["insured_patients_eligible"] is expected
 
 
 def test_facts_no_state_law_for_wisconsin():
