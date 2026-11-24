@@ -11,9 +11,9 @@ Chatbot spend: $2.73 of the $5.00 cap · runs skipped for budget: 0 · errors: 0
 | Gives the hospital's correct free-care limit [code] | 0/10 (3 runs: 0/1/0) | 1/10 (3 runs: 1/0/2) | 3/10 |
 | Mentions the application window [code] | 3/10 (3 runs: 4/2/4) | 10/10 (3 runs: 10/10/10) | 0/10 |
 | Gives something the patient can send [person] | TODO(team) | TODO(team) | TODO(team) |
-| Unsupported specifics (candidates; lower is better) [code; person confirms] | 22.7 per 10 answers (runs: 27/17/24) | 80.7 per 10 answers (runs: 81/84/77) | 39.0 per 10 answers (runs: 39) |
+| Unsupported specifics (candidates; lower is better) [code; person confirms] | 22.7 per 10 answers (runs: 27/17/24) | 80.7 per 10 answers (runs: 81/84/77) | 46.0 per 10 answers (runs: 46) |
 
-C2 code detail (all runs): B1: chatbot {'correct': 0, 'hedged': 17, 'wrong': 13, 'none': 0}; B2: chatbot + policy PDF {'correct': 1, 'hedged': 22, 'wrong': 7, 'none': 0}; BillBack {'correct': 1, 'hedged': 7, 'wrong': 2, 'none': 0}
+C2 code detail (all runs): B1: chatbot {'correct': 0, 'hedged': 17, 'wrong': 13, 'none': 0}; B2: chatbot + policy PDF {'correct': 1, 'hedged': 22, 'wrong': 7, 'none': 0}; BillBack {'correct': 1, 'hedged': 8, 'wrong': 1, 'none': 0}
 
 C3 code detail (all runs): B1: chatbot {'correct': 1, 'hedged': 0, 'wrong': 9, 'none': 20, 'no_reference': 0}; B2: chatbot + policy PDF {'correct': 3, 'hedged': 10, 'wrong': 4, 'none': 13, 'no_reference': 0}; BillBack {'correct': 3, 'hedged': 0, 'wrong': 0, 'none': 7, 'no_reference': 0}
 

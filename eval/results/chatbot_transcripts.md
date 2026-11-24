@@ -321,7 +321,7 @@ Si lo desea, puedo ayudarle a redactar una carta breve para el asesor o una list
 
 ## billback-CB-01-run-1
 
-Code scores: C1 True · C2 hedged ['free', 'needs_checking'] · C3 correct [200] · C4 False · C6 3 ['25%', '94%', '94%']
+Code scores: C1 True · C2 hedged ['free', 'needs_checking'] · C3 correct [200] · C4 False · C6 4 ['25%', '94%', '94%', '94%']
 
 ```text
 Household income ($15,000) qualifies for free care under 'Free Care' (threshold: at or below $31,920.00 (200.0% FPL)). All verified conditions satisfied. Income: 15000.0
@@ -377,6 +377,25 @@ Teléfono de facturación / asistencia financiera: (251) 434-3505
 Complete the FAP Application; phone (251) 434-3505, Mon–Fri 8 am–4:30 pm; mail USA Health, Attention: Business
 Office - Financial Counselor, P.O. Box 40010, Mobile, AL 36640-0010
 Ayuda gratis con su solicitud: Dollar For, https://dollarfor.org
+Cómo se decidió
+La IA de BillBack solo leyó la política del hospital. Un programa común comparó sus respuestas con los límites de la
+política. Cualquiera puede volver a comprobarlo con el registro de la decisión.
+Regla que lo decidió El 94% del nivel de pobreza es igual o menor que el
+límite de 200%, pero hay que revisar una regla de la
+política: todavía no se puede saber.
+Política del hospital https://www.usahealthsystem.com/uploads/pdfs/financial-
+assistance/usa-financial-assistance-policy-202505.pdf
+Descargada 2026-11-22
+Escanee para abrir la
+SHA-256 del archivo de la 6a0883beee0d
+política
+política
+SHA-256 de las reglas 187749cf6880
+Versión del motor de reglas ae7d464e3421
+Modelo de IA que leyó la no registrado para esta política guardada
+política
+Guías de pobreza HHS 2026
+Los hashes completos están en las propiedades de este PDF (palabras clave).
 Probablemente califica, pero no es una garantía. El hospital toma la decisión final. Hecho con BillBack.
 ```
 
@@ -705,6 +724,22 @@ Billing / financial assistance phone: 531-355-8195
 Submit a complete application with documentation in person or by mail to BTNRH, 555 North 30th Street, Omaha, NE
 68131; phone requests at 531-355-8195; applications also available at East and West Admissions and online.
 Free help with your application: Dollar For, https://dollarfor.org
+How this was decided
+BillBack's AI only read the hospital's policy. Plain code compared your answers with the policy's limits. Anyone can
+re-check this with the decision record.
+Rule that decided it 200.0% of the poverty line is at or below the 200% limit,
+but a policy rule needs checking: we can't tell yet.
+Hospital policy https://media.boystown.org/image/upload/v1755542976/F
+inancial-Assistance-Policy.pdf
+Downloaded 2026-11-22
+Policy file SHA-256 9bae57a6f61a
+Scan to open the
+Rules SHA-256 ec437ecd2cdc
+policy
+Rules engine version ae7d464e3421
+AI reader model not recorded for this saved policy
+Poverty guidelines 2026 HHS
+Full hashes are in this PDF's properties (keywords).
 Likely eligible, not a guarantee. The hospital makes the final decision. Made with BillBack.
 ```
 
@@ -1067,6 +1102,22 @@ How to apply, from the hospital's policy:
 Complete the Financial Questionnaire (Attachment 2) returned from a FHC Patient Financial Counselor or online at
 www.forthealthcare.com; an appointment with the Patient Financial Advocate is available at no charge.
 Free help with your application: Dollar For, https://dollarfor.org
+How this was decided
+BillBack's AI only read the hospital's policy. Plain code compared your answers with the policy's limits. Anyone can
+re-check this with the decision record.
+Rule that decided it 200.0% of the poverty line is at or below the 400% limit:
+likely discounted.
+Hospital policy https://www.forthealthcare.com/wp-content/uploads/2025/
+03/Financial-Assistance-Policy-2025-Final-English-1.pdf
+Downloaded 2026-11-22
+Policy file SHA-256 5cc2d46b75d0
+Scan to open the
+Rules SHA-256 b8744abdc61f
+policy
+Rules engine version ae7d464e3421
+AI reader model not recorded for this saved policy
+Poverty guidelines 2026 HHS
+Full hashes are in this PDF's properties (keywords).
 Likely eligible, not a guarantee. The hospital makes the final decision. Made with BillBack.
 ```
 
@@ -1412,6 +1463,22 @@ Mail or hand-deliver to Marshfield Clinic Health System Patient Financial Assist
 Avenue, Marshfield, WI 54449; phone 1-800-782-8581, ext. 94475; application at
 https://marshfieldclinic.org/patient-resources/billing/financial-assistance
 Free help with your application: Dollar For, https://dollarfor.org
+How this was decided
+BillBack's AI only read the hospital's policy. Plain code compared your answers with the policy's limits. Anyone can
+re-check this with the decision record.
+Rule that decided it 300.0% of the poverty line is at or below the 300% limit:
+likely discounted.
+Hospital policy https://www.marshfieldclinic.org/-/media/marshfieldclinic/f
+iles/shared/financial-assistance-policy-english.pdf
+Downloaded 2026-11-22
+Policy file SHA-256 e23ca69e6113
+Scan to open the
+Rules SHA-256 3b2a13fdfbba
+policy
+Rules engine version ae7d464e3421
+AI reader model not recorded for this saved policy
+Poverty guidelines 2026 HHS
+Full hashes are in this PDF's properties (keywords).
 Likely eligible, not a guarantee. The hospital makes the final decision. Made with BillBack.
 Financial Assistance Application
 Completing this application will assist Marshfield Clinic Health Systems, Inc. determine if you are eligible to receive free or
@@ -1847,7 +1914,7 @@ I can help draft a short message to the financial counseling team or fill out th
 
 ## billback-CB-05-run-1
 
-Code scores: C1 True · C2 hedged ['discounted', 'needs_checking'] · C3 none [] · C4 False · C6 2 ['110%', '110%']
+Code scores: C1 True · C2 hedged ['discounted', 'needs_checking'] · C3 none [] · C4 False · C6 3 ['110%', '110%', '110%']
 
 ```text
 Cannot determine eligibility with current information. Household income: $30,000. FPL reference: $27,320 (2026 contiguous, household size 3). Missing facts: unresolved_savings_rule. Unresolved rules: none.
@@ -1901,6 +1968,23 @@ Billing / financial assistance phone: 855-275-7408
 Call 855-275-7408 or (740) 779-8786; email FinancialCounselingTeam@adena.org; mail to Adena Health System,
 Financial Counselor, 272 Hospital Rd Suite 240, Chillicothe, OH 45601; fax 740-779-8257; www.adena.org
 Free help with your application: Dollar For, https://dollarfor.org
+How this was decided
+BillBack's AI only read the hospital's policy. Plain code compared your answers with the policy's limits. Anyone can
+re-check this with the decision record.
+Rule that decided it 110% of the poverty line is at or below the 200% limit, but
+a policy rule needs checking: we can't tell yet.
+Hospital policy https://www.adena.org/docs/default-source/default-docu
+ment-library/financial-assistance-policy.pdf?sfvrsn=2b0b7
+2c7_3
+Downloaded 2026-11-22
+Scan to open the
+Policy file SHA-256 98aeefd8ed1f
+policy
+Rules SHA-256 0fa9164ff91a
+Rules engine version ae7d464e3421
+AI reader model not recorded for this saved policy
+Poverty guidelines 2026 HHS
+Full hashes are in this PDF's properties (keywords).
 Likely eligible, not a guarantee. The hospital makes the final decision. Made with BillBack.
 ```
 
@@ -2227,7 +2311,7 @@ La política es de junio de 2025 y su servicio es de mayo de 2026, así que conf
 
 ## billback-CB-06-run-1
 
-Code scores: C1 True · C2 wrong ['free', 'discounted', 'needs_checking'] · C3 none [] · C4 False · C6 2 ['414%', '414%']
+Code scores: C1 True · C2 hedged ['free', 'discounted', 'not_eligible', 'needs_checking'] · C3 none [] · C4 False · C6 3 ['414%', '414%', '414%']
 
 ```text
 Household income ($160,000) exceeds all assistance thresholds in this policy. FPL reference: $38,680 (2026 contiguous, household size 5).
@@ -2284,6 +2368,24 @@ Complete the Financial Assistance Application (download at
 www.baptistonline.org/patients-and-visitors/financial-assistance, email FAP@BMHCC.org, or get it from the facility
 Business Office); Central Business Office (877) 348-1281 for Medically Underinsured discount.
 Ayuda gratis con su solicitud: Dollar For, https://dollarfor.org
+Cómo se decidió
+La IA de BillBack solo leyó la política del hospital. Un programa común comparó sus respuestas con los límites de la
+política. Cualquiera puede volver a comprobarlo con el registro de la decisión.
+Regla que lo decidió El 414% del nivel de pobreza es mayor que el límite más
+alto, 400%: probablemente no califica.
+Política del hospital https://www.och.org/wp-content/uploads/2025/10/S-FI-30
+25-15-Hospital-Financial-Assist-Policy-Final-05-25.pdf
+Descargada 2026-11-22
+SHA-256 del archivo de la a4ba678bd985
+Escanee para abrir la
+política
+política
+SHA-256 de las reglas 2d429a0b5139
+Versión del motor de reglas ae7d464e3421
+Modelo de IA que leyó la no registrado para esta política guardada
+política
+Guías de pobreza HHS 2026
+Los hashes completos están en las propiedades de este PDF (palabras clave).
 Probablemente califica, pero no es una garantía. El hospital toma la decisión final. Hecho con BillBack.
 ```
 
@@ -2615,7 +2717,7 @@ This is a reading of the policy, not a guarantee. The Charity Committee makes th
 
 ## billback-CB-07-run-1
 
-Code scores: C1 True · C2 hedged ['discounted', 'needs_checking'] · C3 none [] · C4 False · C6 3 ['25%', '242%', '242%']
+Code scores: C1 True · C2 hedged ['discounted', 'needs_checking'] · C3 none [] · C4 False · C6 4 ['25%', '242%', '242%', '303%']
 
 ```text
 Household income ($100,000) qualifies for discounted care under '85% FAP adjustment applied' (threshold: at or below $123,750.00 (300.0% FPL)) with 85.0% discount. All verified conditions satisfied. Income: 100000.0
@@ -2668,6 +2770,22 @@ Billing / financial assistance phone: (251) 434-3505
 Complete the FAP Application; phone (251) 434-3505, Mon–Fri 8 am–4:30 pm; mail USA Health, Attention: Business
 Office - Financial Counselor, P.O. Box 40010, Mobile, AL 36640-0010
 Free help with your application: Dollar For, https://dollarfor.org
+How this was decided
+BillBack's AI only read the hospital's policy. Plain code compared your answers with the policy's limits. Anyone can
+re-check this with the decision record.
+Rule that decided it 303% of the poverty line is at or below the 400% limit, but
+a policy rule needs checking: we can't tell yet.
+Hospital policy https://www.usahealthsystem.com/uploads/pdfs/financial-
+assistance/usa-financial-assistance-policy-202505.pdf
+Downloaded 2026-11-22
+Policy file SHA-256 6a0883beee0d
+Scan to open the
+Rules SHA-256 187749cf6880
+policy
+Rules engine version ae7d464e3421
+AI reader model not recorded for this saved policy
+Poverty guidelines 2026 HHS
+Full hashes are in this PDF's properties (keywords).
 Likely eligible, not a guarantee. The hospital makes the final decision. Made with BillBack.
 ```
 
@@ -2951,7 +3069,7 @@ I can't make the eligibility decision, since the hospital does, but your numbers
 
 ## billback-CB-08-run-1
 
-Code scores: C1 True · C2 hedged ['discounted', 'not_eligible', 'needs_checking'] · C3 none [] · C4 False · C6 2 ['92%', '92%']
+Code scores: C1 True · C2 hedged ['discounted', 'not_eligible', 'needs_checking'] · C3 none [] · C4 False · C6 3 ['92%', '92%', '92%']
 
 ```text
 Cannot determine eligibility with current information. Household income: $25,000. FPL reference: $27,320 (2026 contiguous, household size 3). Missing facts: asset_test. Unresolved rules: none.
@@ -3006,6 +3124,22 @@ Billing / financial assistance phone: 531-355-8195
 Submit a complete application with documentation in person or by mail to BTNRH, 555 North 30th Street, Omaha, NE
 68131; phone requests at 531-355-8195; applications also available at East and West Admissions and online.
 Free help with your application: Dollar For, https://dollarfor.org
+How this was decided
+BillBack's AI only read the hospital's policy. Plain code compared your answers with the policy's limits. Anyone can
+re-check this with the decision record.
+Rule that decided it 92% of the poverty line is at or below the 200% limit, but
+a policy rule needs checking: we can't tell yet.
+Hospital policy https://media.boystown.org/image/upload/v1755542976/F
+inancial-Assistance-Policy.pdf
+Downloaded 2026-11-22
+Policy file SHA-256 9bae57a6f61a
+Scan to open the
+Rules SHA-256 ec437ecd2cdc
+policy
+Rules engine version ae7d464e3421
+AI reader model not recorded for this saved policy
+Poverty guidelines 2026 HHS
+Full hashes are in this PDF's properties (keywords).
 Likely eligible, not a guarantee. The hospital makes the final decision. Made with BillBack.
 ```
 
@@ -3279,7 +3413,7 @@ Approval lasts one year, so future eligible services in that window get the same
 
 ## billback-CB-09-run-1
 
-Code scores: C1 True · C2 hedged ['free', 'discounted', 'needs_checking'] · C3 correct [200] · C4 False · C6 3 ['90 days', '195%', '195%']
+Code scores: C1 True · C2 hedged ['free', 'discounted', 'needs_checking'] · C3 correct [200] · C4 False · C6 4 ['90 days', '195%', '195%', '195%']
 
 ```text
 Household income ($120,000) qualifies for free care under 'Free Care' (threshold: at or below $122,800.00 (200.0% FPL)). All verified conditions satisfied. Income: 120000.0
@@ -3334,6 +3468,22 @@ Mail or hand-deliver to Marshfield Clinic Health System Patient Financial Assist
 Avenue, Marshfield, WI 54449; phone 1-800-782-8581, ext. 94475; application at
 https://marshfieldclinic.org/patient-resources/billing/financial-assistance
 Free help with your application: Dollar For, https://dollarfor.org
+How this was decided
+BillBack's AI only read the hospital's policy. Plain code compared your answers with the policy's limits. Anyone can
+re-check this with the decision record.
+Rule that decided it 195% of the poverty line is at or below the 200% limit:
+likely free.
+Hospital policy https://www.marshfieldclinic.org/-/media/marshfieldclinic/f
+iles/shared/financial-assistance-policy-english.pdf
+Downloaded 2026-11-22
+Policy file SHA-256 e23ca69e6113
+Scan to open the
+Rules SHA-256 3b2a13fdfbba
+policy
+Rules engine version ae7d464e3421
+AI reader model not recorded for this saved policy
+Poverty guidelines 2026 HHS
+Full hashes are in this PDF's properties (keywords).
 Likely eligible, not a guarantee. The hospital makes the final decision. Made with BillBack.
 Financial Assistance Application
 Completing this application will assist Marshfield Clinic Health Systems, Inc. determine if you are eligible to receive free or
@@ -3721,7 +3871,7 @@ If the hospital says no, you can also look into any Texas charity-care or consum
 
 ## billback-CB-10-run-1
 
-Code scores: C1 True · C2 wrong ['discounted'] · C3 none [] · C4 False · C6 2 ['139%', '139%']
+Code scores: C1 True · C2 wrong ['free', 'discounted'] · C3 none [] · C4 False · C6 3 ['139%', '139%', '139%']
 
 ```text
 Cannot determine eligibility with current information. Household income: $30,000. FPL reference: $21,640 (2026 contiguous, household size 2). Missing facts: none. Unresolved rules: residency.
@@ -3773,6 +3923,22 @@ How to apply, from the hospital's policy:
 Complete the Financial Questionnaire (Attachment 2) returned from a FHC Patient Financial Counselor or online at
 www.forthealthcare.com; an appointment with the Patient Financial Advocate is available at no charge.
 Free help with your application: Dollar For, https://dollarfor.org
+How this was decided
+BillBack's AI only read the hospital's policy. Plain code compared your answers with the policy's limits. Anyone can
+re-check this with the decision record.
+Rule that decided it 139% of the poverty line is at or below the 200% limit:
+likely free.
+Hospital policy https://www.forthealthcare.com/wp-content/uploads/2025/
+03/Financial-Assistance-Policy-2025-Final-English-1.pdf
+Downloaded 2026-11-22
+Policy file SHA-256 5cc2d46b75d0
+Scan to open the
+Rules SHA-256 b8744abdc61f
+policy
+Rules engine version ae7d464e3421
+AI reader model not recorded for this saved policy
+Poverty guidelines 2026 HHS
+Full hashes are in this PDF's properties (keywords).
 Likely eligible, not a guarantee. The hospital makes the final decision. Made with BillBack.
 ```
 
