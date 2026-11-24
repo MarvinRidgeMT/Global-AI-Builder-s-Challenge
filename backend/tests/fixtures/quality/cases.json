@@ -1,0 +1,20 @@
+{
+  "about": "Photo-quality fixtures shared by the server check (backend/bill_reader/quality.py, test_quality_fixtures.py) and the in-browser check (frontend/lib/photoCheck.ts, frontend/tests/photo-check.spec.ts). All bills are fictional.",
+  "thresholds": {
+    "sharpness_min": 150,
+    "min_short_side_px": 500,
+    "dark_mean_max": 40,
+    "measure_width": 1000
+  },
+  "cases": [
+    {"file": "sample_bills/bill_01_clean.jpg", "ok": true, "reasons": []},
+    {"file": "sample_bills/bill_03_angled.jpg", "ok": true, "reasons": []},
+    {"file": "sample_bills/bill_05_crumpled.jpg", "ok": true, "reasons": []},
+    {"file": "sample_bills/bill_07_dim.jpg", "ok": true, "reasons": []},
+    {"file": "sample_bills/bill_08_dim_angled.jpg", "ok": true, "reasons": []},
+    {"file": "eval/data/bills/bill_11_blurry.jpg", "ok": false, "reasons": ["blurry"]},
+    {"file": "eval/data/bills/bill_12_very_blurry.jpg", "ok": false, "reasons": ["blurry"]},
+    {"file": "backend/tests/fixtures/quality/too_dark.jpg", "ok": false, "reasons": ["dark"]},
+    {"file": "backend/tests/fixtures/quality/too_small.jpg", "ok": false, "reasons": ["too_small"]}
+  ]
+}
