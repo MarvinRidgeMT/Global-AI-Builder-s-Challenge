@@ -16,7 +16,7 @@ import hashlib
 
 from backend import demo_mode, demo_triggers, errors, follow_up, fpl, hospital_form, packet, policies, schedule_h
 from backend.body_limit import BodyLimitMiddleware, BodyLimitState
-from backend.security.headers import SecurityHeadersMiddleware
+from backend.security.headers import SecurityHeadersMiddleware, is_production
 from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
@@ -38,7 +38,10 @@ MAX_REQUEST_BYTES = MAX_BYTES + 1024 * 1024  # 25 MB file + form overhead; enfor
 # threshold is above the request cap, and BodyLimitMiddleware stops reading at the cap (even for chunked uploads).
 MultiPartParser.spool_max_size = MAX_REQUEST_BYTES + 1024 * 1024
 
-app = FastAPI(title="BillBack API")
+# S3: no interactive API docs on the production deployment (they load scripts from a CDN, so they can't run
+# under the API's CSP, and nothing in the app uses them). Local and preview runs keep /docs.
+_DOCS = {} if not is_production() else {"docs_url": None, "redoc_url": None, "openapi_url": None}
+app = FastAPI(title="BillBack API", **_DOCS)
 errors.install(app)
 body_limit_state = BodyLimitState(max_bytes=MAX_REQUEST_BYTES)
 app.add_middleware(BodyLimitMiddleware, state=body_limit_state)

@@ -5,7 +5,11 @@ import { contentSecurityPolicy } from "@/lib/securityHeaders";
 // it on its own scripts, so the root layout renders per request (app/layout.tsx: `instant = false`).
 export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
-  const csp = contentSecurityPolicy(nonce, process.env.NODE_ENV === "development");
+  const csp = contentSecurityPolicy(
+    nonce,
+    process.env.NODE_ENV === "development",
+    process.env.VERCEL_ENV === "production",
+  );
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", csp);

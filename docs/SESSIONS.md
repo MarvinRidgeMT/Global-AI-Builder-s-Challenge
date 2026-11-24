@@ -102,9 +102,18 @@ Status: PR #22 open. **Engineering (CI, MCP/API) and anyone adding a page or a t
   its host is added to the CSP. Inline `<script>` needs `nonce` from `(await headers()).get("x-nonce")`.
 - API: `backend/security/headers.py` (outermost middleware, so it also covers the 413 from `body_limit.py`):
   `default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`, nosniff, no-referrer, COOP, CORP
-  `same-origin`, DENY, HSTS when `VERCEL_ENV=production` or `BILLBACK_ENV=production`. `/docs` and `/openapi.json`
-  keep working (no CSP there). New MCP/API routes on the FastAPI app get these headers automatically.
-- Tests: `backend/tests/test_security_headers.py`, `frontend/tests/security-headers.spec.ts`.
+  `same-origin`, DENY, HSTS when `VERCEL_ENV=production` or `BILLBACK_ENV=production`. New MCP/API routes on the
+  FastAPI app get these headers automatically, **including unhandled 500s** (the middleware answers them itself with
+  the standard `server_error` body; the log line has the exception type and path only, never its text).
+- **`/docs`, `/redoc`, `/openapi.json` are off on the production deployment** (`VERCEL_ENV=production`); on locally
+  and on previews (no CSP there). Engineering, for E5.1's public `/api/docs`: serve it with its own CSP that allows
+  its CDN scripts, or ship a static page; please don't re-enable FastAPI's docs in production without one.
+- Production pages also get `upgrade-insecure-requests`. No web manifest exists; add `manifest-src 'self'` with one.
+  `frontend/public` holds only sample images/PDFs (no HTML), so files there needing no CSP is fine.
+- PDFs (application, appeal, letters, navigator ZIP) are fetched, then saved from a `blob:` link: nothing is shown
+  in an iframe/object/embed, so `frame-src`/`object-src 'none'` and the API's `default-src 'none'` don't affect them.
+- Tests: `backend/tests/test_security_headers.py`, `frontend/tests/security-headers.spec.ts`,
+  `frontend/lib/securityHeaders.test.mjs`.
 - `TODO(team, A)`: after deploying, run securityheaders.com or Mozilla Observatory on the live URL; paste the grade in
   `SECURITY.md`.
 

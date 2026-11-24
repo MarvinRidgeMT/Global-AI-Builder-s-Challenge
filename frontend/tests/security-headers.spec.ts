@@ -89,7 +89,17 @@ test("sample bill -> result -> application PDF -> read-aloud runs with zero CSP 
 
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Get my application" }).click();
-  expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
+  const saved = await download;
+  expect(saved.suggestedFilename()).toMatch(/\.pdf$/);
+  // The saved file is the real PDF from /api/packet (fetched, then saved from a blob: link).
+  const path = await saved.path();
+  const { readFile } = await import("node:fs/promises");
+  const bytes = await readFile(path);
+  expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
+  expect(bytes.length).toBeGreaterThan(2_000);
+  // The PDF is saved as a file, never shown inside the page (frame-src / object-src 'none' can't break it), so the
+  // API's own headers (default-src 'none', DENY) never reach a viewer: a saved file has no HTTP headers.
+  await expect(page.locator("iframe, object, embed")).toHaveCount(0);
 
   await page.getByRole("button", { name: READ_ALOUD }).click();
   await page.waitForTimeout(500);

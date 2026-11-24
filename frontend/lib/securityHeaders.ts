@@ -1,8 +1,12 @@
 // S3: the security headers for the web pages. proxy.ts sets the CSP (it needs a fresh nonce per request);
 // next.config.ts sets the rest on every page. The API's own headers come from backend/security/headers.py.
 
-/** Content-Security-Policy for one page response. `nonce` is unique per request. */
-export function contentSecurityPolicy(nonce: string, isDev: boolean): string {
+/**
+ * Content-Security-Policy for one page response. `nonce` is unique per request. `isProduction` (the production
+ * deployment, always HTTPS) adds upgrade-insecure-requests; it is left off locally so http://localhost works.
+ * No manifest-src: the app has no web app manifest (add `manifest-src 'self'` if one is added).
+ */
+export function contentSecurityPolicy(nonce: string, isDev: boolean, isProduction = false): string {
   return [
     "default-src 'self'",
     // 'strict-dynamic': scripts the nonced Next.js runtime loads are trusted; nothing else runs.
@@ -21,6 +25,7 @@ export function contentSecurityPolicy(nonce: string, isDev: boolean): string {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
+    ...(isProduction ? ["upgrade-insecure-requests"] : []),
   ].join("; ");
 }
 

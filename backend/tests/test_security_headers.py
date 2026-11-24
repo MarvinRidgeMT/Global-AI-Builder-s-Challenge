@@ -75,6 +75,59 @@ def test_preview_deployments_get_no_hsts(monkeypatch: pytest.MonkeyPatch):
     assert "strict-transport-security" not in client.get("/api/health").headers
 
 
+SECRET = "patient-income-48213"
+
+
+@pytest.fixture()
+def boom_route():
+    """A route on the real app that crashes with patient data in the exception text."""
+    def boom() -> None:
+        raise RuntimeError(f"crashed while reading {SECRET}")
+
+    app_module.app.add_api_route("/api/__test_boom", boom, methods=["GET"])
+    yield
+    app_module.app.router.routes[:] = [r for r in app_module.app.router.routes
+                                       if getattr(r, "path", "") != "/api/__test_boom"]
+
+
+def test_unhandled_500_has_security_headers_and_no_exception_text(boom_route, caplog: pytest.LogCaptureFixture):
+    c = TestClient(app_module.app, raise_server_exceptions=False)
+    with caplog.at_level("DEBUG"):
+        resp = c.get("/api/__test_boom")
+    assert resp.status_code == 500
+    _assert_headers(resp)
+    body = resp.json()
+    assert body["code"] == "server_error" and body["success"] is False
+    assert SECRET not in resp.text
+    assert SECRET not in caplog.text  # the log says what failed (type + path), not the exception's text
+    assert "RuntimeError" in caplog.text
+
+
+def test_unhandled_500_has_hsts_in_production(boom_route, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("VERCEL_ENV", "production")
+    resp = TestClient(app_module.app, raise_server_exceptions=False).get("/api/__test_boom")
+    assert resp.status_code == 500 and resp.headers["strict-transport-security"] == headers.HSTS
+
+
+def test_docs_are_off_in_production(monkeypatch: pytest.MonkeyPatch):
+    import importlib
+
+    monkeypatch.setenv("VERCEL_ENV", "production")
+    prod = importlib.reload(app_module)
+    try:
+        c = TestClient(prod.app)
+        for path in ("/docs", "/redoc", "/openapi.json"):
+            assert c.get(path).status_code == 404, path
+        assert c.get("/api/health").status_code == 200
+    finally:
+        monkeypatch.delenv("VERCEL_ENV")
+        importlib.reload(app_module)
+
+
+def test_docs_stay_on_outside_production():
+    assert client.get("/openapi.json").status_code == 200
+
+
 def test_existing_header_is_not_overwritten():
     out = headers.merge([(b"x-frame-options", b"SAMEORIGIN")], production=False)
     assert out.count((b"x-frame-options", b"SAMEORIGIN")) == 1
