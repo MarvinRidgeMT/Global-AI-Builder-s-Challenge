@@ -375,15 +375,43 @@ def timing_section(bench_stats: dict[str, Any], rep: Optional[dict[str, Any]], h
     return lines
 
 
-def low_conf_section(bench_stats: dict[str, Any]) -> list[str]:
+def confirm_stats(a: dict[str, Any]) -> dict[str, int]:
+    """Wrong bill fields, how many the confirm step sent back to the patient, and how many got past it."""
+    wrong = a["total"] - a["correct"]
+    missed = a.get("wrong_and_not_sent_to_patient", 0) or 0
+    return {"wrong": wrong, "caught": wrong - missed, "got_past": missed}
+
+
+def confirm_row(a: dict[str, Any], g: Optional[dict[str, Any]]) -> tuple[str, str]:
+    c = confirm_stats(a)
+    policy = f"; policy fields flagged “needs checking”: {g['flags']['flagged']}/{g['flags']['fields']}" if g else ""
+    return ("Patient asked to confirm (AI reads, code checks, patient confirms)",
+            f"bill fields {a['fields_to_confirm']}/{a['total']}{policy}; wrong bill fields that got past the confirm step: "
+            f"**{c['got_past']}** of {c['wrong']}")
+
+
+def low_conf_section(bench_stats: dict[str, Any], g: Optional[dict[str, Any]] = None) -> list[str]:
     a = bench_stats.get("a")
     if not a:
         return []
-    total = a["total"]
-    return ["## 6. Fields sent back to the patient", "",
-            f"Bill fields under 0.8 confidence: {a['low_confidence_fields']}/{total}; fields the app asked the patient to "
-            f"confirm (low confidence or failed a code check): {a['fields_to_confirm']}/{total}. The app counts this per session "
-            "in memory (dev panel) and stores nothing.", ""]
+    total, c = a["total"], confirm_stats(a)
+    lines = ["## 6. Fields sent back to the patient (rubric A2)", "",
+             "AI reads; plain code checks (quote found in the document, sanity ranges, image quality); anything under 0.8 "
+             "confidence or failing a check goes to the patient to confirm; plain code decides.", "",
+             "| | Count |", "|---|---|",
+             f"| Bill fields under 0.8 confidence | {a['low_confidence_fields']}/{total} |",
+             f"| Bill fields the app asked the patient to confirm (low confidence or failed a code check) | {a['fields_to_confirm']}/{total} |",
+             f"| Bill fields the AI got wrong (a wrong value or a blank) | {c['wrong']}/{total} |",
+             f"| …of those, sent to the patient to confirm | {c['caught']}/{c['wrong']} |",
+             f"| …of those, that would have gone through without the confirm step | {c['caught']} |",
+             f"| …of those, that got past the confirm step | **{c['got_past']}** |"]
+    if g:
+        f = g["flags"]
+        lines.append(f"| Policy rule fields flagged “needs checking” (shown to the patient, never used silently) | {f['flagged']}/{f['fields']} |")
+    lines += ["", "Messy real-world bills (multi-page, mixed documents) are added here when their eval lands "
+              "(`eval/results/messy_bills.json`); until then this table covers the 12 benchmark bills. The app counts "
+              "confirmations per session in memory (dev panel) and stores nothing.", ""]
+    return lines
 
 
 def tests_section(pt: Optional[dict[str, Any]]) -> list[str]:
@@ -414,6 +442,8 @@ def summary_table(bench_stats, g, rep, hh, pt, pb=None) -> list[str]:
         rows.append(("Policy quotes found word for word in the PDF", f"{g['flags']['quotes_verified']}/{g['flags']['stated']}"))
         rows.append(("Policy fields flagged “needs checking”", f"{g['flags']['flagged']}/{g['flags']['fields']} (precision: "
                      + ("pending" if acc["status"] == "pending" else pct(acc["flagged_and_wrong"], acc["flagged_rows"])) + ")"))
+    if a:
+        rows.append(confirm_row(a, g))
     if pb:
         rows.append(policy_bench_row(pb))
     if rep:
@@ -435,7 +465,7 @@ def write_results(step_errors: dict[str, Optional[str]]) -> str:
              "from a script run recorded in `eval/results/*.json` with its time, model and commit. Bills and households are fictional.", "",
              *summary_table(bench_stats, g, rep, hh, pt, pb),
              *bill_lines, *policy_section(g), *policy_bench_section(pb), *repeat_section(rep), *households_section(hh),
-             *timing_section(bench_stats, rep, hh), *low_conf_section(bench_stats), *tests_section(pt),
+             *timing_section(bench_stats, rep, hh), *low_conf_section(bench_stats, g), *tests_section(pt),
              "## 8. How fields are compared", "", compare.RULES_TEXT + " (Code: `eval/compare.py`, tests: `backend/tests/test_compare.py`.)", "",
              "## 9. Live mode on hospitals we hadn't seen", ""]
     if live and live.get("rows"):
