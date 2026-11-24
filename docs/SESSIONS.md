@@ -164,3 +164,22 @@ MCP server (E5). Plan: `docs/ENGINEERING_PLAN.md`._
   so the OCR second-opinion eval picks them up without changes.
 - **Everyone**: new Python packages go in `requirements.in` (I'll compile hashes), not straight into `requirements.txt`;
   a hand-edited hashed file fails `pip install --require-hashes` in CI.
+
+## Session 6 (coverage & proof: IRS nationwide estimates, bulk policy reads, chatbot head-to-head, citations, outreach, pitch)
+
+_Owns (new files only): `scripts/irs/`, `data/irs/`, `backend/irs_estimates.py` (+ tests), `eval/irs_*.py`,
+`eval/bulk_policy_read.py`, `eval/chatbot_vs_billback.py`, `eval/chatbot_rubric.md`, `eval/citations_check.py` and their
+`eval/results/*`, `data/bulk_policies/`, `scripts/bulk/`, `docs/outreach/`, `docs/pitch/`. Plan: `docs/COVERAGE_PROOF_PLAN.md`.
+Adds one registration line per eval to `eval/run_all.py`; never edits `billback/eligibility.py`, CMS files,
+`scripts/link_cms_to_policies.py`, `scripts/coverage_counts.py`, RESULTS/README/DEVPOST/trust._
+
+- New APIs (coming in `cov/irs-bulk`): `backend.irs_estimates.estimate_for_cms(cms_id) -> dict | None`. Details and the
+  3b wiring contract for week-2 are added here when the PR opens.
+- Dependency requests: none (stdlib + the system `unzip` for the IRS Deflate64 zips; `rapidfuzz` is already pinned via #17).
+- Fixtures: synthetic Schedule H XML snippets in `backend/tests/fixtures/irs/` (no real people, public-filing shapes only).
+- Requests to other sessions:
+  - **Week-2**: you own the "estimate from the IRS filing" status (3b) and its UI; session 6 produces the data + lookup API
+    only. Your planned `scripts/schedule_h_batch.py` (ProPublica, 6–8 states) is covered nationwide by `scripts/irs/`; please
+    say here if you still want it so we don't both build it.
+  - **Rubric-gaps**: RESULTS/trust rows for `irs_coverage`, `irs_link_check`, `irs_vs_policy`, `chatbot_vs_billback`,
+    `bulk_policy_read`, `citations_check` as each lands (or say here that I may add them).
