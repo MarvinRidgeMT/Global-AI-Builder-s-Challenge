@@ -29,6 +29,17 @@ export interface ImageQuality {
   reasons: string[];
 }
 
+/** S1 (backend/security/injection.py): text in a document aimed at an AI. Stable shape, see docs/SESSIONS.md. */
+export interface InjectionScan {
+  flagged: boolean;
+  /** instruction_text | hidden_text_color | hidden_text_tiny | hidden_text_offpage | hidden_text_invisible |
+   *  pdf_javascript | pdf_annotation | model_reported_instruction */
+  reasons: string[];
+  spans: { reason: string; page: number | null; text: string }[];
+  /** Informational only (e.g. pdf_embedded_file); never a flag. */
+  notes?: { reason: string; page: number | null; text: string }[];
+}
+
 export interface BillReadData {
   fields: Record<FieldName, BillField>;
   fields_to_confirm: string[];
@@ -40,6 +51,8 @@ export interface BillReadData {
   /** Fields the backend thinks are weak even when the AI said it was sure. */
   weak_fields: string[];
   timings?: { bill_read_s?: number };
+  /** Flagged: every field is in fields_to_confirm. Missing on cached sample reads. */
+  injection?: InjectionScan | null;
 }
 
 export type EligibilityStatus =
@@ -109,7 +122,7 @@ export interface GroundedField {
   status: "stated" | "not_stated" | "unclear";
   verified: boolean | null;
   needs_checking: boolean;
-  /** quote_not_found | policy_unclear | low_confidence | not_stated | failed_sanity_check */
+  /** quote_not_found | policy_unclear | low_confidence | not_stated | failed_sanity_check | instructions_found */
   problems: string[];
 }
 
@@ -130,6 +143,8 @@ export interface PolicyReadData {
   seconds: number;
   beta: boolean;
   timings?: { policy_read_s?: number };
+  /** The scan of the document just read; null for curated (scanned in tests) and typed-in policies. */
+  injection?: InjectionScan | null;
 }
 
 export interface Hospital {
