@@ -52,7 +52,7 @@ export function InsuranceStep({ entrance, reduce, reading, sample, onConfirm, on
   return (
     <StepCard step={3} entrance={entrance} reduce={reduce}>
       {sample && (
-        <StatusBanner variant="info">
+        <StatusBanner variant="info" title={t("insurance.sample_title")}>
           <p>{t("insurance.sample_banner")}</p>
         </StatusBanner>
       )}
@@ -66,6 +66,8 @@ export function InsuranceStep({ entrance, reduce, reading, sample, onConfirm, on
       {state.phase === "error" && (
         <StatusBanner
           variant="error"
+          title={t("insurance.read_error_title")}
+          focusOnMount
           actions={
             <>
               <Button onClick={onRetry}>{t("error.try_again")}</Button>

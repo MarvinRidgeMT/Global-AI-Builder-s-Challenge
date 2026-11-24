@@ -1,0 +1,38 @@
+{
+ "cms_ids": [
+  "380027"
+ ],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202641359349308059"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202641359349308059"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:31+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://chimercyhealth.com/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "380027",
+  "ein": "930386868",
+  "facility_indexes": "1 2",
+  "facility_name": "MERCY MEDICAL CENTER INC",
+  "object_id": "202641359349308059",
+  "org_name": "COMMONSPIRIT OREGON",
+  "rank": "148",
+  "raw_fap_url": "HTTPS://CHIMERCYHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+  "reason": "a: presumptive-eligibility state OR",
+  "state": "OR",
+  "tax_year": "2024",
+  "url": "https://chimercyhealth.com/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

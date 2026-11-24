@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202642229349300424"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:52+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.beverly.org/PATIENTS/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "951816005",
+  "facility_indexes": "1",
+  "facility_name": "BEVERLY HOSPITAL",
+  "object_id": "202642229349300424",
+  "org_name": "BEVERLY COMMUNITY HOSPITAL ASSOCIATION HOWARD EHRENBERG CHAPTER 7 TRUSTEE",
+  "rank": "39",
+  "raw_fap_url": "WWW.BEVERLY.ORG/PATIENTS/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2025",
+  "url": "https://www.beverly.org/PATIENTS/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

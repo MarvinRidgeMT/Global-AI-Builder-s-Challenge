@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621349349307477"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:46+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "http://www.torrancememorial.org/PATIENTS-VISITORS/BILLING-INSURANCE/HELP-PAYING-YOUR-BILL/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "951644042",
+  "facility_indexes": "1",
+  "facility_name": "TORRANCE MEMORIAL MEDICAL CENTER",
+  "object_id": "202621349349307477",
+  "org_name": "Torrance Memorial Medical Center",
+  "rank": "30",
+  "raw_fap_url": "http://www.torrancememorial.org/PATIENTS-VISITORS/BILLING-INSURANCE/HELP-PAYING-YOUR-BILL/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "http://www.torrancememorial.org/PATIENTS-VISITORS/BILLING-INSURANCE/HELP-PAYING-YOUR-BILL/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

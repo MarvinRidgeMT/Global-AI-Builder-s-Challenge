@@ -1,0 +1,42 @@
+{
+ "cms_ids": [
+  "381320"
+ ],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202632819349301248"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202632819349301248"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202632819349301248"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:39+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.columbiamemorial.org/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "381320",
+  "ein": "930583856",
+  "facility_indexes": "1 2 3",
+  "facility_name": "COLUMBIA MEMORIAL HOSPITAL",
+  "object_id": "202632819349301248",
+  "org_name": "COLUMBIA LUTHERAN CHARITIES",
+  "rank": "155",
+  "raw_fap_url": "WWW.COLUMBIAMEMORIAL.ORG",
+  "reason": "a: presumptive-eligibility state OR",
+  "state": "OR",
+  "tax_year": "2025",
+  "url": "https://www.columbiamemorial.org/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

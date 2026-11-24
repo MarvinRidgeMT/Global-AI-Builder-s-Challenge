@@ -1,0 +1,51 @@
+{
+ "cms_ids": [
+  "070025",
+  "073300"
+ ],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202622309349300302"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202622309349300302"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202622309349300302"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202622309349300302"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202622309349300302"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:32+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.connecticutchildrens.org/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "070025 073300",
+  "ein": "060646755",
+  "facility_indexes": "1 2 3 4 5",
+  "facility_name": "CONNECTICUT CHILDREN'S MEDICAL CENTER",
+  "object_id": "202622309349300302",
+  "org_name": "CONNECTICUT CHILDREN'S MEDICAL CENTER",
+  "rank": "192",
+  "raw_fap_url": "WWW.CONNECTICUTCHILDRENS.ORG",
+  "reason": "b: system with 2 linked CMS hospitals",
+  "state": "CT",
+  "tax_year": "2024",
+  "url": "https://www.connecticutchildrens.org/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

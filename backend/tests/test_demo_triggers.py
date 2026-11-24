@@ -53,3 +53,23 @@ def test_unknown_simulation_is_ignored(monkeypatch):
     monkeypatch.setenv("DEMO_TRIGGERS", "1")
     assert demo_triggers.client_for("everything_down") is None
     assert demo_triggers.client_for(None) is None
+
+
+def test_blurry_photo_in_cache_only_mode_gets_the_real_photo_check_not_demo_only(monkeypatch):
+    """The recorded demo runs with BILL_CACHE_ONLY=1. The photo check is plain code, so it still runs on a photo with no
+    saved reading: a blurry one gets the real 'can't read this photo' answer (nothing read, no AI), not 'demo only'."""
+    monkeypatch.setenv("BILL_CACHE_ONLY", "1")
+    body = _bill().json()
+    assert body["success"] is True and body["source"] == "live" and body["cached"] == []
+    data = body["data"]
+    assert data["unreadable"] is True and data["quality"]["ok"] is False and "blurry" in data["quality"]["reasons"]
+    assert all(f["value"] is None for f in data["fields"].values())
+    assert sorted(data["fields_to_confirm"]) == sorted(data["fields"])
+
+
+def test_sharp_unknown_photo_in_cache_only_mode_is_still_demo_only(monkeypatch):
+    monkeypatch.setenv("BILL_CACHE_ONLY", "1")
+    sharp = Path(__file__).resolve().parents[2] / "sample_bills" / "bill_01_clean.jpg"
+    data = sharp.read_bytes() + b"\0"  # same picture, different bytes: not a saved sample
+    resp = client.post("/api/bill/read", files={"file": ("b.jpg", data, "image/jpeg")})
+    assert resp.status_code == 409 and resp.json()["code"] == "demo_only"

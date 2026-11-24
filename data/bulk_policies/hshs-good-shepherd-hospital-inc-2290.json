@@ -1,0 +1,39 @@
+{
+ "bytes": 105820,
+ "cms_ids": [
+  "141354"
+ ],
+ "detail": "that document doesn't look like a financial assistance policy",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "not_policy",
+ "fetched_url": "https://www.hshs.org/patients/billing/financial-assistance",
+ "final_url": "https://www.hshs.org/getmedia/a6ba76f0-ed91-4659-953b-7dcefb04148c/Required-documentation-for-financial-assistance.pdf",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621279349302637"
+  }
+ ],
+ "kind": "pdf",
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:37+00:00",
+ "robots": "robots.txt allows",
+ "sha256": "d967a8c5caedd5323cd33bc99f0919b6c305fd90af89444ad7c90f3ce6a15963",
+ "source_url": "https://www.hshs.org/patients/billing/financial-assistance",
+ "status": "failed",
+ "target": {
+  "cms_ids": "141354",
+  "ein": "370512290",
+  "facility_indexes": "1",
+  "facility_name": "HSHS Good Shepherd Hospital",
+  "object_id": "202621279349302637",
+  "org_name": "HSHS Good Shepherd Hospital Inc",
+  "rank": "76",
+  "raw_fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.hshs.org/patients/billing/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

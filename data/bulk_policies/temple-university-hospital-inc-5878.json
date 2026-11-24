@@ -1,0 +1,55 @@
+{
+ "cms_ids": [
+  "390027",
+  "390196"
+ ],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601319349302245"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202601319349302245"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202601319349302245"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202601319349302245"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202601319349302245"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202601319349302245"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:36+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.templehealth.org/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "390027 390196",
+  "ein": "232825878",
+  "facility_indexes": "1 2 3 4 5 6",
+  "facility_name": "Temple University Hospital Inc",
+  "object_id": "202601319349302245",
+  "org_name": "Temple University Hospital Inc",
+  "rank": "195",
+  "raw_fap_url": "https://www.templehealth.org",
+  "reason": "b: system with 2 linked CMS hospitals",
+  "state": "PA",
+  "tax_year": "2024",
+  "url": "https://www.templehealth.org/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

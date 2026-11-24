@@ -1,0 +1,158 @@
+{
+ "bytes": 573594,
+ "cms_ids": [
+  "050573"
+ ],
+ "cost_usd": 0.04573,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:38+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://eisenhowerhealth.org/sites/EmcOrg/assets/downloads/0008429.1.0-financialassistancepolicy.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://eisenhowerhealth.org/RESOURCES/PFS",
+ "final_url": "https://eisenhowerhealth.org/sites/EmcOrg/assets/downloads/0008429.1.0-financialassistancepolicy.pdf",
+ "input_tokens": 17949,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202611359349314591"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 983,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:56+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 8,
+    "quote": "| 101 - 199% | 70% |",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Patient responsibility waived 70% (self-pay balance)",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 199.0,
+     "fpl_min_percent": 101.0,
+     "value": 70.0
+    },
+    {
+     "description": "Patient responsibility waived 50% (self-pay balance)",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 299.0,
+     "fpl_min_percent": 200.0,
+     "value": 50.0
+    },
+    {
+     "description": "Patient responsibility waived 10% (self-pay balance); never more than Medicare/Medi-Cal expected payment",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 300.0,
+     "value": 10.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 2,
+    "quote": "A patient\u2019s family income must not exceed 100% of the current federal poverty guidelines in order to qualify.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 100.0
+  },
+  "hospital_name": "Eisenhower Medical Center",
+  "hospital_state": "CA",
+  "how_to_apply": "Submit the application and supporting documents to Patient Financial Services at EMC; Patient Financial Specialist at (760) 340-3911 extension 3595.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "07/15/2025",
+  "presumptive_eligibility": "Homeless patients, deceased patients with no estate, and patients identified by a predictive model may be granted financial assistance without an application.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 16,
+   "retrieved_at": "2026-11-24",
+   "sha256": "812ef2eebd4f3a78e4b7605cf4b154b9fec459de21015659332e69d8df2abc08",
+   "url": "https://eisenhowerhealth.org/sites/EmcOrg/assets/downloads/0008429.1.0-financialassistancepolicy.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Free care is stated as 100% FPL, but page 8 says 'up to 100% adjustment' for incomes at or below 400% FPL; the table shows 100% waived at 100%, then 70% at 101-199%.",
+   "Catastrophic medical event considerations mention assets on a case-by-case basis only; not treated as a general asset test.",
+   "Non-emergency residency not addressed; the policy says EMC treats persons from outside the service area for emergency conditions, and the service area is described only in the purpose section.",
+   "No application deadline stated in the policy.",
+   "The table is a sliding scale with gaps (e.g., 199-200%) as written; boundaries are kept as in the policy.",
+   "Self-pay patients get a separate discount to 150% of the Medicare rate."
+  ]
+ },
+ "seconds": 7.64,
+ "sha256": "812ef2eebd4f3a78e4b7605cf4b154b9fec459de21015659332e69d8df2abc08",
+ "source_url": "https://eisenhowerhealth.org/RESOURCES/PFS",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "050573",
+  "ein": "956130458",
+  "facility_indexes": "1",
+  "facility_name": "EISENHOWER MEDICAL CENTER",
+  "object_id": "202611359349314591",
+  "org_name": "Eisenhower Medical Center",
+  "rank": "44",
+  "raw_fap_url": "HTTPS://EISENHOWERHEALTH.ORG/RESOURCES/PFS",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://eisenhowerhealth.org/RESOURCES/PFS"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

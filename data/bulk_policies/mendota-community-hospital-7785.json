@@ -1,0 +1,138 @@
+{
+ "cms_ids": [],
+ "cost_usd": 0.02186,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:08+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.osfhealthcare.org/patients-visitors/billing-insurance/financial-assistance"
+ },
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "https://www.osfhealthcare.org/patients-visitors/billing-insurance/financial-assistance",
+ "final_url": "https://www.osfhealthcare.org/patients-visitors/billing-insurance/financial-assistance",
+ "input_tokens": 7003,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202602259349302205"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 785,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:13+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.4,
+    "page": 1,
+    "quote": "Your income will then be compared to federal poverty income guidelines to determine what level of discount (up to 100%) you may receive.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "OSF HealthCare",
+  "hospital_state": "IL",
+  "how_to_apply": "Submit the application in person at your local OSF HealthCare hospital or online; call patient services toll-free at (800) 421-5700; Elevate PFS at (866) 402-3630 or OSF@ElevatePFS.com for uninsured patients.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": "Proof of state residency required for the Illinois Uninsured Discount Act or Healthy Michigan law discounts",
+   "evidence": {
+    "confidence": 0.65,
+    "page": 1,
+    "quote": "To determine if you qualify, you will be required to provide proof of income, such as a copy of a tax return or pay stubs, as well as proof of state residency, such as a driver\u2019s license, identification card or utility bill.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "residency",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "764c75614d5dbe2636cc31ec4cf39ec708ef83d8bc1622d37b86a6bda377fe5a",
+   "url": "https://www.osfhealthcare.org/patients-visitors/billing-insurance/financial-assistance"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "This is a web page summary, not the full Financial Assistance Policy; no FPL thresholds for free care or discounts are given.",
+   "Discount up to 100% is mentioned for the Illinois Uninsured Discount Act / Healthy Michigan law, but no FPL cutoffs are stated.",
+   "Residency proof is stated for the state-law uninsured discount; it is unclear whether it applies to OSF's other financial assistance.",
+   "Policy states the uninsured, underinsured and all patients are eligible to apply.",
+   "Pre-approval is good for 12 months, but no application deadline is given."
+  ]
+ },
+ "seconds": 5.54,
+ "sha256": "764c75614d5dbe2636cc31ec4cf39ec708ef83d8bc1622d37b86a6bda377fe5a",
+ "source_url": "https://www.osfhealthcare.org/patients-visitors/billing-insurance/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "362167785",
+  "facility_indexes": "1",
+  "facility_name": "MENDOTA COMMUNITY HOSPITAL",
+  "object_id": "202602259349302205",
+  "org_name": "MENDOTA COMMUNITY HOSPITAL",
+  "rank": "56",
+  "raw_fap_url": "https://www.osfhealthcare.org/patients-visitors/billing-insurance/financial-assistance",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.osfhealthcare.org/patients-visitors/billing-insurance/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

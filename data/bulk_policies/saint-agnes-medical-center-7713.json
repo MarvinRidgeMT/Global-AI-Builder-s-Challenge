@@ -1,0 +1,146 @@
+{
+ "bytes": 137479,
+ "cms_ids": [
+  "050093",
+  "050708"
+ ],
+ "cost_usd": 0.04165,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:26+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://edge.sitecorecloud.io/unitedsurgi1178-uspi-prod-c5b4/media/Project/Uspi/Sites/Fresno-Surgical-Hospital/Financial-Assistance-to-Patients.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.fresnosurgicalhospital.com/FINANCIAL-INFORMATION/",
+ "final_url": "https://edge.sitecorecloud.io/unitedsurgi1178-uspi-prod-c5b4/media/Project/Uspi/Sites/Fresno-Surgical-Hospital/Financial-Assistance-to-Patients.pdf",
+ "input_tokens": 15185,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202611359349313041"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202611359349313041"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1128,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:37+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 5,
+    "quote": "The application period begins the day that care is provided and ends the later of 240 days after the first post-discharge billing statement to the patient or one of the following:",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Monetary assets (savings and investment accounts, excluding qualified retirement/deferred-compensation plans) are considered; the first $10,000 is not counted, nor is 50% of monetary assets over the first $10,000.",
+   "evidence": {
+    "confidence": 0.93,
+    "page": 4,
+    "quote": "The first $10,000 of monetary assets shall not be counted in determining eligibility, nor shall 50% of monetary assets over the first $10,000 be counted in determining eligibility.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 6,
+    "quote": "Family Income between 201% and 400% of the Federal Poverty Level Guideline:",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Discount off of total charges equal to the then-current Medicare reimbursement for the same/similar procedure; additional assistance if annual out-of-pocket costs exceed 10% of family income; interest-free payment arrangements.",
+     "discount_type": "other",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 201.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.97,
+    "page": 6,
+    "quote": "A 100% discount for all patient balances will be provided for patients whose family income is at or below 200% of the most recent FPL.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Fresno Surgical Hospital",
+  "hospital_state": "CA",
+  "how_to_apply": "Applications are available at intake/discharge, patient registration lobby areas and billing office, downloadable from the FSH website, or by mail by contacting the billing office listed on the website; Patient Accounting Representatives can assist.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "Last Revised 3/24/2022; Last Approved 5/24/2024",
+  "presumptive_eligibility": "Presumptive assistance may be granted via a predictive model or for cases such as homeless patients, deceased patients with no known estate, patients receiving public assistance, and bankruptcies.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 11,
+   "retrieved_at": "2026-11-24",
+   "sha256": "ba30601e9a18d791f347ba71caed0a60e723c71909a71a759cbf1776cdab8190",
+   "url": "https://edge.sitecorecloud.io/unitedsurgi1178-uspi-prod-c5b4/media/Project/Uspi/Sites/Fresno-Surgical-Hospital/Financial-Assistance-to-Patients.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Service Area is defined (zip codes) but no residency requirement is stated for financial assistance eligibility.",
+   "Policy says other factors such as financial status and ability to pay may also be considered, and individual exceptions may be approved by the CFO/CEO.",
+   "Discount for 201%-400% FPL is Medicare reimbursement-based, no fixed percentage; additional assistance and catastrophic/medically indigent assistance may apply above these thresholds.",
+   "Application period is the later of 240 days after first post-discharge bill or other listed deadlines; late applications may be accepted case by case.",
+   "Insured patients eligible per the definition of Eligible Patient; services not billed by FSH and cosmetic/elective services are excluded."
+  ]
+ },
+ "seconds": 7.89,
+ "sha256": "ba30601e9a18d791f347ba71caed0a60e723c71909a71a759cbf1776cdab8190",
+ "source_url": "https://www.fresnosurgicalhospital.com/FINANCIAL-INFORMATION/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "050093 050708",
+  "ein": "941437713",
+  "facility_indexes": "1 2",
+  "facility_name": "FRESNO SURGICAL HOSPITAL",
+  "object_id": "202611359349313041",
+  "org_name": "SAINT AGNES MEDICAL CENTER",
+  "rank": "17",
+  "raw_fap_url": "WWW.FRESNOSURGICALHOSPITAL.COM/FINANCIAL-INFORMATION/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.fresnosurgicalhospital.com/FINANCIAL-INFORMATION/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

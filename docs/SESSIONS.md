@@ -214,7 +214,13 @@ Status: PR open. `backend/security/uploads.py`:
 
 #### S6 SECURITY.md + threat model (`sec/s6-docs`)
 
-Status: in progress.
+Status: PR #29. `SECURITY.md` (how to report, every control → code → test), `docs/THREAT_MODEL.md` (assets, STRIDE,
+Mermaid data flow, honest limits, Anthropic API data handling).
+- **For rubric-gaps (Trust page U3, README privacy line):** verified wording, checked Nov 24, 2026 against Anthropic's
+  Privacy Center and API docs (sources in `docs/THREAT_MODEL.md#anthropic-api-data-handling`): "Your bill is sent to
+  Anthropic's API so Claude can read it. Anthropic doesn't train on it and deletes it within 30 days (longer only if its
+  safety systems flag misuse); BillBack doesn't save it at all." `TODO(team, A)` to confirm no ZDR/custom arrangement.
+- `TODO(team, A)`: enable GitHub private vulnerability reporting before the repo goes public; grade the live headers.
 
 Video shots: until `docs/VIDEO_SHOTS.md` is on `main` (it is on the rubric session's PR #8), each item puts its shot
 line in its block above for the rubric session to fold in.
@@ -274,6 +280,14 @@ Adds one registration line per eval to `eval/run_all.py`; never edits `billback/
   say it is the organization-wide answer. `fap_url` is the policy link the hospital gave the IRS (useful for "read it
   live"). The CMS links were computed with #17's `data/cms_hospitals.csv` + `hospital_names.covers_distinctive` at
   `3733fcc`; after #17 merges, re-run `python scripts/irs/link_irs_to_cms.py` (no args) to refresh.
+- **Bulk-read policies (`cov/bulk-read`)**: `data/bulk_policies/<slug>.json`, one per target in
+  `data/bulk_policies/targets.csv`. `status` is `read_ok` or `failed` (+ `failure`, `detail`). A `read_ok` record has
+  `rules` (the reader's PolicyRules JSON, same schema as `cache/policies/*.json`, quotes checked by code), `source_url`,
+  `final_url`, `sha256` (of the PDF or page text; PDFs are not committed), `retrieved_at`, `model`, `cost_usd`, `seconds`,
+  `reader_version`, `detector`, `irs_facilities` (`object_id` + `facility_index`) and `cms_ids` (CMS hospitals linked to
+  that filer). **Week-2:** to mark these hospitals "policy read", `scripts/link_cms_to_policies.py` can take `cms_ids`
+  from each `read_ok` record. I haven't edited your script; tell me here if you want the regenerated outputs in a PR.
+  These policies are not in `cache/policies/` and not person-checked (`eval/bulk_spotcheck_TODO.csv`, B).
 - Dependency requests: none (stdlib + the system `unzip` for the IRS Deflate64 zips; `rapidfuzz` is already pinned via #17).
 - Fixtures: synthetic Schedule H XML snippets in `backend/tests/fixtures/irs/` (no real people, public-filing shapes only).
 - Requests to other sessions:

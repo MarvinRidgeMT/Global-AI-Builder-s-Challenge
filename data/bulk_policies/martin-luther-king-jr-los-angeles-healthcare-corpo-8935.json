@@ -1,0 +1,39 @@
+{
+ "bytes": 240213,
+ "cms_ids": [
+  "050779"
+ ],
+ "detail": "that document doesn't look like a financial assistance policy",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "not_policy",
+ "fetched_url": "https://www.mlkch.org/HOSPITAL-BILLS",
+ "final_url": "https://www.mlkch.org/sites/default/files/2021-07/ES_MLK%20Financial%20Assistance%20Policy.pdf",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621269349303047"
+  }
+ ],
+ "kind": "pdf",
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:05:46+00:00",
+ "robots": "robots.txt allows",
+ "sha256": "eb054bcc0ba3cecb144c536f0122e382baf01380dffc7c980635d5ca52fd66f0",
+ "source_url": "https://www.mlkch.org/HOSPITAL-BILLS",
+ "status": "failed",
+ "target": {
+  "cms_ids": "050779",
+  "ein": "274658935",
+  "facility_indexes": "1",
+  "facility_name": "MARTIN LUTHER KING JR COMMUNITY HOSPITAL",
+  "object_id": "202621269349303047",
+  "org_name": "MARTIN LUTHER KING JR-LOS ANGELES HEALTHCARE CORPORATION",
+  "rank": "3",
+  "raw_fap_url": "HTTPS://WWW.MLKCH.ORG/HOSPITAL-BILLS",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.mlkch.org/HOSPITAL-BILLS"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

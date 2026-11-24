@@ -1,0 +1,29 @@
+{
+  "source": "eval/results/live_mode_check.csv",
+  "policies": {
+    "http://madriverhospital.com/wp-content/uploads/2026/11/Financial_Assistance_Charity_Care_CLEAN.pdf": {
+      "hospital": "Mad River Community Hospital",
+      "fields": 5,
+      "checked": 0,
+      "reader_right": 0
+    },
+    "https://www.bmhvt.org/patients-visitors/patient-information/pfs/charityfree_care/": {
+      "hospital": "Brattleboro Memorial Hospital",
+      "fields": 5,
+      "checked": 0,
+      "reader_right": 0
+    },
+    "https://stcharleshealthcare.org/patients/billing-and-insurance/patient-financial-assistance": {
+      "hospital": "St. Charles Health System",
+      "fields": 5,
+      "checked": 0,
+      "reader_right": 0
+    },
+    "https://www.billingsclinic.com/care-at-billings-clinic/your-visit/billing-insurance-financial-information/financial-assistance/": {
+      "hospital": "",
+      "fields": 1,
+      "checked": 0,
+      "reader_right": 0
+    }
+  }
+}

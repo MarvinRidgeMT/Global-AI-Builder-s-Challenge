@@ -23,6 +23,7 @@ import { HospitalSearch, type HospitalPick } from "./HospitalSearch";
 import { InjectionWarning } from "./InjectionWarning";
 import { BlurryBanner, ReadErrorBanner, UnreadableBanner } from "./ReadingBanners";
 import { ReadAloud } from "./ReadAloud";
+import { SavedResultsBadge } from "./SavedResultsBadge";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
 const REVEAL_GAP_S = 0.42;
@@ -218,6 +219,7 @@ function Confirm({
   const quality = data.quality;
   return (
     <>
+      <SavedResultsBadge provenance={data.provenance} />
       {quality.checked && !quality.ok && <BlurryBanner reasons={quality.reasons} />}
       <InjectionWarning scan={data.injection} kind="bill" />
       <p className="status-line" role="status">
