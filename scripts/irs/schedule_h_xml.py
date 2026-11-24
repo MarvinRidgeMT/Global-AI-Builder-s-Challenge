@@ -25,13 +25,16 @@ FAP_APP_URL = "FAPAppAvailableOnWebsiteURLTxt"
 FAP_SUMMARY_URL = "FAPSummaryOnWebsiteURLTxt"
 SECTION_A = "HospitalFacilitiesGrp"
 SECTION_B = "HospitalFcltyPoliciesPrctcGrp"
+PART_I_FREE_BOXES = {"Percent100Ind": 100, "Percent150Ind": 150, "Percent200Ind": 200}  # line 3a
+PART_I_DISCOUNT_BOXES = {"Percent200DInd": 200, "Percent250Ind": 250, "Percent300Ind": 300, "Percent350Ind": 350,
+                         "Percent400Ind": 400}  # line 3b
 ELEMENTS_USED = (
     "IRS990ScheduleH", SECTION_A, "FacilityNum", "BusinessName", "BusinessNameLine1Txt", "BusinessNameLine2Txt",
     "USAddress", "AddressLine1Txt", "CityNm", "StateAbbreviationCd", "ZIPCd", "WebsiteAddressTxt",
     "FacilityReportingGroupCd", SECTION_B, "HospitalFacilityName", FPG_USED, FREE_PCT, DSCNT_PCT,
     "FAPAvailableOnWebsiteInd", FAP_URL, FAP_APP_URL, FAP_SUMMARY_URL, "FPGReferenceFreeCareInd",
     "FreeCareOthPercentageGrp", "FreeCareOtherPct", "FPGReferenceDiscountedCareInd", "DiscountedCareOthPercentageGrp",
-    "DiscountedCareOtherPct", "FinancialAssistanceAtCostTyp", "TotalExpensePct", "SupplementalInformationDetail",
+    "DiscountedCareOtherPct", "FinancialAssistanceAtCostTyp", "TotalExpensePct", *PART_I_FREE_BOXES, *PART_I_DISCOUNT_BOXES, "SupplementalInformationDetail",
     "FormAndLineReferenceDesc", "ExplanationTxt", "ReturnHeader", "TaxPeriodEndDt", "TaxYr", "Filer", "EIN",
     "BusinessNameLine1Txt",
 )
@@ -196,52 +199,68 @@ def section_b(schedule: ET.Element) -> list[dict[str, Any]]:
     return out
 
 
-def _group_letter(name: Optional[str]) -> Optional[str]:
-    match = re.fullmatch(r"(?:facility\s+reporting\s+group\s+|reporting\s+group\s+|group\s+)?([a-z])", (name or "").strip(), re.I)
-    return match.group(1).upper() if match else None
+_GROUP_WORD = re.compile(r"\b(?:group|grp)\b\s*[-:#]?\s*([a-z])\b", re.I)
+
+
+def group_letter(name: Optional[str]) -> Optional[str]:
+    """'A', 'a', 'FACILITY REPORTING GROUP - A', 'FACILITY REPORTING GRP A (FACS 1 - 5)' -> 'A'. Otherwise None."""
+    text = (name or "").strip()
+    if re.fullmatch(r"[a-z]", text, re.I):
+        return text.upper()
+    found = {m.group(1).upper() for m in _GROUP_WORD.finditer(text)}
+    return found.pop() if len(found) == 1 else None
 
 
 def link_sections(facilities: list[dict[str, Any]], groups: list[dict[str, Any]]) -> dict[int, tuple[int, str]]:
-    """facility order -> (Section B order, how it was linked). Conservative: no fuzzy names, no guesses."""
-    links: dict[int, tuple[int, str]] = {}
-    by_line = {f["line_number"]: f for f in facilities if f["line_number"]}
-    claimed_groups: dict[str, list[int]] = {}
+    """facility order -> (Section B order, how it was linked). Conservative: no fuzzy names, no guesses.
+
+    Section B's FacilityNum is the facility's Section A line for a single facility, but many multi-facility filers put
+    the number of facilities in the reporting group there (UPMC: ('44', 'A'), ('2', 'B')). So, in order:
+    1. a reporting-group letter in the Section B name links every Section A facility with that letter;
+    2. an exact normalized name links the one Section A facility with that name;
+    3. a line number links that Section A line only when the return uses no reporting groups at all;
+    4. a lone Section B group links every facility when Section A uses at most one reporting group.
+    A facility claimed by two different Section B groups is unlinked (ambiguous), never guessed."""
+    codes = {(f["reporting_group"] or "").upper() for f in facilities} - {""}
+    claims: dict[int, set[tuple[int, str]]] = {}
+
+    def claim(f: dict[str, Any], g: dict[str, Any], how: str) -> None:
+        claims.setdefault(f["order"], set()).add((g["order"], how))
+
     for g in groups:
-        target = by_line.get(g["line_number"]) if g["line_number"] else None
-        if target and target["reporting_group"]:
-            claimed_groups.setdefault(target["reporting_group"], []).append(g["order"])
-    for g in groups:
-        if g["line_number"] and g["line_number"] in by_line:
-            target = by_line[g["line_number"]]
-            links.setdefault(target["order"], (g["order"], "line_number"))
-            code = target["reporting_group"]
-            if code and claimed_groups.get(code) == [g["order"]]:
-                for f in facilities:
-                    if f["reporting_group"] == code:
-                        links.setdefault(f["order"], (g["order"], "reporting_group"))
+        letter = group_letter(g["name"])
+        members = [f for f in facilities if letter and (f["reporting_group"] or "").upper() == letter]
+        if members:
+            for f in members:
+                claim(f, g, "reporting_group_letter")
             continue
-        letter = _group_letter(g["name"])
-        if letter:
-            for f in facilities:
-                if f["reporting_group"] == letter:
-                    links.setdefault(f["order"], (g["order"], "reporting_group_letter"))
+        exact = [f for f in facilities if g["name"] and norm_name(f["name"]) == norm_name(g["name"])]
+        if len(exact) == 1:
+            claim(exact[0], g, "exact_name")
             continue
-        if g["name"]:
-            exact = [f for f in facilities if norm_name(f["name"]) == norm_name(g["name"])]
-            if len(exact) == 1:
-                links.setdefault(exact[0]["order"], (g["order"], "exact_name"))
-    if len(groups) == 1 and not groups[0]["line_number"] and not groups[0]["name"]:
+        if g["line_number"] and not codes:
+            same_line = [f for f in facilities if f["line_number"] == g["line_number"]]
+            if len(same_line) == 1:
+                claim(same_line[0], g, "line_number")
+    if len(groups) == 1 and len(codes) <= 1 and not claims:
         for f in facilities:
-            links.setdefault(f["order"], (groups[0]["order"], "single_section_b"))
+            claim(f, groups[0], "single_section_b")
+    links: dict[int, tuple[int, str]] = {}
+    for order, found in claims.items():
+        if len({g for g, _ in found}) == 1:
+            links[order] = sorted(found)[0]
     return links
 
 
 def part_i(schedule: ET.Element) -> dict[str, Any]:
-    """Org-level Part I lines 3a/3b (FPG for free / discounted care) and line 7a (financial assistance at cost, % of
-    total expenses, as reported by the hospital)."""
-    free = [v for v in extract_thresholds(ET.tostring(schedule))["free_care"] if "HospitalFcltyPoliciesPrctcGrp" not in v["xml_path"]]
-    dscnt = [v for v in extract_thresholds(ET.tostring(schedule))["discounted_care"]
-             if "HospitalFcltyPoliciesPrctcGrp" not in v["xml_path"]]
+    """Org-level Part I line 3a (FPG limit for free care), 3b (discounted care) and 7a column (e) (financial
+    assistance at cost as a % of total expenses, as reported by the hospital)."""
+    free = {pct for tag, pct in PART_I_FREE_BOXES.items() if truthy(_text(schedule, tag) or "")}
+    dscnt = {pct for tag, pct in PART_I_DISCOUNT_BOXES.items() if truthy(_text(schedule, tag) or "")}
+    free_other = number(_deep(_child(schedule, "FreeCareOthPercentageGrp"), "FreeCareOtherPct") or "")
+    dscnt_other = number(_deep(_child(schedule, "DiscountedCareOthPercentageGrp"), "DiscountedCareOtherPct") or "")
+    free |= {free_other} if free_other else set()
+    dscnt |= {dscnt_other} if dscnt_other else set()
     fa_cost = _child(schedule, "FinancialAssistanceAtCostTyp")
     pct = _text(fa_cost, "TotalExpensePct") if fa_cost is not None else None
     try:
@@ -249,8 +268,10 @@ def part_i(schedule: ET.Element) -> dict[str, Any]:
     except ValueError:
         fa_pct = None
     return {
-        "free_care_percents": sorted({v["percent"] for v in free}),
-        "discounted_care_percents": sorted({v["percent"] for v in dscnt}),
+        "fpg_used_free": truthy(_text(schedule, "FPGReferenceFreeCareInd") or ""),
+        "fpg_used_discounted": truthy(_text(schedule, "FPGReferenceDiscountedCareInd") or ""),
+        "free_care_percents": sorted(free),
+        "discounted_care_percents": sorted(dscnt),
         "financial_assistance_at_cost_pct_of_expenses": fa_pct,
     }
 

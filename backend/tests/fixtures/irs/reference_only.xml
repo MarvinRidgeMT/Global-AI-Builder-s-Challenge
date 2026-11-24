@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic fixture: the bytes "IRS990ScheduleH" appear only as an attribute on a 'No' answer. -->
+<Return xmlns="http://www.irs.gov/efile" returnVersion="2024v5.1">
+  <ReturnHeader><TaxYr>2024</TaxYr><Filer><EIN>000000004</EIN></Filer></ReturnHeader>
+  <ReturnData><IRS990><OperateHospitalInd referenceDocumentName="IRS990ScheduleH">false</OperateHospitalInd></IRS990></ReturnData>
+</Return>

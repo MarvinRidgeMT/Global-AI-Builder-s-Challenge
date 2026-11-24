@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic fixture: 3 facilities in 2 reporting groups. Section B FacilityNum holds the group's facility COUNT
+     (as several real systems file it), so it must not be read as a line number. One "other" text value. -->
+<Return xmlns="http://www.irs.gov/efile" returnVersion="2025v4.2">
+  <ReturnHeader><TaxYr>2025</TaxYr><Filer><EIN>000000002</EIN><BusinessName><BusinessNameLine1Txt>EXAMPLE HEALTH SYSTEM</BusinessNameLine1Txt></BusinessName></Filer></ReturnHeader>
+  <ReturnData>
+    <IRS990ScheduleH>
+      <HospitalFacilitiesGrp><FacilityNum>1</FacilityNum><FacilityReportingGroupCd>A</FacilityReportingGroupCd>
+        <BusinessName><BusinessNameLine1Txt>NORTH CAMPUS</BusinessNameLine1Txt></BusinessName>
+        <USAddress><AddressLine1Txt>1 A ST</AddressLine1Txt><CityNm>TOWN</CityNm><StateAbbreviationCd>PA</StateAbbreviationCd><ZIPCd>15001</ZIPCd></USAddress></HospitalFacilitiesGrp>
+      <HospitalFacilitiesGrp><FacilityNum>2</FacilityNum><FacilityReportingGroupCd>A</FacilityReportingGroupCd>
+        <BusinessName><BusinessNameLine1Txt>SOUTH CAMPUS</BusinessNameLine1Txt></BusinessName>
+        <USAddress><AddressLine1Txt>2 B ST</AddressLine1Txt><CityNm>TOWN</CityNm><StateAbbreviationCd>PA</StateAbbreviationCd><ZIPCd>15002</ZIPCd></USAddress></HospitalFacilitiesGrp>
+      <HospitalFacilitiesGrp><FacilityNum>3</FacilityNum><FacilityReportingGroupCd>B</FacilityReportingGroupCd>
+        <BusinessName><BusinessNameLine1Txt>EAST HOSPITAL</BusinessNameLine1Txt></BusinessName>
+        <USAddress><AddressLine1Txt>3 C ST</AddressLine1Txt><CityNm>CITY</CityNm><StateAbbreviationCd>PA</StateAbbreviationCd><ZIPCd>15003</ZIPCd></USAddress></HospitalFacilitiesGrp>
+      <HospitalFcltyPoliciesPrctcGrp>
+        <HospitalFacilityName><BusinessNameLine1Txt>FACILITY REPORTING GROUP - A</BusinessNameLine1Txt></HospitalFacilityName>
+        <FacilityNum>2</FacilityNum>
+        <FPGFamilyIncmLmtFreeCarePct>200</FPGFamilyIncmLmtFreeCarePct>
+        <FPGFamilyIncmLmtDscntCarePct>0</FPGFamilyIncmLmtDscntCarePct>
+      </HospitalFcltyPoliciesPrctcGrp>
+      <HospitalFcltyPoliciesPrctcGrp>
+        <HospitalFacilityName><BusinessNameLine1Txt>B</BusinessNameLine1Txt></HospitalFacilityName>
+        <FacilityNum>1</FacilityNum>
+        <FPGFamilyIncmLmtFreeCarePct>SEE PART VI</FPGFamilyIncmLmtFreeCarePct>
+        <FPGFamilyIncmLmtDscntCarePct>25000000</FPGFamilyIncmLmtDscntCarePct>
+      </HospitalFcltyPoliciesPrctcGrp>
+      <SupplementalInformationGrp><SupplementalInformationDetail>
+        <FormAndLineReferenceDesc>Schedule H, Part V, Section B, Line 13</FormAndLineReferenceDesc>
+        <ExplanationTxt>Group B uses a sliding scale described in its policy.</ExplanationTxt>
+      </SupplementalInformationDetail></SupplementalInformationGrp>
+    </IRS990ScheduleH>
+  </ReturnData>
+</Return>

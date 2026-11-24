@@ -1,38 +1,37 @@
 {
-  "bytes_gzip": 464213,
-  "bytes_json": 3891087,
+  "bytes_gzip": 471591,
+  "bytes_json": 4094491,
   "counts": {
     "candidate_returns": 12669,
     "discounted_care_status": {
-      "implausible": 203,
-      "missing": 134,
-      "no_section_b_link": 949,
-      "ok": 2486
+      "implausible": 264,
+      "missing": 194,
+      "no_section_b_link": 164,
+      "ok": 3150
     },
     "facilities": 3772,
-    "facilities_numeric_discounted_care": 2486,
-    "facilities_numeric_free_care": 2747,
-    "facilities_with_fap_url": 2754,
+    "facilities_numeric_discounted_care": 3150,
+    "facilities_numeric_free_care": 3526,
+    "facilities_with_fap_url": 3539,
     "facility_section_b_links": {
-      "exact_name": 100,
-      "line_number": 2215,
-      "none": 949,
-      "reporting_group": 200,
-      "reporting_group_letter": 281,
-      "single_section_b": 27
+      "exact_name": 1931,
+      "line_number": 210,
+      "none": 164,
+      "reporting_group_letter": 1311,
+      "single_section_b": 156
     },
     "free_care_status": {
-      "implausible": 25,
-      "missing": 51,
-      "no_section_b_link": 949,
-      "ok": 2747
+      "implausible": 26,
+      "missing": 56,
+      "no_section_b_link": 164,
+      "ok": 3526
     },
     "no_schedule_h_element": 10385,
     "orgs": 2284,
     "schedule_h_returns": 2284,
-    "unlinked_section_b_groups": 267
+    "unlinked_section_b_groups": 42
   },
-  "generated_at": "2026-11-24T05:35:25+00:00",
+  "generated_at": "2026-11-24T11:55:16+00:00",
   "harvest": {
     "bytes_downloaded": 7833531357,
     "finished_at": "2026-11-24T05:32:53.104167+00:00",
@@ -80,6 +79,14 @@
       "HospitalFacilityName",
       "HospitalFcltyPoliciesPrctcGrp",
       "IRS990ScheduleH",
+      "Percent100Ind",
+      "Percent150Ind",
+      "Percent200DInd",
+      "Percent200Ind",
+      "Percent250Ind",
+      "Percent300Ind",
+      "Percent350Ind",
+      "Percent400Ind",
       "ReturnHeader",
       "StateAbbreviationCd",
       "SupplementalInformationDetail",
