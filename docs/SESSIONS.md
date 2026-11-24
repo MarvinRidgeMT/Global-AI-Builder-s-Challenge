@@ -72,7 +72,7 @@ itself a sign of tampering: S5 refuses attachments on **bills** only; on policie
 
 #### S1 prompt injection (`sec/s1-injection`)
 
-Status: PR open. Bills, policies **and insurance statements (EOB, PR #2)** are scanned.
+Status: **merged (#23).** Bills, policies **and insurance statements (EOB, PR #2)** are scanned.
 - API fields: `injection: {flagged, reasons[], spans[], notes[]}` on `POST /api/bill/read`, `/api/eob/read` and
   `/api/policy/read` (`null` for curated and typed-in policies; every curated PDF is scanned clean in
   `test_injection.py::test_curated_policies_scan_clean`). New grounded problem code: `instructions_found`.
@@ -88,7 +88,7 @@ Status: PR open. Bills, policies **and insurance statements (EOB, PR #2)** are s
 
 #### S2 receipts + decision record (`sec/s2-receipts`)
 
-Status: PR open. New API: `POST /api/eligibility` now returns `data.decision` (`backend/decision.py`, schema
+Status: **merged (#24).** New API: `POST /api/eligibility` now returns `data.decision` (`backend/decision.py`, schema
 `billback.decision/1`): `{status, rule: {kind, tier_id, tier_type, op, threshold_percent, percent_of_fpl, percent_text,
 text: "146% ≤ 200% → likely free", missing?}, tiers_checked[], inputs, policy: {slug, source_url, retrieved_at, sha256,
 sha256_short, rules_sha256, rules}, versions: {engine_version, engine_source_sha256, reader_model (null for saved
@@ -101,7 +101,7 @@ Video shot: terminal `verify_decision.py` on a downloaded record → **MATCH**; 
 
 #### U1 evidence map (`sec/u1-evidence-map`)
 
-Status: PR open (includes S2's commits). `frontend/components/flow/EvidenceMap.tsx` on the result screen: an `<ol>` of
+Status: **merged (#34).** `frontend/components/flow/EvidenceMap.tsx` on the result screen: an `<ol>` of
 disclosure steps, bill → (insurance statement) → household → policy quote (boxed on the PDF page via the receipt
 endpoint) → the coded rule (S2's `decision.rule`) → result. Each step says **"Checked by code"** (quote found by code /
 rule evaluated) or **"You confirmed"** (patient-confirmed values, typed-in limits); an unmatched quote or a flagged policy
@@ -112,7 +112,7 @@ Video shot: Run 1 "Likely free" → scroll to "How this was decided" → open th
 
 #### S3 security headers (`sec/s3-headers`)
 
-Status: PR #22 open. **Engineering (CI, MCP/API) and anyone adding a page or a third-party script: read this.**
+Status: **merged (#22).** **Engineering (CI, MCP/API) and anyone adding a page or a third-party script: read this.**
 
 - **CI: yes, fail on CSP violations.** `frontend/tests/security-headers.spec.ts` already fails on any CSP report
   (console message or `securitypolicyviolation` event) through the main flow and `/states`; run it in the Playwright
@@ -148,7 +148,7 @@ Status: PR #22 open. **Engineering (CI, MCP/API) and anyone adding a page or a t
 
 #### S4 rate limits + spend cap (`sec/s4-abuse`)
 
-Status: PR open. **Engineering (MCP server / API, U7 batch): reuse these on any route that calls a model.**
+Status: **merged (#28).** **Engineering (MCP server / API, U7 batch): reuse these on any route that calls a model.**
 
 - Rate limit (`backend/rate_limit.py`): per-IP token bucket, in memory, per instance.
   ```python
@@ -187,7 +187,7 @@ Status: PR open. **Engineering (MCP server / API, U7 batch): reuse these on any 
 
 #### S5 uploads + privacy logs (`sec/s5-uploads`)
 
-Status: PR open. `backend/security/uploads.py`:
+Status: **merged (#18).** `backend/security/uploads.py`:
 
 - `sniff(data) -> "jpeg" | "png" | "heif" | "webp" | "pdf" | None`: the type from the bytes; the file name and the
   browser's Content-Type are ignored everywhere (bills, insurance statements, policy uploads).
@@ -214,7 +214,7 @@ Status: PR open. `backend/security/uploads.py`:
 
 #### S6 SECURITY.md + threat model (`sec/s6-docs`)
 
-Status: PR #29. `SECURITY.md` (how to report, every control → code → test), `docs/THREAT_MODEL.md` (assets, STRIDE,
+Status: **merged (#29).** `SECURITY.md` (how to report, every control → code → test), `docs/THREAT_MODEL.md` (assets, STRIDE,
 Mermaid data flow, honest limits, Anthropic API data handling).
 - **For rubric-gaps (Trust page U3, README privacy line):** verified wording, checked Nov 24, 2026 against Anthropic's
   Privacy Center and API docs (sources in `docs/THREAT_MODEL.md#anthropic-api-data-handling`): "Your bill is sent to
@@ -224,6 +224,25 @@ Mermaid data flow, honest limits, Anthropic API data handling).
 
 Video shots: until `docs/VIDEO_SHOTS.md` is on `main` (it is on the rubric session's PR #8), each item puts its shot
 line in its block above for the rubric session to fold in.
+
+### Daily report: Tue Nov 24 (to Anish)
+
+1. **Merged (8/8):** #13 plan, #23 S1 hidden instructions, #24 S2 decision record, #34 U1 evidence map, #22 S3 headers,
+   #28 S4 rate limits + spend cap, #18 S5 uploads, #29 S6 `SECURITY.md` + threat model. Green CI on each before merge.
+   Nothing open.
+2. **Proof:** S1 flags 6/6 trap files, 0/21 real documents (`eval/results/injection_fixtures.json`);
+   `verify_decision.py` prints MATCH on a downloaded record; 0 patient values in logs at DEBUG
+   (`eval/results/privacy_logs.json`). Merged `main`: 833 backend tests, 51 browser tests (1 skipped by design), axe
+   clean EN/ES.
+3. **Bugs found and fixed:** a flagged live policy never showed its warning; a PDF library printed bill text into the
+   logs; empty uploads could use up the AI budget; hidden text over images and covered text slipped past S1; a fake
+   "secret" in a test failed gitleaks on every PR (renamed + one `.gitleaksignore` entry).
+4. **TODO(team, A):** enable GitHub private vulnerability reporting before going public; grade the live headers after
+   deploy; on Vercel set `RATE_LIMIT_CLIENT_IP_HEADER=x-vercel-forwarded-for`; set an Anthropic console spend limit;
+   confirm no special Anthropic data-retention agreement and that the deployed model is Sonnet 5.5.
+5. **TODO(team, B/C):** none from this session. **Blocked by PR #2:** nothing (merged; EOBs and follow-up letters covered).
+6. **Risk to the freeze:** low. All code merged; what's left is deploy-time checks (headers grade, client IP for rate
+   limits).
 
 ### Requests to other sessions
 

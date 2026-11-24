@@ -26,6 +26,9 @@ PY_PATTERNS = (
     re.compile(r"""os\.environ\[\s*["']([A-Z][A-Z0-9_]+)["']\s*\]"""),
     re.compile(r"""_flag\(\s*["']([A-Z][A-Z0-9_]+)["']"""),
 )
+# os.getenv(FLAG) where FLAG = "NAME" is a constant in the same file (backend/bill_reader/second_opinion.py)
+PY_INDIRECT = re.compile(r"""(?:os\.getenv|os\.environ\.get|_flag)\(\s*([A-Z][A-Z0-9_]*)\s*[,)]""")
+PY_CONSTANT = r"""^\s*{name}\s*(?::\s*str\s*)?=\s*["']([A-Z][A-Z0-9_]+)["']"""
 TS_PATTERN = re.compile(r"process\.env\.([A-Z][A-Z0-9_]+)")
 
 # Set by the platform or only by test runners: never in .env.example, never set by hand on Vercel.
@@ -52,6 +55,9 @@ CLASSIFIED: dict[str, tuple[str, str, str, bool, str]] = {
     "BILLBACK_ENV": ("unset", "unset", "optional", False, "production headers off Vercel; Vercel uses VERCEL_ENV"),
     "BULK_BUDGET_USD": ("unset", "unset", "optional", False, "local eval script only (scripts/bulk), default 15"),
     "CITATIONS_BUDGET_USD": ("unset", "unset", "optional", False, "local eval script only (eval/citations_check), default 5"),
+    "CHATBOT_EVAL_BUDGET_USD": ("unset", "unset", "optional", False, "local eval script only (eval/chatbot_vs_billback), default 5"),
+    "OCR_SECOND_OPINION": ("unset", "unset", "optional", False, "needs the tesseract binary: off on Vercel"),
+    "IRS_ESTIMATES": ("decide", "optional", "optional", False, "PR #32 only: IRS-filing estimate endpoint (see RELEASE.md §5)"),
     "BACKEND_URL": ("set", "set", "optional", False, "front-end project; baked in at build time"),
     "NEXT_PUBLIC_DEMO_MODE": ("decide", "optional", "optional", False, "front end; 1 = labeled sample if the API is down"),
     "NEXT_PUBLIC_SHOW_STATES": ("unset", "optional", "optional", False, "front end; must be unset in production"),
@@ -84,6 +90,9 @@ def read_by_code() -> dict[str, dict[str, set[str]]]:
         text = path.read_text(errors="ignore")
         for pattern in PY_PATTERNS:
             for name in pattern.findall(text):
+                add(name, "backend", path)
+        for const in set(PY_INDIRECT.findall(text)):
+            for name in re.findall(PY_CONSTANT.format(name=re.escape(const)), text, flags=re.M):
                 add(name, "backend", path)
     for path in _files(TS_DIRS, (".ts", ".tsx", ".mjs")):
         for name in TS_PATTERN.findall(path.read_text(errors="ignore")):

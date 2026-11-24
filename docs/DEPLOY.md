@@ -111,6 +111,7 @@ that isn't in `.env.example` / `frontend/.env.example`). "decide" = the choice a
 | `NEXT_PUBLIC_DEMO_MODE` | frontend | decide | optional | optional | no | front end; 1 = labeled sample if the API is down |
 | `NEXT_PUBLIC_DEMO_TRIGGERS` | frontend | unset | unset | optional | no | front end; must be unset in production |
 | `NEXT_PUBLIC_SHOW_STATES` | frontend | unset | optional | optional | no | front end; must be unset in production |
+| `OCR_SECOND_OPINION` | backend | unset | unset | optional | no | needs the tesseract binary: off on Vercel |
 | `PRICE_IN_PER_M` | backend | unset | unset | optional | no | cost-estimate override |
 | `PRICE_OUT_PER_M` | backend | unset | unset | optional | no | cost-estimate override |
 | `RATE_LIMIT_CLIENT_IP_HEADER` | backend | set | set | unset | no | x-vercel-forwarded-for on Vercel |

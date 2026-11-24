@@ -44,6 +44,8 @@ interface UploadStepProps {
   navigator?: boolean;
   /** Show the "AI reading is paused" notice regardless of /api/config (the /states page). */
   forceAiPaused?: boolean;
+  /** Navigator mode: open batch mode (several bills at once). */
+  onBatch?: () => void;
 }
 
 type UploadError = "upload.bad_file" | "upload.sample_failed";
@@ -61,6 +63,7 @@ export function UploadStep({
   initialError = null,
   navigator = false,
   forceAiPaused = false,
+  onBatch,
 }: UploadStepProps) {
   const t = useT();
   const aiPaused = useAiPaused() || forceAiPaused;
@@ -210,6 +213,11 @@ export function UploadStep({
         <Button variant="ghost" onClick={onManual} disabled={loadingSample}>
           {t("upload.manual")}
         </Button>
+        {onBatch && (
+          <Button variant="ghost" onClick={onBatch} disabled={loadingSample}>
+            {t("batch.open")}
+          </Button>
+        )}
       </div>
       <DemoSampleButtons onTry={(url, name) => trySample(url, name)} disabled={loadingSample} />
       <p className="hint all-you-need">{t("footer.all_you_need")}</p>

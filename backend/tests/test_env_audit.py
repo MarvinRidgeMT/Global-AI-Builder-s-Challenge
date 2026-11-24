@@ -21,10 +21,11 @@ def test_secrets_and_production_rules():
 
 def test_finds_variables_in_python_and_typescript(tmp_path, monkeypatch):
     (tmp_path / "backend").mkdir()
-    (tmp_path / "backend" / "x.py").write_text('import os\nos.getenv("ALPHA")\nos.environ["BETA"]\n_flag("GAMMA")\n')
+    (tmp_path / "backend" / "x.py").write_text('import os\nos.getenv("ALPHA")\nos.environ["BETA"]\n_flag("GAMMA")\n'
+                                               'FLAG = "EPSILON"\nos.getenv(FLAG, "0")\n')
     (tmp_path / "frontend" / "lib").mkdir(parents=True)
     (tmp_path / "frontend" / "lib" / "y.ts").write_text("const d = process.env.NEXT_PUBLIC_DELTA;\n")
     monkeypatch.setattr(env_audit, "REPO", tmp_path)
     found = env_audit.read_by_code()
-    assert {"ALPHA", "BETA", "GAMMA", "NEXT_PUBLIC_DELTA"} <= set(found)
+    assert {"ALPHA", "BETA", "GAMMA", "EPSILON", "NEXT_PUBLIC_DELTA"} <= set(found)
     assert found["NEXT_PUBLIC_DELTA"]["side"] == {"frontend"}
