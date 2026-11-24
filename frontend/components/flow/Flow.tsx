@@ -34,6 +34,7 @@ import {
 import { nextNotListedDraft } from "@/lib/notListedDraft";
 import { stateFromAddress } from "@/lib/validation";
 import type { Benefits } from "./BenefitsQuestion";
+import { SimulationNotice } from "./DemoTools";
 import { LivePolicyStep } from "./LivePolicyStep";
 import { ManualEntry } from "./ManualEntry";
 import { emptyDraft, NotListed, type NotListedDraft, type NotListedFocus, type PolicyInput } from "./NotListed";
@@ -377,6 +378,7 @@ function FlowInner() {
           setNavigatorMode(value);
         }} />
         <TranslationNotice />
+        <SimulationNotice />
         {navigatorMode && <p className="navigator-notice">{t("navigator.active_note")}</p>}
         <main>
           <AnimatePresence mode="wait">
