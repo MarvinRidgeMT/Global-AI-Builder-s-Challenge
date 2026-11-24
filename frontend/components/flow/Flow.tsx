@@ -42,8 +42,9 @@ type Step = "hero" | "upload" | "reading" | "manual" | "notListed" | "livePolicy
 
 interface Reading {
   attempt: number;
-  /** Kept in memory only, so "Try again" can resend it. Null for the sample reading. */
-  file: File | null;
+  /** Kept in memory only, so "Try again" can resend them and "Add page 1" can read them with the new page.
+   *  Empty for the sample reading. */
+  files: File[];
   promise: Promise<BillReadData>;
   sample: boolean;
 }
@@ -124,18 +125,23 @@ function FlowInner() {
     return () => window.clearTimeout(timer);
   }, [step, reduce]);
 
-  const startReading = useCallback(
-    (file: File | null) => {
+  const startReadingPages = useCallback(
+    (files: File[]) => {
       attempts.current += 1;
       setReading({
         attempt: attempts.current,
-        file,
-        sample: file === null,
-        promise: quiet(file ? readBill(file) : Promise.resolve(MOCK_BILL_READ)),
+        files,
+        sample: files.length === 0,
+        promise: quiet(files.length ? readBill(files) : Promise.resolve(MOCK_BILL_READ)),
       });
       go("reading");
     },
     [go],
+  );
+
+  const startReading = useCallback(
+    (file: File | null) => startReadingPages(file ? [file] : []),
+    [startReadingPages],
   );
 
   const startChecking = useCallback(
@@ -286,7 +292,8 @@ function FlowInner() {
                 sample={reading.sample}
                 onConfirm={onConfirm}
                 onNotListed={onNotListed}
-                onRetry={() => (reading.file ? startReading(reading.file) : go("upload"))}
+                onRetry={() => (reading.files.length ? startReadingPages(reading.files) : go("upload"))}
+                onAddPages={(more) => startReadingPages([...reading.files, ...more])}
                 onRetake={() => go("upload")}
                 onManual={(initial) => openManual(initial ?? null)}
                 onSample={() => startReading(null)}

@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { I18nProvider, useT, type Lang, type MessageKey } from "@/lib/i18n";
 import { MOCK_BILL_READ } from "@/lib/mock";
+import { MESSY_SAMPLES } from "@/lib/messy";
 import type { BillReadData, ConfirmedBill, EligibilityData, PolicyReadData } from "@/lib/types";
 import type { TimingSnapshot } from "@/lib/timings";
 
@@ -149,6 +150,9 @@ const DEV_SAMPLE: TimingSnapshot = {
   fields: 10,
 };
 
+// Module-level so each ReadingStep gets one stable promise (a new one per render would re-run its effect forever).
+const MESSY_READS = MESSY_SAMPLES.map((s) => ({ id: s.id, reading: Promise.resolve(s.read) }));
+
 function Section({ title, children }: { title: MessageKey; children: ReactNode }) {
   const t = useT();
   return (
@@ -206,6 +210,25 @@ function Column() {
           onManual={noop}
           onSample={noop}
         />
+      </Section>
+
+      <Section title="states.messy">
+        {MESSY_READS.map((s) => (
+          <ReadingStep
+            key={s.id}
+            entrance="step"
+            reduce
+            reading={s.reading}
+            sample={false}
+            onConfirm={noop}
+            onNotListed={noop}
+            onRetry={noop}
+            onRetake={noop}
+            onManual={noop}
+            onSample={noop}
+            onAddPages={noop}
+          />
+        ))}
       </Section>
 
       <Section title="states.blurry">

@@ -1,3 +1,4 @@
+import { parseTriage } from "./triage";
 import { sentence } from "./format";
 import { recordBillRead, recordTiming } from "./timings";
 import {
@@ -97,9 +98,12 @@ function detailOf(body: unknown): string {
 }
 
 /** POST /api/bill/read. The file goes straight to the backend, which reads it in memory. */
-export async function readBill(file: File): Promise<BillReadData> {
+/** One photo/PDF, or several pages of the same document (read page by page and merged by the backend). */
+export async function readBill(input: File | File[]): Promise<BillReadData> {
+  const files = Array.isArray(input) ? input : [input];
   const form = new FormData();
-  form.append("file", file, file.name);
+  if (files.length === 1) form.append("file", files[0], files[0].name);
+  else files.forEach((f) => form.append("files", f, f.name));
   const data = await request<BillReadData>("/api/bill/read", { method: "POST", body: form }, READ_TIMEOUT_MS);
   const raw = data.fields as Record<string, Partial<BillField> | null | undefined> | null | undefined;
   const complete =
@@ -134,7 +138,14 @@ export async function readBill(file: File): Promise<BillReadData> {
     quality: qualityOf(data.quality),
     unreadable: data.unreadable === true,
     weak_fields: strings(data.weak_fields),
+    triage: parseTriage(data.triage),
+    page_count: pageCount(data, files.length),
   };
+}
+
+function pageCount(data: BillReadData, uploaded: number): number {
+  const pages = (data as { pages?: { count?: unknown } }).pages;
+  return typeof pages?.count === "number" && pages.count > 0 ? pages.count : uploaded;
 }
 
 function strings(v: unknown): string[] {

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type DragEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { useT, type MessageKey } from "@/lib/i18n";
+import { MessySamples } from "./MessySamples";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
 const MAX_BYTES = 15 * 1024 * 1024;
@@ -16,11 +17,11 @@ const TYPE_BY_EXTENSION: Record<string, string> = {
   pdf: "application/pdf",
 };
 const ALLOWED_TYPES = new Set(Object.values(TYPE_BY_EXTENSION));
-const ACCEPT = ".jpg,.jpeg,.png,.heic,.heif,.pdf,image/jpeg,image/png,image/heic,image/heif,application/pdf";
+export const ACCEPT = ".jpg,.jpeg,.png,.heic,.heif,.pdf,image/jpeg,image/png,image/heic,image/heif,application/pdf";
 const SAMPLE_URL = "/samples/sample-bill.jpg";
 
 /** Returns a file the backend will accept, or null. Checked here so a bad file never gets uploaded. */
-function acceptable(file: File): File | null {
+export function acceptable(file: File): File | null {
   if (file.size === 0 || file.size > MAX_BYTES) return null;
   if (ALLOWED_TYPES.has(file.type)) return file;
   // Some browsers leave the type empty for HEIC. Go by the extension and label it for the backend.
@@ -153,6 +154,7 @@ export function UploadStep({ entrance, reduce, onFile, onManual, initialError = 
           {t("upload.manual")}
         </Button>
       </div>
+      <MessySamples onFile={onFile} disabled={loadingSample} />
     </StepCard>
   );
 }

@@ -1,6 +1,8 @@
 // Shapes of the backend contract (backend/app.py, bill_reader/schema.py,
 // eligibility_stub.py, policy_reader/schema.py). The front end only reads these.
 
+import type { BillTriage } from "./triage";
+
 export const FIELD_NAMES = [
   "hospital_name",
   "hospital_address",
@@ -40,6 +42,10 @@ export interface BillReadData {
   /** Fields the backend thinks are weak even when the AI said it was sure. */
   weak_fields: string[];
   timings?: { bill_read_s?: number };
+  /** Week 2: what kind of document this is and the next step, decided in plain code (backend/bill_reader/triage.py). */
+  triage?: BillTriage;
+  /** How many pages were read together (1 for a single photo). */
+  page_count?: number;
 }
 
 export type EligibilityStatus =
