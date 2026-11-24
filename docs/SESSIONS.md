@@ -95,7 +95,13 @@ Status: in progress.
 
 #### S6 SECURITY.md + threat model (`sec/s6-docs`)
 
-Status: in progress.
+Status: PR open. `SECURITY.md` (how to report, every control → code → test), `docs/THREAT_MODEL.md` (assets, STRIDE,
+Mermaid data flow, honest limits, Anthropic API data handling).
+- **For rubric-gaps (Trust page U3, README privacy line):** verified wording, checked Nov 24, 2026 against Anthropic's
+  Privacy Center and API docs (sources in `docs/THREAT_MODEL.md#anthropic-api-data-handling`): "Your bill is sent to
+  Anthropic's API so Claude can read it. Anthropic doesn't train on it and deletes it within 30 days (longer only if its
+  safety systems flag misuse); BillBack doesn't save it at all." `TODO(team, A)` to confirm no ZDR/custom arrangement.
+- `TODO(team, A)`: enable GitHub private vulnerability reporting before the repo goes public; grade the live headers.
 
 Video shots: until `docs/VIDEO_SHOTS.md` is on `main` (it is on the rubric session's PR #8), each item puts its shot
 line in its block above for the rubric session to fold in.
