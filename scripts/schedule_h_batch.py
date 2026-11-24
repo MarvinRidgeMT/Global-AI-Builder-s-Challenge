@@ -68,7 +68,7 @@ IRS_ZIP = "https://apps.irs.gov/pub/epostcard/990/xml/{year}/{batch}.zip"
 YEARS = (2026, 2025, 2024)
 USER_AGENT = "BillBack public-data research (Schedule H)"
 MIN_INTERVAL_S = 1.0
-NOT_A_HOSPITAL = re.compile(r"\b(FOUNDATION|AUXILIARY|AUXILLIARY|GUILD|TRUST|FUND|VOLUNTEERS?|ALUMNI|ENDOWMENT|"
+NOT_A_HOSPITAL = re.compile(r"\b(AUXILIARY|AUXILLIARY|GUILD|TRUST|FUND|VOLUNTEERS?|ALUMNI|ENDOWMENT|"
                             r"PHYSICIANS?|PHYSICIAN GROUP|EMPLOYEES|INSURANCE|HEALTH PLAN|PAC)\b", re.I)
 MAX_CANDIDATES = 4
 
@@ -180,6 +180,13 @@ def is_hospital_filer(name: str) -> bool:
     return not NOT_A_HOSPITAL.search(name or "")
 
 
+def candidate_order(orgs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Drop funds, trusts, guilds...; try "Foundation" names last. Some hospital operators are named Foundation
+    (Ochsner Clinic Foundation); fundraising foundations are caught later because they file no Schedule H."""
+    keep = [o for o in orgs if is_hospital_filer(o.get("name", ""))]
+    return sorted(keep, key=lambda o: bool(re.search(r"\bFOUNDATION\b", o.get("name", ""), re.I)))
+
+
 def names_agree(legal_name: str, known_names: list[str]) -> bool:
     """The legal name and some name we know share their distinctive words (either one covers the other)."""
     if not distinctive(legal_name):
@@ -192,11 +199,22 @@ def listed_in_part_v(sh: ScheduleH, names: list[str], places: list[tuple[str, st
     found = []
     wanted_places = {(c.upper(), s.upper()) for c, s in places if c and s}
     for fac in sh.facilities:
-        by_name = any(covers_distinctive(fac.name, n) or covers_distinctive(n, fac.name) for n in names if n)
+        by_name = any(covers_distinctive(fac.name, n) and covers_distinctive(n, fac.name) for n in names if n)
         by_place = (fac.city.upper(), fac.state.upper()) in wanted_places
         if by_name or by_place:
             found.append(fac.name)
     return found
+
+
+def listed_by_name(sh: ScheduleH, facility_name: str, state: str) -> Optional[str]:
+    """The Part V facility that is this facility by name (same distinctive words) in the same state; city never counts."""
+    for fac in sh.facilities:
+        # Both ways round: the same distinctive words. "Fort Memorial Hospital" must not match "Fort Atkinson Surgery
+        # Center" on "fort" alone.
+        if fac.state.upper() == state.upper() and (covers_distinctive(fac.name, facility_name)
+                                                   and covers_distinctive(facility_name, fac.name)):
+            return fac.name
+    return None
 
 
 def limits_for(sh: ScheduleH, facility_names: list[str]) -> dict[str, Any]:
@@ -314,9 +332,8 @@ def resolve(t: Target, filings: dict[str, dict[str, str]]) -> dict[str, Any]:
                 ein = str(org.get("ein") or "").zfill(9)
                 if re.fullmatch(r"\d{9}", ein) and ein not in seen:
                     seen[ein] = org
-    candidates = [o for o in seen.values()
-                  if is_hospital_filer(o.get("name", "")) and str(o.get("state", "")).upper() in t.states
-                  and names_agree(o.get("name", ""), t.names)]
+    candidates = [o for o in candidate_order(list(seen.values()))
+                  if str(o.get("state", "")).upper() in t.states and names_agree(o.get("name", ""), t.names)]
     if not candidates:
         return {"status": "no_ein_candidate", "searched": len(seen)}
     furthest = "no_filing"
@@ -430,6 +447,8 @@ def main() -> int:
             facilities.append({"ccn": t.key, "hospital_name": t.names[0], "state": t.states[0], **res,
                                "estimate_ready": res["free_care_fpl_percent"] is not None,
                                "retrieved_date": date.today().isoformat()})
+    facilities += system_pass([t for t, o in zip(targets, outcomes) if t.kind == "facility" and o["status"] != "matched"],
+                              records + facilities, outcomes)
     payload = {
         "schema_version": 2,
         "generated_date": date.today().isoformat(),
@@ -449,15 +468,49 @@ def main() -> int:
     return 0
 
 
+def system_pass(unmatched: list[Target], matched: list[dict[str, Any]], outcomes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Facilities with no filer of their own name: accept a system filer we already matched in the same state when its
+    Schedule H Part V lists the facility by name. No new requests (pages are in the cache)."""
+    pages = {}
+    for rec in matched:
+        page = rendered_schedule_h(rec["object_id"])
+        if page:
+            pages[rec["ein"]] = (rec, parse_rendered(page))
+    found = []
+    by_key = {o["key"]: o for o in outcomes}
+    for t in unmatched:
+        hits = [(rec, sh, name) for rec, sh in pages.values()
+                if (name := listed_by_name(sh, t.names[0], t.states[0]))]
+        if len({rec["ein"] for rec, _, _ in hits}) != 1:
+            continue  # none, or two different filers list it: don't pick
+        rec, sh, listed = hits[0]
+        limits = limits_for(sh, [t.names[0]])
+        base = {k: rec[k] for k in ("ein", "matched_name", "matched_city", "matched_state", "filer_name", "tax_period",
+                                    "object_id", "filing_url", "xml_path", "rendered_schedule_h_url", "irs_index_url",
+                                    "value_source", "part_i")}
+        found.append({"ccn": t.key, "hospital_name": t.names[0], "state": t.states[0], **base, "status": "matched",
+                      "free_care_fpl_percent": limits["free"], "discounted_care_fpl_percent": limits["discounted"],
+                      "limits_source": limits["source"],
+                      "match_evidence": {"system_filer_part_v_lists_facility_by_name": listed,
+                                         "same_state": True, "latest_990_has_schedule_h": True},
+                      "estimate_ready": limits["free"] is not None, "retrieved_date": date.today().isoformat()})
+        by_key[t.key].update(status="matched_via_system_filer", ein=rec["ein"],
+                             free_care_fpl_percent=limits["free"], discounted_care_fpl_percent=limits["discounted"],
+                             limits_source=limits["source"])
+    return found
+
+
 def summarize(outcomes: list[dict[str, Any]], payload: dict[str, Any]) -> dict[str, Any]:
     def count(kind: str) -> dict[str, int]:
         rows = [o for o in outcomes if o["kind"] == kind]
         by = {s: sum(1 for o in rows if o["status"] == s) for s in {o["status"] for o in rows}}
         reached_filing = sum(by.get(s, 0) for s in ("no_schedule_h", "schedule_h_not_listing_facility", "matched"))
+        matched = ("matched", "matched_via_system_filer")
         return {"attempted": len(rows), "ein_candidate_found": len(rows) - by.get("no_ein_candidate", 0)
                 - by.get("network_error", 0), "filing_found": reached_filing,
-                "matched_with_schedule_h_listing_facility": by.get("matched", 0),
-                "limits_parsed": sum(1 for o in rows if o["status"] == "matched" and o.get("free_care_fpl_percent")),
+                "matched_own_filer": by.get("matched", 0),
+                "matched_via_system_filer": by.get("matched_via_system_filer", 0),
+                "limits_parsed": sum(1 for o in rows if o["status"] in matched and o.get("free_care_fpl_percent")),
                 "by_status": by}
     recs = payload["records"]
     return {"policies": {**count("policy"), "agree": sum(r["status"] == "agree" for r in recs),

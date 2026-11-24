@@ -69,8 +69,10 @@ def test_all_groups_agreeing_is_used_for_a_system():
     assert limits_for(sh, ["Some Other Name"])["source"] == "part_v_all_groups"
 
 
-def test_foundations_and_funds_never_count():
-    assert not is_hospital_filer("Fort Memorial Hospital Foundation Inc")
+def test_funds_and_trusts_never_count():
+    # Foundations are tried last instead (see test_foundations_are_tried_last_not_dropped): a fundraising foundation
+    # files no Schedule H, so the Schedule H check rejects it.
+    assert is_hospital_filer("Fort Memorial Hospital Foundation Inc")
     assert not is_hospital_filer("Pederson Trust Fund For The Benefit Of Tomah Memorial Hospital")
     assert is_hospital_filer("Fort Healthcare Inc")
 
@@ -87,3 +89,28 @@ def test_part_v_listing_by_name_or_city():
     assert listed_in_part_v(sh, ["Fort Memorial Hospital"], []) == ["FORT MEMORIAL HOSPITAL"]
     assert listed_in_part_v(sh, ["Unrelated"], [("Fort Atkinson", "WI")]) == ["FORT MEMORIAL HOSPITAL"]
     assert listed_in_part_v(sh, ["Unrelated"], [("Madison", "WI")]) == []
+
+
+def test_system_pass_needs_the_facility_name_in_part_v_not_just_the_city():
+    from scripts.schedule_h_batch import listed_by_name
+
+    sh = parse_rendered(page(FACILITY))
+    assert listed_by_name(sh, "FORT MEMORIAL HOSPITAL", "WI") == "FORT MEMORIAL HOSPITAL"
+    assert listed_by_name(sh, "FORT ATKINSON SURGERY CENTER", "WI") is None  # same city, different facility
+    assert listed_by_name(sh, "FORT MEMORIAL HOSPITAL", "MN") is None  # same name, other state
+
+
+def test_part_v_listing_needs_the_same_distinctive_words():
+    # Found Nov 24: one-way matching let a joint venture's filing stand in for the parent system.
+    lsu = parse_rendered(page(span(P + "HospitalFacilitiesGrp[1]/BusinessName[1]/BusinessNameLine1Txt[1]",
+                                   "OCHSNER LSU HEALTH SHREVEPORT")))
+    assert listed_in_part_v(lsu, ["OCHSNER MEDICAL CENTER - KENNER"], []) == []
+
+
+def test_foundations_are_tried_last_not_dropped():
+    from scripts.schedule_h_batch import candidate_order
+
+    names = ["Ochsner Clinic Foundation", "Ochsner Health Foundation Fund", "Ochsner LSU Health System"]
+    ordered = candidate_order([{"name": n} for n in names])
+    assert [o["name"] for o in ordered][-1] == "Ochsner Clinic Foundation"
+    assert "Ochsner Health Foundation Fund" not in [o["name"] for o in ordered]  # funds/trusts still never count

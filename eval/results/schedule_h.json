@@ -1,0 +1,5190 @@
+{
+  "generated_at": "2026-11-24",
+  "states": [
+    "WI",
+    "CO",
+    "MN",
+    "IA",
+    "MT",
+    "NE",
+    "ND",
+    "SD"
+  ],
+  "summary": {
+    "policies": {
+      "attempted": 22,
+      "ein_candidate_found": 18,
+      "filing_found": 16,
+      "matched_own_filer": 12,
+      "matched_via_system_filer": 0,
+      "limits_parsed": 12,
+      "by_status": {
+        "matched": 12,
+        "no_ein_candidate": 4,
+        "no_schedule_h": 4,
+        "no_filing": 2
+      },
+      "agree": 9,
+      "conflict": 2
+    },
+    "facilities": {
+      "attempted": 492,
+      "ein_candidate_found": 214,
+      "filing_found": 185,
+      "matched_own_filer": 161,
+      "matched_via_system_filer": 3,
+      "limits_parsed": 162,
+      "by_status": {
+        "no_ein_candidate": 278,
+        "schedule_h_not_listing_facility": 2,
+        "no_filing": 26,
+        "matched": 161,
+        "no_schedule_h": 22,
+        "matched_via_system_filer": 3
+      },
+      "estimate_ready": 162
+    }
+  },
+  "outcomes": [
+    {
+      "key": "adena-health-system",
+      "kind": "policy",
+      "state": "OH",
+      "status": "matched",
+      "ein": "314379443",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "banner-health",
+      "kind": "policy",
+      "state": "AZ",
+      "status": "matched",
+      "ein": "450233470",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "baptist-health-south-florida",
+      "kind": "policy",
+      "state": "FL",
+      "status": "matched",
+      "ein": "650232993",
+      "free_care_fpl_percent": 300,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "baptist-memorial-health-care-corporation",
+      "kind": "policy",
+      "state": "AR",
+      "status": "matched",
+      "ein": "640682111",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "baycare-health-system",
+      "kind": "policy",
+      "state": "FL",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "boys-town-national-research-hospital",
+      "kind": "policy",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "children-s-hospital-colorado",
+      "kind": "policy",
+      "state": "CO",
+      "status": "matched",
+      "ein": "840166760",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "deaconess-regional-healthcare-services-illinois-inc-heartlan",
+      "kind": "policy",
+      "state": "IL",
+      "status": "matched",
+      "ein": "920573933",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 350,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "duke-university-health-system",
+      "kind": "policy",
+      "state": "NC",
+      "status": "matched",
+      "ein": "562070036",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "emory-healthcare",
+      "kind": "policy",
+      "state": "GA",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "fort-healthcare-inc",
+      "kind": "policy",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390286215",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "heartland-health-services",
+      "kind": "policy",
+      "state": "IL",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "los-angeles-county-department-of-health-services",
+      "kind": "policy",
+      "state": "CA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "marshfield-clinic-health-system",
+      "kind": "policy",
+      "state": "MI",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "mercy-mercy-revenue-cycle",
+      "kind": "policy",
+      "state": "MO",
+      "status": "matched",
+      "ein": "270814858",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "kind": "policy",
+      "state": "NC",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "ochsner-health",
+      "kind": "policy",
+      "state": "LA",
+      "status": "matched",
+      "ein": "464958152",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "texas-health-resources-texas-health",
+      "kind": "policy",
+      "state": "TX",
+      "status": "matched",
+      "ein": "752702388",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 500,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "uchealth",
+      "kind": "policy",
+      "state": "CO",
+      "status": "matched",
+      "ein": "822666059",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "usa-health",
+      "kind": "policy",
+      "state": "AL",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "uw-medicine-harborview-medical-center-uw-medical-center-airl",
+      "kind": "policy",
+      "state": "WA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "washington-hospital-healthcare-system",
+      "kind": "policy",
+      "state": "CA",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060103",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060125",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "061336",
+      "kind": "facility",
+      "state": "CO",
+      "status": "matched",
+      "ein": "841465990",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "060113",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060114",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060064",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060027",
+      "kind": "facility",
+      "state": "CO",
+      "status": "matched",
+      "ein": "840175870",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 350,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "060031",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060015",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060104",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "064003",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060054",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "061302",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060116",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060065",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060009",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060004",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060023",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "061306",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060003",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060013",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060006",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "061321",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060107",
+      "kind": "facility",
+      "state": "CO",
+      "status": "matched",
+      "ein": "742044647",
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "060028",
+      "kind": "facility",
+      "state": "CO",
+      "status": "matched",
+      "ein": "840417134",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 500,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "061308",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060008",
+      "kind": "facility",
+      "state": "CO",
+      "status": "matched",
+      "ein": "840255530",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "060112",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "061327",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060118",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060044",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060133",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060012",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "061344",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060076",
+      "kind": "facility",
+      "state": "CO",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "060096",
+      "kind": "facility",
+      "state": "CO",
+      "status": "matched",
+      "ein": "840563230",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 550,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "060075",
+      "kind": "facility",
+      "state": "CO",
+      "status": "matched",
+      "ein": "840446259",
+      "free_care_fpl_percent": 199,
+      "discounted_care_fpl_percent": 500,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "160110",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420698265",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 600,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "161351",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420680370",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "161321",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161372",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161335",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161359",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420859940",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "161362",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161304",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160028",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161309",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161348",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161320",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161317",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160117",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420680354",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 600,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "160033",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161324",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160147",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420933383",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 600,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "161303",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161316",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161314",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161336",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161354",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161334",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161306",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "421487967",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 600,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "161355",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161370",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "421418132",
+      "free_care_fpl_percent": 150,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "161332",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "391902797",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "160079",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420698295",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "161331",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161377",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160080",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160083",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160069",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161378",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161319",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161313",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160032",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160064",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161338",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160153",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160067",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160047",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161342",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161374",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161360",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161345",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420890973",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "161367",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420842204",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "161343",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161381",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160040",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420758901",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "161366",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "421101835",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "161346",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420796764",
+      "free_care_fpl_percent": 150,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "160057",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420680407",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "161382",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420733472",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "160045",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420504780",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 600,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "160146",
+      "kind": "facility",
+      "state": "IA",
+      "status": "schedule_h_not_listing_facility",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161350",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "420860039",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 500,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "160104",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160013",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160016",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "421009175",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 600,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "160082",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "160001",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "815034179",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 600,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "160029",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161361",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "161349",
+      "kind": "facility",
+      "state": "IA",
+      "status": "matched",
+      "ein": "421231996",
+      "free_care_fpl_percent": 220,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "161344",
+      "kind": "facility",
+      "state": "IA",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240057",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240071",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240038",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241308",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241354",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410713913",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241343",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "843156881",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241359",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241348",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240076",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240020",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241326",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "411924645",
+      "free_care_fpl_percent": 175,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241330",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "411865315",
+      "free_care_fpl_percent": 175,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241349",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240036",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241362",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241368",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "452438973",
+      "free_care_fpl_percent": 175,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "243302",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241364",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241318",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410808719",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 275,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241313",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241360",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240019",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241357",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241321",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241340",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241309",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240075",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240002",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240101",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240050",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240141",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241355",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "411949230",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "240064",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "411865874",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241339",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410307617",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "240187",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "841715908",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241336",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240066",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410811697",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 275,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241301",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched_via_system_filer",
+      "ein": "411842965",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 240,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241329",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "411842965",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 240,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241344",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "411804205",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "240207",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240078",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240210",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240080",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240213",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241323",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410758512",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241372",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240214",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "208316475",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "240043",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241346",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240166",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241338",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240093",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241345",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240018",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241361",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241333",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240010",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240115",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241356",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410785161",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241375",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410837659",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "241378",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240001",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241337",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241306",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240006",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410855367",
+      "free_care_fpl_percent": 300,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "240069",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240053",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241379",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241322",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240040",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "411293970",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "240106",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410956618",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "240056",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "311667875",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241311",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241320",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241305",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241328",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "244018",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240100",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241315",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241371",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241381",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241303",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241302",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241304",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240022",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241377",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410907986",
+      "free_care_fpl_percent": 275,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "240104",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410907986",
+      "free_care_fpl_percent": 275,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241370",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "241380",
+      "kind": "facility",
+      "state": "MN",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "240047",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410714079",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "241363",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "363311936",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 170,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "240044",
+      "kind": "facility",
+      "state": "MN",
+      "status": "matched",
+      "ein": "410713914",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271326",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810224734",
+      "free_care_fpl_percent": 110,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "270012",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810232122",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271307",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271338",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810384618",
+      "free_care_fpl_percent": 150,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271311",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810291695",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271333",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "270004",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271340",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271389",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "270057",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "474717998",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271320",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810241755",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271345",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271323",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271335",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810303913",
+      "free_care_fpl_percent": 130,
+      "discounted_care_fpl_percent": 220,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "270023",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271302",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810264548",
+      "free_care_fpl_percent": 150,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "271342",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "816016920",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271314",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271301",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271316",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810231786",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271332",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "816016016",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271347",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "270049",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271334",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271328",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "862327525",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271336",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810247969",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "270051",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271329",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810236460",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271305",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810269223",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271306",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810255832",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "271348",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810231787",
+      "free_care_fpl_percent": 125,
+      "discounted_care_fpl_percent": 225,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271337",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271312",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271313",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "475437700",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "271324",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271300",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271343",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271308",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271327",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271346",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271322",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810243720",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "274004",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271344",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810233499",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "270017",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271325",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810221486",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 350,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "270003",
+      "kind": "facility",
+      "state": "MT",
+      "status": "matched",
+      "ein": "810233121",
+      "free_care_fpl_percent": 275,
+      "discounted_care_fpl_percent": 350,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "270014",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271330",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271341",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "271321",
+      "kind": "facility",
+      "state": "MT",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351322",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450255914",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "351318",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351323",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450306787",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "351324",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351315",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "350002",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351333",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351336",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351304",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351334",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351306",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450227753",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "350070",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351326",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351303",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450227752",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "351332",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351314",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450222079",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "351335",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351328",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351311",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351302",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "770637498",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "351301",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450447670",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "350779",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450119890",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "351312",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450226472",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "351319",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "456013474",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "351316",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450227391",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "351310",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351329",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351309",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "350015",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "350011",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351327",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351313",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351307",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351325",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351300",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450308484",
+      "free_care_fpl_percent": 110,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "351331",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450425948",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "350006",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351305",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "351320",
+      "kind": "facility",
+      "state": "ND",
+      "status": "matched",
+      "ein": "450310159",
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "351330",
+      "kind": "facility",
+      "state": "ND",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281326",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470393176",
+      "free_care_fpl_percent": 125,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "281331",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched_via_system_filer",
+      "ein": "460225483",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "281329",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470463911",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "281364",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470379834",
+      "free_care_fpl_percent": 150,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "281315",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "280003",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470376552",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "281341",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470482234",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "280060",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "280009",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "280081",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "280130",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "280105",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "280128",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281346",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281323",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281342",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "280020",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "280023",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "283301",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched_via_system_filer",
+      "ein": "911858433",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "280111",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470542043",
+      "free_care_fpl_percent": 130,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "281363",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281352",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281354",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470841285",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "280125",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470796875",
+      "free_care_fpl_percent": 400,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "280780",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "280139",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "352621082",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "280065",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281308",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281338",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281319",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281365",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470426530",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "280032",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281359",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281339",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281320",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281328",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "820906268",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "280077",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "831362276",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "281303",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470537192",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "281347",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "237161473",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 150,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "281362",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470481628",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "281345",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470566524",
+      "free_care_fpl_percent": 150,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "280061",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281357",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281322",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "280013",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "911858433",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "280040",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281348",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "281343",
+      "kind": "facility",
+      "state": "NE",
+      "status": "matched",
+      "ein": "470544098",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "281336",
+      "kind": "facility",
+      "state": "NE",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431332",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431331",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431310",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431338",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431337",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "430016",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431302",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431340",
+      "kind": "facility",
+      "state": "SD",
+      "status": "matched",
+      "ein": "460224604",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "430012",
+      "kind": "facility",
+      "state": "SD",
+      "status": "matched",
+      "ein": "460225483",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "431330",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "430014",
+      "kind": "facility",
+      "state": "SD",
+      "status": "matched",
+      "ein": "460224598",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "430015",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431324",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431314",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431309",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431339",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431305",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431308",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431301",
+      "kind": "facility",
+      "state": "SD",
+      "status": "matched",
+      "ein": "363317416",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "431313",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431319",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431335",
+      "kind": "facility",
+      "state": "SD",
+      "status": "matched",
+      "ein": "460345312",
+      "free_care_fpl_percent": 125,
+      "discounted_care_fpl_percent": 200,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "430779",
+      "kind": "facility",
+      "state": "SD",
+      "status": "matched",
+      "ein": "466015787",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "433300",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431300",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431312",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431326",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431325",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431323",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431320",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "430077",
+      "kind": "facility",
+      "state": "SD",
+      "status": "matched",
+      "ein": "460319070",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "430048",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431321",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431328",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431306",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "430005",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431333",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431329",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431307",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431311",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "430097",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "430027",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431336",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431315",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "431334",
+      "kind": "facility",
+      "state": "SD",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521308",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520096",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521317",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520051",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520009",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520136",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520078",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520041",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521300",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390985690",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521324",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390964813",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521339",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390808503",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520019",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "391390638",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520033",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390868982",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521311",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390807065",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520002",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390808443",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521313",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "391390638",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520102",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520207",
+      "kind": "facility",
+      "state": "WI",
+      "status": "schedule_h_not_listing_facility",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520206",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520113",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "391528430",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520189",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520035",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520034",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520198",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520038",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520059",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "524000",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520138",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521356",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520049",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390884478",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "520100",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "391028081",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521333",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521331",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390938661",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 250,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "523300",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390812532",
+      "free_care_fpl_percent": 300,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "523302",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521307",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "391365168",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521338",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520103",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521330",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521353",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390831153",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521358",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521319",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390819992",
+      "free_care_fpl_percent": 175,
+      "discounted_care_fpl_percent": 275,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521325",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390973724",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "520213",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520177",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "396105970",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "521322",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "391834962",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521344",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520087",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390813416",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521309",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521304",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521316",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520107",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390806395",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520091",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390873606",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521310",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521335",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521318",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390773970",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "521312",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521350",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390806429",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521314",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520070",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521302",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520004",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521315",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521340",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521305",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "524044",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "870838415",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520066",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521357",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "524017",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520062",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390794174",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521351",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "391091432",
+      "free_care_fpl_percent": 150,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521341",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390808498",
+      "free_care_fpl_percent": 150,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521321",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "391101287",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521349",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "524018",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "391139101",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "524046",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "524047",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520095",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_schedule_h",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "524045",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521354",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "391370626",
+      "free_care_fpl_percent": 300,
+      "discounted_care_fpl_percent": 600,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521332",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390892183",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520088",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520057",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520208",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520083",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521337",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390890676",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 300,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520063",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390806302",
+      "free_care_fpl_percent": 250,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520097",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521329",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "411811073",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": null,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "520044",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520075",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521343",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390832914",
+      "free_care_fpl_percent": 150,
+      "discounted_care_fpl_percent": 180,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521359",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521336",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520028",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521355",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390806359",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521326",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390869788",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521346",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390807068",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521303",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "396089134",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521334",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390871113",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520045",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520160",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390824015",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "521320",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390799566",
+      "free_care_fpl_percent": 100,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520089",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521352",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "421017512",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "521348",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520116",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "520008",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390910727",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_all_groups"
+    },
+    {
+      "key": "521327",
+      "kind": "facility",
+      "state": "WI",
+      "status": "matched",
+      "ein": "390806265",
+      "free_care_fpl_percent": 200,
+      "discounted_care_fpl_percent": 400,
+      "limits_source": "part_v_facility"
+    },
+    {
+      "key": "520139",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521347",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_filing",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    },
+    {
+      "key": "521345",
+      "kind": "facility",
+      "state": "WI",
+      "status": "no_ein_candidate",
+      "ein": null,
+      "free_care_fpl_percent": null,
+      "discounted_care_fpl_percent": null,
+      "limits_source": null
+    }
+  ]
+}
