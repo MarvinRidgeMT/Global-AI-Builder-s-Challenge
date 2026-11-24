@@ -73,6 +73,9 @@ def targets() -> list[dict[str, Any]]:
     if BULK.exists():
         for path in sorted(BULK.glob("*.json")):
             rec = json.loads(path.read_text())
+            det = rec.get("detector")
+            if isinstance(det, dict) and det.get("flagged"):  # excluded by backend/security/injection.py (S1)
+                continue
             if rec.get("status") == "read_ok" and rec.get("kind") == "pdf":
                 out.append({"name": path.stem, "source": "bulk", "rules": rec["rules"], "sha256": rec.get("sha256"),
                             "pdf_path": None, "url": rec.get("final_url")})
@@ -196,6 +199,8 @@ def write_md(p: dict[str, Any]) -> None:
              f"(discount); same page: {f['same_page'] + d['same_page']}/{f['page_comparable'] + d['page_comparable']}.**", "",
              f"Policies checked: {p['checked']} of {p['candidates']} ({p['by_source']}) · skipped: {p['skipped']} · "
              f"cost ${p['cost_usd']:.2f} of the ${p['budget_usd']:.2f} cap · median {p['seconds_median']} s per call.", "",
+             (f"Excluded after the live run (flagged by the hidden-instruction detector): {', '.join(p['excluded_after_run'])}. "
+              "Their API cost is still counted." if p.get("excluded_after_run") else ""), "",
              "The production reader is not changed. Agreement = the cited answer's number equals the reader's number "
              "(both NONE counts as agreement); same page = the reader's verified quote page is among the cited pages.", "",
              "## Disagreements (both sides shown; not a verdict)", ""]
@@ -224,7 +229,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         if not saved:
             print("no saved run")
             return 1
-        rows = saved["rows"]
+        names = {t["name"] for t in ts}
+        rows = [r for r in saved["rows"] if r["name"] in names]  # drops policies excluded since the live run
+        excluded = sorted({r["name"] for r in saved["rows"]} - names)
     else:
         import anthropic
         from dotenv import load_dotenv
@@ -260,9 +267,11 @@ def main(argv: Optional[list[str]] = None) -> int:
                                   "PDF citations: page_location, cited_text, 1-indexed start, exclusive end page",
                                   "cost: slight input increase; cited_text not counted as output tokens"],
                "candidates": len(ts), "checked": len(done),
+               "excluded_after_run": excluded if args.offline else [],
                "by_source": {s: sum(r["source"] == s for r in done) for s in ("cache", "bulk")},
                "skipped": sum(bool(r.get("skipped")) for r in rows),
-               "cost_usd": round(sum(r["response"]["cost_usd"] for r in done), 4),
+               "cost_usd": round(sum(r["response"]["cost_usd"] for r in (saved["rows"] if args.offline else rows)
+                                     if r.get("response")), 4),  # every call made, including excluded documents
                "seconds_median": round(statistics.median(r["response"]["seconds"] for r in done), 1) if done else None,
                "summary": summarize(rows), "rows": rows}
     if args.offline:

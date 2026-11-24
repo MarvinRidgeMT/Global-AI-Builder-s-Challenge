@@ -1,10 +1,12 @@
 # Second check with the Citations API (G4)
 
-Generated 2026-11-24T12:19:12+00:00 · commit 6695b1d+uncommitted · `claude-sonnet-5-5` with `citations: {enabled: true}` · docs: https://platform.claude.com/docs/en/build-with-claude/citations
+Generated 2026-11-24T12:19:12+00:00 · commit 2e7e775+uncommitted · `claude-sonnet-5-5` with `citations: {enabled: true}` · docs: https://platform.claude.com/docs/en/build-with-claude/citations
 
-**Two independent checks agree: 67/70 (free), 55/68 (discount); same page: 127/138.**
+**Two independent checks agree: 61/64 (free), 50/62 (discount); same page: 114/125.**
 
-Policies checked: 82 of 103 ({'cache': 22, 'bulk': 60}) · skipped: 21 · cost $4.92 of the $5.00 cap · median 4.3 s per call.
+Policies checked: 75 of 95 ({'cache': 22, 'bulk': 53}) · skipped: 20 · cost $4.92 of the $5.00 cap · median 4.3 s per call.
+
+Excluded after the live run (flagged by the hidden-instruction detector): bayhealth-medical-center-inc-4318, elmhurst-memorial-healthcare-group-9114, ferrell-hospital-community-foundation-4058, frederick-health-hospital-inc-1612, honorhealth-1654, hugh-chatham-memorial-hospital-inc-2846, memorial-health-system-group-6744, scripps-health-4089. Their API cost is still counted.
 
 The production reader is not changed. Agreement = the cited answer's number equals the reader's number (both NONE counts as agreement); same page = the reader's verified quote page is among the cited pages.
 
@@ -66,17 +68,6 @@ treated as qualifying for financial assistance"
 - Citations answer: **275%**, pages [3], cited "If the patient indicates that their income is 275% of the Federal 
 Poverty Level (FPL) or less, Allina Health staff wil"
 
-### bayhealth-medical-center-inc-4318: discounted care
-
-- Reader: **250%**, page 4, quote "Financial Assistance applies to all emergent and medically necessary services provided at Bayhealth owned and operated entities for patients whose income is at or below 250 percent"
-- Citations answer: **None%**, pages [4], cited "Financial Assistance applies to all 
-emergent and medically necessary 
-services provided at Bayhealth 
-owned and oper … FAP approved individuals 
-receive a 100 percent discount on 
-patient responsibilitybalances;
-this applies to gross ch"
-
 ### city-of-hope-national-medical-center-3875: discounted care
 
 - Reader: **600%**, page 2, quote "There is no sliding discount scale associated with the provision of financial assistance."
@@ -134,7 +125,6 @@ Division: Organizational Manual: Hospital Wide P"
 - san-antonio-regional-hospital-3919: budget
 - santiam-memorial-hospital-5219: budget
 - scotland-memorial-hospital-inc-3151: budget
-- scripps-health-4089: budget
 - south-shore-hospital-corporation-9520: budget
 - st-bernard-hospital-4414: budget
 - st-elizabeth-medical-center-inc-5850: budget
