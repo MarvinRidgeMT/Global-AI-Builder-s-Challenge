@@ -42,7 +42,7 @@ class FakeClient:
 
 def test_schema_has_only_the_five_bill_fields_and_no_patient_data():
     schema = bill_strict_schema()
-    assert set(schema["properties"]) == set(FIELD_NAMES)
+    assert set(schema["properties"]) == set(FIELD_NAMES) | {"suspicious_text"}  # S1: instructions the model saw
     text = json.dumps(schema).lower()
     for banned in ("patient_name", "date_of_birth", "dob", "insurance"):
         assert banned not in text

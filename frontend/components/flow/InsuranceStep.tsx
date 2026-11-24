@@ -14,6 +14,7 @@ import {
   type EobFieldName,
   type EobReadData,
 } from "@/lib/types";
+import { InjectionWarning } from "./InjectionWarning";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
 type State =
@@ -155,6 +156,7 @@ function ConfirmInsurance({
   return (
     <>
       <p className="sub">{t("insurance.check_sub")}</p>
+      <InjectionWarning scan={data.injection} kind="insurance" />
       <div className={needs("plan_name", document.plan_name.confidence) && !resolved.has("plan_name") ? "field-row check" : "field-row"}>
         <label className="k" htmlFor={`${idPrefix}-plan`}>{t("insurance.plan")}</label>
         <input id={`${idPrefix}-plan`} className="field-input v" value={document.plan_name.value} onChange={(event) => editPlan(event.target.value)} />
