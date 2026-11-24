@@ -42,3 +42,8 @@ def test_summary_counts_skipped_policies():
     s = bench.summarize(ROWS)
     assert s["policies"] == 2 and s["policies_compared"] == 1 and s["agree"] == 1 and s["fields_compared"] == 2
     assert s["skipped"] == [{"policy": "b", "reason": "policy PDF not saved in the repo"}]
+
+
+def test_around_shows_the_number_in_a_long_sentence():
+    sentence = "x " * 200 + "income at or below 250% of FPL" + " y" * 200
+    assert "250% of FPL" in bench.around(sentence, 250.0, width=40)

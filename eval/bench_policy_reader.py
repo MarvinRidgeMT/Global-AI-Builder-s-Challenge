@@ -70,6 +70,18 @@ def person_values(path: Path = KEY) -> dict[tuple[str, str], Optional[float]]:
     return out
 
 
+def around(sentence: str, value: Optional[float], width: int = 120) -> str:
+    """The part of the sentence around the number, so a reader sees where the baseline got it."""
+    sentence = " ".join(sentence.split())
+    if value is None:
+        return sentence[:width * 2]
+    i = sentence.find(f"{value:g}%")
+    if i < 0:
+        i = sentence.find(f"{value:g} %")
+    start = max(0, i - width) if i >= 0 else 0
+    return ("…" if start else "") + sentence[start:start + width * 2]
+
+
 def compare_policies() -> list[dict[str, Any]]:
     pdfs = _pdfs_by_sha()
     rows = []
@@ -86,7 +98,7 @@ def compare_policies() -> list[dict[str, Any]]:
         ai = reader_values(rules)
         row["fields"] = {
             f: {"ai": ai[f], "baseline": getattr(base, f).value, "agree": same(ai[f], getattr(base, f).value),
-                "baseline_sentence": getattr(base, f).sentence[:300],
+                "baseline_sentence": around(getattr(base, f).sentence, getattr(base, f).value),
                 "ai_quote": ((rules.free_care if f == "free_care" else rules.discount).evidence.quote or "")[:300]}
             for f in FIELDS}
         rows.append(row)
@@ -128,7 +140,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     accuracy = score(rows, person_values())
     save_result("bench_policy_reader", run_meta(
         method_a="AI policy reader (backend/policy_reader), saved reads in cache/policies/ (no new model call)",
-        method_b="keyword + regex baseline (eval/baselines/policy_regex.py) on the PDF text layer",
+        method_b="keyword + regex baseline (eval/baselines/policy_regex.py) on the same extracted text the AI reader gets",
         fields=list(FIELDS), summary=summary, accuracy=accuracy, rows=rows))
     print(f"compared {summary['policies_compared']}/{summary['policies']} policies: methods agree on "
           f"{summary['agree']}/{summary['fields_compared']} fields; accuracy vs person-verified key: {accuracy['status']}")

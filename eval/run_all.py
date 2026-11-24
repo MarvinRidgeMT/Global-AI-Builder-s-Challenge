@@ -72,6 +72,7 @@ def run_steps(offline: bool, runs: int) -> dict[str, Optional[str]]:
         errors["bench"] = _step("bill reader benchmark", _main_of("bench_bill_reader"), [])
         errors["repeat"] = _step("repeat runs", _main_of("repeat_runs"), ["--runs", str(runs)])
     errors["grounding"] = _step("policy grounding + accuracy", _main_of("policy_grounding"), [])
+    errors["policy_bench"] = _step("policy reader vs regex baseline", _main_of("bench_policy_reader"), [])
     errors["households"] = _step("households end to end", _main_of("run_households"), [])
     if load_result("live_mode_check") is None:
         errors["live_mode"] = _step("live mode check", _main_of("live_mode_check"), [])
@@ -207,6 +208,46 @@ def policy_section(g: Optional[dict[str, Any]]) -> list[str]:
               *[f"| …because: {k.replace('_', ' ')} | {v} |" for k, v in sorted(reasons.items())], "",
               "A flagged field is never used silently: its confidence is capped, the patient sees “needs checking”, and "
               "an unclear residency or savings rule makes the result “we can't tell” instead of a pass.", ""]
+    return lines
+
+
+def policy_bench_row(pb: dict[str, Any]) -> tuple[str, str]:
+    s, acc = pb["summary"], pb["accuracy"]
+    measured = ("pending (no person-verified key yet)" if acc["status"] == "pending"
+                else f"AI {acc['ai_correct']}/{acc['verified_fields']} vs. baseline {acc['baseline_correct']}/{acc['verified_fields']} (person-verified)")
+    return ("Policy income limits, AI reader vs. regex baseline",
+            f"agree on {s['agree']}/{s['fields_compared']} fields ({s['policies_compared']} policies); which is right: {measured}")
+
+
+def policy_bench_section(pb: Optional[dict[str, Any]]) -> list[str]:
+    lines = ["## 2b. Policy reader: AI vs. a regex baseline (rubric A1)", ""]
+    if not pb:
+        return lines + ["Not run yet: `python -m eval.bench_policy_reader`.", ""]
+    s, acc = pb["summary"], pb["accuracy"]
+    lines += [stamp(pb), "", f"Method A: {pb['method_a']}. Method B: {pb['method_b']}. Fields: the free-care income limit and "
+              "the top discount income limit (% of the poverty line), the two numbers the answer hangs on.", ""]
+    if acc["status"] == "pending":
+        lines += ["**Which method is right: pending.** No answer-key row is verified by a person yet, so this section reports "
+                  "only where the two methods **agree**. Agreement is not accuracy: both can be wrong the same way, and "
+                  "where they disagree either one may be right. TODO(team, B): verify the key; this section then scores both.", ""]
+    else:
+        lines += [f"**Against the person-verified key ({acc['verified_fields']} fields):** AI {acc['ai_correct']}/"
+                  f"{acc['verified_fields']}, baseline {acc['baseline_correct']}/{acc['verified_fields']}.", ""]
+        lines += [f"- {m['hospital']} `{m['field']}`: person {m['person']}, AI {m['ai']}, baseline {m['baseline']}" for m in acc["misses"]]
+        lines += [""]
+    lines += ["| Field | Methods agree | Baseline found a number | AI found a number |", "|---|---|---|---|"]
+    for f, v in s["by_field"].items():
+        lines.append(f"| {f.replace('_', ' ')} | {v['agree']}/{v['total']} | {v['baseline_found']}/{v['total']} | {v['ai_found']}/{v['total']} |")
+    lines += ["", f"Policies compared: {s['policies_compared']} of {s['policies']} cached (skipped, no PDF in the repo: "
+              f"{', '.join(x['policy'] for x in s['skipped']) or 'none'}).", "",
+              "Every disagreement (the AI's value, the baseline's value, and the sentence the baseline took it from):", ""]
+    for d in s["disagreements"]:
+        sent = " ".join((d["baseline_sentence"] or "").replace("|", "/").split())[:240]
+        lines.append(f"- {d['policy']} `{d['field']}`: AI {d['ai']}, baseline {d['baseline']}"
+                     + (f" (from: “{sent}”)" if sent else " (baseline found no number)"))
+    lines += ["", "The baseline was tuned twice after reading its misses (sentences split at PDF line breaks; a program name "
+              "between “100%” and “discount”), then given the AI reader's own text extraction; see the docstring of "
+              "`eval/baselines/policy_regex.py`. Unit tests: `backend/tests/test_policy_regex_baseline.py`.", ""]
     return lines
 
 
@@ -351,7 +392,7 @@ def tests_section(pt: Optional[dict[str, Any]]) -> list[str]:
     return ["## 7. Tests", "", f"`pytest`: {pt.get('line', '')} ({stamp(pt)[1:-1]}).", ""]
 
 
-def summary_table(bench_stats, g, rep, hh, pt) -> list[str]:
+def summary_table(bench_stats, g, rep, hh, pt, pb=None) -> list[str]:
     a, b = bench_stats.get("a"), bench_stats.get("b")
     rows = []
     if a and b and bench_stats.get("b_complete"):
@@ -373,6 +414,8 @@ def summary_table(bench_stats, g, rep, hh, pt) -> list[str]:
         rows.append(("Policy quotes found word for word in the PDF", f"{g['flags']['quotes_verified']}/{g['flags']['stated']}"))
         rows.append(("Policy fields flagged “needs checking”", f"{g['flags']['flagged']}/{g['flags']['fields']} (precision: "
                      + ("pending" if acc["status"] == "pending" else pct(acc["flagged_and_wrong"], acc["flagged_rows"])) + ")"))
+    if pb:
+        rows.append(policy_bench_row(pb))
     if rep:
         rows.append(repeat_summary_row(rep))
     if hh:
@@ -385,12 +428,13 @@ def summary_table(bench_stats, g, rep, hh, pt) -> list[str]:
 def write_results(step_errors: dict[str, Optional[str]]) -> str:
     bench, g, rep = load_result("bench_bill_reader"), load_result("policy_grounding"), load_result("repeat_runs")
     hh, pt, live = load_result("households_e2e"), load_result("pytest"), load_result("live_mode_check")
+    pb = load_result("bench_policy_reader")
     bill_lines, bench_stats = bill_section(bench)
     lines = ["# BillBack results", "",
              "Generated by `python eval/run_all.py` (do not edit by hand; edit the scripts in `eval/`). Every number comes "
              "from a script run recorded in `eval/results/*.json` with its time, model and commit. Bills and households are fictional.", "",
-             *summary_table(bench_stats, g, rep, hh, pt),
-             *bill_lines, *policy_section(g), *repeat_section(rep), *households_section(hh),
+             *summary_table(bench_stats, g, rep, hh, pt, pb),
+             *bill_lines, *policy_section(g), *policy_bench_section(pb), *repeat_section(rep), *households_section(hh),
              *timing_section(bench_stats, rep, hh), *low_conf_section(bench_stats), *tests_section(pt),
              "## 8. How fields are compared", "", compare.RULES_TEXT + " (Code: `eval/compare.py`, tests: `backend/tests/test_compare.py`.)", "",
              "## 9. Live mode on hospitals we hadn't seen", ""]
