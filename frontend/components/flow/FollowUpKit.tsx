@@ -17,10 +17,13 @@ const DOCUMENTS: DocumentKind[] = ["income", "residency", "tax", "bank", "insura
 export function FollowUpKit({
   bill,
   onAppeal,
+  initialFailed = false,
   decision,
 }: {
   bill: ConfirmedBill;
   onAppeal: () => Promise<void>;
+  /** Start with the letter error showing (the /states page). */
+  initialFailed?: boolean;
   /** The result's decision: the letters then carry the same "How this was decided" block as the application. */
   decision?: Decision;
 }) {
@@ -29,7 +32,7 @@ export function FollowUpKit({
   const [applicationDate, setApplicationDate] = useState("");
   const [documents, setDocuments] = useState<Set<DocumentKind>>(new Set());
   const [working, setWorking] = useState<DownloadKind | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(initialFailed);
 
   function toggle(document: DocumentKind) {
     setDocuments((current) => {
@@ -146,7 +149,7 @@ export function FollowUpKit({
         </Button>
       </div>
       {failed && (
-        <StatusBanner variant="error">
+        <StatusBanner variant="error" title={t("follow_up.failed_title")}>
           <p>{t("follow_up.failed")}</p>
         </StatusBanner>
       )}
