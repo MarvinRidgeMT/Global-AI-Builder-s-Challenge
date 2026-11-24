@@ -1,0 +1,38 @@
+2026-11-24T05:22:52Z start harvest years=[2026, 2025] work=/tmp/billback_irs free_disk_gb=462.4
+2026-11-24T05:22:55Z index: 378209 EINs with a Form 990; latest-return object ids: 378209
+2026-11-24T05:23:14Z zips listed on https://www.irs.gov/charities-non-profits/form-990-series-downloads: 27
+2026-11-24T05:23:18Z [1/27] 2026_TEOS_XML_01A.zip: {'members': 12245, 'latest_990_members': 6305, 'schedule_h_kept': 54, 'crc_failures': 0, 'bytes': 71497607, 'seconds': 4.1}
+2026-11-24T05:23:18Z done: 1/27 zips, schedule H returns kept=54, bytes=415864985, seconds=25.4
+2026-11-24T05:23:27Z start harvest years=[2026, 2025] work=/tmp/billback_irs free_disk_gb=462.0
+2026-11-24T05:23:29Z index: 378209 EINs with a Form 990; latest-return object ids: 378209
+2026-11-24T05:23:29Z zips listed on https://www.irs.gov/charities-non-profits/form-990-series-downloads: 27
+2026-11-24T05:23:41Z [2/27] 2026_TEOS_XML_02A.zip: {'members': 38719, 'latest_990_members': 17953, 'schedule_h_kept': 674, 'crc_failures': 0, 'bytes': 222120272, 'seconds': 12.0}
+2026-11-24T05:23:56Z [3/27] 2026_TEOS_XML_03A.zip: {'members': 48471, 'latest_990_members': 21189, 'schedule_h_kept': 699, 'crc_failures': 0, 'bytes': 259338762, 'seconds': 14.7}
+2026-11-24T05:24:21Z [4/27] 2026_TEOS_XML_04A.zip: {'members': 47627, 'latest_990_members': 18429, 'schedule_h_kept': 851, 'crc_failures': 0, 'bytes': 261936622, 'seconds': 25.0}
+2026-11-24T05:25:50Z start harvest years=[2026, 2025] work=/tmp/billback_irs free_disk_gb=461.8
+2026-11-24T05:25:52Z index: 378209 EINs with a Form 990; latest-return object ids: 378209
+2026-11-24T05:25:52Z zips listed on https://www.irs.gov/charities-non-profits/form-990-series-downloads: 27
+2026-11-24T05:26:44Z [5/27] 2026_TEOS_XML_05A.zip: {'members': 84172, 'latest_990_members': 35489, 'schedule_h_kept': 1729, 'crc_failures': 0, 'bytes': 521158638, 'seconds': 51.5}
+2026-11-24T05:27:29Z [6/27] 2026_TEOS_XML_05B.zip: {'members': 84172, 'latest_990_members': 38577, 'schedule_h_kept': 1775, 'crc_failures': 0, 'bytes': 513423358, 'seconds': 45.3}
+2026-11-24T05:27:41Z [7/27] 2026_TEOS_XML_06A.zip: {'members': 38244, 'latest_990_members': 18557, 'schedule_h_kept': 397, 'crc_failures': 0, 'bytes': 210803934, 'seconds': 12.0}
+2026-11-24T05:27:55Z [8/27] 2026_TEOS_XML_07A.zip: {'members': 32240, 'latest_990_members': 16652, 'schedule_h_kept': 354, 'crc_failures': 0, 'bytes': 189214345, 'seconds': 13.5}
+2026-11-24T05:28:12Z [9/27] 2026_TEOS_XML_08A.zip: {'members': 50349, 'latest_990_members': 26903, 'schedule_h_kept': 908, 'crc_failures': 0, 'bytes': 314704706, 'seconds': 17.1}
+2026-11-24T05:28:23Z [10/27] 2026_TEOS_XML_09A.zip: {'members': 36118, 'latest_990_members': 18009, 'schedule_h_kept': 445, 'crc_failures': 0, 'bytes': 201787829, 'seconds': 10.7}
+2026-11-24T05:28:37Z [11/27] 2026_TEOS_XML_10A.zip: {'members': 43662, 'latest_990_members': 21988, 'schedule_h_kept': 615, 'crc_failures': 0, 'bytes': 258857026, 'seconds': 14.7}
+2026-11-24T05:28:43Z [12/27] 2025_TEOS_XML_01A.zip: {'members': 17044, 'latest_990_members': 464, 'schedule_h_kept': 46, 'crc_failures': 0, 'bytes': 103669610, 'seconds': 5.3}
+2026-11-24T05:28:57Z [13/27] 2025_TEOS_XML_02A.zip: {'members': 41855, 'latest_990_members': 1345, 'schedule_h_kept': 64, 'crc_failures': 0, 'bytes': 239929743, 'seconds': 14.0}
+2026-11-24T05:29:11Z [14/27] 2025_TEOS_XML_03A.zip: {'members': 41570, 'latest_990_members': 1492, 'schedule_h_kept': 81, 'crc_failures': 0, 'bytes': 222596630, 'seconds': 14.2}
+2026-11-24T05:29:28Z [15/27] 2025_TEOS_XML_04A.zip: {'members': 57595, 'latest_990_members': 2155, 'schedule_h_kept': 145, 'crc_failures': 0, 'bytes': 338249494, 'seconds': 16.8}
+2026-11-24T05:29:52Z [16/27] 2025_TEOS_XML_05A.zip: {'members': 81770, 'latest_990_members': 3692, 'schedule_h_kept': 217, 'crc_failures': 0, 'bytes': 495924982, 'seconds': 24.5}
+2026-11-24T05:30:21Z [17/27] 2025_TEOS_XML_05B.zip: {'members': 81770, 'latest_990_members': 4283, 'schedule_h_kept': 245, 'crc_failures': 0, 'bytes': 501021178, 'seconds': 29.2}
+2026-11-24T05:30:35Z [18/27] 2025_TEOS_XML_06A.zip: {'members': 44824, 'latest_990_members': 3840, 'schedule_h_kept': 135, 'crc_failures': 0, 'bytes': 246788129, 'seconds': 13.3}
+2026-11-24T05:30:42Z [19/27] 2025_TEOS_XML_07A.zip: {'members': 24854, 'latest_990_members': 2288, 'schedule_h_kept': 66, 'crc_failures': 0, 'bytes': 143450588, 'seconds': 7.1}
+2026-11-24T05:30:54Z [20/27] 2025_TEOS_XML_08A.zip: {'members': 42291, 'latest_990_members': 4749, 'schedule_h_kept': 104, 'crc_failures': 0, 'bytes': 262744207, 'seconds': 12.4}
+2026-11-24T05:31:07Z [21/27] 2025_TEOS_XML_09A.zip: {'members': 45643, 'latest_990_members': 7708, 'schedule_h_kept': 165, 'crc_failures': 0, 'bytes': 256276809, 'seconds': 13.1}
+2026-11-24T05:31:11Z [22/27] 2025_TEOS_XML_10A.zip: {'members': 9836, 'latest_990_members': 2097, 'schedule_h_kept': 41, 'crc_failures': 0, 'bytes': 56507372, 'seconds': 3.9}
+2026-11-24T05:31:30Z [23/27] 2025_TEOS_XML_11A.zip: {'members': 55488, 'latest_990_members': 20547, 'schedule_h_kept': 578, 'crc_failures': 0, 'bytes': 340137018, 'seconds': 18.9}
+2026-11-24T05:32:10Z [24/27] 2025_TEOS_XML_11B.zip: {'members': 80283, 'latest_990_members': 33579, 'schedule_h_kept': 958, 'crc_failures': 0, 'bytes': 494528498, 'seconds': 39.9}
+2026-11-24T05:32:28Z [25/27] 2025_TEOS_XML_11C.zip: {'members': 44896, 'latest_990_members': 17899, 'schedule_h_kept': 528, 'crc_failures': 0, 'bytes': 277886481, 'seconds': 17.8}
+2026-11-24T05:32:44Z [26/27] 2025_TEOS_XML_11D.zip: {'members': 53800, 'latest_990_members': 20924, 'schedule_h_kept': 575, 'crc_failures': 0, 'bytes': 332775121, 'seconds': 16.5}
+2026-11-24T05:32:53Z [27/27] 2025_TEOS_XML_12A.zip: {'members': 25387, 'latest_990_members': 11096, 'schedule_h_kept': 220, 'crc_failures': 0, 'bytes': 151835020, 'seconds': 8.3}
+2026-11-24T05:32:53Z done: 27/27 zips, schedule H returns kept=12669, bytes=7833531357, seconds=501.1

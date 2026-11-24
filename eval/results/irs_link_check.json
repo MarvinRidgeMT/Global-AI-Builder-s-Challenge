@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-11-24T12:16:39+00:00",
+  "model": "none (plain code)",
+  "git_commit": "52211d4+uncommitted",
+  "links": 2105,
+  "links_generated_at": "2026-11-24T12:16:39+00:00",
+  "distinctive_word_rule_failed_ids": [],
+  "checks": {
+    "cross_state_links": 0,
+    "irs_facility_linked_to_several_cms": 0,
+    "cms_id_linked_twice": 0,
+    "distinctive_word_rule_failures": 0,
+    "distinctive_word_rule_source": "/tmp/billback_irs/pr17/hospital_names.py"
+  },
+  "all_automated_checks_pass": true,
+  "match_types": {
+    "zip_name": 2044,
+    "zip_name_street_number": 24,
+    "zip_name+street_number_among_claims": 37
+  },
+  "spotcheck_file": "eval/irs_link_spotcheck_TODO.csv",
+  "spotcheck_seed": 20261124,
+  "spotcheck_sample": [
+    "180013",
+    "010173",
+    "050441",
+    "141355",
+    "490094",
+    "520049",
+    "170074",
+    "450684",
+    "440144",
+    "241357",
+    "100040",
+    "010035",
+    "054123",
+    "150056",
+    "460061",
+    "301309",
+    "041336",
+    "360145",
+    "250004",
+    "090003",
+    "100032",
+    "250167",
+    "170105",
+    "460006",
+    "330801",
+    "231319",
+    "260105",
+    "261328",
+    "271304",
+    "361319"
+  ],
+  "person_checked_links": "TODO(team)",
+  "person": {
+    "rows": 30,
+    "filled": 0,
+    "correct": 0
+  }
+}
