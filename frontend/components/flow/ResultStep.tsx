@@ -21,6 +21,7 @@ import {
 } from "@/lib/types";
 import type { Benefits } from "./BenefitsQuestion";
 import { DecisionRecordLink } from "./DecisionRecord";
+import { EvidenceMap, type InjectionFlag } from "./EvidenceMap";
 import { IncomeSlider } from "./IncomeSlider";
 import { InsuranceReview } from "./InsuranceReview";
 import { PolicyReceipt } from "./PolicyReceipt";
@@ -72,6 +73,8 @@ interface ResultStepProps {
   onResult?: (data: EligibilityData) => void;
   onPacketDownloaded?: () => void;
   onNavigatorDownloaded?: (ids: string[]) => void;
+  /** S1: the policy's hidden-instruction scan (from the policy payload), shown on the evidence map. */
+  injection?: InjectionFlag | null;
 }
 
 export function ResultStep({
@@ -83,6 +86,7 @@ export function ResultStep({
   income,
   benefits = "skip",
   eob = null,
+  injection = null,
   onRetry,
   onEditAnswers,
   onStartOver,
@@ -170,6 +174,7 @@ export function ResultStep({
           income={income}
           benefits={benefits}
           eob={eob}
+          injection={injection}
           reduce={reduce}
           onEditAnswers={onEditAnswers}
           onStartOver={onStartOver}
@@ -223,6 +228,7 @@ interface VerdictProps {
   income: number;
   benefits: Benefits;
   eob: EobDocument | null;
+  injection: InjectionFlag | null;
   reduce: boolean;
   onEditAnswers?: () => void;
   onStartOver: () => void;
@@ -266,6 +272,7 @@ function Verdict({
   income,
   benefits,
   eob,
+  injection,
   reduce,
   onEditAnswers,
   onStartOver,
@@ -449,6 +456,23 @@ function Verdict({
         />
       )}
 
+      {data.decision && !sample && (
+        <EvidenceMap
+          data={data}
+          decision={data.decision}
+          bill={bill}
+          household={household}
+          income={income}
+          reduce={reduce}
+          eob={eob}
+          injection={injection}
+          sessionPolicy={sessionPolicy}
+          footer={
+            <DecisionRecordLink decision={data.decision} bill={bill} household={household} income={income} showRule={false} />
+          }
+        />
+      )}
+
       {!sample && <ScheduleHBadge hospitalSlug={bill.hospital.slug} />}
 
       {!sample && (
@@ -565,10 +589,6 @@ function Verdict({
         </p>
       )}
       <PacketStatus key={packet} state={packet} onRetry={() => getPacket(lastKind)} />
-
-      {data.decision && !sample && (
-        <DecisionRecordLink decision={data.decision} bill={bill} household={household} income={income} />
-      )}
 
       {helpLine}
     </>
