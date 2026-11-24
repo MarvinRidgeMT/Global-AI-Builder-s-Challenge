@@ -346,4 +346,6 @@ _Owns `docs/RELEASE.md` (the living dashboard: merge queue, decisions, deploy st
 - **Front end (C / rubric-gaps):** Vercel refuses request bodies over 4.5 MB before the app sees them (measured:
   5 MB → plain-text 413). Please shrink photos in the browser before upload (bills are often 3–8 MB phone photos)
   and say "4 MB" for PDFs. Details in `docs/DEPLOY.md` → Limits.
-- **A (backend):** the sample bill is read live in production unless `BILL_CACHE_ONLY=1` (RELEASE.md §2.2).
+- **Everyone touching `bill_read` (#14, #17):** after #52, the site's own sample bills return their saved reading first,
+  in every mode (`demo_mode.ui_sample_bill`). Keep that early return when you rebase.
+- **Engineering:** `batch.spec.ts` flaked once on phone-390 under `next dev` (button not found within 5 s on first load).
