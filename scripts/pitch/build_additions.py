@@ -42,7 +42,9 @@ def coverage_block() -> str:
             f"hospitals searchable: {cov['cms_hospitals']:,}**\n\n"
             f"Sources: policies read = {how}; estimates = `eval/results/irs_coverage.json` "
             f"(`cms_hospitals_with_numeric_estimate`); searchable = the CMS Hospital General Information list "
-            f"(`cms_hospitals`, from #17).")
+            f"(`cms_hospitals`, from #17). The bulk reads are not person-checked yet "
+            f"(`eval/bulk_spotcheck_TODO.csv`: {(load('bulk_policy_read') or {}).get('person_spot_checked', 'TODO(team)')}), "
+            f"so say \"read\", not \"verified\".")
 
 
 def chatbot_block() -> str:

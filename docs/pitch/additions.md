@@ -42,13 +42,14 @@ Then the numbers from our own head-to-head, including where the chatbot did well
 <!-- generated:coverage:start -->
 **Policies read: 119 · hospitals with an IRS-filing estimate: 2,095 · hospitals searchable: 5,435**
 
-Sources: policies read = 22 curated (cache/policies) + 97 bulk-read (eval/results/bulk_policy_read.json); estimates = `eval/results/irs_coverage.json` (`cms_hospitals_with_numeric_estimate`); searchable = the CMS Hospital General Information list (`cms_hospitals`, from #17).
+Sources: policies read = 22 curated (cache/policies) + 97 bulk-read (eval/results/bulk_policy_read.json); estimates = `eval/results/irs_coverage.json` (`cms_hospitals_with_numeric_estimate`); searchable = the CMS Hospital General Information list (`cms_hospitals`, from #17). The bulk reads are not person-checked yet (`eval/bulk_spotcheck_TODO.csv`: TODO(team)), so say "read", not "verified".
 <!-- generated:coverage:end -->
 
 ## Proof that the numbers hold up
 
 <!-- generated:proof:start -->
 - Two independent sources: the hospital's IRS filing agrees with the policy we read for 67/85 free-care limits and 59/81 discount limits; every disagreement is listed (`eval/results/irs_vs_policy.md`).
+- A second, independent read with Claude's Citations API agrees with the reader on 67/70 free-care and 55/68 discount limits (`eval/results/citations_check.md`).
 - IRS↔CMS links: 0 cross-state, 0 name-rule failures out of 2,105; person spot-check: TODO(team).
 <!-- generated:proof:end -->
 
