@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-24T05:04:05+00:00",
+  "generated_at": "2026-11-24T04:50:11+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "5a3c2e7",
-  "line": "490 passed, 5 skipped in 7.45s",
+  "git_commit": "2e9ed43",
+  "line": "464 passed, 5 skipped in 7.13s",
   "returncode": 0,
-  "passed": 490,
+  "passed": 464,
   "skipped": 5
 }
