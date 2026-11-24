@@ -140,6 +140,8 @@ EXTRA_TEXT: dict[str, dict[str, str]] = {
         "appeal_because": ("I believe I qualify because my household has {n} {people} and a yearly income of {income}, "
                            "which is about {pct}% of the federal poverty line."),
         "appeal_quote": "Your policy says{page}:",
+        "appeal_quote_irs": ("I have not seen your current Financial Assistance Policy. Your latest IRS tax filing "
+                             "(Form 990, Schedule H) reports:"),
         "appeal_body2": ("Please send me your decision and the reasons for it in writing. While you reconsider, please "
                          "pause all collection activity on this account."),
         "appeal_body3": "I have attached a copy of your decision and any new documents.",
@@ -160,6 +162,8 @@ EXTRA_TEXT: dict[str, dict[str, str]] = {
         "appeal_because": ("Creo que califico porque en mi hogar somos {n} {people} y el ingreso anual es de {income}, "
                            "que equivale a cerca del {pct}% del nivel federal de pobreza."),
         "appeal_quote": "Su política dice{page} (texto original en inglés):",
+        "appeal_quote_irs": ("No he visto su Política de Asistencia Financiera actual. Su declaración de impuestos más "
+                             "reciente al IRS (Formulario 990, Anexo H) indica (texto original en inglés):"),
         "appeal_body2": ("Por favor envíenme su decisión y las razones por escrito. Mientras la reconsideran, por favor "
                          "detengan toda gestión de cobro en esta cuenta."),
         "appeal_body3": "Adjunto una copia de su decisión y cualquier documento nuevo.",
@@ -361,8 +365,10 @@ def build_appeal(
     lang: Lang = "en",
     today: Optional[date] = None,
     receipt: Optional[Receipt] = None,
+    estimate: bool = False,
 ) -> bytes:
-    """'If they say no': a request to reconsider, with the policy quote and page. In memory only."""
+    """'If they say no': a request to reconsider, with the policy quote and page. In memory only.
+    `estimate`: the limits came from the hospital's IRS filing, not its policy; the letter says so."""
     tx = {**TEXT[lang], **EXTRA_TEXT[lang]}
     st = _styles()
     today = today or date.today()
@@ -398,7 +404,8 @@ def build_appeal(
     ]
     if quote:
         story += [
-            _p(tx["appeal_quote"].format(page=tx["page"].format(page=page) if page else ""), st["base"]),
+            _p(tx["appeal_quote_irs"] if estimate
+               else tx["appeal_quote"].format(page=tx["page"].format(page=page) if page else ""), st["base"]),
             _p(f"“{quote}”", st["quote"]),
         ]
         if source_url:

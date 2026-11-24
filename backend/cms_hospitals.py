@@ -80,10 +80,11 @@ class CmsHospital:
 
     @property
     def estimate(self) -> Optional[dict[str, Any]]:
-        """What the hospital reported to the IRS, only when no policy has been read for it."""
-        if self.slug:
+        """What the hospital reported to the IRS, only when no policy has been read for it and IRS_ESTIMATES is on."""
+        from backend import irs_estimate_policy, irs_estimates
+
+        if self.slug or not irs_estimate_policy.enabled():
             return None
-        from backend import irs_estimates
 
         try:
             return irs_estimates.estimate_for_cms(self.ccn)

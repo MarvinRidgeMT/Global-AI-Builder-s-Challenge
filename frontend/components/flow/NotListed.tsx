@@ -186,7 +186,7 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
               <Button
                 onClick={() =>
                   onRead(
-                    { kind: "estimate", body: { ccn: facility.ccn, hospital_name: name || facility.name, state: facility.state } },
+                    { kind: "estimate", body: { ccn: facility.ccn } },
                     current(),
                   )
                 }
@@ -206,6 +206,7 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
               : t("notlisted.estimate_text_only", { org: facility.estimate.orgName || facility.name })}
           </p>
           {facility.estimate.valueLevel === "organization" && <p>{t("notlisted.estimate_org_level")}</p>}
+          {facility.estimate.valueLevel === "mixed" && <p>{t("notlisted.estimate_mixed_level")}</p>}
           {facility.estimate.filingUrl && (
             <p>
               <a className="text-link" href={facility.estimate.filingUrl} target="_blank" rel="noopener noreferrer">

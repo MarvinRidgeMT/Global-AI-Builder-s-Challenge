@@ -59,7 +59,8 @@ test("IRS estimate: search chip -> offer -> estimate screen -> result says it is
   await audit(p, "estimate offer EN");
 
   await p.getByRole("button", { name: "Use this estimate" }).click();
-  expect(bodies).toEqual([{ ccn: "020024", hospital_name: "Central Peninsula General Hospital", state: "AK" }]);
+  // Only the CMS id: the name and state on the result come from the CMS record, never from the patient's box.
+  expect(bodies).toEqual([{ ccn: "020024" }]);
   await expect(p.getByRole("heading", { name: "An estimate from the tax filing" })).toBeVisible();
   await expect(p.getByText("From the hospital's IRS tax filing (Form 990, Schedule H)").first()).toBeVisible();
   // Not the AI reader's output: no confidence chip, and not something the patient typed.

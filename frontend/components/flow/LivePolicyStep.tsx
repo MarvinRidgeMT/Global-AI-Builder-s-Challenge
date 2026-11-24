@@ -159,6 +159,7 @@ function Found({ data, fallbackName, fallbackState, onContinue, onBack, policyUr
       <StatusBanner variant="info" title={note.title}>
         <p>{note.body}</p>
         {irs && est?.valueLevel === "organization" && <p>{t("notlisted.estimate_org_level")}</p>}
+        {irs && est?.valueLevel === "mixed" && <p>{t("notlisted.estimate_mixed_level")}</p>}
         {irs && est?.filingUrl && (
           <p>
             <a className="text-link" href={est.filingUrl} target="_blank" rel="noopener noreferrer">

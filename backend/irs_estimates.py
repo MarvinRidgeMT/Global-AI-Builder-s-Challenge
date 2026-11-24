@@ -67,6 +67,9 @@ def estimate_for_cms(cms_id: str) -> Optional[dict[str, Any]]:
         "other_text": facility.get("other_text"),
         "value_level": ("none" if not levels else "organization" if levels == {"organization"}
                         else "mixed" if len(levels) > 1 else "facility"),
+        # Per number: "facility" (the hospital's own Part V line) or "organization" (Part I, the whole org).
+        "free_care_level": free_level if free is not None else None,
+        "discounted_care_level": discount_level if discount is not None else None,
         "tax_year": org.get("tax_year"),
         "ein": org.get("ein"),
         "org_name": org.get("org_name"),

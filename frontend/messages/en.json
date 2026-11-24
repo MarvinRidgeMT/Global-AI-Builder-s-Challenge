@@ -765,5 +765,6 @@
   "live.from_irs_filing": "From the hospital's IRS tax filing (Form 990, Schedule H)",
   "result.quote_lead_irs": "From {hospital}'s IRS tax filing (an estimate, not its policy):",
   "result.irs_note": "This is an estimate from the hospital's IRS tax filing, not its policy. Ask the billing office for the current policy.",
-  "evidence.policy.title_irs": "What {hospital}'s IRS tax filing says"
+  "evidence.policy.title_irs": "What {hospital}'s IRS tax filing says",
+  "notlisted.estimate_mixed_level": "Part of this estimate is the whole organization's answer, because the hospital's own line in the filing was blank for it."
 }

@@ -32,12 +32,15 @@ from backend.policy_reader.schema import (
     Source,
 )
 
+SLUG_PREFIX = "live-irs-"  # live_session.PREFIX + "irs-": an estimate kept in memory like a live read
 ESTIMATE_PREFIX = "Estimate from "  # first warning of every estimate's rules; is_estimate() looks for it
 NOT_STATED = Evidence(quote="", page=None, confidence=0.9, status="not_stated")
 WARNING = ("Estimate from {org}'s {year} IRS tax filing: free care up to {free}% of the poverty line. "
            "Hospitals can change their policy, so ask for the current one.")
 ORG_LEVEL_NOTE = ("The hospital's own line in the filing was blank, so this is the whole organization's answer "
                   "(Schedule H Part I).")
+MIXED_LEVEL_NOTE = ("Part of this comes from the whole organization's answer (Schedule H Part I), because the "
+                    "hospital's own line was blank for it.")
 UNKNOWN_NOTE = "Savings (assets) and residency rules are unknown: the tax filing doesn't list them."
 
 
@@ -54,12 +57,18 @@ def is_estimate(rules: PolicyRules) -> bool:
     return bool(rules.warnings) and rules.warnings[0].startswith(ESTIMATE_PREFIX)
 
 
-def _where(estimate: dict[str, Any]) -> str:
-    return "Part I line 3" if estimate.get("value_level") == "organization" else "Part V line 13"
+def is_estimate_slug(slug: str) -> bool:
+    return isinstance(slug, str) and slug.startswith(SLUG_PREFIX)
 
 
-def _evidence(estimate: dict[str, Any], what: str, value: int) -> Evidence:
-    quote = (f"IRS Form 990 Schedule H, tax year {estimate.get('tax_year')} ({_where(estimate)}): "
+def _where(estimate: dict[str, Any], field: str) -> str:
+    """The filing line a number came from: the hospital's own Part V line, or the organization's Part I answer."""
+    level = estimate.get(f"{field}_level") or estimate.get("value_level")
+    return "Part I line 3" if level == "organization" else "Part V line 13"
+
+
+def _evidence(estimate: dict[str, Any], field: str, what: str, value: int) -> Evidence:
+    quote = (f"IRS Form 990 Schedule H, tax year {estimate.get('tax_year')} ({_where(estimate, field)}): "
              f"{what} up to {value}% of the Federal Poverty Guidelines")
     # verified=None: the value comes from a structured tax filing, not a quote checked against a policy PDF.
     return Evidence(quote=quote, page=None, confidence=0.9, status="stated", verified=None)
@@ -80,15 +89,17 @@ def build(estimate: dict[str, Any], ccn: str, hospital_name: str, state: str) ->
     warnings = [WARNING.format(org=org, year=estimate.get("tax_year") or "its latest", free=free)]
     if estimate.get("value_level") == "organization":
         warnings.append(ORG_LEVEL_NOTE)
+    elif estimate.get("value_level") == "mixed":
+        warnings.append(MIXED_LEVEL_NOTE)
     warnings.append(UNKNOWN_NOTE)
     return PolicyRules(
         hospital_name=hospital_name,
         hospital_state=state.upper(),
         source=Source(url=estimate.get("filing_view_url"), sha256=sha, retrieved_at=date.today().isoformat(),
                       page_count=0),
-        free_care=FreeCare(fpl_max_percent=free, evidence=_evidence(estimate, "free care", free)),
+        free_care=FreeCare(fpl_max_percent=free, evidence=_evidence(estimate, "free_care", "free care", free)),
         discount=Discount(fpl_max_percent=discount, tiers=tiers,
-                          evidence=_evidence(estimate, "discounted care", discount) if discount is not None else NOT_STATED),
+                          evidence=_evidence(estimate, "discounted_care", "discounted care", discount) if discount is not None else NOT_STATED),
         asset_test=AssetTest(evidence=NOT_STATED),
         residency=Residency(evidence=NOT_STATED),
         application_window=ApplicationWindow(evidence=Evidence(status="not_stated", confidence=0.9)),
@@ -101,7 +112,7 @@ def build(estimate: dict[str, Any], ccn: str, hospital_name: str, state: str) ->
 
 def slug_for(rules: PolicyRules) -> str:
     assert rules.source is not None
-    return f"{live_session.PREFIX}irs-{rules.source.sha256[: live_session.SLUG_HEX]}"
+    return f"{SLUG_PREFIX}{rules.source.sha256[: live_session.SLUG_HEX]}"
 
 
 def summary(estimate: dict[str, Any]) -> dict[str, Any]:
@@ -110,5 +121,5 @@ def summary(estimate: dict[str, Any]) -> dict[str, Any]:
             "discounted_care_fpl_percent": estimate.get("discounted_care_fpl_percent"),
             "other_text": estimate.get("other_text"), "value_level": estimate.get("value_level"),
             "tax_year": estimate.get("tax_year"), "org_name": estimate.get("org_name"),
-            "filing_url": estimate.get("filing_view_url") or estimate.get("filing_url"),
+            "filing_url": estimate.get("filing_view_url"),  # a page a person can read; never the bulk IRS zip
             "usable": usable(estimate)}

@@ -274,9 +274,9 @@ def policy_manual(req: ManualPolicyRequest) -> dict[str, Any]:
 
 
 class EstimateRequest(BaseModel):
+    """Only the CMS id: the hospital's name and state come from the CMS record, so the limits, the name on the result
+    and the poverty-guideline row (AK/HI) always belong to the same hospital."""
     ccn: str = Field(..., min_length=6, max_length=6, pattern=r"^[0-9A-Z]{6}$")
-    hospital_name: str = Field(..., min_length=2, max_length=200)
-    state: str = Field(..., min_length=2, max_length=2)
 
 
 @app.post("/api/policy/estimate", dependencies=[Depends(rate_limit.rate_limited("policy_manual"))])
@@ -288,7 +288,7 @@ def policy_estimate(req: EstimateRequest) -> dict[str, Any]:
     estimate = facility.estimate if facility else None
     if facility is None or facility.slug or not irs_estimate_policy.usable(estimate):
         raise AppError("not_found", "no IRS-filing estimate for this hospital")
-    rules = irs_estimate_policy.build(estimate, req.ccn, req.hospital_name, req.state)
+    rules = irs_estimate_policy.build(estimate, req.ccn, cms_hospitals.display_name(facility.name), facility.state)
     slug = live_session.put(irs_estimate_policy.slug_for(rules), rules)
     payload = _policy_payload(rules, slug, source="irs_filing", cached=False, seconds=0.0, beta=False)
     return _envelope({**payload, "estimate": irs_estimate_policy.summary(estimate)}, cached=[])
@@ -455,7 +455,8 @@ def _follow_up_receipt(inputs: "DecisionInputs") -> Optional[packet.Receipt]:
     except (ValueError, LookupError):
         return None
     return packet.Receipt.from_decision(evaluated.response["decision"],
-                                        manual=inputs.hospital_slug.startswith(MANUAL_SLUG_PREFIX))
+                                        manual=inputs.hospital_slug.startswith(MANUAL_SLUG_PREFIX),
+                                        irs=irs_estimate_policy.is_estimate_slug(inputs.hospital_slug))
 
 
 @app.post("/api/follow-up/letter")
@@ -563,7 +564,8 @@ def _receipt(req: PacketRequest, rules: Any) -> Optional[packet.Receipt]:
     except ValueError:
         return None
     return packet.Receipt.from_decision(evaluated.response["decision"],
-                                        manual=req.hospital_slug.startswith(MANUAL_SLUG_PREFIX))
+                                        manual=req.hospital_slug.startswith(MANUAL_SLUG_PREFIX),
+                                        irs=irs_estimate_policy.is_estimate_slug(req.hospital_slug))
 
 
 @app.post("/api/packet")
@@ -588,6 +590,7 @@ def packet_pdf(req: PacketRequest) -> Response:
             quote=req.eligibility.quote,
             page=req.eligibility.page or None,
             source_url=policies.source_url_for(rules),
+            estimate=irs_estimate_policy.is_estimate(rules),
             lang=req.lang,
             receipt=receipt,
         )
@@ -611,7 +614,7 @@ def packet_pdf(req: PacketRequest) -> Response:
         quote=req.eligibility.quote,
         page=req.eligibility.page or None,
         source_url=policies.source_url_for(rules),
-            estimate=irs_estimate_policy.is_estimate(rules),
+        estimate=irs_estimate_policy.is_estimate(rules),
         how_to_apply=rules.how_to_apply,
         lang=req.lang,
         benefits=req.benefits,

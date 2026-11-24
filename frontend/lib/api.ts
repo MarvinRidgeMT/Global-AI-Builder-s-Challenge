@@ -481,10 +481,9 @@ export function manualPolicy(body: ManualPolicyRequest): Promise<PolicyReadData>
   });
 }
 
+/** Only the CMS id: the server takes the hospital's name and state from the CMS record. */
 export interface EstimatePolicyRequest {
   ccn: string;
-  hospital_name: string;
-  state: string;
 }
 
 /** POST /api/policy/estimate: rules from the hospital's IRS filing (an estimate; off unless IRS_ESTIMATES=1). */

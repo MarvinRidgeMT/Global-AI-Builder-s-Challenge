@@ -765,5 +765,6 @@
   "live.from_irs_filing": "De la declaración de impuestos del hospital al IRS (Formulario 990, Anexo H)",
   "result.quote_lead_irs": "De la declaración de impuestos de {hospital} al IRS (una estimación, no su política):",
   "result.irs_note": "Esto es una estimación según la declaración de impuestos del hospital al IRS, no su política. Pida la política actual a la oficina de facturación.",
-  "evidence.policy.title_irs": "Lo que dice la declaración de impuestos de {hospital} al IRS"
+  "evidence.policy.title_irs": "Lo que dice la declaración de impuestos de {hospital} al IRS",
+  "notlisted.estimate_mixed_level": "Parte de esta estimación es la respuesta de toda la organización, porque la línea del propio hospital en la declaración estaba en blanco."
 }
