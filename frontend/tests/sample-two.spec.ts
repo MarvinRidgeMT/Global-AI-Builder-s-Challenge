@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type APIRequestContext } from "@playwright/test";
-import { MARSHFIELD_ELIGIBILITY, SAMPLE_2_BILL_READ, mockBaseApi } from "./fixtures";
+import { MARSHFIELD_ELIGIBILITY, SAMPLE_2_BILL_READ, chooseSpanish, mockBaseApi } from "./fixtures";
 
 // Rubric R2: a second ordinary example, end to end in Spanish. Sample 2 = Marshfield Clinic (WI), household of 4,
 // $99,000 a year (eval/data/households.json E2E-04) -> 300% of the poverty line -> "Likely a discount" (75% off).
@@ -45,8 +45,7 @@ test("R2: sample 2 runs end to end in Spanish and ends in 'Likely a discount' wi
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("combobox", { name: "Language" }).selectOption("es");
-  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await chooseSpanish(page);
   await page.getByRole("button", { name: /revisar mi factura/i }).click();
   await page.getByRole("button", { name: "Probar la muestra 2" }).click();
 

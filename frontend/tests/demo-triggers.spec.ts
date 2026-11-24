@@ -6,6 +6,7 @@ import {
   POLICY_AI_DOWN,
   SAMPLE_2_BILL_READ,
   SAMPLE_2_BILL_READ_LIVE,
+  chooseSpanish,
   mockBaseApi,
 } from "./fixtures";
 
@@ -89,8 +90,7 @@ async function start(page: Page, lang: Lang, path = "/") {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(path);
   if (lang === "es") {
-    await page.getByRole("combobox", { name: "Language" }).selectOption("es");
-    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await chooseSpanish(page);
   }
   await page.getByRole("button", { name: T[lang].cta }).click();
 }
@@ -195,7 +195,7 @@ for (const lang of ["en", "es"] as const) {
 
     reply = SAMPLE_2_BILL_READ_LIVE;
     await page.goto("/");
-    if (lang === "es") await page.getByRole("combobox", { name: "Language" }).selectOption("es");
+    if (lang === "es") await chooseSpanish(page);
     await page.getByRole("button", { name: t.cta }).click();
     await page.getByRole("button", { name: t.sample2 }).click();
     await expect(page.getByRole("heading", { name: t.check })).toBeVisible();

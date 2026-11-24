@@ -1,4 +1,4 @@
-import type { Page, Route } from "@playwright/test";
+import { expect, type Page, type Route } from "@playwright/test";
 
 // Response bodies copied from the real backend (DEMO_CACHE_ONLY=1 BILL_CACHE_ONLY=1 DEMO_TRIGGERS=1, 2026-11-24),
 // so the mocks have exactly the shapes the API sends. Every bill and hospital here is fictional test data.
@@ -146,4 +146,13 @@ export async function mockBaseApi(page: Page, { liveMode = true }: { liveMode?: 
   await page.route("**/api/policy/**", (route: Route) =>
     route.fulfill({ status: 404, json: { success: false, data: null, error: "not in test", code: "not_found" } }),
   );
+}
+
+/** Pick Spanish, retrying until React has hydrated (a change made before hydration is lost). */
+export async function chooseSpanish(page: Page) {
+  const select = page.getByRole("combobox", { name: "Language" });
+  await expect(async () => {
+    await select.selectOption("es");
+    await expect(page.locator("html")).toHaveAttribute("lang", "es", { timeout: 1000 });
+  }).toPass({ timeout: 20_000 });
 }
