@@ -14,6 +14,29 @@ def test_fetch_blocks_private_and_non_http(url):
         fetch.fetch_policy_pdf(url)
 
 
+def test_policy_pdf_is_chosen_over_the_application_form_listed_first():
+    """Brattleboro Memorial (VT), live-mode check on 2026-11-23: the page lists the application form first, so the old
+    first-match rule downloaded the form and live mode said "doesn't look like a policy"."""
+    html = """
+      <a href="https://www.bmhvt.org/wp-content/uploads/Financial-Assistance-Application_Sept-2026.pdf">Apply</a>
+      <a href="https://www.bmhvt.org/wp-content/uploads/PATIENT-FINANCIAL-ASSISTANCE-POLICY-updated-08.15.26.pdf">Policy</a>
+      <a href="https://www.bmhvt.org/wp-content/uploads/Financial-Assistance-Policy-Plain-Language-Summary-Sept-2026.pdf">Summary</a>
+    """
+    assert fetch._find_policy_pdf_link(html, "https://www.bmhvt.org/") == \
+        "https://www.bmhvt.org/wp-content/uploads/PATIENT-FINANCIAL-ASSISTANCE-POLICY-updated-08.15.26.pdf"
+
+
+def test_information_in_a_link_is_not_mistaken_for_a_form():
+    html = ('<a href="/fap-application-form.pdf">Apply</a>'
+            '<a href="/financial-assistance-information.pdf">Info</a>')
+    assert fetch._find_policy_pdf_link(html, "https://h.example.org/") == "https://h.example.org/financial-assistance-information.pdf"
+
+
+def test_application_form_is_still_used_when_it_is_the_only_pdf():
+    html = '<a href="/forms/financial-assistance-application.pdf">Apply</a>'
+    assert fetch._find_policy_pdf_link(html, "https://h.example.org/") == "https://h.example.org/forms/financial-assistance-application.pdf"
+
+
 def test_finds_fap_pdf_link_on_html_page():
     html = '<a href="/docs/menu.pdf">menu</a> <a href="/docs/Financial-Assistance-Policy.pdf">FAP</a>'
     assert fetch._find_policy_pdf_link(html, "https://hosp.example.org/billing/") == "https://hosp.example.org/docs/Financial-Assistance-Policy.pdf"

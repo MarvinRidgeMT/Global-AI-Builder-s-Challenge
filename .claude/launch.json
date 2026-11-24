@@ -66,6 +66,15 @@
         "8000"
       ],
       "port": 8000
+    },
+    {
+      "name": "verify",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": [
+        "-m",
+        "eval.verify_serve"
+      ],
+      "port": 8765
     }
   ]
 }

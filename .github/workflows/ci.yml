@@ -71,9 +71,8 @@ jobs:
           npx tsc --noEmit
       - name: Lint
         run: npm run lint
-      - name: i18n unit tests
-        run: |
-          if [ -f lib/i18n.test.mjs ]; then npm run test:i18n; else echo "no i18n tests on this branch"; fi
+      - name: Front-end unit tests (node --test)
+        run: node --test lib/*.test.mjs
       - name: Build
         run: npm run build
         env:
