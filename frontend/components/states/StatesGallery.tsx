@@ -212,6 +212,8 @@ const LIVE_ERRORS: { code: string; kind: PolicyInput["kind"] }[] = [
   { code: "pdf_empty", kind: "file" },
   { code: "too_short", kind: "file" },
   { code: "not_policy", kind: "file" },
+  { code: "too_many_pages", kind: "file" },
+  { code: "pdf_active_content", kind: "file" },
   { code: "bad_file", kind: "file" },
   { code: "too_large", kind: "file" },
   { code: "ai_unavailable", kind: "file" },
