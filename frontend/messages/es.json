@@ -569,5 +569,18 @@
   "insurance.letter_error_title": "La carta no se descargó",
   "follow_up.failed_title": "La carta no se descargó",
   "navigator.failed_title": "El archivo ZIP no se descargó",
-  "navigator.active_title": "El modo de orientador está activado"
+  "navigator.active_title": "El modo de orientador está activado",
+  "live.hand_check_none": "Revisado a mano por el equipo: todavía no",
+  "live.hand_check_all": "Revisado a mano por el equipo: {right}/{total} ✓",
+  "live.hand_check_some": "Revisado a mano por el equipo hasta ahora: {right} de {checked} correctos ({checked} de {total} revisados)",
+  "live.review_title": "Revisa el trabajo del lector",
+  "live.review_sub": "La página de la política del hospital, con la frase que citó el lector marcada, junto a lo que encontró.",
+  "live.review_pick": "Mostrar esta cita en la página",
+  "live.review_loading": "Cargando la página de la política…",
+  "live.review_no_page_title": "No podemos mostrar la página de esta política",
+  "live.review_no_page": "Solo guardamos la página de una política en PDF, y solo durante esta visita. Las citas siguen en la lista de al lado.",
+  "live.review_found": "Página {page}: las líneas marcadas son la cita.",
+  "live.review_not_found": "Página {page}: no encontramos esta frase exacta en la página, así que no marcamos nada. Revísala tú.",
+  "live.review_alt": "Página {page} de la política de asistencia financiera de {hospital}",
+  "states.live_review": "Política en vivo: revisión en pantalla dividida"
 }

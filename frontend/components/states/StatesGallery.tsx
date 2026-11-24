@@ -7,7 +7,8 @@ import { DemoSampleButtons, SimulationNotice } from "@/components/flow/DemoTools
 import { FollowUpKit } from "@/components/flow/FollowUpKit";
 import { InsuranceReview } from "@/components/flow/InsuranceReview";
 import { InsuranceStep } from "@/components/flow/InsuranceStep";
-import { LiveErrorBanner, LivePolicyStep } from "@/components/flow/LivePolicyStep";
+import { GroundedRows, LiveErrorBanner, LivePolicyStep } from "@/components/flow/LivePolicyStep";
+import { LiveReview } from "@/components/flow/LiveReview";
 import { MedicaidReferral } from "@/components/flow/MedicaidReferral";
 import { NavigatorPanel } from "@/components/flow/NavigatorPanel";
 import { NotListed, type PolicyInput } from "@/components/flow/NotListed";
@@ -196,6 +197,25 @@ const FLAGGED_BILL_READ = Promise.resolve<BillReadData>({
   fields_to_confirm: ["hospital_name", "hospital_address", "amount_due", "service_date", "account_number"],
   injection: { flagged: true, reasons: ["hidden_text_color"], spans: [FLAGGED_SPAN] },
 });
+// Split-screen review: a real render (backend/policy_page.py) of page 2 of the fictional test policy in
+// backend/tests/pdf_factory, with the box the backend drew around this quote.
+const REVIEW_QUOTE = "Patients with household income at or below 200% of the Federal Poverty Guidelines will receive a 100% discount.";
+const REVIEW_POLICY: PolicyReadData = {
+  ...SAMPLE_POLICY,
+  hospital_name: "Unseen Valley Hospital (fictional)",
+  grounded: {
+    ...SAMPLE_POLICY.grounded,
+    free_care: { ...SAMPLE_POLICY.grounded.free_care, source_quote: REVIEW_QUOTE, page: 2 },
+  },
+};
+const REVIEW_PAGE = {
+  image: "/samples/policy-page-sample.png",
+  width: 1224,
+  height: 1584,
+  boxes: [{ x0: 97.0, y0: 111.6, x1: 1209.6, y1: 139.6 }],
+  page: 2,
+  found: true,
+};
 
 const LIVE_ERRORS: { code: string; kind: PolicyInput["kind"] }[] = [
   { code: "live_off", kind: "url" },
@@ -475,6 +495,18 @@ function Column() {
           onManual={noop}
           onSample={noop}
         />
+      <Section title="states.live_review">
+        <Card>
+          <LiveReview
+            data={REVIEW_POLICY}
+            policyUrl={null}
+            hospital={REVIEW_POLICY.hospital_name}
+            initialPage={REVIEW_PAGE}
+            initialHandCheck={null}
+          >
+            <GroundedRows data={REVIEW_POLICY} shown={["free_care", "discount", "asset_test", "residency", "application_window"]} manual={false} />
+          </LiveReview>
+        </Card>
       </Section>
 
       <Section title="states.live_errors">

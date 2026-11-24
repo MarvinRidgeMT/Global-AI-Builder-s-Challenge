@@ -864,6 +864,9 @@
 }
 .paths h2,
 .manual-limits h2 {
+  /* h2 for the outline (axe heading-order), but sized like the small section titles they were */
+  font-family: inherit;
+  letter-spacing: normal;
   font-size: 19px;
   font-weight: 700;
   line-height: 1.3;
@@ -1947,4 +1950,74 @@
 }
 .all-you-need {
   margin: 16px 0 0;
+}
+
+/* Rubric R2: split-screen review of a live policy read. The card widens only when it holds the review. */
+.panel:has(.live-review) {
+  width: min(1120px, 100%);
+}
+.live-review {
+  margin-top: 16px;
+}
+.live-review .lr-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.panel .live-review h2 {
+  font-family: inherit;
+  letter-spacing: normal;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+}
+.lr-grid {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .lr-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+.lr-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.lr-figure {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.lr-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+}
+.lr-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lr-sheet {
+  position: relative;
+}
+.lr-sheet svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.g-sure {
+  margin-left: 8px;
+  vertical-align: middle;
 }

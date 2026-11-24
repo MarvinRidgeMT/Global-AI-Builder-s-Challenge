@@ -569,5 +569,18 @@
   "insurance.letter_error_title": "The letter didn't download",
   "follow_up.failed_title": "The letter didn't download",
   "navigator.failed_title": "The ZIP file didn't download",
-  "navigator.active_title": "Navigator mode is on"
+  "navigator.active_title": "Navigator mode is on",
+  "live.hand_check_none": "Hand-checked by the team: not yet checked",
+  "live.hand_check_all": "Hand-checked by the team: {right}/{total} ✓",
+  "live.hand_check_some": "Hand-checked by the team so far: {right} of {checked} right ({checked} of {total} checked)",
+  "live.review_title": "Check the reader's work",
+  "live.review_sub": "The hospital's own policy page, with the sentence the reader quoted boxed, next to what it found.",
+  "live.review_pick": "Show this quote on the page",
+  "live.review_loading": "Loading the policy page…",
+  "live.review_no_page_title": "We can't show this policy's page",
+  "live.review_no_page": "We only keep the page of a policy PDF, and only during this visit. The quotes are still listed next to it.",
+  "live.review_found": "Page {page}: the boxed lines are the quote.",
+  "live.review_not_found": "Page {page}: we couldn't find this exact sentence on the page, so nothing is boxed. Check it yourself.",
+  "live.review_alt": "Page {page} of {hospital}'s financial assistance policy",
+  "states.live_review": "Live policy: split-screen review"
 }

@@ -476,6 +476,7 @@ function FlowInner() {
                 reduce={reduce}
                 reading={policyJob.promise}
                 kind={policyJob.input.kind}
+                policyUrl={policyJob.input.kind === "url" ? policyJob.input.url : null}
                 fallbackName={notListedDraft.hospital || pendingFields?.hospital_name || ""}
                 fallbackState={notListedDraft.state || stateFromAddress(pendingFields?.hospital_address)}
                 onContinue={onPolicyReady}
