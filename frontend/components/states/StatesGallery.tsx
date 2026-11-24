@@ -317,6 +317,16 @@ function Column() {
         <UploadStep entrance="step" reduce onFile={noop} onManual={noop} initialError="upload.bad_file" />
       </Section>
 
+      <Section title="states.photo_check">
+        <UploadStep
+          entrance="step"
+          reduce
+          onFile={noop}
+          onManual={noop}
+          initialCheck={{ checked: true, ok: false, reasons: ["blurry", "dark"], sharpness: 61.2, brightness: 31.4, width: 1545, height: 2000 }}
+        />
+      </Section>
+
       <Section title="states.unreadable">
         <ReadingStep
           entrance="step"

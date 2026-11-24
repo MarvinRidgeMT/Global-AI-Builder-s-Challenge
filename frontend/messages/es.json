@@ -593,5 +593,10 @@
   "medicaid.change_2027": "Las reglas cambiarán: para solicitudes desde el 1 de enero de 2027, el período federal retroactivo se limita a un mes para adultos de expansión y dos meses para otros grupos de Medicaid.",
   "medicaid.not_decision": "Esta es una referencia, no una decisión de elegibilidad. Solicita aunque no estés seguro y pregunta al estado si esta factura puede cubrirse.",
   "medicaid.apply": "Solicitar por medio de {state}",
-  "medicaid.federal_source": "Leer el cambio federal"
+  "medicaid.federal_source": "Leer el cambio federal",
+  "upload.check_running": "Revisando la foto…",
+  "upload.check_body": "Todavía no se envió nada. Una foto más clara se lee mejor: tómala con buena luz, con la factura plana y la página entera a la vista.",
+  "upload.check_retake": "Tomar otra foto",
+  "upload.check_use_anyway": "Usar esta foto de todos modos",
+  "states.photo_check": "Subir: revisión de la foto antes de enviar"
 }

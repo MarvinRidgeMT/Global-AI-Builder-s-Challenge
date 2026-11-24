@@ -593,5 +593,10 @@
   "medicaid.change_2027": "Rules are changing: for applications on or after January 1, 2027, the federal retroactive window is limited to one month for expansion adults and two months for other Medicaid groups.",
   "medicaid.not_decision": "This is a referral, not an eligibility decision. Apply even if you are unsure and ask the state whether this bill can be covered.",
   "medicaid.apply": "Apply through {state}",
-  "medicaid.federal_source": "Read the federal change"
+  "medicaid.federal_source": "Read the federal change",
+  "upload.check_running": "Checking the photo…",
+  "upload.check_body": "Nothing has been sent yet. A clearer photo gets a better reading: take it in good light, with the bill flat and the whole page in view.",
+  "upload.check_retake": "Retake the photo",
+  "upload.check_use_anyway": "Use this photo anyway",
+  "states.photo_check": "Upload: photo check before anything is sent"
 }
