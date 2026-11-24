@@ -166,6 +166,56 @@ EXTRA_TEXT: dict[str, dict[str, str]] = {
     },
 }
 
+# The application deadline (checklist page). Federal floor for tax-exempt hospitals: the application period ends no
+# earlier than "the 240th day after the date that the first post-discharge billing statement for the care is
+# provided" (26 CFR 1.501(r)-1(b)(3), eCFR, opened 2026-11-24). A policy's own window is used only when it was read
+# with a verified quote at >= 0.8 confidence (CLAUDE.md rule 2); the federal line is added when the policy gives
+# fewer than 240 days or nothing we can trust.
+FEDERAL_MIN_DAYS = 240
+WINDOW_MIN_CONFIDENCE = 0.8
+WINDOW_TEXT: dict[str, dict[str, str]] = {
+    "en": {
+        "deadline": "Deadline",
+        "federal": ("Nonprofit hospitals must accept your application for at least 240 days after the first bill they "
+                    "send you after your care (federal rule, 26 CFR 1.501(r)-1(b)(3)). Apply as soon as you can."),
+        "policy": "{hospital}'s policy gives you {days} days to apply, counted from {start}.",
+        "policy_other": "{hospital}'s policy gives you {days} days to apply (see the policy for when the count starts).",
+        "first_post_discharge_billing_statement": "the first bill you get after your care",
+        "date_of_service": "your date of service",
+        "discharge": "the day you left the hospital",
+    },
+    "es": {
+        "deadline": "Plazo",
+        "federal": ("Los hospitales sin fines de lucro deben aceptar su solicitud durante al menos 240 días después de la "
+                    "primera factura que le envíen después de su atención (regla federal, 26 CFR 1.501(r)-1(b)(3)). "
+                    "Solicite lo antes posible."),
+        "policy": "La política de {hospital} le da {days} días para solicitar, contados desde {start}.",
+        "policy_other": ("La política de {hospital} le da {days} días para solicitar (revise la política para saber "
+                         "desde cuándo se cuentan)."),
+        "first_post_discharge_billing_statement": "la primera factura que reciba después de su atención",
+        "date_of_service": "la fecha del servicio",
+        "discharge": "el día en que salió del hospital",
+    },
+}
+
+
+def deadline_lines(window: Any, hospital: str, lang: Lang) -> list[str]:
+    """The deadline sentence(s) for the checklist. `window` is the policy's ApplicationWindow (or None)."""
+    tx = WINDOW_TEXT[lang]
+    ev = getattr(window, "evidence", None)
+    days = getattr(window, "days", None)
+    trusted = bool(days and ev is not None and ev.status == "stated" and ev.verified
+                   and ev.confidence >= WINDOW_MIN_CONFIDENCE)
+    lines = []
+    if trusted:
+        start = tx.get(getattr(window, "counted_from", None) or "")
+        lines.append(tx["policy"].format(hospital=hospital, days=days, start=start) if start
+                     else tx["policy_other"].format(hospital=hospital, days=days))
+    if not trusted or days < FEDERAL_MIN_DAYS:
+        lines.append(tx["federal"])
+    return lines
+
+
 INK = HexColor("#0D2C24")
 MUTED = HexColor("#4A5F58")
 LINE = HexColor("#9FB8AE")
@@ -242,6 +292,7 @@ def build_packet(
     benefits: bool = False,
     own_form_hospital: Optional[str] = None,
     receipt: Optional[Receipt] = None,
+    application_window: Any = None,
 ) -> bytes:
     """Return the packet as PDF bytes. Nothing touches the filesystem."""
     tx = {**TEXT[lang], **EXTRA_TEXT[lang]}
@@ -303,6 +354,9 @@ def build_packet(
         _p(f"{blank}    {tx['signature']}", st["base"]),
         PageBreak(),
         _p(tx["check_title"], st["title"]),
+        _p(WINDOW_TEXT[lang]["deadline"], st["h2"]),
+        *[_p(line, st["base"]) for line in deadline_lines(application_window, hospital_name, lang)],
+        Spacer(1, 4),
         _p(tx["attach"], st["h2"]),
     ]
     box = "[  ]"  # Helvetica has no ballot-box glyph
