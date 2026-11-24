@@ -25,15 +25,29 @@ export interface Thresholds {
   max_percent: number | null;
 }
 
-export interface StateLaw {
-  state: string;
-  name_en: string;
-  name_es: string;
+/** "Your hospital may have to screen you automatically" (L2). Sent only when a person verified it and it is in effect. */
+export interface PresumptiveScreening {
   summary_en: string;
   summary_es: string;
   citation: string;
   url: string;
+  effective: string;
   checked_on: string;
+  verified_by: string;
+}
+
+export interface StateLaw {
+  state: string;
+  name_en: string;
+  name_es: string;
+  /** Missing on rows that exist only for automatic screening (presumptive_only). */
+  summary_en?: string;
+  summary_es?: string;
+  citation?: string;
+  url?: string;
+  checked_on?: string;
+  presumptive_only?: boolean;
+  presumptive?: PresumptiveScreening | null;
 }
 
 export type CountedFrom = "date_of_service" | "discharge" | "first_post_discharge_billing_statement" | "other";

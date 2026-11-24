@@ -1,5 +1,7 @@
 """Policy receipt (page image + quote boxes), thresholds and policy facts. Public policy files only; no AI."""
 
+from datetime import date
+
 from fastapi.testclient import TestClient
 
 from backend.app import app
@@ -92,8 +94,21 @@ def test_state_laws_file_is_complete():
     from backend import policy_facts
 
     for row in policy_facts._state_laws().values():
-        for key in ("state", "name_en", "name_es", "summary_en", "summary_es", "citation", "url", "checked_on"):
+        base = ("state", "name_en", "name_es") if row.get("presumptive_only") else (
+            "state", "name_en", "name_es", "summary_en", "summary_es", "citation", "url", "checked_on")
+        for key in base:
             assert row[key], (row["state"], key)
+        block = row.get("presumptive")
+        assert block or not row.get("presumptive_only"), row["state"]
+        if block:
+            # Automatic screening (L2): every field present; a verified block must be fully sourced.
+            for key in ("summary_en", "summary_es", "citation", "url", "effective", "checked_on", "verified_by"):
+                assert isinstance(block.get(key), str), (row["state"], key)
+            if block["verified_by"].strip():
+                assert "TODO" not in block["citation"] + block["url"] + block["summary_en"] + block["summary_es"]
+                assert block["url"].startswith("https://"), row["state"]
+                date.fromisoformat(block["effective"])
+                date.fromisoformat(block["checked_on"])
 
 
 def test_hospitals_list_has_limits_for_the_map():

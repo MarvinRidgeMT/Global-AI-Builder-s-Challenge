@@ -8,6 +8,7 @@ import { InsuranceReview } from "@/components/flow/InsuranceReview";
 import { InsuranceStep } from "@/components/flow/InsuranceStep";
 import { LiveErrorBanner, LivePolicyStep } from "@/components/flow/LivePolicyStep";
 import { MedicaidReferral } from "@/components/flow/MedicaidReferral";
+import { AutoScreeningBox } from "@/components/flow/ResultExtras";
 import { NavigatorPanel } from "@/components/flow/NavigatorPanel";
 import { NotListed, type PolicyInput } from "@/components/flow/NotListed";
 import { QuestionsStep } from "@/components/flow/QuestionsStep";
@@ -21,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { I18nProvider, useT, type Lang, type MessageKey } from "@/lib/i18n";
 import { MOCK_BILL_READ, MOCK_EOB_READ } from "@/lib/mock";
+import type { StateLaw } from "@/lib/extras";
 import type { NavigatorCase } from "@/lib/navigator";
 import type {
   BillReadData,
@@ -252,6 +254,23 @@ const DEV_SAMPLE: TimingSnapshot = {
   fields: 10,
 };
 
+// Fictional state and citation: verified in this fixture only. Real rows wait for B (data/state_laws.json).
+const AUTO_SCREENING_FIXTURE: StateLaw = {
+  state: "ZZ",
+  name_en: "Sample State",
+  name_es: "Estado de Ejemplo",
+  presumptive_only: true,
+  presumptive: {
+    summary_en: "Sample State law requires hospitals to check patients enrolled in public benefits for free care before billing them (fixture)",
+    summary_es: "La ley del Estado de Ejemplo exige que los hospitales revisen si los pacientes inscritos en beneficios públicos califican para atención gratis antes de cobrarles (ejemplo)",
+    citation: "Sample Code §0-000 (fixture)",
+    url: "https://example.gov/fixture",
+    effective: "2026-01-01",
+    checked_on: "2026-11-24",
+    verified_by: "preview fixture",
+  },
+};
+
 function Section({ title, children }: { title: MessageKey; children: ReactNode }) {
   const t = useT();
   return (
@@ -463,6 +482,12 @@ function Column() {
         <Card>
           <ScheduleHBadge hospitalSlug="sample-general" initialRecord={SCHEDULE_H_AGREE} />
           <ScheduleHBadge hospitalSlug="sample-general" initialRecord={SCHEDULE_H_CONFLICT} />
+        </Card>
+      </Section>
+
+      <Section title="states.auto_screening">
+        <Card>
+          <AutoScreeningBox law={AUTO_SCREENING_FIXTURE} />
         </Card>
       </Section>
 

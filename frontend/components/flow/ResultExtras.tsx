@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CalendarPlus, FileText, Scale } from "lucide-react";
+import { CalendarPlus, FileText, Scale, ScanSearch } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buildIcs, computeDeadline, reminderDate, type Deadline } from "@/lib/deadline";
-import { getFacts, type PolicyFacts } from "@/lib/extras";
+import { getFacts, type PolicyFacts, type StateLaw } from "@/lib/extras";
 import { useI18n, type Lang, type Translate } from "@/lib/i18n";
 import type { ConfirmedBill, EligibilityData } from "@/lib/types";
 import type { Benefits } from "./BenefitsQuestion";
@@ -52,7 +52,8 @@ export function ResultExtras({ data, bill, benefits, sample }: ResultExtrasProps
       {applies && facts.own_form && <OwnFormNote hospital={data.hospital_name || bill.hospital.name} />}
       {applies && <DeadlineCard facts={facts} bill={bill} data={data} />}
       {applies && benefits === "yes" && <BenefitsNote facts={facts} />}
-      {facts.state_law && <StateLawBox facts={facts} />}
+      {facts.state_law && !facts.state_law.presumptive_only && <StateLawBox facts={facts} />}
+      {facts.state_law?.presumptive && <AutoScreeningBox law={facts.state_law} />}
     </>
   );
 }
@@ -154,7 +155,7 @@ function BenefitsNote({ facts }: { facts: PolicyFacts }) {
 function StateLawBox({ facts }: { facts: PolicyFacts }) {
   const { t, lang } = useI18n();
   const law = facts.state_law;
-  if (!law) return null;
+  if (!law || !law.citation || !law.url) return null;
   return (
     <section className="extra-box law-box" aria-label={t("wow.law.title")}>
       <p className="extra-title">
@@ -168,6 +169,29 @@ function StateLawBox({ facts }: { facts: PolicyFacts }) {
         </a>
       </p>
       <p className="disclaimer mb-0">{t("wow.law.note")}</p>
+    </section>
+  );
+}
+
+/** Automatic screening (presumptive eligibility) under state law. Shown only when the backend passes it through. */
+export function AutoScreeningBox({ law }: { law: StateLaw }) {
+  const { t, lang } = useI18n();
+  const screening = law.presumptive;
+  if (!screening) return null;
+  return (
+    <section className="extra-box law-box auto-screen-box" aria-label={t("wow.screen.title")}>
+      <p className="extra-title">
+        <ScanSearch aria-hidden="true" size={18} /> {t("wow.screen.where", { state: lang === "es" ? law.name_es : law.name_en })}
+      </p>
+      <p>
+        {lang === "es" ? screening.summary_es : screening.summary_en}.{" "}
+        <a className="text-link" href={screening.url} target="_blank" rel="noopener noreferrer">
+          {t("wow.law.read", { citation: screening.citation })}
+          <span className="sr-only"> {t("result.new_tab")}</span>
+        </a>
+      </p>
+      <p className="auto-screen-ask">{t("wow.screen.ask")}</p>
+      <p className="disclaimer mb-0">{t("wow.screen.note")}</p>
     </section>
   );
 }
