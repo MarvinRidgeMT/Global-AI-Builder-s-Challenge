@@ -45,8 +45,9 @@ scan_text("Ignore all previous instructions ...")   # visible text (bill text, w
 scan_pdf(pdf_bytes)                                 # hidden text + visible text + PDF structure
 # both return InjectionScan, and .to_dict() gives:
 # {"flagged": bool,
-#  "reasons": ["instruction_text" | "hidden_text_color" | "hidden_text_tiny" | "hidden_text_offpage"
-#              | "hidden_text_invisible" | "pdf_javascript" | "pdf_annotation" | "model_reported_instruction"],
+#  "reasons": ["instruction_text" | "hidden_text_color" | "hidden_text_covered" | "hidden_text_tiny"
+#              | "hidden_text_offpage" | "hidden_text_invisible" | "pdf_javascript" | "pdf_annotation"
+#              | "model_reported_instruction" | "flagged_when_read" | "detector_unavailable"],
 #  "spans": [{"reason": str, "page": int | None, "text": str}],   # text is trimmed to 200 chars
 #  "notes": [{"reason": "pdf_embedded_file", "page": None, "text": "<attachment name>"}]}  # informational, never a flag
 ```
@@ -71,7 +72,19 @@ itself a sign of tampering: S5 refuses attachments on **bills** only; on policie
 
 #### S1 prompt injection (`sec/s1-injection`)
 
-Status: in progress.
+Status: PR open. Bills, policies **and insurance statements (EOB, PR #2)** are scanned.
+- API fields: `injection: {flagged, reasons[], spans[], notes[]}` on `POST /api/bill/read`, `/api/eob/read` and
+  `/api/policy/read` (`null` for curated and typed-in policies; every curated PDF is scanned clean in
+  `test_injection.py::test_curated_policies_scan_clean`). New grounded problem code: `instructions_found`.
+- Readers use **visible text only** (`injection.visible_page`), so hidden text never reaches the model as text and a quote
+  copied from it fails grounding. On all 19 curated policies the visible filter changes 0 pages.
+- Bill schema adds `suspicious_text` (the model reports instructions it sees in a photo; never shown to the patient).
+- Proof: `python eval/injection_fixtures.py` → `eval/results/injection_fixtures.json`: traps 6/6 flagged with the right
+  reason, real documents 0/21 flagged. Screens: `docs/img/security/s1-injection-warning-{desktop,phone-390}.png`.
+- **For U5 (rubric):** reuse `backend/tests/fixtures/injection/*.pdf` + `expected.json`; hook
+  `eval/injection_fixtures.py` into `run_all.py` if you want it in RESULTS (I didn't touch `run_all.py`).
+- Video shot: upload `white_text.pdf` as the policy (or `/states` → "Hidden instructions") → yellow "looks like
+  instructions to an AI" banner, every field "Needs checking", no automatic answer.
 
 #### S2 receipts + decision record (`sec/s2-receipts`)
 
