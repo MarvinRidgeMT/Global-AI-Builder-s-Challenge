@@ -15,6 +15,7 @@ import pdfplumber
 from pydantic import ValidationError
 
 from backend.bill_reader import image_prep
+from backend.llm_retry import BILL_TOTAL_TIMEOUT_S, generate_with_retry
 from backend.bill_reader.validate import parse_cents, parse_service_date
 from backend.policy_reader.llm_clients import ModelClient, ModelResult, PolicyReaderError, PromptInput, default_client
 
@@ -166,13 +167,20 @@ def read_eob(data: bytes, content_type: str, *, client: ModelClient | None = Non
     start = time.perf_counter()
     prompt, pdf_text = _build_prompt(data, content_type)
     client = client or default_client()
-    result: ModelResult = client.generate(prompt)
+    # Same retry policy as the bill reader: backoff on transient errors inside one total budget for the read
+    # and its schema retry; out of tries/time -> ModelUnavailable (the API answers ai_unavailable).
+    deadline = time.monotonic() + BILL_TOTAL_TIMEOUT_S
+    result: ModelResult = generate_with_retry(client, prompt, total_timeout_s=BILL_TOTAL_TIMEOUT_S)
     input_tokens, output_tokens = result.input_tokens, result.output_tokens
     try:
         raw = EobDocument.model_validate_json(result.text)
     except (ValidationError, json.JSONDecodeError) as exc:
         log.warning("EOB output invalid, retrying once: %s", _describe_invalid(exc))
-        result = client.generate(dataclasses.replace(prompt, correction="The JSON did not match the schema. Return corrected JSON only."))
+        result = generate_with_retry(
+            client,
+            dataclasses.replace(prompt, correction="The JSON did not match the schema. Return corrected JSON only."),
+            total_timeout_s=max(0.0, deadline - time.monotonic()),
+        )
         input_tokens += result.input_tokens
         output_tokens += result.output_tokens
         try:

@@ -7,22 +7,30 @@ is fine, a steady stream is slowed to the refill rate. A refused request gets 42
 In memory, **per server instance**: on serverless (Vercel) every warm instance has its own buckets, so the real
 ceiling is limit x instances. The daily spend cap (backend/spend.py) is the backstop that doesn't depend on that.
 
-The client is `request.client.host`. Behind a proxy that sets a trustworthy header (Vercel overwrites
-`x-forwarded-for`), set RATE_LIMIT_CLIENT_IP_HEADER to that header's name; otherwise the header is ignored so a
-client can't buy a fresh bucket by sending a fake one. The address is only a dictionary key: never logged, never
-written anywhere, dropped when its bucket is full again.
+The client is `request.client.host` unless RATE_LIMIT_CLIENT_IP_HEADER names a header set by a proxy we trust:
+- `x-vercel-forwarded-for` (or `x-real-ip`) on Vercel: Vercel sets it to the caller's address (one value).
+- `x-forwarded-for` behind any other proxy: the **right-most** entry is used, the one our own proxy appended;
+  a client can only add entries to the left, so spoofing the first entry buys nothing.
+Every value is parsed with `ipaddress`; anything that isn't an IP falls back to the peer address. IPv6 is keyed
+by its /64 (one household or phone network). The key is only a dictionary key: never logged or written anywhere.
+At most MAX_TRACKED_CLIENTS buckets are kept; past that the least recently seen one is dropped (it just starts
+full again), so memory is bounded and no request ever scans the whole table.
 
 Reuse on any route:  @app.post("/api/x", dependencies=[Depends(rate_limited("x"))])  (add "x" to LIMITS).
+FastAPI reads the request body (form/JSON) before it runs route dependencies, so the limit is checked after the
+upload has arrived; BodyLimitMiddleware (backend/body_limit.py) already caps how much is read.
 """
 
 from __future__ import annotations
 
+import ipaddress
 import math
 import os
 import threading
 import time
+from collections import OrderedDict
 from dataclasses import dataclass
-from typing import Callable
+from typing import Callable, Optional
 
 from fastapi import Request
 
@@ -34,7 +42,9 @@ LIMITS: dict[str, tuple[int, float]] = {  # name -> (burst capacity, seconds to 
     "policy_read": (10, 600.0),
     "policy_manual": (30, 600.0),
 }
-MAX_TRACKED_CLIENTS = 10_000  # memory bound: past this, full buckets are dropped first
+MAX_TRACKED_CLIENTS = 10_000  # memory bound: past this, the least recently seen bucket is dropped
+MAX_IP_TEXT = 64  # longer header values aren't an address; don't even try to parse them
+IPV6_PREFIX = 64
 
 
 @dataclass(frozen=True)
@@ -72,28 +82,44 @@ def take(limit: Bucket, state: BucketState, now: float) -> tuple[bool, BucketSta
 
 
 _lock = threading.Lock()
-_buckets: dict[tuple[str, str], BucketState] = {}
+_buckets: "OrderedDict[tuple[str, str], BucketState]" = OrderedDict()  # least recently seen first
 
 
 def _now() -> float:
     return time.monotonic()
 
 
-def _client(request: Request) -> str:
+def client_key(raw: str) -> Optional[str]:
+    """An address as a bucket key: IPv4 as is, IPv6 as its /64, IPv4-mapped IPv6 as IPv4. Not an IP -> None."""
+    text = (raw or "").strip()
+    if not text or len(text) > MAX_IP_TEXT:
+        return None
+    try:
+        ip = ipaddress.ip_address(text)
+    except ValueError:
+        return None
+    if isinstance(ip, ipaddress.IPv6Address):
+        if ip.ipv4_mapped is not None:
+            return str(ip.ipv4_mapped)
+        return str(ipaddress.IPv6Network(f"{ip}/{IPV6_PREFIX}", strict=False))
+    return str(ip)
+
+
+def _forwarded(request: Request) -> Optional[str]:
     header = os.getenv("RATE_LIMIT_CLIENT_IP_HEADER", "").strip().lower()
-    if header:
-        forwarded = request.headers.get(header, "").split(",")[0].strip()
-        if forwarded:
-            return forwarded
-    return request.client.host if request.client else "unknown"
+    if not header:
+        return None
+    value = request.headers.get(header, "")
+    entries = [part.strip() for part in value.split(",") if part.strip()]
+    if not entries:
+        return None
+    # x-forwarded-for: right-most = added by the proxy in front of us. Single-value headers: the value itself.
+    return client_key(entries[-1] if header == "x-forwarded-for" else entries[0])
 
 
-def _prune(now: float) -> None:
-    """Drop buckets that have refilled (they'd start full anyway). Called with the lock held."""
-    if len(_buckets) < MAX_TRACKED_CLIENTS:
-        return
-    for key in [k for k, s in _buckets.items() if tokens_at(_limit(k[0]), s, now) >= _limit(k[0]).capacity]:
-        del _buckets[key]
+def _client(request: Request) -> str:
+    peer = client_key(request.client.host) if request.client else None
+    return _forwarded(request) or peer or (request.client.host if request.client else "unknown")
 
 
 def _limit(name: str) -> Bucket:
@@ -107,9 +133,11 @@ def check(request: Request, name: str) -> None:
     key = (name, _client(request))
     now = _now()
     with _lock:
-        _prune(now)
         allowed, state, wait = take(limit, _buckets.get(key) or full(limit, now), now)
         _buckets[key] = state
+        _buckets.move_to_end(key)
+        while len(_buckets) > MAX_TRACKED_CLIENTS:  # O(1) per eviction
+            _buckets.popitem(last=False)
     if not allowed:
         seconds = max(1, math.ceil(wait))
         raise AppError("rate_limited", f"too many requests from here; please wait {seconds} seconds",
@@ -125,6 +153,16 @@ def rate_limited(name: str) -> Callable[[Request], None]:
 
     dependency.__name__ = f"rate_limited_{name}"
     return dependency
+
+
+def tracked() -> int:
+    with _lock:
+        return len(_buckets)
+
+
+def is_tracked(name: str, client: str) -> bool:
+    with _lock:
+        return (name, client) in _buckets
 
 
 def reset() -> None:

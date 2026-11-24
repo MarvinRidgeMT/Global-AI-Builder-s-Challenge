@@ -85,10 +85,10 @@ def test_a_call_that_would_go_over_the_budget_is_refused(monkeypatch: pytest.Mon
 
 
 def test_budget_resets_each_utc_day(monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("DAILY_AI_BUDGET_USD", "0.02")
+    monkeypatch.setenv("DAILY_AI_BUDGET_USD", "0.04")  # exactly one bill read's worst-case hold
     day = {"d": "2026-11-24"}
     monkeypatch.setattr(spend, "_today", lambda: day["d"])
-    spend.settle(spend.reserve("bill_read"), "claude-sonnet-5-5", 10_000, 0)  # $0.02
+    spend.settle(spend.reserve("bill_read"), "claude-sonnet-5-5", 20_000, 0)  # $0.04
     assert spend.paused_reason() == "budget"
     day["d"] = "2026-11-25"
     assert spend.paused_reason() is None
@@ -173,6 +173,130 @@ def test_successful_read_is_recorded(monkeypatch: pytest.MonkeyPatch):
     resp = client.post("/api/bill/read", files={"file": ("b.pdf", make_pdf(["Bill"]), "application/pdf")})
     assert resp.status_code == 200
     assert spend.status()["spent_usd"] == pytest.approx(10_000 / 1e6 * 2 + 1_000 / 1e6 * 10)
+
+
+# ---- review fixes: junk uploads must not spend; the reserve covers the worst case ----
+
+JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 64
+
+
+@pytest.mark.parametrize("name,data,ctype,code", [
+    ("empty.jpg", b"", "image/jpeg", "bad_file"),
+    ("notes.txt", b"hello, this is not a bill at all", "image/jpeg", "bad_file"),  # type claimed, bytes say no
+    ("fake.pdf", b"<html>not a pdf</html>", "application/pdf", "bad_file"),
+    ("big.jpg", JPEG + b"\x00" * (bill_reader.MAX_BILL_BYTES + 1), "image/jpeg", "too_large"),
+])
+def test_junk_bill_uploads_are_refused_before_anything_is_reserved(no_model, name, data, ctype, code):
+    resp = client.post("/api/bill/read", files={"file": (name, data, ctype)})
+    assert resp.json()["code"] == code
+    assert spend.status()["spent_usd"] == 0.0
+
+
+@pytest.mark.parametrize("data,ctype", [(b"", "application/pdf"), (b"plain text", "application/pdf")])
+def test_junk_insurance_uploads_are_refused_before_anything_is_reserved(no_model, data, ctype):
+    resp = client.post("/api/eob/read", files={"file": ("e.pdf", data, ctype)})
+    assert resp.status_code == 400 and resp.json()["code"] == "bad_file"
+    assert spend.status()["spent_usd"] == 0.0
+
+
+def test_many_junk_uploads_never_pause_ai(no_model, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setitem(rate_limit.LIMITS, "bill_read", (1000, 1.0))
+    monkeypatch.setenv("DAILY_AI_BUDGET_USD", "0.10")
+    for _ in range(200):
+        client.post("/api/bill/read", files={"file": ("x.jpg", b"", "image/jpeg")})
+    assert spend.paused_reason() is None and spend.status()["spent_usd"] == 0.0
+
+
+def test_reader_refusing_the_file_releases_the_reservation(monkeypatch: pytest.MonkeyPatch):
+    """The file passed the cheap checks but the reader refused it before calling the model."""
+    def refuse(*_a, **_k):
+        raise bill_reader.BillReadError("could not open that PDF")
+
+    monkeypatch.setattr(bill_reader, "read_bill", refuse)
+    resp = client.post("/api/bill/read", files={"file": ("b.pdf", make_pdf(["Bill"]), "application/pdf")})
+    assert resp.json()["code"] == "bad_file"
+    assert spend.status()["spent_usd"] == 0.0
+
+
+def test_insurance_reader_refusing_the_file_releases_the_reservation(monkeypatch: pytest.MonkeyPatch):
+    def refuse(*_a, **_k):
+        raise app_module.eob_reader.EobReadError("upload a photo or PDF of the insurance statement")
+
+    monkeypatch.setattr(app_module.eob_reader, "read_eob", refuse)
+    resp = client.post("/api/eob/read", files={"file": ("e.pdf", make_pdf(["EOB"]), "application/pdf")})
+    assert resp.status_code == 400
+    assert spend.status()["spent_usd"] == 0.0
+
+
+def test_policy_document_error_releases_the_reservation(monkeypatch: pytest.MonkeyPatch):
+    from backend.policy_reader.extract_text import DocumentError
+
+    def refuse(*_a, **_k):
+        raise DocumentError("that PDF is password-protected", "pdf_encrypted")
+
+    monkeypatch.setattr(app_module, "read_policy", refuse)
+    resp = client.post("/api/policy/read", files={"file": ("p.pdf", make_pdf(["Financial assistance"] * 3),
+                                                            "application/pdf")})
+    assert resp.json()["code"] == "pdf_encrypted"
+    assert spend.status()["spent_usd"] == 0.0
+
+
+def test_model_failure_keeps_the_worst_case_reservation(monkeypatch: pytest.MonkeyPatch):
+    """The model was called (maybe twice) and failed: we don't know the tokens, so the worst case stays."""
+    def invalid(*_a, **_k):
+        raise app_module.PolicyReaderError("model output invalid after retry")
+
+    monkeypatch.setattr(bill_reader, "read_bill", invalid)
+    client.post("/api/bill/read", files={"file": ("b.pdf", make_pdf(["Bill"]), "application/pdf")})
+    assert spend.status()["spent_usd"] == pytest.approx(spend.RESERVE_USD["bill_read"])
+
+
+def test_release_is_exact_and_never_negative():
+    res = spend.reserve("policy_read")
+    spend.release(res)
+    spend.release(res)  # twice: still zero, never below
+    assert spend.status()["spent_usd"] == 0.0
+
+
+def test_reserve_covers_every_model_call_a_read_can_make():
+    for kind, per_call in spend.PER_CALL_UPPER_USD.items():
+        assert spend.RESERVE_USD[kind] == pytest.approx(per_call * spend.MAX_MODEL_CALLS_PER_READ), kind
+    assert spend.MAX_MODEL_CALLS_PER_READ == 2  # first answer + one schema-correction retry (all three readers)
+
+
+def test_simulated_outage_reserves_nothing(monkeypatch: pytest.MonkeyPatch):
+    """?simulate=ai_down (DEMO_TRIGGERS=1) runs a fake client: no real model call, so no spend."""
+    monkeypatch.setenv("DEMO_TRIGGERS", "1")
+    client.post("/api/bill/read?simulate=ai_down",
+                files={"file": ("b.pdf", make_pdf(["Bill"]), "application/pdf")})
+    assert spend.status()["spent_usd"] == 0.0
+
+
+# ---- review fix: the insurance reader respects demo mode and the retry budget ----
+
+def test_insurance_read_is_refused_in_bill_cache_only_demo_mode(no_model, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("BILL_CACHE_ONLY", "1")
+    resp = client.post("/api/eob/read", files={"file": ("e.pdf", make_pdf(["EOB"]), "application/pdf")})
+    assert resp.status_code == 409 and resp.json()["code"] == "demo_only"
+
+
+def test_insurance_reader_retries_then_reports_ai_unavailable(monkeypatch: pytest.MonkeyPatch):
+    from backend import llm_retry
+    from backend.policy_reader.llm_clients import TransientModelError
+
+    class Down:
+        calls = 0
+
+        def generate(self, prompt, timeout=None):  # noqa: ANN001 - test double
+            Down.calls += 1
+            raise TransientModelError("overloaded")
+
+    monkeypatch.setattr(llm_retry, "BASE_DELAY_S", 0.0)
+    monkeypatch.setattr(app_module.eob_reader, "default_client", lambda: Down())
+    resp = client.post("/api/eob/read", files={"file": ("e.pdf", make_pdf(["EOB statement " * 20]),
+                                                         "application/pdf")})
+    assert resp.status_code == 503 and resp.json()["code"] == "ai_unavailable"
+    assert Down.calls == llm_retry.MAX_TRIES
 
 
 def test_ledger_has_no_patient_data():

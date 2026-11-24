@@ -15,16 +15,24 @@ from __future__ import annotations
 
 import os
 import threading
-from dataclasses import dataclass
+import uuid
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Literal, Optional
 
 from backend import pricing
 
 DEFAULT_DAILY_BUDGET_USD = 5.00
-# Held before each call; upper-end. Measured in eval/results: bill ~$0.010 avg, policy $0.035-0.053 avg.
-# The insurance statement reader isn't measured yet; it's held at a bill plus margin.
-RESERVE_USD: dict[str, float] = {"bill_read": 0.02, "eob_read": 0.03, "policy_read": 0.06}
+# Upper-end cost of ONE model call per reader. Measured in eval/results: bill ~$0.010 avg, policy $0.035-0.053
+# avg. The insurance statement reader isn't measured yet; it's held at a bill plus margin.
+PER_CALL_UPPER_USD: dict[str, float] = {"bill_read": 0.02, "eob_read": 0.03, "policy_read": 0.06}
+# Every reader makes at most 2 billed model calls per read: the first answer and one schema-correction retry.
+# Assumption: the transport retries inside each call (backend/llm_retry.py, up to 3 tries) are for errors that
+# return no answer (rate limit, overload, 5xx, connection) and so aren't billed; a try that times out after the
+# model started may be billed and isn't counted separately. The per-call figure is about 2x the measured average,
+# which leaves room for one such try. On success the hold is replaced by the real token cost of both calls.
+MAX_MODEL_CALLS_PER_READ = 2
+RESERVE_USD: dict[str, float] = {k: v * MAX_MODEL_CALLS_PER_READ for k, v in PER_CALL_UPPER_USD.items()}
 PausedReason = Literal["kill_switch", "budget"]
 
 
@@ -39,10 +47,12 @@ class Reservation:
     day: str
     kind: str
     amount_usd: float
+    token: str = field(default_factory=lambda: uuid.uuid4().hex)  # settle/release act once per hold
 
 
 _lock = threading.Lock()
 _ledger: dict[str, float] = {}  # UTC date -> estimated USD spent that day (only today's key is kept)
+_open: set[str] = set()  # tokens of holds not yet settled or released
 
 
 def _today() -> str:
@@ -85,19 +95,33 @@ def reserve(kind: str) -> Reservation:
         if spent + amount > budget_usd():
             raise AiPaused("budget")
         if day not in _ledger:
-            _ledger.clear()  # a new day: drop yesterday's total
+            _ledger.clear()  # a new day: drop yesterday's total and its holds
+            _open.clear()
         _ledger[day] = spent + amount
-    return Reservation(day, kind, amount)
+        reservation = Reservation(day, kind, amount)
+        _open.add(reservation.token)
+    return reservation
 
 
 def settle(reservation: Reservation, model: str, input_tokens: int, output_tokens: int) -> None:
-    """Replace the estimate with the cost from token counts. Unknown model price: the estimate stands."""
+    """Replace the estimate with the cost from token counts (once). Unknown model price: the estimate stands."""
     actual = pricing.estimate_cost_usd(model, input_tokens or 0, output_tokens or 0)
-    if actual is None:
-        return
     with _lock:
-        if reservation.day in _ledger:
+        if reservation.token not in _open:
+            return
+        _open.discard(reservation.token)
+        if actual is not None and reservation.day in _ledger:
             _ledger[reservation.day] = max(0.0, _ledger[reservation.day] - reservation.amount_usd + actual)
+
+
+def release(reservation: Reservation) -> None:
+    """Give the hold back: the read stopped before any model was called (the file was refused). Idempotent."""
+    with _lock:
+        if reservation.token not in _open:
+            return
+        _open.discard(reservation.token)
+        if reservation.day in _ledger:
+            _ledger[reservation.day] = max(0.0, _ledger[reservation.day] - reservation.amount_usd)
 
 
 def status() -> dict[str, Any]:
@@ -112,3 +136,4 @@ def status() -> dict[str, Any]:
 def reset() -> None:
     with _lock:
         _ledger.clear()
+        _open.clear()

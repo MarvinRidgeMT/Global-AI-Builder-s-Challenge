@@ -25,7 +25,7 @@ from backend.eob_reader.compare import BillSnapshot, reconcile
 from backend.eob_reader.letters import build_insurance_letter
 from backend.eob_reader.schema import EobDocument
 from backend.eligibility import eligibility_result_to_api_response, load_fpl_table_from_json, run_eligibility
-from backend import live_session, manual_policy, rate_limit, spend
+from backend import live_session, manual_policy, rate_limit, spend, upload_precheck
 from backend.policy_reader import grounding
 from backend.policy_reader.extract_text import DocumentError
 from backend.policy_reader.fetch import MAX_BYTES, FetchError, fetch_policy
@@ -67,10 +67,19 @@ def _reserve_ai(kind: str) -> spend.Reservation:
         raise AppError("ai_paused", _PAUSED_MESSAGES[exc.reason], extra={"reason": exc.reason}) from None
 
 
-def _settle_ai(reservation: spend.Reservation, result: Any) -> None:
-    """Swap the held estimate for the read's cost from its token counts (missing counts: the estimate stays)."""
+def _settle_ai(reservation: Optional[spend.Reservation], result: Any) -> None:
+    """Swap the held estimate for the read's cost from its token counts (missing counts: the estimate stays).
+    Model errors after the call keep the full hold: we don't know what they cost, so we assume the worst case."""
+    if reservation is None:
+        return
     spend.settle(reservation, getattr(result, "model", "") or "", getattr(result, "input_tokens", 0) or 0,
                  getattr(result, "output_tokens", 0) or 0)
+
+
+def _release_ai(reservation: Optional[spend.Reservation]) -> None:
+    """The reader refused the file before calling any model: give the hold back."""
+    if reservation is not None:
+        spend.release(reservation)
 
 
 def _policy_cached(slug: str) -> list[str]:
@@ -181,7 +190,7 @@ async def policy_read(request: Request) -> dict[str, Any]:
         return _envelope(_curated(curated, time.perf_counter() - started, beta), cached=["saved_policy"])
     if demo_mode.demo_cache_only() and outage is None:
         raise AppError("demo_only", "demo mode: this policy isn't cached, so it can't be read right now")
-    reservation = _reserve_ai("policy_read")
+    reservation = None if outage else _reserve_ai("policy_read")  # a simulated outage calls no real model
     try:
         if got.pdf_bytes:
             result = await run_in_threadpool(lambda: read_policy(got.pdf_bytes, url=got.url, persist=False, client=outage,
@@ -189,6 +198,7 @@ async def policy_read(request: Request) -> dict[str, Any]:
         else:
             result = await run_in_threadpool(lambda: read_policy_text(got.text, url=got.url, client=outage))
     except DocumentError as exc:
+        _release_ai(reservation)  # the document was refused before any model call
         raise AppError(exc.code, str(exc)) from exc
     except ModelUnavailable as exc:
         log.warning("policy reader: model unavailable after retries: %s", exc)
@@ -233,16 +243,16 @@ async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[st
         if hit is None:
             raise AppError("demo_only", "demo mode: only the sample bills can be read right now")
         return _envelope({**hit, "cached": True}, cached=["sample_bill"])
-    if len(data) > bill_reader.MAX_BILL_BYTES:
-        raise AppError("too_large", "file is larger than 15 MB")
+    upload_precheck.precheck(data, bill_reader.MAX_BILL_BYTES, what="bill")  # junk never reaches the budget
     if spend.paused_reason():  # AI is paused: the sample bills still work from their saved reading
         hit = demo_mode.cached_bill(hashlib.sha256(data).hexdigest())
         if hit is not None:
             return _envelope({**hit, "cached": True, "ai_paused": True}, cached=["sample_bill"])
-    reservation = _reserve_ai("bill_read")
+    reservation = None if outage else _reserve_ai("bill_read")  # a simulated outage calls no real model
     try:
         result = await run_in_threadpool(lambda: bill_reader.read_bill(data, file.content_type or "", client=outage))
     except bill_reader.BillReadError as exc:
+        _release_ai(reservation)  # refused before any model call
         raise AppError("bad_file", str(exc)) from exc
     except ModelUnavailable as exc:
         log.warning("bill reader: model unavailable after retries: %s", exc)
@@ -259,11 +269,18 @@ async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[st
 async def eob_read(file: UploadFile) -> dict[str, Any]:
     """Read an insurer's statement in memory. Patient/member identifiers are not extracted."""
     data = await file.read(eob_reader.MAX_EOB_BYTES + 1)
+    if demo_mode.bill_cache_only():  # demo mode means no model calls at all (same flag as the bill reader)
+        raise AppError("demo_only", "demo mode: insurance statements can't be read right now; try the sample")
+    upload_precheck.precheck(data, eob_reader.MAX_EOB_BYTES, what="insurance statement")
     reservation = _reserve_ai("eob_read")
     try:
         result = await run_in_threadpool(eob_reader.read_eob, data, file.content_type or "")
     except eob_reader.EobReadError as exc:
+        _release_ai(reservation)  # refused before any model call
         raise HTTPException(400, str(exc)) from exc
+    except ModelUnavailable as exc:
+        log.warning("insurance statement reader: model unavailable after retries: %s", exc)
+        raise AppError("ai_unavailable", "the insurance statement reader is busy right now; try again soon") from exc
     except PolicyReaderError as exc:
         log.exception("insurance statement reader failed")
         raise HTTPException(502, "could not read that insurance statement; please try again") from exc

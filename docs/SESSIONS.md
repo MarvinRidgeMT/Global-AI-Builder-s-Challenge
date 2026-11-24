@@ -97,21 +97,32 @@ Status: PR open. **Engineering (MCP server / API, U7 batch): reuse these on any 
   @app.post("/api/mcp/read", dependencies=[Depends(rate_limit.rate_limited("mcp_read"))])
   ```
   Refused → 429, code `rate_limited`, `Retry-After: <seconds>` header and `retry_after` in the body. Built-in:
-  `bill_read`, `eob_read`, `policy_read` (10 per 10 min each), `policy_manual` (30 per 10 min).
-- Spend cap (`backend/spend.py`): call `spend.reserve("<kind>")` before a model call (raises `spend.AiPaused`;
-  `backend/app.py::_reserve_ai` turns it into 503 `ai_paused`), then `spend.settle(reservation, model, in_tokens,
-  out_tokens)` after it. Add your kind to `spend.RESERVE_USD` with an upper-end cost per call. A failed call keeps its
-  reservation. `spend.status()` → `{day, spent_usd, budget_usd, paused, reason}` (no patient data).
+  `bill_read`, `eob_read`, `policy_read` (10 per 10 min each), `policy_manual` (30 per 10 min). At most 10,000
+  buckets (least recently seen dropped first, O(1)); keys are parsed with `ipaddress` (junk → the peer address),
+  IPv6 per /64. The dependency runs after FastAPI has read the body; `body_limit.py` caps that.
+- Client IP behind a proxy (`RATE_LIMIT_CLIENT_IP_HEADER`): **on Vercel use `x-vercel-forwarded-for`** (Vercel sets
+  it; it overwrites `x-forwarded-for` too, per vercel.com/docs/headers/request-headers). Behind another proxy,
+  `x-forwarded-for` uses the **right-most** entry. Empty (default) = forwarded headers ignored.
+- Spend cap (`backend/spend.py`): do the cheap file checks first (`backend/upload_precheck.py::precheck`: empty,
+  size, type from the bytes), then `spend.reserve("<kind>")` (raises `spend.AiPaused` → 503 `ai_paused` via
+  `app.py::_reserve_ai`), then after the call `spend.settle(reservation, model, in_tokens, out_tokens)`. If the file
+  is refused before any model call, `spend.release(reservation)`. Holds are worst case: per-call upper cost
+  (`spend.PER_CALL_UPPER_USD`) × 2 calls (answer + one schema retry); a model error keeps the whole hold.
+  `spend.status()` → `{day, spent_usd, budget_usd, paused, reason}` (no patient data). After PR #18 (S5) merges,
+  `upload_precheck` can give way to `security/uploads.py::check_patient_upload`.
+- `/api/eob/read` now refuses with `demo_only` under `BILL_CACHE_ONLY=1` (no model calls in demo mode; the insurance
+  sample uses saved data), and its model calls use `llm_retry.generate_with_retry` (30 s budget, `ai_unavailable`).
 - `GET /api/config` now also returns `ai_paused: bool`; the UI shows a notice on the upload step.
-- Env: `DAILY_AI_BUDGET_USD` (default 5.00; 0 = AI off), `AI_KILL_SWITCH=1`, `RATE_LIMIT_CLIENT_IP_HEADER` (empty =
-  ignore forwarded headers). In `.env.example`.
+- Env: `DAILY_AI_BUDGET_USD` (default 5.00; 0 = AI off), `AI_KILL_SWITCH=1`, `RATE_LIMIT_CLIENT_IP_HEADER`.
+  In `.env.example` with the safe values.
 - New error codes: `ai_paused` (503), `rate_limited` now has `Retry-After`. EN/ES text in `err.*` / `status.*`.
 - Tests: `backend/tests/test_rate_limit.py`, `backend/tests/test_spend_cap.py`, `frontend/tests/security-abuse.spec.ts`,
   `frontend/lib/errors.test.mjs`. `backend/tests/conftest.py` resets both in-memory limits before every test.
 - Video shot: `/states` → "AI reading paused" and "Too many requests from one place" sections.
 - `TODO(team, A)`: check how the deployed backend sees client IPs. If the API is reached through the Next.js rewrite
   (frontend project → backend URL), every visitor shares one bucket unless the proxy forwards the client IP and
-  `RATE_LIMIT_CLIENT_IP_HEADER` names it. Also set a monthly spend limit in the Anthropic console.
+  `RATE_LIMIT_CLIENT_IP_HEADER=x-vercel-forwarded-for` (or the proxy's header) names it. Also set a monthly spend limit
+  in the Anthropic console.
 
 #### S5 uploads + privacy logs (`sec/s5-uploads`)
 

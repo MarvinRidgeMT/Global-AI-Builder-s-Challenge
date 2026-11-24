@@ -127,15 +127,63 @@ def test_forwarded_for_is_ignored_unless_configured(monkeypatch: pytest.MonkeyPa
     assert client.post("/api/policy/manual", json=body, headers={"x-forwarded-for": "198.51.100.2"}).status_code == 429
 
 
-def test_forwarded_for_is_used_when_configured(monkeypatch: pytest.MonkeyPatch):
+def test_forwarded_for_uses_the_rightmost_entry(monkeypatch: pytest.MonkeyPatch):
+    """With x-forwarded-for, the right-most entry is the one our own proxy appended; a client can only prepend."""
     monkeypatch.setenv("RATE_LIMIT_CLIENT_IP_HEADER", "x-forwarded-for")
     _bucket("policy_manual", monkeypatch, 1, 600.0)
     body = {"hospital_name": "X Hospital", "state": "OH", "free_max_percent": 200}
-    h1 = {"x-forwarded-for": "198.51.100.1, 10.0.0.1"}
+    assert client.post("/api/policy/manual", json=body,
+                       headers={"x-forwarded-for": "1.1.1.1, 198.51.100.1"}).status_code == 200
+    # Spoofing a different first entry doesn't help: same right-most address, same bucket.
+    assert client.post("/api/policy/manual", json=body,
+                       headers={"x-forwarded-for": "9.9.9.9, 198.51.100.1"}).status_code == 429
+    assert client.post("/api/policy/manual", json=body,
+                       headers={"x-forwarded-for": "1.1.1.1, 198.51.100.2"}).status_code == 200
+
+
+def test_vercel_header_is_used_when_configured(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("RATE_LIMIT_CLIENT_IP_HEADER", "x-vercel-forwarded-for")
+    _bucket("policy_manual", monkeypatch, 1, 600.0)
+    body = {"hospital_name": "X Hospital", "state": "OH", "free_max_percent": 200}
+    h1 = {"x-vercel-forwarded-for": "198.51.100.1"}
     assert client.post("/api/policy/manual", json=body, headers=h1).status_code == 200
     assert client.post("/api/policy/manual", json=body, headers=h1).status_code == 429
-    h2 = {"x-forwarded-for": "198.51.100.2, 10.0.0.1"}
-    assert client.post("/api/policy/manual", json=body, headers=h2).status_code == 200
+    assert client.post("/api/policy/manual", json=body,
+                       headers={"x-vercel-forwarded-for": "198.51.100.2"}).status_code == 200
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("198.51.100.7", "198.51.100.7"),
+    (" 198.51.100.7 ", "198.51.100.7"),
+    ("2001:db8:1:2:3:4:5:6", "2001:db8:1:2::/64"),
+    ("2001:db8:1:2:ffff:ffff:ffff:ffff", "2001:db8:1:2::/64"),  # same /64 -> same bucket
+    ("::ffff:198.51.100.7", "198.51.100.7"),  # IPv4-mapped IPv6 is the IPv4 address
+])
+def test_client_key_normalizes_addresses(raw: str, expected: str):
+    assert rate_limit.client_key(raw) == expected
+
+
+@pytest.mark.parametrize("junk", ["", "not-an-ip", "x" * 5000, "1.2.3.4.5", "198.51.100.7:443", "<script>"])
+def test_invalid_header_values_fall_back_to_the_peer(monkeypatch: pytest.MonkeyPatch, junk: str):
+    assert rate_limit.client_key(junk) is None
+    monkeypatch.setenv("RATE_LIMIT_CLIENT_IP_HEADER", "x-vercel-forwarded-for")
+    _bucket("policy_manual", monkeypatch, 1, 600.0)
+    body = {"hospital_name": "X Hospital", "state": "OH", "free_max_percent": 200}
+    peer = TestClient(app_module.app, client=("203.0.113.9", 5000))
+    assert peer.post("/api/policy/manual", json=body, headers={"x-vercel-forwarded-for": junk}).status_code == 200
+    # Junk doesn't buy a fresh bucket: it falls back to the peer, whose bucket is now empty.
+    assert peer.post("/api/policy/manual", json=body, headers={"x-vercel-forwarded-for": "junk2"}).status_code == 429
+
+
+def test_tracked_clients_are_capped_oldest_first(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(rate_limit, "MAX_TRACKED_CLIENTS", 3)
+    _bucket("policy_manual", monkeypatch, 5, 600.0)
+    body = {"hospital_name": "X Hospital", "state": "OH", "free_max_percent": 200}
+    for n in range(1, 6):
+        TestClient(app_module.app, client=(f"203.0.113.{n}", 5000)).post("/api/policy/manual", json=body)
+    assert rate_limit.tracked() == 3
+    assert rate_limit.is_tracked("policy_manual", "203.0.113.5")
+    assert not rate_limit.is_tracked("policy_manual", "203.0.113.1")  # least recently seen went first
 
 
 def test_client_ip_is_never_logged(monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture):
