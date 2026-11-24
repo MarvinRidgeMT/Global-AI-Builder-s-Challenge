@@ -35,8 +35,25 @@ HOUSEHOLDS = ({"size": 2, "income": 30000, "assets": 0}, {"size": 4, "income": 9
 VOLATILE = ("source",)  # retrieval metadata, not extracted content
 
 
+# Read by the rules engine or shown to the patient. income_basis is neither: backend/eligibility.py builds every tier as a
+# percent of the poverty line and uses uses_income_table for the dollar-table case (test_repeat_values.py proves it).
+ENGINE_KEYS = ("free_care.fpl_max_percent", "discount.fpl_max_percent", "discount.tiers", "asset_test.applies",
+               "residency.required", "application_window.days", *(f"{f}.status" for f in EVIDENCE_FIELDS), "review_fields")
+INFORMATIONAL_KEYS = ("income_basis",)
+
+
+def engine_identical_runs(policy: dict[str, Any]) -> Optional[int]:
+    """Runs whose engine-used values match run 1. Exact when saved; from a saved difference list otherwise
+    (every key that changed is listed, so no engine key listed means all runs matched). None if not knowable."""
+    if "engine_values_identical_runs" in policy:
+        return policy["engine_values_identical_runs"]
+    if not set(policy.get("decision_differences", {})) - set(INFORMATIONAL_KEYS):
+        return policy["runs"]
+    return None
+
+
 def decision_values(rules: PolicyRules) -> dict[str, Any]:
-    """What the rules engine actually uses."""
+    """What the rules engine uses (ENGINE_KEYS) plus informational fields (INFORMATIONAL_KEYS)."""
     return {
         "free_care.fpl_max_percent": rules.free_care.fpl_max_percent,
         "discount.fpl_max_percent": rules.discount.fpl_max_percent,
@@ -82,6 +99,10 @@ def repeat_bills(n: int) -> list[dict[str, Any]]:
     return out
 
 
+def _engine(values: dict[str, Any]) -> dict[str, Any]:
+    return {k: values[k] for k in ENGINE_KEYS}
+
+
 def _eligibility(rules: PolicyRules, state: str, resolver, year: int) -> list[str]:
     return [run_eligibility(rules, h["size"], h["income"], state, resolver, year, assets_usd=h["assets"]).status.value
             for h in HOUSEHOLDS]
@@ -106,6 +127,8 @@ def repeat_policies(n: int) -> list[dict[str, Any]]:
         out.append({
             "policy": slug, "runs": n,
             "decision_values_identical_runs": sum(d == decisions[0] for d in decisions),
+            "engine_values_identical_runs": sum(_engine(d) == _engine(decisions[0]) for d in decisions),
+            "decision_values_per_run": decisions,
             "full_json_identical_runs": sum(f == full[0] for f in full),
             "eligibility_identical_runs": sum(e == elig[0] for e in elig),
             "decision_differences": d_diff, "eligibility_differences": e_diff,

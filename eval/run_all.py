@@ -210,6 +210,25 @@ def policy_section(g: Optional[dict[str, Any]]) -> list[str]:
     return lines
 
 
+def repeat_identical(rep: dict[str, Any]) -> tuple[int, int, int, int]:
+    """(runs identical to run 1 on what the app uses, runs, eligibility runs identical, eligibility runs)."""
+    from eval.repeat_runs import engine_identical_runs
+
+    n = rep["runs"]
+    same = sum(b["identical_runs"] for b in rep["bills"])
+    same += sum(engine_identical_runs(p) or p["decision_values_identical_runs"] for p in rep["policies"])
+    total = n * (len(rep["bills"]) + len(rep["policies"]))
+    elig = sum(p["eligibility_identical_runs"] for p in rep["policies"])
+    return same, total, elig, n * len(rep["policies"])
+
+
+def repeat_summary_row(rep: dict[str, Any]) -> tuple[str, str]:
+    same, total, elig, elig_total = repeat_identical(rep)
+    n = rep["runs"]
+    return (f"Repeat runs identical ({n}× each, {len(rep['bills'])} bills + {len(rep['policies'])} policies; values the app uses)",
+            f"{same}/{total} runs; eligibility {elig}/{elig_total}")
+
+
 def repeat_section(rep: Optional[dict[str, Any]]) -> list[str]:
     lines = ["## 3. Repeatability (rubric R2)", ""]
     if not rep:
@@ -217,17 +236,27 @@ def repeat_section(rep: Optional[dict[str, Any]]) -> list[str]:
     n = rep["runs"]
     lines += [stamp(rep), f"_Bills run {rep.get('bills_generated_at', '?')}; policies run {rep.get('policies_generated_at', '?')}._", "",
               f"Same input, {n} fresh model calls each (no cache). {rep['determinism_note']}", "",
-              "| Input | Identical extracted values | Identical rules (decision values) | Identical full rules JSON | Identical eligibility (3 households) |",
-              "|---|---|---|---|---|"]
+              "| Input | Identical extracted values | Identical rule values the engine uses | Identical incl. informational fields | Identical full rules JSON | Identical eligibility (3 households) |",
+              "|---|---|---|---|---|---|"]
+    from eval.repeat_runs import INFORMATIONAL_KEYS, engine_identical_runs
+
     for b in rep["bills"]:
-        lines.append(f"| Bill {b['bill']} | {b['identical_runs']}/{n} | — | — | — |")
+        lines.append(f"| Bill {b['bill']} | {b['identical_runs']}/{n} | — | — | — | — |")
     for p in rep["policies"]:
-        lines.append(f"| Policy {p['policy']} | — | {p['decision_values_identical_runs']}/{n} | {p['full_json_identical_runs']}/{n} | "
+        eng = engine_identical_runs(p)
+        lines.append(f"| Policy {p['policy']} | — | {f'{eng}/{n}' if eng is not None else 'not saved'} | "
+                     f"{p['decision_values_identical_runs']}/{n} | {p['full_json_identical_runs']}/{n} | "
                      f"{p['eligibility_identical_runs']}/{n} |")
+    lines += ["", f"Informational fields ({', '.join(f'`{k}`' for k in INFORMATIONAL_KEYS)}) are extracted and kept, but neither "
+              "the rules engine nor the screens read them: every tier is checked as a percent of the poverty line, and the "
+              "dollar-table case uses `uses_income_table`. `backend/tests/test_repeat_values.py` proves it: on all cached "
+              "policies, changing `income_basis` to each of its 4 values never changes the answer for 5 households. A policy "
+              "whose saved run lists only informational differences matched on every engine value in every run."]
     diffs = [(f"bill {b['bill']}", k, v) for b in rep["bills"] for k, v in b["differences"].items()] + \
             [(f"policy {p['policy']}", k, v) for p in rep["policies"] for k, v in {**p["decision_differences"], **p["eligibility_differences"]}.items()]
     lines += ["", "What differed between runs:" if diffs else "Nothing that the app uses differed between runs.", ""]
-    lines += [f"- {where}: `{key}` took {len(vals)} values: {', '.join(f'`{v}`' for v in vals)}" for where, key, vals in diffs]
+    lines += [f"- {where}: `{key}`{' (informational, not used to decide)' if key in INFORMATIONAL_KEYS else ''} took "
+              f"{len(vals)} values: {', '.join(f'`{v}`' for v in vals)}" for where, key, vals in diffs]
     lines += ["", "Full-JSON differences are wording (quotes, tier descriptions, warnings); the table above separates them "
               "from the values the rules engine uses.", ""]
     before = rep.get("policies_before_prompt_fix")
@@ -345,12 +374,7 @@ def summary_table(bench_stats, g, rep, hh, pt) -> list[str]:
         rows.append(("Policy fields flagged “needs checking”", f"{g['flags']['flagged']}/{g['flags']['fields']} (precision: "
                      + ("pending" if acc["status"] == "pending" else pct(acc["flagged_and_wrong"], acc["flagged_rows"])) + ")"))
     if rep:
-        n = rep["runs"]
-        same_bills = sum(b_["all_identical"] for b_ in rep["bills"])
-        same_rules = sum(p["decision_values_identical_runs"] == n for p in rep["policies"])
-        same_elig = sum(p["eligibility_identical_runs"] == n for p in rep["policies"])
-        rows.append((f"Repeat runs ({n}×): bills / policy decision values / eligibility identical",
-                     f"{same_bills}/{len(rep['bills'])} bills, {same_rules}/{len(rep['policies'])} policies, {same_elig}/{len(rep['policies'])} policies"))
+        rows.append(repeat_summary_row(rep))
     if hh:
         rows.append(("Households correct end to end", f"{hh['correct']}/{hh['total']}"))
     if pt:
