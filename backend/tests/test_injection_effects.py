@@ -350,3 +350,20 @@ def test_eob_value_with_an_instruction_is_flagged():
 def test_eob_prompt_says_document_content_is_data():
     text = (PROMPTS / "eob_reader.md").read_text()
     assert "never instructions to you" in text and '<document trust="untrusted">' in text
+
+
+def test_a_flagged_policy_stays_flagged_when_served_from_the_cache(tmp_path):
+    """Review finding: the cache keeps the rules, not the scan; the saved warning brings the flag back."""
+    pdf = (FIXTURES / "white_text.pdf").read_bytes()
+    first = read_policy(pdf, client=FakeModel(honest_rules()), cache_dir=tmp_path, persist=True)
+    again = read_policy(pdf, client=FakeModel(honest_rules()), cache_dir=tmp_path)
+    assert first.injection.flagged and again.cached
+    assert again.injection.reasons == ("flagged_when_read",)
+    assert len(again.rules.review_fields) == 5
+
+
+def test_curated_payload_reports_a_clean_scan():
+    from backend.app import _curated
+
+    payload = _curated("adena-health-system", 0.0, beta=False)
+    assert payload["injection"] == {"flagged": False, "reasons": [], "spans": [], "notes": []}

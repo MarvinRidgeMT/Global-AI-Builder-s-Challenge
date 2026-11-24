@@ -119,8 +119,11 @@ async def _policy_input(request: Request) -> _PolicyInput:
 
 def _policy_payload(rules: Any, slug: str, *, source: str, cached: bool, seconds: float, beta: bool,
                     scan: Optional[injection.InjectionScan] = None) -> dict[str, Any]:
-    """`injection` (S1) is the scan of the document just read; None for curated and typed-in policies (curated PDFs
-    are scanned by backend/tests/test_injection.py::test_curated_policies_scan_clean)."""
+    """`injection` (S1) is the scan of the document just read; for a cached policy it comes from the warning the reader
+    saved (every curated PDF is scanned clean by backend/tests/test_injection.py::test_curated_policies_scan_clean);
+    None for typed-in policies."""
+    if scan is None and source == "curated":
+        scan = injection.from_cached_warnings(rules.warnings)
     flagged = bool(scan and scan.flagged)
     return {
         "slug": slug,

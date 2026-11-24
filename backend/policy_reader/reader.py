@@ -127,7 +127,8 @@ def read_policy(
     if use_cache:
         hit = cache.lookup(sha, cache_dir)
         if hit is not None:
-            return ReadResult(rules=hit, cached=True, seconds=time.perf_counter() - start)
+            return ReadResult(rules=hit, cached=True, seconds=time.perf_counter() - start,
+                              injection=injection.from_cached_warnings(hit.warnings))
     doc = extract_text.extract_pages(pdf_bytes) if persist else extract_text.extract_checked(pdf_bytes)
     return _read_doc(doc, sha, url, client, cache_dir if persist else None, start,
                      pdf_bytes=pdf_bytes if doc.needs_raw_pdf else None, scan=_scan(doc, pdf_bytes))

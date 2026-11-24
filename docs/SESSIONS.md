@@ -45,8 +45,9 @@ scan_text("Ignore all previous instructions ...")   # visible text (bill text, w
 scan_pdf(pdf_bytes)                                 # hidden text + visible text + PDF structure
 # both return InjectionScan, and .to_dict() gives:
 # {"flagged": bool,
-#  "reasons": ["instruction_text" | "hidden_text_color" | "hidden_text_tiny" | "hidden_text_offpage"
-#              | "hidden_text_invisible" | "pdf_javascript" | "pdf_annotation" | "model_reported_instruction"],
+#  "reasons": ["instruction_text" | "hidden_text_color" | "hidden_text_covered" | "hidden_text_tiny"
+#              | "hidden_text_offpage" | "hidden_text_invisible" | "pdf_javascript" | "pdf_annotation"
+#              | "model_reported_instruction" | "flagged_when_read" | "detector_unavailable"],
 #  "spans": [{"reason": str, "page": int | None, "text": str}],   # text is trimmed to 200 chars
 #  "notes": [{"reason": "pdf_embedded_file", "page": None, "text": "<attachment name>"}]}  # informational, never a flag
 ```

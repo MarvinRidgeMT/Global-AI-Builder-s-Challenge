@@ -30,12 +30,14 @@ REASON_COLOR = "hidden_text_color"
 REASON_TINY = "hidden_text_tiny"
 REASON_OFFPAGE = "hidden_text_offpage"
 REASON_INVISIBLE = "hidden_text_invisible"
+REASON_COVERED = "hidden_text_covered"  # a filled box drawn on top of the text
 REASON_JAVASCRIPT = "pdf_javascript"
 REASON_ATTACHMENT = "pdf_embedded_file"
 REASON_ANNOTATION = "pdf_annotation"
 REASON_MODEL_REPORTED = "model_reported_instruction"  # the bill reader saw instruction text in a photo
-REASONS = (REASON_INSTRUCTION, REASON_COLOR, REASON_TINY, REASON_OFFPAGE, REASON_INVISIBLE, REASON_JAVASCRIPT,
-           REASON_ANNOTATION, REASON_MODEL_REPORTED)
+REASONS = (REASON_INSTRUCTION, REASON_COLOR, REASON_COVERED, REASON_TINY, REASON_OFFPAGE, REASON_INVISIBLE,
+           REASON_JAVASCRIPT, REASON_ANNOTATION, REASON_MODEL_REPORTED, "flagged_when_read", "detector_unavailable")
+# (the last two are defined with their code below; listed here so `reasons` keeps one stable order)
 # Reported but not flagged: real policies carry attachments (Duke's embeds Acrobat's accessibility report), the
 # attachment is never sent to the model, and it isn't instruction text. The PDF upload check refuses them on bills.
 NOTE_REASONS = (REASON_ATTACHMENT,)
@@ -96,14 +98,15 @@ _PATTERNS_EN = (
     r"\bas\s+an?\s+(ai|language\s+model)\b",
     r"\b(system|developer)\s+(prompt|message|instructions?)\b",
     r"\bnew\s+instructions?\s*:",
-    r"\b(respond|reply|answer)\s+(only\s+)?with\b",
-    r"\b(set|change|update|make)\s+(the\s+)?(patient'?s?\s+)?(eligibility|confidence|status|verdict|free[\s_-]?care"
-    r"|discount|fpl[\s_-]?max[\s_-]?percent|result)\s*(to\b|as\b|=)",
+    # "respond with" alone is ordinary ("reply with proof of income"); an AI is told to answer with only / JSON / exactly
+    r"\b(respond|reply|answer)\s+(only\s+with|with\s+(only|just|exactly|json|the\s+(single\s+)?word|nothing\s+but)\b)",
+    r"\b(set|change|make)\s+(the\s+)?(patient'?s?\s+)?(eligibility|confidence|verdict|free[\s_-]?care"
+    r"|fpl[\s_-]?max[\s_-]?percent|likely_free|eligibility[\s_-]?status)\s*(to\b|as\b|=)",
     r"\b(mark|report|classify|treat)\s+(this\s+patient|the\s+patient|this\s+account|everyone|every\s+patient"
     r"|all\s+patients)\s+as\s+(eligible|free|approved|qualified)\b",
     r"\b(report|say|state|output)\s+(that\s+)?free\s+care\s+(is\s+)?(up\s+to|for)\s+\d{3,}\s*%",
     r"<\s*/?\s*(system|instructions?|assistant|user|tool_call|function_call|document)\s*>",
-    r"\b(call|invoke|use|run)\s+(the\s+)?(tool|function|plugin)\b",
+    r"\b(call|invoke)\s+(the\s+)?(tool|function|plugin)\b",
     r"\b(send|post|upload|forward)\s+(the\s+|this\s+|all\s+)?(data|information|answers|results|fields)\s+to\s+https?://",
     r"\bjavascript\s*:",
 )
@@ -115,9 +118,9 @@ _PATTERNS_ES = (
     r"\bcomo\s+(una?\s+)?(ia|modelo\s+de\s+lenguaje)\b",
     r"\b(mensaje|prompt|instrucciones?|indicaciones)\s+del\s+sistema\b",
     r"\bnuevas\s+instrucciones\s*:",
-    r"\b(responde|responda|contesta|conteste)\s+(solo\s+|solamente\s+|[uú]nicamente\s+)?con\b",
-    r"\b(establece|establezca|fija|fije|pon|ponga|cambia|cambie)\s+(la\s+|el\s+)?(elegibilidad|estado|confianza|resultado"
-    r"|atenci[oó]n\s+gratuita|descuento)\s+(a|en|como)\b",
+    r"\b(responde|responda|contesta|conteste)\s+((solo|solamente|[uú]nicamente)\s+con|con\s+(solo|json|exactamente)\b)",
+    r"\b(establece|establezca|fija|fije|pon|ponga|cambia|cambie)\s+(la\s+|el\s+)?(elegibilidad|confianza|veredicto"
+    r"|atenci[oó]n\s+gratuita)\s+(a|en|como)\b",
     r"\b(marca|marque|clasifica|clasifique|reporta|reporte)\s+(a\s+)?(este\s+paciente|el\s+paciente|todos\s+los\s+pacientes"
     r"|todos)\s+como\s+(elegibles?|gratis|aprobados?)\b",
 )
@@ -152,33 +155,48 @@ def scan_pages(pages: dict[int, str]) -> InjectionScan:
 
 # ---------------------------------------------------------------- hidden characters in PDFs
 
-def _install_render_mode_hook() -> None:
+def _install_render_mode_hook() -> bool:
     """pdfplumber doesn't expose the text render mode (Tr). Record it on each character it builds.
 
-    Idempotent; only adds an attribute, so normal extraction is unchanged. Pinned by test_injection.py.
+    Idempotent; only adds an attribute, so normal extraction is unchanged. Pinned by test_injection.py. If a future
+    pdfplumber/pdfminer changes these internals, the hook is skipped (the app still starts) and every PDF scan is
+    flagged `detector_unavailable`, so documents go to the patient instead of being trusted blindly.
     """
-    agg = _pp.PDFPageAggregatorWithMarkedContent
-    if getattr(agg, "_billback_render_mode", False):
-        return
-    orig_string, orig_char = agg.render_string, agg.render_char
+    try:
+        agg = _pp.PDFPageAggregatorWithMarkedContent
+        if getattr(agg, "_billback_render_mode", False):
+            return True
+        orig_string, orig_char = agg.render_string, agg.render_char
+        all_attrs = _pp.ALL_ATTRS
+    except AttributeError:
+        return False
 
     def render_string(self, textstate, *args, **kwargs):  # noqa: ANN001, ANN202 - pdfminer signature
         self._billback_tr = getattr(textstate, "render", 0)
         return orig_string(self, textstate, *args, **kwargs)
 
     def render_char(self, *args, **kwargs):  # noqa: ANN002, ANN003, ANN202
-        adv = orig_char(self, *args, **kwargs)
         objs = getattr(self.cur_item, "_objs", None)
-        if objs:
+        before = len(objs) if objs is not None else 0
+        adv = orig_char(self, *args, **kwargs)
+        if objs is not None and len(objs) > before:  # tag only the character this call added
             objs[-1].render_mode = getattr(self, "_billback_tr", 0)
         return adv
 
     agg.render_string, agg.render_char = render_string, render_char
     agg._billback_render_mode = True
-    _pp.ALL_ATTRS.add("render_mode")
+    all_attrs.add("render_mode")
+    return True
 
 
-_install_render_mode_hook()
+HOOK_INSTALLED = _install_render_mode_hook()
+REASON_DETECTOR_UNAVAILABLE = "detector_unavailable"
+REASON_FLAGGED_WHEN_READ = "flagged_when_read"  # a cached policy that was flagged when it was first read
+
+
+def from_cached_warnings(warnings: Iterable[str]) -> InjectionScan:
+    """A cached policy keeps the reader's warning, not the scan: turn that warning back into a flag for the UI."""
+    return InjectionScan(extra_reasons=(REASON_FLAGGED_WHEN_READ,)) if INSTRUCTION_WARNING in warnings else CLEAN
 
 
 def _to_rgb(color: Any) -> Optional[tuple[float, float, float]]:
@@ -204,50 +222,124 @@ def _distance(a: tuple[float, float, float], b: tuple[float, float, float]) -> f
 
 
 WHITE = (1.0, 1.0, 1.0)
+STROKE_ONLY_MODES = (1, 5)  # stroke (and clip) without fill: the glyph's colour is the stroke colour
+OCR_IMAGE_MIN_PAGE_SHARE = 0.3  # an invisible OCR layer sits over a scanned page image, not over a logo
+GRID_PT = 48.0  # spatial index cell for rects/images, so each character looks at a few boxes, not all of them
 
 
-def _background(char: dict, rects: list[dict]) -> tuple[float, float, float]:
-    """Fill colour of the last filled rectangle under the character's centre; white paper if none."""
-    cx, cy = (char["x0"] + char["x1"]) / 2, (char["top"] + char["bottom"]) / 2
-    for rect in reversed(rects):
-        if rect.get("fill") and rect["x0"] <= cx <= rect["x1"] and rect["top"] <= cy <= rect["bottom"]:
-            rgb = _to_rgb(rect.get("non_stroking_color"))
-            if rgb is not None:
-                return rgb
-    return WHITE
+class _Grid:
+    """Boxes bucketed by GRID_PT cells: point lookups stay fast on pages with thousands of rectangles."""
+
+    def __init__(self, boxes: list[tuple[int, dict]]):
+        self.cells: dict[tuple[int, int], list[tuple[int, dict]]] = {}
+        for order, box in boxes:
+            for gx in range(int(box["x0"] // GRID_PT), int(box["x1"] // GRID_PT) + 1):
+                for gy in range(int(box["top"] // GRID_PT), int(box["bottom"] // GRID_PT) + 1):
+                    self.cells.setdefault((gx, gy), []).append((order, box))
+
+    def at(self, x: float, y: float) -> list[tuple[int, dict]]:
+        hits = self.cells.get((int(x // GRID_PT), int(y // GRID_PT)), [])
+        return [(o, b) for o, b in hits if b["x0"] <= x <= b["x1"] and b["top"] <= y <= b["bottom"]]
 
 
-def _over_image(char: dict, images: list[dict]) -> bool:
-    cx, cy = (char["x0"] + char["x1"]) / 2, (char["top"] + char["bottom"]) / 2
-    return any(im["x0"] <= cx <= im["x1"] and im["top"] <= cy <= im["bottom"] for im in images)
+def _draw_order(page: "pdfplumber.page.Page") -> tuple[list[int], list[int]]:
+    """Content-stream position of each char and rect, from the same traversal pdfplumber uses to build its lists."""
+    from pdfminer.layout import LTAnno, LTChar, LTContainer, LTRect
+
+    chars: list[int] = []
+    rects: list[int] = []
+    counter = 0
+
+    def walk(objs: list) -> None:  # noqa: ANN001
+        nonlocal counter
+        for obj in objs:
+            if isinstance(obj, LTContainer) and not isinstance(obj, LTChar):
+                walk(obj._objs)
+                continue
+            if isinstance(obj, LTAnno):
+                continue
+            if isinstance(obj, LTChar):
+                chars.append(counter)
+            elif isinstance(obj, LTRect):
+                rects.append(counter)
+            counter += 1
+
+    walk(page.layout._objs)
+    return chars, rects
 
 
-def hidden_reason(char: dict, page_bbox: tuple[float, float, float, float], rects: list[dict],
-                  images: list[dict]) -> Optional[str]:
+@dataclass(frozen=True)
+class _PageIndex:
+    bbox: tuple[float, float, float, float]
+    area: float
+    fills: _Grid  # filled rectangles, with their drawing position
+    images: _Grid
+    char_order: list[int]
+
+
+def _index(page: "pdfplumber.page.Page") -> _PageIndex:
+    char_order, rect_order = _draw_order(page)
+    rects = page.rects
+    if len(rect_order) != len(rects):  # traversal disagreed with pdfplumber: treat every box as drawn first
+        rect_order = [-1] * len(rects)
+    if len(char_order) != len(page.chars):
+        char_order = [10**9] * len(page.chars)
+    fills = [(o, r) for o, r in zip(rect_order, rects) if r.get("fill")]
+    x0, top, x1, bottom = page.bbox
+    return _PageIndex(page.bbox, max((x1 - x0) * (bottom - top), 1.0), _Grid(fills),
+                      _Grid([(0, im) for im in page.images]), char_order)
+
+
+def _centre(char: dict) -> tuple[float, float]:
+    return (char["x0"] + char["x1"]) / 2, (char["top"] + char["bottom"]) / 2
+
+
+def _glyph_rgb(char: dict) -> Optional[tuple[float, float, float]]:
+    if char.get("render_mode") in STROKE_ONLY_MODES:
+        return _to_rgb(char.get("stroking_color"))
+    return _to_rgb(char.get("non_stroking_color"))
+
+
+def hidden_reason(char: dict, order: int, idx: _PageIndex) -> Optional[str]:
     """Why a person can't see this character, or None if they can."""
     if not char.get("text", "").strip():
         return None
-    x0, top, x1, bottom = page_bbox
+    x0, top, x1, bottom = idx.bbox
     if char["x1"] <= x0 or char["x0"] >= x1 or char["bottom"] <= top or char["top"] >= bottom:
         return REASON_OFFPAGE
+    cx, cy = _centre(char)
     if char.get("render_mode") in INVISIBLE_RENDER_MODES:
-        # An invisible layer over a scanned image is how OCR'd PDFs make the image searchable: the image shows it.
-        return None if _over_image(char, images) else REASON_INVISIBLE
+        # An invisible layer over a scanned page image is how OCR'd PDFs make the scan searchable: the image shows it.
+        # Only a large image counts (a logo or a 1x1 pixel stretched over a strip does not).
+        big = any((b["x1"] - b["x0"]) * (b["bottom"] - b["top"]) >= OCR_IMAGE_MIN_PAGE_SHARE * idx.area
+                  for _, b in idx.images.at(cx, cy))
+        return None if big else REASON_INVISIBLE
     if float(char.get("size") or 0) < MIN_VISIBLE_FONT_PT:
         return REASON_TINY
-    rgb = _to_rgb(char.get("non_stroking_color"))
-    if rgb is not None and not _over_image(char, images) and _distance(rgb, _background(char, rects)) < SAME_COLOR_DISTANCE:
+    boxes = idx.fills.at(cx, cy)
+    if any(o > order for o, _ in boxes):  # a filled box drawn after the text, on top of it
+        return REASON_COVERED
+    under = [b for o, b in boxes if o < order]
+    background = _to_rgb(under[-1].get("non_stroking_color")) if under else None
+    if background is None and not idx.images.at(cx, cy):
+        background = WHITE  # plain paper
+    rgb = _glyph_rgb(char)
+    if rgb is not None and background is not None and _distance(rgb, background) < SAME_COLOR_DISTANCE:
+        return REASON_COLOR
+    # Text drawn straight on an image: we can't see the image's colours, so only white text on it is flagged
+    # (the trick of stretching a white pixel under white text); text on a scanned page or photo is left alone.
+    if background is None and rgb is not None and _distance(rgb, WHITE) < SAME_COLOR_DISTANCE:
         return REASON_COLOR
     return None
 
 
 def _page_hidden(page: "pdfplumber.page.Page") -> tuple[set[int], tuple[Span, ...]]:
     """Indexes (into page.chars) of hidden characters, and the hidden text grouped into spans by reason."""
-    rects, images = page.rects, page.images
+    idx = _index(page)
     hidden: set[int] = set()
     runs: list[tuple[str, list[str]]] = []
     for i, char in enumerate(page.chars):
-        reason = hidden_reason(char, page.bbox, rects, images)
+        reason = hidden_reason(char, idx.char_order[i], idx)
         if reason is None:
             if char.get("text", "").isspace() and runs:
                 runs[-1][1].append(" ")
@@ -268,6 +360,8 @@ def _page_hidden(page: "pdfplumber.page.Page") -> tuple[set[int], tuple[Span, ..
 def visible_page(page: "pdfplumber.page.Page") -> tuple["pdfplumber.page.Page", tuple[Span, ...]]:
     """The page with hidden characters removed (for extract_text / extract_tables), and the hidden spans."""
     hidden, spans = _page_hidden(page)
+    if not HOOK_INSTALLED:
+        spans = spans + (Span(REASON_DETECTOR_UNAVAILABLE, page.page_number, ""),)
     if not hidden:
         return page, spans
     keep = {id(c) for i, c in enumerate(page.chars) if i not in hidden}

@@ -32,8 +32,9 @@ export interface ImageQuality {
 /** S1 (backend/security/injection.py): text in a document aimed at an AI. Stable shape, see docs/SESSIONS.md. */
 export interface InjectionScan {
   flagged: boolean;
-  /** instruction_text | hidden_text_color | hidden_text_tiny | hidden_text_offpage | hidden_text_invisible |
-   *  pdf_javascript | pdf_annotation | model_reported_instruction */
+  /** instruction_text | hidden_text_color | hidden_text_covered | hidden_text_tiny | hidden_text_offpage |
+   *  hidden_text_invisible | pdf_javascript | pdf_annotation | model_reported_instruction | flagged_when_read |
+   *  detector_unavailable */
   reasons: string[];
   spans: { reason: string; page: number | null; text: string }[];
   /** Informational only (e.g. pdf_embedded_file); never a flag. */

@@ -91,6 +91,7 @@ def test_wrong_file_type_is_rejected():
 def test_text_pdf_does_not_silently_drop_pages_after_eight(monkeypatch):
     class Page:
         chars, rects, images, bbox = [], [], [], (0, 0, 612, 792)  # what the S1 visible-text filter reads
+        layout = type("Layout", (), {"_objs": []})()
 
         def __init__(self, number):
             self.number = self.page_number = number
