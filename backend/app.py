@@ -28,6 +28,7 @@ from backend.eob_reader.schema import EobDocument
 from backend.eligibility import eligibility_result_to_api_response, load_fpl_table_from_json, run_eligibility
 from backend import live_session, manual_policy, rate_limit
 from backend.policy_reader import grounding
+from backend.security import injection
 from backend.policy_reader.extract_text import DocumentError
 from backend.policy_reader.fetch import MAX_BYTES, FetchError, fetch_policy
 from backend.policy_reader.reader import PolicyReaderError, read_policy, read_policy_text
@@ -38,7 +39,20 @@ MAX_REQUEST_BYTES = MAX_BYTES + 1024 * 1024  # 25 MB file + form overhead; enfor
 # threshold is above the request cap, and BodyLimitMiddleware stops reading at the cap (even for chunked uploads).
 MultiPartParser.spool_max_size = MAX_REQUEST_BYTES + 1024 * 1024
 
-app = FastAPI(title="BillBack API")
+app = FastAPI(
+    title="BillBack API",
+    summary="Hospital bill -> charity-care eligibility (plain-code rules engine) -> application packet.",
+    description=(
+        "AI reads bills and policies; plain code decides eligibility; anything under 0.8 confidence goes to the "
+        "person to confirm. Nothing about the person is stored. Results are 'likely', not a guarantee. "
+        "The same lookups are available to AI assistants over MCP: see docs/MCP.md."
+    ),
+    version="1.0.0",
+    # Under /api so the docs work behind the front end's /api proxy and Vercel's /api rewrite.
+    docs_url="/api/docs",
+    openapi_url="/api/openapi.json",
+    redoc_url=None,
+)
 errors.install(app)
 body_limit_state = BodyLimitState(max_bytes=MAX_REQUEST_BYTES)
 app.add_middleware(BodyLimitMiddleware, state=body_limit_state)
@@ -117,15 +131,23 @@ async def _policy_input(request: Request) -> _PolicyInput:
     raise HTTPException(415, "send multipart/form-data with 'file', or JSON with 'url'")
 
 
-def _policy_payload(rules: Any, slug: str, *, source: str, cached: bool, seconds: float, beta: bool) -> dict[str, Any]:
+def _policy_payload(rules: Any, slug: str, *, source: str, cached: bool, seconds: float, beta: bool,
+                    scan: Optional[injection.InjectionScan] = None) -> dict[str, Any]:
+    """`injection` (S1) is the scan of the document just read; for a cached policy it comes from the warning the reader
+    saved (every curated PDF is scanned clean by backend/tests/test_injection.py::test_curated_policies_scan_clean);
+    None for typed-in policies."""
+    if scan is None and source == "curated":
+        scan = injection.from_cached_warnings(rules.warnings)
+    flagged = bool(scan and scan.flagged)
     return {
         "slug": slug,
         "source": source,  # "curated" (read and checked earlier) | "live" (read just now, memory only) | "manual"
         "hospital_name": rules.hospital_name,
         "state": rules.hospital_state,
         "rules": rules.model_dump(mode="json"),
-        "grounded": grounding.grounded_view(rules),
-        "needs_checking": grounding.needs_checking(rules),
+        "grounded": grounding.grounded_view(rules, flagged),
+        "needs_checking": grounding.needs_checking(rules, flagged),
+        "injection": scan.to_dict() if scan is not None else None,
         "cached": cached,
         "seconds": round(seconds, 2),
         "timings": {"policy_read_s": round(seconds, 2)},
@@ -180,8 +202,8 @@ async def policy_read(request: Request) -> dict[str, Any]:
         raise AppError("ai_invalid", "could not read that policy; try the PDF or enter the limits by hand") from exc
     key = (sha or policy_cache.sha256_bytes(got.text.encode("utf-8")))[: live_session.SLUG_HEX]
     slug = live_session.put(f"{live_session.PREFIX}{key}", result.rules)
-    return _envelope(_policy_payload(result.rules, slug, source="live", cached=False, seconds=result.seconds, beta=beta),
-                     cached=[])
+    return _envelope(_policy_payload(result.rules, slug, source="live", cached=False, seconds=result.seconds, beta=beta,
+                                     scan=result.injection), cached=[])
 
 
 class ManualPolicyRequest(BaseModel):

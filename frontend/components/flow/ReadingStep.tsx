@@ -20,6 +20,7 @@ import {
   type ManualInitial,
 } from "@/lib/types";
 import { HospitalSearch, type HospitalPick } from "./HospitalSearch";
+import { InjectionWarning } from "./InjectionWarning";
 import { BlurryBanner, ReadErrorBanner, UnreadableBanner } from "./ReadingBanners";
 import { ReadAloud } from "./ReadAloud";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
@@ -218,6 +219,7 @@ function Confirm({
   return (
     <>
       {quality.checked && !quality.ok && <BlurryBanner reasons={quality.reasons} />}
+      <InjectionWarning scan={data.injection} kind="bill" />
       <p className="status-line" role="status">
         {revealed ? (
           <span>

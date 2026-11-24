@@ -11,6 +11,7 @@ import { describeGrounded, GROUNDED_FIELDS, problemKeys, type GroundedName } fro
 import { useT, type MessageKey } from "@/lib/i18n";
 import type { GroundedField, Hospital, PolicyReadData } from "@/lib/types";
 import { checkState } from "@/lib/validation";
+import { InjectionWarning } from "./InjectionWarning";
 import type { PolicyInput } from "./NotListed";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
@@ -143,6 +144,7 @@ function Found({ data, fallbackName, fallbackState, onContinue, onBack }: LivePo
       <StatusBanner variant="info" title={note.title}>
         <p>{note.body}</p>
       </StatusBanner>
+      <InjectionWarning scan={data.injection} kind="policy" />
       {toCheck.length > 0 && (
         <StatusBanner
           variant="warning"
