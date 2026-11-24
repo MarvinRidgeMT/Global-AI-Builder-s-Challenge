@@ -12,8 +12,8 @@ non-profit hospital systems nationwide. Section 2 answers (1); section 3 answers
 
 - **Scope change from Anish (Nov 24):** PRs #1, #3, #4, #5 are merged and Codex is rebasing #2 itself, so this session
   skips section 1 (integration) and section 4 (the rubric-gaps session owns it) and does sections 2 and 3.
-- **Heads-up:** #4 and #5 were merged into the PR #1 branch *after* #1 had merged into `main`, so their commits
-  (`489c7c1`, `e956d36`) are not on `main`. A PR from `claude/billback-code-prompt-7afec5` into `main` would bring them over.
+- #4 and #5 were first merged into the PR #1 branch after #1 had merged into `main`; PR #7 (`rubric/land-4-5`)
+  then brought them onto `main` (`489c7c1`, `e956d36` are in `main`'s history).
 - **Section 2 done** (this PR): messy documents **16/16 handled (15 cases), 59/60 fields**, run at `e88ee1c`.
   The `document` block raised the bill reader's cost from $0.0098 to **$0.0187 per bill** and 2.8 s to 4.1 s
   (A1 re-run on the shipped prompt: still 57/60, 0 wrong values). Still under the $0.05 / 60 s targets.

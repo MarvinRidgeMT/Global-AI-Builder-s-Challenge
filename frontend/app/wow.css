@@ -600,3 +600,178 @@
   background: var(--status-info-bg);
   color: var(--status-info-fg);
 }
+
+/* U1: evidence map (components/flow/EvidenceMap.tsx). One column at every width; a line joins the steps. */
+.evidence-map {
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.evidence-map > h2 {
+  margin: 0 0 4px;
+  font-size: clamp(22px, 4vw, 30px);
+}
+.evidence-sub {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.evidence-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.evidence-step {
+  position: relative;
+  padding: 0 0 12px 26px;
+}
+/* The connecting line and dot are decoration only: the ordered list carries the order for screen readers. */
+.evidence-step::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 18px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+.evidence-step:not([data-last])::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 30px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.evidence-step[data-checked-by="needs_checking"]::before {
+  background: var(--status-warning-icon);
+}
+.evidence-card {
+  position: relative;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--mint) 30%, var(--card));
+}
+.evidence-card[data-open] {
+  border-color: var(--ink-2);
+}
+/* The focus mark goes on the whole card; the button's own outline would only circle the title. */
+.evidence-card:has(.evidence-toggle:focus-visible) {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.evidence-step-heading {
+  margin: 0;
+  font-size: inherit;
+}
+.evidence-toggle {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+.evidence-toggle:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+/* Stretch the button over the card so a tap anywhere on it opens the step (44px+ target). */
+.evidence-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+.evidence-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 4px 0 0;
+}
+.evidence-summary {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.badge[data-tone="you"] {
+  border-color: var(--ink-2);
+  background: var(--card);
+  color: var(--ink);
+}
+.evidence-detail {
+  padding: 10px 12px 2px;
+  font-size: 15px;
+}
+.evidence-detail > p {
+  margin: 0 0 8px;
+}
+.evidence-who {
+  color: var(--ink-2);
+}
+.evidence-facts {
+  margin: 0 0 8px;
+}
+.evidence-facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.evidence-facts dt {
+  color: var(--ink-2);
+}
+.evidence-facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+.evidence-quote {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--mint) 35%, transparent);
+}
+.evidence-quote footer {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.evidence-tiers {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+.evidence-page {
+  margin: 4px 0 8px;
+}
+@media (max-width: 480px) {
+  .evidence-map {
+    padding: 14px 12px;
+  }
+}
+
+/* S2: the coded rule and the "Download decision record" link (components/flow/DecisionRecord.tsx) */
+.decision-record {
+  margin: 18px 0 0;
+}
+.decision-rule {
+  margin: 0;
+  font-size: 15px;
+}
+.decision-rule-label {
+  font-weight: 700;
+}
+.decision-record .appeal-line {
+  margin-top: 2px;
+}
+.decision-record-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}

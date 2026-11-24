@@ -6,7 +6,7 @@ a person can fill in. The EvoHacks II text is kept in the root `DEVPOST.md`.
 
 - Demo: TODO(team): demo URL
 - Video: TODO(team): video URL
-- Code: https://github.com/MarvinRidgeMT/BillBack
+- Code: https://github.com/MarvinRidgeMT/Global-AI-Builder-s-Challenge
 
 ---
 
@@ -14,8 +14,10 @@ a person can fill in. The EvoHacks II text is kept in the root `DEVPOST.md`.
 
 Uninsured or underinsured people with low incomes who got a hospital bill, and the family members who handle the
 paperwork for them, in English or Spanish. Nonprofit hospitals must offer free or discounted care to low-income patients,
-but the rules sit in long PDF policies that differ from hospital to hospital; KFF Health News found hospitals billed
-$2.7 billion in one year to patients who probably qualified. BillBack is for the patient holding one of those bills.
+but the rules sit in long PDF policies that differ from hospital to hospital. Hospitals reported writing off about
+$2.7 billion in one year of bills to patients they estimated probably qualified (KFF Health News analysis of IRS filings,
+mostly 2017), and in a 2023 Dollar For survey only 29% of people with hospital bills they couldn't afford got charity
+care. BillBack is for the patient holding one of those bills. (Sources: `docs/research/week2-facts.md`.)
 
 What they need: a phone with a camera or any browser, the bill (or just its details typed in), and their household size
 and yearly income. No account, no app, no printer.
@@ -52,7 +54,7 @@ page and confidence. It never decides eligibility: a plain-Python rules engine d
 guidelines. Anything under 0.8 confidence, any quote code can't find in the PDF, and any number that fails a sanity check
 goes to the patient or is reported as "we can't tell".
 
-**Why this model:** on our 12 test bills the AI read 57 of 60 fields, against 37 of 60 for a Tesseract-OCR-plus-rules baseline. They tie on clean bills; on the photos patients actually take the baseline drops to 27–70% (angled, crumpled, dim, blurry) while the AI stays at 80–100%. More important for patients: the baseline returned 15 wrong values (an amount off by 9 cents, a date read as "99/21/2026") with nothing to flag them, while the AI's 3 misses were all blanks it marked as unsure, on a deliberately very blurry photo our image check flagged. It costs about one cent and 2.8 seconds per bill. TODO(team): finalize with the paragraph in RESULTS.md section 1.
+**Why this model:** on our 12 test bills the AI read 57 of 60 fields, against 37 of 60 for a Tesseract-OCR-plus-rules baseline. They tie on clean bills; on the photos patients actually take the baseline drops to 27–70% (angled, crumpled, dim, blurry) while the AI stays at 80–100%. More important for patients: the baseline returned 15 wrong values (an amount off by 9 cents, a date read as "99/21/2026") with nothing to flag them, while the AI's 3 misses were all blanks it marked as unsure, on a deliberately very blurry photo our image check flagged. It costs about two cents and 5.1 s per bill (it now also reports what kind of document it is, so messy uploads can be handled). TODO(team): finalize with the paragraph in RESULTS.md section 1.
 
 **During development** we used Claude Code. Its work was checked by tests and known answers, and the log of what those
 checks caught is in `docs/AI_DEV_LOG.md`. Examples: a test we added found a real policy (Novant) whose free-care limit
@@ -71,13 +73,16 @@ Results (from `docs/RESULTS.md`; bills and households are fictional):
 |---|---|
 | Bill fields correct, AI vs. Tesseract baseline | 57/60 (95%) vs. 37/60 (62%) |
 | Wrong bill values returned, AI vs. baseline (blanks not counted) | 0 vs. 15 |
-| Time and cost per bill (AI) | 2.8 s, $0.0098 |
+| Time and cost per bill (AI) | 5.1 s, $0.0195 |
 | Policy fields correct (of 120) | pending (no person-verified key yet) |
 | Policy quotes found word for word in the PDF | 64/67 |
 | Policy fields flagged “needs checking” | 34/110 (precision: pending) |
-| Repeat runs (5×): bills / policy decision values / eligibility identical | 3/3 bills, 2/3 policies, 3/3 policies |
+| Patient asked to confirm (AI reads, code checks, patient confirms) | bill fields 6/60; policy fields flagged “needs checking”: 34/110; wrong bill fields that got past the confirm step: **0** of 3 |
+| A person vs. BillBack (finding the 6 policy fields) | By hand: pending (TODO(team): stopwatch rows) · BillBack: 9.7 s per new policy (cached hospital ~0 s) · fields correct: pending (person-verified key) |
+| Policy income limits, AI reader vs. regex baseline | agree on 24/38 fields (19 policies); which is right: pending (no person-verified key yet) |
+| Repeat runs identical (5× each, 3 bills + 3 policies; values the app uses) | 30/30 runs; eligibility 15/15. Unseen live-mode hospitals (3× each): 6/9 runs; eligibility 9/9 |
 | Households correct end to end | 9/10 |
-| Tests | 411 passed, 5 skipped in 11.48s |
+| Tests | 516 passed, 5 skipped in 22.01s |
 
 Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
 
@@ -90,10 +95,109 @@ Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
 - End to end, 9 of 10 test households match the hand-worked answer. The miss, an out-of-state patient at a hospital whose policy covers only its service area, gets "we can't tell" instead of "probably not eligible": safe, but not right, and reported rather than hidden.
 - One policy shape the schema can't hold (Novant: different free-care limits for insured and uninsured patients) is
   flagged for a person instead of guessed.
-- Live mode is beta: it works on hospitals we've never seen, but its answers for them haven't been hand-checked yet.
+- Live mode is beta: it worked on 3 hospitals we had never seen (one PDF link, two hospital web pages in Vermont and
+  Oregon) and failed with a clear message on a fourth whose page is drawn by JavaScript. Its answers for them haven't
+  been hand-checked yet, and a discount rule sometimes flips between "stated" and "unclear" across repeat reads
+  (eligibility identical in 9 of 9 runs).
+- An honest miss: on our deliberately very blurry photo the AI left 3 of 5 fields blank (marked unsure); the image check
+  flagged it, so the patient retakes it or types it in. Agreement between the AI and a regex baseline on policy limits
+  (24 of 38) is reported as agreement, not accuracy.
+- "Likely", not a guarantee; numbers from hospitals' tax filings are a year or more old; languages other than English
+  and Spanish are labeled machine-translated previews; automated accessibility checks aren't a user study.
 - Failure handling, each tested: blurry or dark photos (image check → retake or type it in, pre-filled); AI errors,
   timeouts and rate limits (3 tries with backoff in a 30-second budget, then a plain message and the manual form;
   curated hospitals don't need the AI after the bill); links that aren't policies, password-protected or empty PDFs
   and download timeouts (a message and a path forward); hospital not listed (search, how to find the policy, Dollar
   For); invalid household answers (inline, in both languages).
-- Privacy: nothing is stored. The bill image is sent to the AI provider to be read, processed in memory and discarded.
+- Privacy: we don't save your bill or your answers; requests are processed in memory. The bill image is sent to our AI
+  provider (Anthropic) to be read.
+
+---
+
+## Built during the event
+
+BillBack was first built at EvoHacks II (Nov 22, 2026; 1st place). Everything below was built Nov 23–28 for this
+challenge; the commit history is the proof. Things that existed before: the Python and front-end libraries in
+`requirements.txt` and `frontend/package.json`, the Anthropic Claude API, Tesseract OCR (the eval baseline only),
+the 2026 HHS poverty guidelines, and public hospital policies (full list in the README, "Built during the events").
+
+What changed, by day (generated from `git log`; regenerate with `python scripts/changes_since.py --write`):
+
+<!-- changes:start (scripts/changes_since.py --write) -->
+**2026-11-23**
+
+- `dc0ff5e` eval: field comparison rules (compare.py + tests), bill truth files, shared pricing constant
+- `7d49c1d` eval: bill reader benchmark, AI reader vs Tesseract OCR + regex baseline
+- `fc709a3` test: rules-engine edges, official 2026 FPL check, 10 households end to end
+- `0dd2c62` feat(policy reader): grounded per-field view, brief's sanity ranges, per-tier free-limit check
+- `3c94e08` feat: failure handling: blurry-photo check, backoff with a time budget, typed API error codes
+- `07e6e2d` feat(live mode): unseen hospital end to end in memory, typed failures, hospital search API
+- `b00d172` fix(policy prompt): repeat runs disagreed on Marshfield eligibility; add rules for conditional requirements, asset words, band merging
+- `d7522f6` fix(retry): cap each try (12 s bills, 60 s policies) so one hung call can't use the whole budget
+- `4da6dcd` eval: run_all.py writes docs/RESULTS.md from every eval; results from today's runs
+- `e07d318` fix: issues from an independent code review of this week's backend and eval changes
+- `761e8ac` feat(ui): shared StatusBanner, live mode and 'not listed' screens, hospital search, failure states, /states page
+- `988c4be` eval: OCR baseline on all 12 bills (Tesseract 5.5.4): AI 57/60 vs baseline 37/60, 0 vs 15 wrong values
+- `5daf9f5` fix: five bugs from Graphify's review of PR #1
+- `c8d1144` eval(repeat): count the values the engine uses separately; prove income_basis never changes the answer
+- `713a970` feat: reconcile hospital bills with insurance statements
+- `538320b` feat: add easy-read glossary and accessibility audit
+- `c8991f6` feat: add responsible multilingual UI previews
+- `fc505cc` feat: cross-check policies with IRS Schedule H
+- `fdc853f` feat: add in-memory navigator case mode
+- `bf6a64f` feat: add financial assistance follow-up kit
+- `4425e18` feat: add verified Ohio Medicaid referral
+- `c6f0e0e` fix: harden insurance review after code review
+- `a06846c` feat(R1): every AI-backed response says whether it's live or a saved reading
+- `b633281` feat(A3): faster policy verification page for B (keys, page image with the quote boxed, progress)
+- `39f6833` fix: integrate expansion with merged main
+- `8dc4b03` eval(A1): policy reader vs a plain-code regex baseline (free-care and top discount limits)
+- `e01f7bf` eval(A1): policy baseline in run_all.py and RESULTS (agreement until B's key; every disagreement listed)
+- `ef62a0d` eval(A1, A2): benchmark card for the video; RESULTS row for what the patient is asked to confirm
+- `52f60d2` fix(live mode): pick the policy PDF on a hospital page, not the application form listed first; 3 unseen hospitals
+- `0a9279a` eval(R2): unseen live-mode hospitals in the repeat check; hand-check status from the CSV
+- `c722b02` feat(R3): ?simulate=ai_down (DEMO_TRIGGERS=1 only) runs the real retry path, then ai_unavailable
+
+**2026-11-24**
+
+- `371fa5d` eval(R3, V2): failure table (detection rule, message, tests; checks the tests exist); cost vs the $0.05 target; person vs BillBack line
+- `86e25f2` test: R1 bill-read stub accepts the client argument from the R3 trigger
+
+Plus 27 docs, results and chore commits. Full list: `git log --since=2026-11-23 --no-merges`.
+<!-- changes:end -->
+
+## AI disclosure
+
+- **In the product:** Claude Sonnet 5.5 (Anthropic API) reads five fields off a bill and turns a hospital policy into
+  rules, each with a quote, page and confidence. It never decides eligibility: a plain-Python rules engine does.
+- **While building:** we used Claude Code (Claude Opus 5.5) as a coding assistant, and a separate review agent and
+  Graphify's PR review to check its work. Every check that caught something is in `docs/AI_DEV_LOG.md` with its commit;
+  `scripts/a4_demo.sh` shows one (a test failing on the code before the fix, passing after).
+- **Not AI:** the eligibility decision, the grounding and sanity checks, the poverty-line math, the application PDF,
+  and every number in our results (scripts in `eval/`, output in `docs/RESULTS.md`).
+- The answer key for policy accuracy must come from a person; we never filled it from model output.
+
+## Category awards
+
+Each paragraph names the evidence and when the video shows it (times from `docs/VIDEO_SHOTS.md`).
+
+**Health & Wellness.** Medical debt keeps people from going back for care. BillBack catches an eligible bill before it
+becomes debt: free or discounted care under the hospital's own policy, an insurance-statement check for billing errors,
+and a Medicaid referral where we verified the program's rules (Ohio). *Evidence:* 9/10 households end to end
+(`docs/RESULTS.md` §4); insurance mode (PR #2). *Video:* 0:15–0:45, 1:40–1:55.
+
+**Multimodal.** Patients bring what they have: a phone photo of a bill (crumpled, dim, angled), a PDF, an insurance
+statement, or a hospital web page; results can be read aloud. *Evidence:* on photos the AI reads 57/60 bill fields vs.
+37/60 for OCR, by photo condition (`docs/img/benchmark.png`); live mode found the policy PDF on two hospital web pages
+(`docs/RESULTS.md` §9). *Video:* 1:55–2:10, 2:50–3:05.
+
+**Community Impact.** Won 1st place at EvoHacks II; the judges asked for a nonprofit path, so BillBack is built to hand
+off to the people who already do this work (Dollar For, 211, community health centers): a navigator mode for one
+helper and many patients, and "not listed" always ends with a phone number, how to apply, or Dollar For. Dollar For
+alone has crushed more than $180 million in medical debt (dollarfor.org, Nov 2026), reading every policy by hand.
+TODO(team): nationwide coverage numbers from the week-2 work (`eval/results/coverage.json`). *Video:* 2:30–2:50.
+
+**Accessibility.** English and Spanish end to end (UI and the application PDF), labeled machine-translated previews in
+more languages, easy-read mode with a glossary, read-aloud, keyboard and 390 px layouts, reduced motion, and one shared
+status component. *Evidence:* automated axe checks at 0 serious violations (`docs/ACCESSIBILITY.md`, PR #2); a
+screen-reader pass by a person is TODO(team, C). *Video:* 0:45–1:10, 2:30–2:50.

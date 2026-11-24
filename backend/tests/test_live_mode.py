@@ -6,9 +6,11 @@ Every failure has a code; nothing is written to disk.
 
 import io
 import json
+import socket
 from pathlib import Path
 
 import httpx
+
 import pytest
 from fastapi.testclient import TestClient
 from pypdf import PdfReader, PdfWriter
@@ -243,6 +245,20 @@ def test_fetch_connects_to_the_checked_ip_with_host_and_sni(monkeypatch):
 
 @pytest.mark.parametrize("url", ["https://example.org:8443/fap.pdf", "http://[fe80::1%25eth0]/x.pdf"])
 def test_odd_ports_and_scoped_addresses_are_bad_urls(url):
+    with pytest.raises(fetch.FetchError) as err:
+        fetch.fetch_policy(url)
+    assert err.value.code == "bad_url"
+
+
+@pytest.mark.parametrize("url", ["http://[fe80::1%25eth0]/x.pdf", "http://[::1]/x.pdf", "http://127.0.0.1/x.pdf",
+                                 "http://10.0.0.5/x.pdf", "http://169.254.169.254/latest/meta-data"])
+def test_private_ip_literals_are_bad_urls_without_asking_dns(url, monkeypatch):
+    """Found by CI on Linux (2026-11-24): macOS's resolver accepts a scoped IPv6 literal and the address check then
+    rejects it, but Linux's resolver raises first, so the same link came back as `fetch_failed`. An IP literal must be
+    judged by code before any DNS lookup, the same on every OS."""
+    def no_dns(*args, **kwargs):
+        raise socket.gaierror("DNS must not be asked about an IP literal")
+    monkeypatch.setattr(fetch.socket, "getaddrinfo", no_dns)
     with pytest.raises(fetch.FetchError) as err:
         fetch.fetch_policy(url)
     assert err.value.code == "bad_url"

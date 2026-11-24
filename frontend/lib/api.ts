@@ -1,6 +1,8 @@
+import { isDecision } from "./decisionRecord";
 import { asCmsFacility, type CmsFacility } from "./cmsPick";
 import { parseTriage } from "./triage";
 import { sentence } from "./format";
+import { normalizeCalendarDate } from "./date";
 import { recordBillRead, recordTiming } from "./timings";
 import {
   FIELD_NAMES,
@@ -11,12 +13,17 @@ import {
   type EligibilityRequest,
   type EligibilityStatus,
   type Envelope,
+  type EobDocument,
+  type EobReadData,
   type Evidence,
   type Grounded,
   type GroundedField,
   type Hospital,
   type ImageQuality,
+  type InjectionScan,
   type PolicyReadData,
+  type ReconciliationData,
+  type ScheduleHCrosscheck,
 } from "./types";
 import { GROUNDED_FIELDS } from "./grounded";
 
@@ -138,6 +145,7 @@ export async function readBill(input: File | File[]): Promise<BillReadData> {
     seconds,
     quality: qualityOf(data.quality),
     unreadable: data.unreadable === true,
+    injection: injectionOf(data.injection),
     weak_fields: strings(data.weak_fields),
     triage: parseTriage(data.triage),
     page_count: pageCount(data, files.length),
@@ -153,6 +161,26 @@ function strings(v: unknown): string[] {
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
 }
 
+type InjectionSpan = InjectionScan["spans"][number];
+
+function spansOf(v: unknown): InjectionSpan[] {
+  if (!Array.isArray(v)) return [];
+  return v
+    .filter((x): x is Record<string, unknown> => !!x && typeof x === "object")
+    .map((x) => ({
+      reason: typeof x.reason === "string" ? x.reason : "",
+      page: typeof x.page === "number" ? x.page : null,
+      text: typeof x.text === "string" ? x.text : "",
+    }));
+}
+
+/** S1: the backend's hidden-instruction scan. Missing or malformed means "not scanned" (null), never "clean". */
+export function injectionOf(raw: unknown): InjectionScan | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  return { flagged: r.flagged === true, reasons: strings(r.reasons), spans: spansOf(r.spans), notes: spansOf(r.notes) };
+}
+
 /** Missing quality means "not checked" (PDFs, older backends): never a warning by itself. */
 function qualityOf(raw: unknown): ImageQuality {
   const q = (raw && typeof raw === "object" ? raw : {}) as Partial<ImageQuality>;
@@ -161,6 +189,123 @@ function qualityOf(raw: unknown): ImageQuality {
     checked: q.checked === true,
     reasons: strings(q.reasons),
   };
+}
+
+/** POST /api/eob/read. The insurer statement is read in memory and is never saved. */
+export async function readEob(file: File): Promise<EobReadData> {
+  const form = new FormData();
+  form.append("file", file, file.name);
+  const data = await request<EobReadData>("/api/eob/read", { method: "POST", body: form }, READ_TIMEOUT_MS);
+  if (!data.document || !Array.isArray(data.document.claims) || data.document.claims.length === 0) {
+    throw new ApiError("failed", 200);
+  }
+  return {
+    ...data,
+    fields_to_confirm: Array.isArray(data.fields_to_confirm) ? data.fields_to_confirm : [],
+    injection: injectionOf(data.injection),
+  };
+}
+
+function cents(value: string): number | null {
+  const clean = value.replace(/[^0-9.-]/g, "");
+  const parsed = Number(clean);
+  return Number.isFinite(parsed) && parsed >= 0 ? Math.round(parsed * 100) : null;
+}
+
+export async function compareEob(bill: ConfirmedBill, eob: EobDocument): Promise<ReconciliationData> {
+  return request<ReconciliationData>(
+    "/api/eob/compare",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        bill: {
+          provider: bill.fields.hospital_name,
+          service_date: normalizeCalendarDate(bill.fields.service_date),
+          amount_due_cents: cents(bill.fields.amount_due),
+          itemized: false,
+          line_items: [],
+        },
+        eob,
+      }),
+    },
+    ELIGIBILITY_TIMEOUT_MS,
+  );
+}
+
+export interface InsuranceLetterRequest {
+  kind: "itemized_bill" | "billing_hold";
+  lang: "en" | "es";
+  hospital: string;
+  account_number: string;
+  service_date: string;
+  bill_amount: string;
+  eob_patient_responsibility: string;
+  claim_status: string;
+}
+
+export async function downloadInsuranceLetter(body: InsuranceLetterRequest): Promise<void> {
+  let res: Response;
+  try {
+    res = await fetch("/api/eob/letter", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(ELIGIBILITY_TIMEOUT_MS),
+    });
+  } catch {
+    throw new ApiError("unavailable", null);
+  }
+  if (!res.ok || !res.headers.get("content-type")?.includes("application/pdf")) {
+    throw new ApiError(res.status === 503 ? "unavailable" : "failed", res.status);
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `BillBack-${body.kind.replace("_", "-")}.pdf`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+export interface FollowUpLetterRequest {
+  kind: "status_request" | "more_documents" | "eca_pause_request";
+  lang: "en" | "es";
+  hospital: string;
+  account_number: string;
+  service_date: string;
+  application_date: string;
+  documents: Array<"income" | "residency" | "tax" | "bank" | "insurance" | "benefits">;
+  /** Optional: adds the same "How this was decided" block as the application (re-run on the server). */
+  decision_inputs?: { hospital_slug: string; household_size: number; annual_income: number; state: string };
+}
+
+export async function downloadFollowUpLetter(body: FollowUpLetterRequest): Promise<void> {
+  let response: Response;
+  try {
+    response = await fetch("/api/follow-up/letter", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(ELIGIBILITY_TIMEOUT_MS),
+    });
+  } catch {
+    throw new ApiError("unavailable", null);
+  }
+  if (!response.ok || !response.headers.get("content-type")?.includes("application/pdf")) {
+    throw new ApiError(response.status === 503 ? "unavailable" : "failed", response.status);
+  }
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `BillBack-${body.kind.replaceAll("_", "-")}.pdf`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
 /** POST /api/eligibility. Plain code on the backend makes the call; the front end only shows it. */
@@ -197,12 +342,27 @@ export async function checkEligibility(body: EligibilityRequest): Promise<Eligib
     caveats: Array.isArray(data.caveats) ? data.caveats.filter((c) => typeof c === "string") : [],
     disclaimer: typeof data.disclaimer === "string" ? data.disclaimer : "",
     source_url: typeof data.source_url === "string" ? data.source_url : null,
+    decision: isDecision(data.decision) ? data.decision : undefined,
   };
 }
 
 /** Policies read during this visit (live link, uploaded PDF or typed limits) live only in backend memory. */
 export function isSessionPolicy(slug: string): boolean {
   return slug.startsWith("live-");
+}
+
+/** Public filing context only. A missing match is expected and is not an error. */
+export async function getScheduleHCrosscheck(hospitalSlug: string): Promise<ScheduleHCrosscheck | null> {
+  try {
+    return await request<ScheduleHCrosscheck>(
+      `/api/schedule-h/${encodeURIComponent(hospitalSlug)}`,
+      { method: "GET" },
+      ELIGIBILITY_TIMEOUT_MS,
+    );
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  }
 }
 
 const STATUSES: readonly EligibilityStatus[] = [
@@ -225,10 +385,12 @@ export interface PacketRequest {
   kind?: "application" | "appeal";
   /** Optional SNAP/Medicaid/WIC answer: adds the benefit letter to the checklist. */
   benefits?: boolean;
+  /** The state the eligibility check used; the PDF's "How this was decided" block re-runs the same rule. */
+  state?: string;
 }
 
 /** POST /api/packet. The PDF is built in memory on the backend and handed straight to the browser. */
-export async function downloadPacket(body: PacketRequest): Promise<void> {
+export async function buildPacketBlob(body: PacketRequest): Promise<Blob> {
   let res: Response;
   try {
     res = await fetch("/api/packet", {
@@ -251,7 +413,12 @@ export async function downloadPacket(body: PacketRequest): Promise<void> {
     throw new ApiError(kind, res.status, "", code);
   }
   recordTiming("packet_s", res.headers.get("X-Packet-Seconds"));
-  const blob = await res.blob();
+  return res.blob();
+}
+
+/** Download one generated packet without storing it on either side. */
+export async function downloadPacket(body: PacketRequest): Promise<void> {
+  const blob = await buildPacketBlob(body);
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -311,6 +478,7 @@ async function policyRequest(path: string, init: RequestInit): Promise<PolicyRea
     needs_checking: strings(data.needs_checking),
     seconds: typeof data.seconds === "number" ? data.seconds : 0,
     beta: data.beta === true,
+    injection: injectionOf(data.injection),
   };
 }
 

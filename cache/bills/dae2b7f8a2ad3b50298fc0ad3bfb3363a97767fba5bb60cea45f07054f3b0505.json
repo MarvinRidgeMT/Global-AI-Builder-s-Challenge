@@ -2,32 +2,32 @@
   "fields": {
     "hospital_name": {
       "value": "USA HEALTH",
-      "confidence": 0.97,
+      "confidence": 0.95,
       "note": "",
       "normalized": null
     },
     "hospital_address": {
       "value": "1200 Magnolia Grove Blvd, Mobile, AL 36617",
-      "confidence": 0.97,
+      "confidence": 0.95,
       "note": "",
       "normalized": null
     },
     "amount_due": {
       "value": "$2,590.00",
-      "confidence": 0.95,
-      "note": "",
+      "confidence": 0.9,
+      "note": "Total across three accounts on guarantor statement",
       "normalized": 259000
     },
     "service_date": {
       "value": null,
-      "confidence": 0.3,
-      "note": "Three accounts with different service dates (03/04/2026, 06/19/2026, 09/27/2026); no single service date, see accounts list.",
+      "confidence": 0.2,
+      "note": "Three accounts with different service dates; no single date",
       "normalized": null
     },
     "account_number": {
       "value": null,
-      "confidence": 0.3,
-      "note": "Three separate accounts listed; no single account number, see accounts list.",
+      "confidence": 0.2,
+      "note": "Three separate account numbers listed; no single account",
       "normalized": null
     }
   },
@@ -38,7 +38,7 @@
     "service_date",
     "account_number"
   ],
-  "seconds": 4.85,
+  "seconds": 5.23,
   "model": "claude-sonnet-5-5",
   "quality": {
     "ok": true,
@@ -85,7 +85,7 @@
     "amounts": {
       "amount_due": {
         "value": "$2,590.00",
-        "confidence": 0.95,
+        "confidence": 0.9,
         "quote": "TOTAL AMOUNT DUE $2,590.00",
         "normalized": 259000
       },
@@ -163,7 +163,13 @@
     "updown": 0.4
   },
   "timings": {
-    "bill_read_s": 4.85
+    "bill_read_s": 5.23
+  },
+  "injection": {
+    "flagged": false,
+    "reasons": [],
+    "spans": [],
+    "notes": []
   },
   "pages": {
     "count": 1,

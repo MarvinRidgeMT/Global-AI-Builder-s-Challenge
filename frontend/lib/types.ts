@@ -31,6 +31,18 @@ export interface ImageQuality {
   reasons: string[];
 }
 
+/** S1 (backend/security/injection.py): text in a document aimed at an AI. Stable shape, see docs/SESSIONS.md. */
+export interface InjectionScan {
+  flagged: boolean;
+  /** instruction_text | hidden_text_color | hidden_text_covered | hidden_text_tiny | hidden_text_offpage |
+   *  hidden_text_invisible | pdf_javascript | pdf_annotation | model_reported_instruction | flagged_when_read |
+   *  detector_unavailable */
+  reasons: string[];
+  spans: { reason: string; page: number | null; text: string }[];
+  /** Informational only (e.g. pdf_embedded_file); never a flag. */
+  notes?: { reason: string; page: number | null; text: string }[];
+}
+
 export interface BillReadData {
   fields: Record<FieldName, BillField>;
   fields_to_confirm: string[];
@@ -42,6 +54,8 @@ export interface BillReadData {
   /** Fields the backend thinks are weak even when the AI said it was sure. */
   weak_fields: string[];
   timings?: { bill_read_s?: number };
+  /** Flagged: every field is in fields_to_confirm. Missing on cached sample reads. */
+  injection?: InjectionScan | null;
   /** Week 2: what kind of document this is and the next step, decided in plain code (backend/bill_reader/triage.py). */
   triage?: BillTriage;
   /** How many pages were read together (1 for a single photo). */
@@ -88,6 +102,65 @@ export interface EligibilityData {
   /** Year of the HHS poverty guidelines the engine used. */
   fpl_year?: number | null;
   timings?: { rules_s?: number };
+  /** Which coded rule decided this, with versions and hashes (backend/decision.py). */
+  decision?: Decision;
+}
+
+/** The comparison that decided the result. Plain code, never the AI. */
+export interface DecisionRule {
+  kind: "income_limit" | "above_all_limits" | "income_table" | "unresolved";
+  tier_id: string | null;
+  tier_type: "free" | "discounted" | null;
+  op: "<=" | "<" | ">" | ">=" | null;
+  threshold_percent: number | null;
+  percent_of_fpl: number;
+  /** "146%", or "200.4%" near a limit. */
+  percent_text: string;
+  /** English sentence, e.g. "146% ≤ 200% → likely free". */
+  text: string;
+  missing?: string[];
+}
+
+export interface DecisionTierChecked {
+  tier_id: string;
+  type: "free" | "discounted";
+  threshold_percent: number;
+  op: "<=" | "<";
+  income_qualifies: boolean | null;
+  qualifies: boolean;
+  missing: string[];
+}
+
+/** /api/eligibility `decision`: everything scripts/verify_decision.py needs to replay the result. */
+export interface Decision {
+  schema: "billback.decision/1";
+  decided_at: string;
+  status: EligibilityStatus;
+  rule: DecisionRule;
+  tiers_checked: DecisionTierChecked[];
+  inputs: { household_size: number; annual_income: number; state: string };
+  policy: {
+    slug: string;
+    hospital_name: string;
+    source_url: string | null;
+    retrieved_at: string | null;
+    sha256: string | null;
+    sha256_short: string | null;
+    rules_sha256: string;
+    page_count: number | null;
+    /** The policy rules the engine used (the AI's reading after code checks). */
+    rules: Record<string, unknown>;
+  };
+  versions: {
+    engine_version: string;
+    engine_source_sha256: string;
+    rules_schema_version: string;
+    /** null for saved policies: the model that read them wasn't recorded, so we don't guess. */
+    reader_model: string | null;
+    fpl_year: number;
+    fpl_source_url: string | null;
+    fpl_table_sha256: string;
+  };
 }
 
 export interface EligibilityRequest {
@@ -115,7 +188,7 @@ export interface GroundedField {
   status: "stated" | "not_stated" | "unclear";
   verified: boolean | null;
   needs_checking: boolean;
-  /** quote_not_found | policy_unclear | low_confidence | not_stated | failed_sanity_check */
+  /** quote_not_found | policy_unclear | low_confidence | not_stated | failed_sanity_check | instructions_found */
   problems: string[];
 }
 
@@ -136,6 +209,8 @@ export interface PolicyReadData {
   seconds: number;
   beta: boolean;
   timings?: { policy_read_s?: number };
+  /** The scan of the document just read; null for curated (scanned in tests) and typed-in policies. */
+  injection?: InjectionScan | null;
 }
 
 export interface Hospital {
@@ -156,4 +231,101 @@ export interface ManualInitial {
   /** Fields under 80% sure or flagged by the backend: highlighted on the form. */
   lowConfidence: FieldName[];
   hospital?: Hospital | null;
+}
+
+export const EOB_FIELD_NAMES = [
+  "service_date",
+  "provider",
+  "billed_amount",
+  "allowed_amount",
+  "plan_paid",
+  "patient_responsibility",
+  "deductible",
+  "copay",
+  "coinsurance",
+] as const;
+export type EobFieldName = (typeof EOB_FIELD_NAMES)[number];
+
+export interface EobField {
+  value: string;
+  confidence: number;
+  location: string;
+  note: string;
+  normalized: number | string | null;
+}
+
+export interface EobRemark {
+  code: string;
+  text: string;
+  confidence: number;
+  location: string;
+}
+
+export interface EobClaim {
+  service_date: EobField;
+  provider: EobField;
+  billed_amount: EobField;
+  allowed_amount: EobField;
+  plan_paid: EobField;
+  patient_responsibility: EobField;
+  deductible: EobField;
+  copay: EobField;
+  coinsurance: EobField;
+  status: "paid" | "denied" | "pending" | "unknown";
+  status_confidence: number;
+  status_location: string;
+  remark_codes: EobRemark[];
+}
+
+export interface EobDocument {
+  plan_name: EobField;
+  claims: EobClaim[];
+}
+
+export interface EobReadData {
+  document: EobDocument;
+  fields_to_confirm: string[];
+  seconds: number;
+  model: string;
+  /** S1: flagged -> every field is in fields_to_confirm. */
+  injection?: InjectionScan | null;
+}
+
+export interface Discrepancy {
+  code:
+    | "more_than_patient_responsibility"
+    | "claim_denied"
+    | "claim_pending"
+    | "missing_insurance_adjustment"
+    | "duplicate_looking_charge"
+    | "no_itemization"
+    | "no_matching_claim";
+  severity: "check" | "important";
+  bill_value: string;
+  eob_value: string;
+  bill_source: string;
+  eob_source: string;
+  claim_index: number | null;
+}
+
+export interface ReconciliationData {
+  matched_claim_index: number | null;
+  match_score: number;
+  discrepancies: Discrepancy[];
+}
+
+export interface ScheduleHCrosscheck {
+  hospital_slug: string;
+  hospital_name: string;
+  ein: string;
+  tax_period: string;
+  filing_url: string;
+  rendered_schedule_h_url: string | null;
+  xml_path: string;
+  retrieved_date: string;
+  free_care_fpl_percent: number | null;
+  discounted_care_fpl_percent: number | null;
+  policy_free_care_fpl_percent: number | null;
+  policy_discounted_care_fpl_percent: number | null;
+  status: "agree" | "conflict";
 }
