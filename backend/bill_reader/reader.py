@@ -17,11 +17,12 @@ from pydantic import ValidationError
 from backend.policy_reader.llm_clients import ModelClient, PolicyReaderError, PromptInput, default_client
 
 from backend.llm_retry import BILL_TOTAL_TIMEOUT_S, generate_with_retry
+from backend.security import injection
 
 from backend.security import uploads
 
 from . import image_prep, quality, validate
-from .schema import BillField, BillModelOutput, bill_strict_schema
+from .schema import FIELD_NAMES, BillField, BillModelOutput, bill_strict_schema
 
 log = logging.getLogger(__name__)
 
@@ -50,6 +51,7 @@ class BillResult:
     input_tokens: int = 0
     output_tokens: int = 0
     quality: quality.ImageQuality = quality.NOT_CHECKED
+    injection: injection.InjectionScan = injection.CLEAN  # S1: flagged -> the patient confirms every field
 
     @property
     def weak_fields(self) -> list[str]:
@@ -71,31 +73,40 @@ class BillResult:
             "unreadable": self.unreadable,
             "weak_fields": self.weak_fields,
             "timings": {"bill_read_s": round(self.seconds, 2)},
+            "injection": self.injection.to_dict(),
         }
 
 
-def _pdf_text(data: bytes) -> str:
+def _pdf_text(data: bytes) -> tuple[str, tuple[injection.Span, ...]]:
+    """Visible text of the first pages (hidden characters dropped), and the hidden spans."""
     try:
         with pdfplumber.open(io.BytesIO(data)) as pdf:
-            return "\n".join((page.extract_text() or "") for page in pdf.pages[:TEXT_PDF_PAGES])
+            texts, hidden = [], []
+            for page in pdf.pages[:TEXT_PDF_PAGES]:
+                shown, spans = injection.visible_page(page)
+                texts.append(shown.extract_text() or "")
+                hidden.extend(spans)
+            return "\n".join(texts), tuple(hidden)
     except Exception as exc:  # pdfplumber raises many types on corrupt files
         raise BillReadError("could not open that PDF") from exc
 
 
-def _build_prompt(data: bytes, kind: uploads.Kind) -> tuple[PromptInput, Optional[str]]:
-    """Return the prompt and, for text PDFs, the text used for value checks. `kind` comes from the file's bytes."""
+def _build_prompt(data: bytes, kind: uploads.Kind) -> tuple[PromptInput, Optional[str], injection.InjectionScan]:
+    """Return the prompt, for text PDFs the text used for value checks, and what the S1 scan found before the call.
+    `kind` comes from the file's bytes (S5)."""
     base = PromptInput(instructions=PROMPT_PATH.read_text(), policy_text="", strict_schema=bill_strict_schema(),
                        loose_schema=bill_strict_schema())
     if kind == "pdf":
-        text = _pdf_text(data)
+        text, hidden = _pdf_text(data)
+        scan = injection.scan_document(data, {1: text}, hidden)
         if len(text.strip()) >= TEXT_PDF_MIN_CHARS:
-            return dataclasses.replace(base, policy_text=f"=== BILL TEXT ===\n{text}"), text
-        return dataclasses.replace(base, pdf_bytes=uploads.strip_pdf_metadata(data)), None
+            return dataclasses.replace(base, policy_text=f"=== BILL TEXT ===\n{text}"), text, scan
+        return dataclasses.replace(base, pdf_bytes=uploads.strip_pdf_metadata(data)), None, scan
     try:
         part = image_prep.prepare_image(data)
     except image_prep.ImageError as exc:
         raise BillReadError(str(exc)) from exc
-    return dataclasses.replace(base, images=(part,)), None
+    return dataclasses.replace(base, images=(part,)), None, injection.CLEAN
 
 
 def _parse(text: str) -> BillModelOutput:
@@ -110,6 +121,18 @@ def _describe_invalid(exc: ValidationError | json.JSONDecodeError) -> str:
     return f"{len(parts)} schema error(s): " + "; ".join(parts)
 
 
+def _scan_model_output(raw: BillModelOutput) -> injection.InjectionScan:
+    """For photos, code can't see hidden text: use what the model reported, and check the values it returned."""
+    found = injection.CLEAN
+    if raw.suspicious_text.strip():
+        found = injection.InjectionScan((injection.Span(injection.REASON_MODEL_REPORTED, None,
+                                                        raw.suspicious_text.strip()[:injection.MAX_SPAN_CHARS]),))
+    for name in FIELD_NAMES:
+        f = getattr(raw, name)
+        found = found.merge(injection.scan_text(f"{f.value or ''} {f.note}"))
+    return found
+
+
 def read_bill(data: bytes, content_type: str = "", *, client: Optional[ModelClient] = None) -> BillResult:
     """`content_type` is the browser's claim and is ignored: the type comes from the bytes (uploads.sniff).
     Raises BillReadError (with an error code) for files we refuse or can't read."""
@@ -120,7 +143,7 @@ def read_bill(data: bytes, content_type: str = "", *, client: Optional[ModelClie
     start = time.perf_counter()
     try:
         kind = uploads.check_bill_upload(data)
-        prompt, pdf_text = _build_prompt(data, kind)
+        prompt, pdf_text, scan = _build_prompt(data, kind)
     except uploads.UploadRejected as exc:
         raise BillReadError(str(exc), exc.code) from exc
     photo_quality = quality.NOT_CHECKED if kind == "pdf" else quality.check_image(data)
@@ -145,9 +168,14 @@ def read_bill(data: bytes, content_type: str = "", *, client: Optional[ModelClie
             raise PolicyReaderError(f"model output for the bill was invalid after retry: {_describe_invalid(exc2)}") from None
 
     fields = validate.validate_fields(raw, pdf_text)
+    scan = scan.merge(_scan_model_output(raw))
+    if scan.flagged:
+        log.warning("bill reader: document flagged for possible prompt injection: %s", ",".join(scan.reasons))
     return BillResult(
         fields=fields,
-        fields_to_confirm=validate.fields_to_confirm(fields),
+        # A flagged bill: the patient confirms every field, whatever the confidence.
+        fields_to_confirm=list(FIELD_NAMES) if scan.flagged else validate.fields_to_confirm(fields),
+        injection=scan,
         seconds=time.perf_counter() - start,
         model=result.model,
         input_tokens=tokens_in,

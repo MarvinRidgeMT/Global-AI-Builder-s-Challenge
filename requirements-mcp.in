@@ -1,0 +1,6 @@
+# Optional: run BillBack as an MCP server on your own machine (python -m backend.mcp_server; see docs/MCP.md).
+# Not installed on Vercel. Recompile:
+#   uv pip compile requirements-mcp.in --universal --python-version 3.12 --generate-hashes -o requirements-mcp.txt
+-c requirements.txt
+-r requirements.in
+mcp

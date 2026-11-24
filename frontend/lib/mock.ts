@@ -2,7 +2,7 @@
 // Used only when NEXT_PUBLIC_DEMO_MODE=1 and the backend can't answer, and always
 // shown under a "Sample" banner. Never present any of this as a real result.
 
-import type { BillReadData, EligibilityData, EligibilityStatus, EobField, EobReadData } from "./types";
+import type { BillReadData, Decision, EligibilityData, EligibilityStatus, EobField, EobReadData } from "./types";
 
 const SAMPLE_HOSPITAL = "Sample Hospital";
 
@@ -128,3 +128,45 @@ export const MOCK_ELIGIBILITY: Record<EligibilityStatus, EligibilityData> = {
 
 /** The one sample result shown when the eligibility service isn't connected. */
 export const MOCK_ELIGIBILITY_DEFAULT = MOCK_ELIGIBILITY.likely_free;
+
+/** Sample `decision` for the /states gallery (shape of backend/decision.py). Fictional policy. */
+export const MOCK_DECISION: Decision = {
+  schema: "billback.decision/1",
+  decided_at: "2026-11-24T12:00:00+00:00",
+  status: "likely_free",
+  rule: {
+    kind: "income_limit",
+    tier_id: "free",
+    tier_type: "free",
+    op: "<=",
+    threshold_percent: 200,
+    percent_of_fpl: 150,
+    percent_text: "150%",
+    text: "150% ≤ 200% → likely free",
+  },
+  tiers_checked: [
+    { tier_id: "free", type: "free", threshold_percent: 200, op: "<=", income_qualifies: true, qualifies: true, missing: [] },
+    { tier_id: "discount-0", type: "discounted", threshold_percent: 400, op: "<=", income_qualifies: true, qualifies: true, missing: [] },
+  ],
+  inputs: { household_size: 3, annual_income: 41000, state: "AL" },
+  policy: {
+    slug: "sample-general",
+    hospital_name: "Sample General Hospital (fictional)",
+    source_url: null,
+    retrieved_at: "2026-11-22",
+    sha256: "0".repeat(64),
+    sha256_short: "000000000000",
+    rules_sha256: "1".repeat(64),
+    page_count: 7,
+    rules: {},
+  },
+  versions: {
+    engine_version: "sample",
+    engine_source_sha256: "2".repeat(64),
+    rules_schema_version: "1.0",
+    reader_model: null,
+    fpl_year: 2026,
+    fpl_source_url: null,
+    fpl_table_sha256: "3".repeat(64),
+  },
+};
