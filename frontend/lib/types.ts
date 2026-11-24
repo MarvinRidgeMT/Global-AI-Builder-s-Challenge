@@ -31,6 +31,18 @@ export interface ImageQuality {
   reasons: string[];
 }
 
+/** S1 (backend/security/injection.py): text in a document aimed at an AI. Stable shape, see docs/SESSIONS.md. */
+export interface InjectionScan {
+  flagged: boolean;
+  /** instruction_text | hidden_text_color | hidden_text_covered | hidden_text_tiny | hidden_text_offpage |
+   *  hidden_text_invisible | pdf_javascript | pdf_annotation | model_reported_instruction | flagged_when_read |
+   *  detector_unavailable */
+  reasons: string[];
+  spans: { reason: string; page: number | null; text: string }[];
+  /** Informational only (e.g. pdf_embedded_file); never a flag. */
+  notes?: { reason: string; page: number | null; text: string }[];
+}
+
 export interface BillReadData {
   fields: Record<FieldName, BillField>;
   fields_to_confirm: string[];
@@ -42,6 +54,8 @@ export interface BillReadData {
   /** Fields the backend thinks are weak even when the AI said it was sure. */
   weak_fields: string[];
   timings?: { bill_read_s?: number };
+  /** Flagged: every field is in fields_to_confirm. Missing on cached sample reads. */
+  injection?: InjectionScan | null;
   /** Week 2: what kind of document this is and the next step, decided in plain code (backend/bill_reader/triage.py). */
   triage?: BillTriage;
   /** How many pages were read together (1 for a single photo). */
@@ -115,7 +129,7 @@ export interface GroundedField {
   status: "stated" | "not_stated" | "unclear";
   verified: boolean | null;
   needs_checking: boolean;
-  /** quote_not_found | policy_unclear | low_confidence | not_stated | failed_sanity_check */
+  /** quote_not_found | policy_unclear | low_confidence | not_stated | failed_sanity_check | instructions_found */
   problems: string[];
 }
 
@@ -136,6 +150,8 @@ export interface PolicyReadData {
   seconds: number;
   beta: boolean;
   timings?: { policy_read_s?: number };
+  /** The scan of the document just read; null for curated (scanned in tests) and typed-in policies. */
+  injection?: InjectionScan | null;
 }
 
 export interface Hospital {
@@ -156,4 +172,101 @@ export interface ManualInitial {
   /** Fields under 80% sure or flagged by the backend: highlighted on the form. */
   lowConfidence: FieldName[];
   hospital?: Hospital | null;
+}
+
+export const EOB_FIELD_NAMES = [
+  "service_date",
+  "provider",
+  "billed_amount",
+  "allowed_amount",
+  "plan_paid",
+  "patient_responsibility",
+  "deductible",
+  "copay",
+  "coinsurance",
+] as const;
+export type EobFieldName = (typeof EOB_FIELD_NAMES)[number];
+
+export interface EobField {
+  value: string;
+  confidence: number;
+  location: string;
+  note: string;
+  normalized: number | string | null;
+}
+
+export interface EobRemark {
+  code: string;
+  text: string;
+  confidence: number;
+  location: string;
+}
+
+export interface EobClaim {
+  service_date: EobField;
+  provider: EobField;
+  billed_amount: EobField;
+  allowed_amount: EobField;
+  plan_paid: EobField;
+  patient_responsibility: EobField;
+  deductible: EobField;
+  copay: EobField;
+  coinsurance: EobField;
+  status: "paid" | "denied" | "pending" | "unknown";
+  status_confidence: number;
+  status_location: string;
+  remark_codes: EobRemark[];
+}
+
+export interface EobDocument {
+  plan_name: EobField;
+  claims: EobClaim[];
+}
+
+export interface EobReadData {
+  document: EobDocument;
+  fields_to_confirm: string[];
+  seconds: number;
+  model: string;
+  /** S1: flagged -> every field is in fields_to_confirm. */
+  injection?: InjectionScan | null;
+}
+
+export interface Discrepancy {
+  code:
+    | "more_than_patient_responsibility"
+    | "claim_denied"
+    | "claim_pending"
+    | "missing_insurance_adjustment"
+    | "duplicate_looking_charge"
+    | "no_itemization"
+    | "no_matching_claim";
+  severity: "check" | "important";
+  bill_value: string;
+  eob_value: string;
+  bill_source: string;
+  eob_source: string;
+  claim_index: number | null;
+}
+
+export interface ReconciliationData {
+  matched_claim_index: number | null;
+  match_score: number;
+  discrepancies: Discrepancy[];
+}
+
+export interface ScheduleHCrosscheck {
+  hospital_slug: string;
+  hospital_name: string;
+  ein: string;
+  tax_period: string;
+  filing_url: string;
+  rendered_schedule_h_url: string | null;
+  xml_path: string;
+  retrieved_date: string;
+  free_care_fpl_percent: number | null;
+  discounted_care_fpl_percent: number | null;
+  policy_free_care_fpl_percent: number | null;
+  policy_discounted_care_fpl_percent: number | null;
+  status: "agree" | "conflict";
 }

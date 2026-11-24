@@ -7,20 +7,25 @@ import { DevPanel } from "@/components/DevPanel";
 import { Footer } from "@/components/Footer";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Nav } from "@/components/Nav";
+import { TranslationNotice } from "@/components/TranslationNotice";
 import { Hero } from "@/components/hero/Hero";
 import { Sky } from "@/components/hero/Sky";
-import { checkEligibility, manualPolicy, readBill, readPolicyFile, readPolicyUrl } from "@/lib/api";
+import { AccessibilityProvider } from "@/lib/accessibility";
+import { checkEligibility, manualPolicy, readBill, readEob, readPolicyFile, readPolicyUrl } from "@/lib/api";
 import type { LiveAction } from "@/lib/errors";
 import { useLiveMode } from "@/lib/hospitals";
-import { I18nProvider } from "@/lib/i18n";
-import { MOCK_BILL_READ } from "@/lib/mock";
+import { I18nProvider, useI18n, type MessageKey } from "@/lib/i18n";
+import { MOCK_BILL_READ, MOCK_EOB_READ } from "@/lib/mock";
 import { useParallax, useReducedMotionPref } from "@/lib/motion";
+import type { NavigatorCase } from "@/lib/navigator";
 import {
   FIELD_NAMES,
   type BillReadData,
   type ConfirmedBill,
   type EligibilityData,
   type EligibilityRequest,
+  type EobDocument,
+  type EobReadData,
   type FieldName,
   type Hospital,
   type ManualInitial,
@@ -33,20 +38,24 @@ import { LivePolicyStep } from "./LivePolicyStep";
 import { ManualEntry } from "./ManualEntry";
 import { emptyDraft, NotListed, type NotListedDraft, type NotListedFocus, type PolicyInput } from "./NotListed";
 import { EMPTY_DRAFT, QuestionsStep, type Answers, type AnswersDraft } from "./QuestionsStep";
+import { InsuranceStep } from "./InsuranceStep";
 import { ReadingStep } from "./ReadingStep";
 import { ResultStep } from "./ResultStep";
 import type { Entrance } from "./StepCard";
 import { UploadStep } from "./UploadStep";
 
-type Step = "hero" | "upload" | "reading" | "manual" | "notListed" | "livePolicy" | "questions" | "result";
+type Step = "hero" | "upload" | "reading" | "insurance" | "manual" | "notListed" | "livePolicy" | "questions" | "result";
 
 interface Reading {
   attempt: number;
   /** Kept in memory only, so "Try again" can resend them and "Add page 1" can read them with the new page.
    *  Empty for the sample reading. */
   files: File[];
+  eobFile: File | null;
   promise: Promise<BillReadData>;
+  eobPromise: Promise<EobReadData> | null;
   sample: boolean;
+  sampleInsurance: boolean;
 }
 
 interface Checking {
@@ -84,6 +93,7 @@ function quiet<T>(promise: Promise<T>): Promise<T> {
  * Everything lives in React state. Nothing is stored, so a refresh starts over.
  */
 function FlowInner() {
+  const { lang, t } = useI18n();
   const reduce = useReducedMotionPref();
   const parallax = useParallax(!reduce);
 
@@ -91,6 +101,7 @@ function FlowInner() {
   const [entrance, setEntrance] = useState<Entrance>("hero");
   const [reading, setReading] = useState<Reading | null>(null);
   const [bill, setBill] = useState<ConfirmedBill | null>(null);
+  const [eob, setEob] = useState<EobDocument | null>(null);
   const [checking, setChecking] = useState<Checking | null>(null);
   // The manual form's starting point when the patient leaves a reading (everything read so far).
   const [manualInitial, setManualInitial] = useState<ManualInitial | null>(null);
@@ -102,6 +113,10 @@ function FlowInner() {
   const [answers, setAnswers] = useState<AnswersDraft>(EMPTY_DRAFT);
   const [billFromPolicy, setBillFromPolicy] = useState(false);
   const liveMode = useLiveMode();
+  const [navigatorMode, setNavigatorMode] = useState(false);
+  const [navigatorCases, setNavigatorCases] = useState<NavigatorCase[]>([]);
+  const activeCase = useRef<string | null>(null);
+  const caseCount = useRef(0);
   const attempts = useRef(0);
   const visited = useRef(false);
 
@@ -111,6 +126,21 @@ function FlowInner() {
       return next;
     });
   }, []);
+
+  const ensureNavigatorCase = useCallback(() => {
+    if (!navigatorMode || activeCase.current) return;
+    caseCount.current += 1;
+    const id = `case-${caseCount.current}`;
+    activeCase.current = id;
+    setNavigatorCases((items) => [...items, {
+      id,
+      label: t("navigator.case_label", { n: caseCount.current }),
+      status: "started",
+      packet: null,
+      hospital: "",
+      result: "",
+    }]);
+  }, [navigatorMode, t]);
 
   // Each new step starts at the top of the page. Back on the hero, focus returns to the CTA.
   useEffect(() => {
@@ -125,24 +155,47 @@ function FlowInner() {
     return () => window.clearTimeout(timer);
   }, [step, reduce]);
 
+  useEffect(() => {
+    if (navigatorMode && step !== "hero") ensureNavigatorCase();
+  }, [ensureNavigatorCase, navigatorMode, step]);
+
   const startReadingPages = useCallback(
-    (files: File[]) => {
+    (files: File[], eobFile: File | null = null) => {
+      ensureNavigatorCase();
       attempts.current += 1;
       setReading({
         attempt: attempts.current,
         files,
+        eobFile,
         sample: files.length === 0,
+        sampleInsurance: false,
         promise: quiet(files.length ? readBill(files) : Promise.resolve(MOCK_BILL_READ)),
+        eobPromise: eobFile ? quiet(readEob(eobFile)) : null,
       });
       go("reading");
     },
-    [go],
+    [ensureNavigatorCase, go],
   );
 
   const startReading = useCallback(
-    (file: File | null) => startReadingPages(file ? [file] : []),
+    (file: File | null, eobFile: File | null = null) => startReadingPages(file ? [file] : [], eobFile),
     [startReadingPages],
   );
+
+  const startSampleInsurance = useCallback(() => {
+    ensureNavigatorCase();
+    attempts.current += 1;
+    setReading({
+      attempt: attempts.current,
+      files: [],
+      eobFile: null,
+      sample: true,
+      sampleInsurance: true,
+      promise: Promise.resolve(MOCK_BILL_READ),
+      eobPromise: Promise.resolve(MOCK_EOB_READ),
+    });
+    go("reading");
+  }, [ensureNavigatorCase, go]);
 
   const startChecking = useCallback(
     (request: EligibilityRequest, benefits: Benefits = "skip") => {
@@ -163,9 +216,9 @@ function FlowInner() {
     (confirmed: ConfirmedBill) => {
       setBill(confirmed);
       setBillFromPolicy(false);
-      go("questions");
+      go(reading?.eobPromise ? "insurance" : "questions");
     },
-    [go],
+    [go, reading],
   );
 
   const openManual = useCallback(
@@ -218,6 +271,29 @@ function FlowInner() {
     [go, pendingFields],
   );
 
+  const confirmInsurance = useCallback((confirmed: EobDocument) => {
+    setEob(confirmed);
+    go("questions");
+  }, [go]);
+
+  const skipInsurance = useCallback(() => {
+    setEob(null);
+    go("questions");
+  }, [go]);
+
+  const retryInsurance = useCallback(() => {
+    if (!reading?.eobFile) {
+      skipInsurance();
+      return;
+    }
+    attempts.current += 1;
+    setReading((current) => current ? {
+      ...current,
+      attempt: attempts.current,
+      eobPromise: quiet(readEob(current.eobFile as File)),
+    } : current);
+  }, [reading, skipInsurance]);
+
   const onAnswers = useCallback(
     ({ household, income, benefits }: Answers, draft: AnswersDraft) => {
       setAnswers(draft);
@@ -248,6 +324,7 @@ function FlowInner() {
   const startOver = useCallback(() => {
     setReading(null);
     setBill(null);
+    setEob(null);
     setChecking(null);
     setManualInitial(null);
     setPendingFields(null);
@@ -256,20 +333,66 @@ function FlowInner() {
     setPolicyJob(null);
     setAnswers(EMPTY_DRAFT);
     setBillFromPolicy(false);
+    activeCase.current = null;
     go("hero");
   }, [go]);
+
+  const navigatorResult = useCallback((data: EligibilityData) => {
+    const id = activeCase.current;
+    if (!navigatorMode || !id || !bill || !checking) return;
+    const titleKey = `result.title.${data.status}` as MessageKey;
+    setNavigatorCases((items) => items.map((item) => item.id === id ? {
+      ...item,
+      status: "result",
+      hospital: data.hospital_name || bill.hospital.name,
+      result: t(titleKey),
+      packet: {
+        bill: bill.fields,
+        hospital_slug: bill.hospital.slug,
+        household_size: checking.household,
+        annual_income: checking.request.annual_income,
+        eligibility: {
+          status: data.status,
+          percent_of_fpl: data.percent_of_fpl,
+          quote: data.evidence.quote,
+          page: data.evidence.page,
+          fpl_year: data.fpl_year ?? null,
+        },
+        lang: lang === "es" ? "es" : "en",
+        benefits: checking.benefits === "yes",
+      },
+    } : item));
+  }, [bill, checking, lang, navigatorMode, t]);
+
+  const navigatorPacketDownloaded = useCallback(() => {
+    const id = activeCase.current;
+    if (!id) return;
+    setNavigatorCases((items) => items.map((item) => item.id === id ? { ...item, status: "packet_downloaded" } : item));
+  }, []);
+
+  const navigatorAllDownloaded = useCallback((ids: string[]) => {
+    const downloaded = new Set(ids);
+    setNavigatorCases((items) => items.map((item) => downloaded.has(item.id) ? { ...item, status: "packet_downloaded" } : item));
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className={step === "hero" ? "stage" : "stage in-step"}>
         <Sky parallax={parallax} />
-        <Nav />
+        <Nav navigatorMode={navigatorMode} onNavigatorMode={(value) => {
+          setNavigatorMode(value);
+        }} />
+        <TranslationNotice />
+        {navigatorMode && <p className="navigator-notice">{t("navigator.active_note")}</p>}
         <main>
           <AnimatePresence mode="wait">
             {step === "hero" && (
               <Hero
                 key={reduce ? "hero-still" : "hero"}
-                onStart={() => go("upload")}
+                onStart={() => {
+                  ensureNavigatorCase();
+                  go("upload");
+                }}
                 parallax={parallax}
                 reduce={reduce}
               />
@@ -280,7 +403,24 @@ function FlowInner() {
                 entrance={entrance}
                 reduce={reduce}
                 onFile={startReading}
-                onManual={() => openManual(null)}
+                onSampleInsurance={startSampleInsurance}
+                onManual={() => {
+                  ensureNavigatorCase();
+                  openManual(null);
+                }}
+                navigator={navigatorMode}
+              />
+            )}
+            {step === "insurance" && reading?.eobPromise && (
+              <InsuranceStep
+                key={`insurance-${reading.attempt}`}
+                entrance={entrance}
+                reduce={reduce}
+                reading={reading.eobPromise}
+                sample={reading.sampleInsurance}
+                onConfirm={confirmInsurance}
+                onRetry={retryInsurance}
+                onSkip={skipInsurance}
               />
             )}
             {step === "reading" && reading && (
@@ -292,10 +432,13 @@ function FlowInner() {
                 sample={reading.sample}
                 onConfirm={onConfirm}
                 onNotListed={onNotListed}
-                onRetry={() => (reading.files.length ? startReadingPages(reading.files) : go("upload"))}
-                onAddPages={(more) => startReadingPages([...reading.files, ...more])}
+                onRetry={() => (reading.files.length ? startReadingPages(reading.files, reading.eobFile) : go("upload"))}
+                onAddPages={(more) => startReadingPages([...reading.files, ...more], reading.eobFile)}
                 onRetake={() => go("upload")}
-                onManual={(initial) => openManual(initial ?? null)}
+                onManual={(initial) => {
+                  ensureNavigatorCase();
+                  openManual(initial ?? null);
+                }}
                 onSample={() => startReading(null)}
               />
             )}
@@ -349,6 +492,7 @@ function FlowInner() {
                 initial={answers}
                 onSubmit={onAnswers}
                 onBack={onQuestionsBack}
+                navigator={navigatorMode}
               />
             )}
             {step === "result" && checking && bill && (
@@ -361,9 +505,15 @@ function FlowInner() {
                 household={checking.household}
                 income={checking.request.annual_income}
                 benefits={checking.benefits}
+                eob={eob}
                 onRetry={() => startChecking(checking.request, checking.benefits)}
                 onEditAnswers={() => go("questions")}
                 onStartOver={startOver}
+                navigator={navigatorMode}
+                navigatorCases={navigatorCases}
+                onResult={navigatorResult}
+                onPacketDownloaded={navigatorPacketDownloaded}
+                onNavigatorDownloaded={navigatorAllDownloaded}
               />
             )}
           </AnimatePresence>
@@ -380,7 +530,9 @@ function FlowInner() {
 export function Flow() {
   return (
     <I18nProvider>
-      <FlowInner />
+      <AccessibilityProvider>
+        <FlowInner />
+      </AccessibilityProvider>
     </I18nProvider>
   );
 }

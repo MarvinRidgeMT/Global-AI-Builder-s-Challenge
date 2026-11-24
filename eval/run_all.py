@@ -74,6 +74,7 @@ def run_steps(offline: bool, runs: int) -> dict[str, Optional[str]]:
     errors["messy"] = _step("messy documents" + (" (re-scored, no model call)" if offline else ""),
                             _main_of("bench_messy_bills"), ["--rescore"] if offline else [])
     errors["grounding"] = _step("policy grounding + accuracy", _main_of("policy_grounding"), [])
+    errors["policy_bench"] = _step("policy reader vs regex baseline", _main_of("bench_policy_reader"), [])
     errors["households"] = _step("households end to end", _main_of("run_households"), [])
     if load_result("live_mode_check") is None:
         errors["live_mode"] = _step("live mode check", _main_of("live_mode_check"), [])
@@ -212,6 +213,76 @@ def policy_section(g: Optional[dict[str, Any]]) -> list[str]:
     return lines
 
 
+def policy_bench_row(pb: dict[str, Any]) -> tuple[str, str]:
+    s, acc = pb["summary"], pb["accuracy"]
+    measured = ("pending (no person-verified key yet)" if acc["status"] == "pending"
+                else f"AI {acc['ai_correct']}/{acc['verified_fields']} vs. baseline {acc['baseline_correct']}/{acc['verified_fields']} (person-verified)")
+    return ("Policy income limits, AI reader vs. regex baseline",
+            f"agree on {s['agree']}/{s['fields_compared']} fields ({s['policies_compared']} policies); which is right: {measured}")
+
+
+def policy_bench_section(pb: Optional[dict[str, Any]]) -> list[str]:
+    lines = ["## 2b. Policy reader: AI vs. a regex baseline (rubric A1)", ""]
+    if not pb:
+        return lines + ["Not run yet: `python -m eval.bench_policy_reader`.", ""]
+    s, acc = pb["summary"], pb["accuracy"]
+    lines += [stamp(pb), "", f"Method A: {pb['method_a']}. Method B: {pb['method_b']}. Fields: the free-care income limit and "
+              "the top discount income limit (% of the poverty line), the two numbers the answer hangs on.", ""]
+    if acc["status"] == "pending":
+        lines += ["**Which method is right: pending.** No answer-key row is verified by a person yet, so this section reports "
+                  "only where the two methods **agree**. Agreement is not accuracy: both can be wrong the same way, and "
+                  "where they disagree either one may be right. TODO(team, B): verify the key; this section then scores both.", ""]
+    else:
+        lines += [f"**Against the person-verified key ({acc['verified_fields']} fields):** AI {acc['ai_correct']}/"
+                  f"{acc['verified_fields']}, baseline {acc['baseline_correct']}/{acc['verified_fields']}.", ""]
+        lines += [f"- {m['hospital']} `{m['field']}`: person {m['person']}, AI {m['ai']}, baseline {m['baseline']}" for m in acc["misses"]]
+        lines += [""]
+    lines += ["| Field | Methods agree | Baseline found a number | AI found a number |", "|---|---|---|---|"]
+    for f, v in s["by_field"].items():
+        lines.append(f"| {f.replace('_', ' ')} | {v['agree']}/{v['total']} | {v['baseline_found']}/{v['total']} | {v['ai_found']}/{v['total']} |")
+    lines += ["", f"Policies compared: {s['policies_compared']} of {s['policies']} cached (skipped, no PDF in the repo: "
+              f"{', '.join(x['policy'] for x in s['skipped']) or 'none'}).", "",
+              "Every disagreement (the AI's value, the baseline's value, and the sentence the baseline took it from):", ""]
+    for d in s["disagreements"]:
+        sent = " ".join((d["baseline_sentence"] or "").replace("|", "/").split())[:240]
+        lines.append(f"- {d['policy']} `{d['field']}`: AI {d['ai']}, baseline {d['baseline']}"
+                     + (f" (from: “{sent}”)" if sent else " (baseline found no number)"))
+    lines += ["", "The baseline was tuned twice after reading its misses (sentences split at PDF line breaks; a program name "
+              "between “100%” and “discount”), then given the AI reader's own text extraction; see the docstring of "
+              "`eval/baselines/policy_regex.py`. Unit tests: `backend/tests/test_policy_regex_baseline.py`.", ""]
+    return lines
+
+
+def repeat_identical(rep: dict[str, Any]) -> tuple[int, int, int, int]:
+    """(runs identical to run 1 on what the app uses, runs, eligibility runs identical, eligibility runs)."""
+    from eval.repeat_runs import engine_identical_runs
+
+    n = rep["runs"]
+    same = sum(b["identical_runs"] for b in rep["bills"])
+    same += sum(engine_identical_runs(p) or p["decision_values_identical_runs"] for p in rep["policies"])
+    total = n * (len(rep["bills"]) + len(rep["policies"]))
+    elig = sum(p["eligibility_identical_runs"] for p in rep["policies"])
+    return same, total, elig, n * len(rep["policies"])
+
+
+def unseen_identical(rep: dict[str, Any]) -> Optional[tuple[int, int, int, int]]:
+    done = [p for p in rep.get("unseen_policies") or [] if "skipped" not in p]
+    if not done:
+        return None
+    return (sum(p["engine_values_identical_runs"] for p in done), sum(p["runs"] for p in done),
+            sum(p["eligibility_identical_runs"] for p in done), sum(p["runs"] for p in done))
+
+
+def repeat_summary_row(rep: dict[str, Any]) -> tuple[str, str]:
+    same, total, elig, elig_total = repeat_identical(rep)
+    n = rep["runs"]
+    text = f"{same}/{total} runs; eligibility {elig}/{elig_total}"
+    unseen = unseen_identical(rep)
+    if unseen:
+        text += f". Unseen live-mode hospitals ({rep['unseen_runs']}× each): {unseen[0]}/{unseen[1]} runs; eligibility {unseen[2]}/{unseen[3]}"
+    return (f"Repeat runs identical ({n}× each, {len(rep['bills'])} bills + {len(rep['policies'])} policies; values the app uses)", text)
+
+
 def repeat_section(rep: Optional[dict[str, Any]]) -> list[str]:
     lines = ["## 3. Repeatability (rubric R2)", ""]
     if not rep:
@@ -219,19 +290,48 @@ def repeat_section(rep: Optional[dict[str, Any]]) -> list[str]:
     n = rep["runs"]
     lines += [stamp(rep), f"_Bills run {rep.get('bills_generated_at', '?')}; policies run {rep.get('policies_generated_at', '?')}._", "",
               f"Same input, {n} fresh model calls each (no cache). {rep['determinism_note']}", "",
-              "| Input | Identical extracted values | Identical rules (decision values) | Identical full rules JSON | Identical eligibility (3 households) |",
-              "|---|---|---|---|---|"]
+              "| Input | Identical extracted values | Identical rule values the engine uses | Identical incl. informational fields | Identical full rules JSON | Identical eligibility (3 households) |",
+              "|---|---|---|---|---|---|"]
+    from eval.repeat_runs import INFORMATIONAL_KEYS, engine_identical_runs
+
     for b in rep["bills"]:
-        lines.append(f"| Bill {b['bill']} | {b['identical_runs']}/{n} | — | — | — |")
+        lines.append(f"| Bill {b['bill']} | {b['identical_runs']}/{n} | — | — | — | — |")
     for p in rep["policies"]:
-        lines.append(f"| Policy {p['policy']} | — | {p['decision_values_identical_runs']}/{n} | {p['full_json_identical_runs']}/{n} | "
+        eng = engine_identical_runs(p)
+        lines.append(f"| Policy {p['policy']} | — | {f'{eng}/{n}' if eng is not None else 'not saved'} | "
+                     f"{p['decision_values_identical_runs']}/{n} | {p['full_json_identical_runs']}/{n} | "
                      f"{p['eligibility_identical_runs']}/{n} |")
+    lines += ["", f"Informational fields ({', '.join(f'`{k}`' for k in INFORMATIONAL_KEYS)}) are extracted and kept, but neither "
+              "the rules engine nor the screens read them: every tier is checked as a percent of the poverty line, and the "
+              "dollar-table case uses `uses_income_table`. `backend/tests/test_repeat_values.py` proves it: on all cached "
+              "policies, changing `income_basis` to each of its 4 values never changes the answer for 5 households. A policy "
+              "whose saved run lists only informational differences matched on every engine value in every run."]
     diffs = [(f"bill {b['bill']}", k, v) for b in rep["bills"] for k, v in b["differences"].items()] + \
             [(f"policy {p['policy']}", k, v) for p in rep["policies"] for k, v in {**p["decision_differences"], **p["eligibility_differences"]}.items()]
     lines += ["", "What differed between runs:" if diffs else "Nothing that the app uses differed between runs.", ""]
-    lines += [f"- {where}: `{key}` took {len(vals)} values: {', '.join(f'`{v}`' for v in vals)}" for where, key, vals in diffs]
+    lines += [f"- {where}: `{key}`{' (informational, not used to decide)' if key in INFORMATIONAL_KEYS else ''} took "
+              f"{len(vals)} values: {', '.join(f'`{v}`' for v in vals)}" for where, key, vals in diffs]
     lines += ["", "Full-JSON differences are wording (quotes, tier descriptions, warnings); the table above separates them "
               "from the values the rules engine uses.", ""]
+    unseen = rep.get("unseen_policies") or []
+    if unseen:
+        m = rep.get("unseen_runs", "?")
+        lines += ["", f"### Hospitals live mode had never seen ({m} fresh reads each, run {rep.get('unseen_generated_at', '?')})", "",
+                  "The same check on the live-mode hospitals from section 9 (policy fetched once, then read in memory each time).", "",
+                  "| Policy | Identical rule values the engine uses | Identical full rules JSON | Identical eligibility (3 households) | Cost per read |",
+                  "|---|---|---|---|---|"]
+        for p in unseen:
+            if "skipped" in p:
+                lines.append(f"| {p['policy']} | not run ({p['skipped']}) | — | — | — |")
+                continue
+            lines.append(f"| {p['url']} | {p['engine_values_identical_runs']}/{m} | {p['full_json_identical_runs']}/{m} | "
+                         f"{p['eligibility_identical_runs']}/{m} | {money(p['avg_cost_usd'])} |")
+        lines += ["", "What differed:", ""]
+        lines += [f"- {p['url']}: `{k}` took {len(v)} values: {', '.join(f'`{x}`' for x in v)}"
+                  for p in unseen if "skipped" not in p for k, v in {**p["decision_differences"], **p["eligibility_differences"]}.items()]
+        lines += ["", "A field that flips to “unclear” is flagged “needs checking” and shown to the patient, never used "
+                  "silently; that is why eligibility can stay identical while a rule's status changes. These hospitals were "
+                  "not used to tune the prompt.", ""]
     before = rep.get("policies_before_prompt_fix")
     if before:
         lines += ["### Before and after fixing the prompt", "",
@@ -281,41 +381,172 @@ def _manual_rows() -> list[dict[str, str]]:
     return list(csv.DictReader(MANUAL_TIMING.open(newline="")))
 
 
-def timing_section(bench_stats: dict[str, Any], rep: Optional[dict[str, Any]], hh: Optional[dict[str, Any]]) -> list[str]:
+BILL_COST_TARGET_USD = 0.05  # the brief's target: under $0.05 per bill
+
+
+def _mean(xs: list[float]) -> Optional[float]:
+    return sum(xs) / len(xs) if xs else None
+
+
+def manual_vs_billback(rep: Optional[dict[str, Any]], pb_accuracy: Optional[dict[str, Any]] = None) -> str:
+    """One line for the results slide: a person with a stopwatch vs BillBack on the same job."""
+    rows = [r for r in _manual_rows() if r["minutes_to_find_6_fields"] and TODO not in r["minutes_to_find_6_fields"]]
+    minutes = []
+    for r in rows:
+        try:
+            minutes.append(float(r["minutes_to_find_6_fields"]))
+        except ValueError:
+            continue
+    policy_secs = _mean([p["avg_seconds"] for p in (rep or {}).get("policies", [])])
+    by_hand = f"avg {minutes and round(_mean(minutes), 1)} min per policy (n={len(minutes)})" if minutes else f"pending ({TODO}: stopwatch rows)"
+    correct = ("pending (person-verified key)" if not pb_accuracy or pb_accuracy.get("status") == "pending"
+               else f"{pb_accuracy['ai_correct']}/{pb_accuracy['verified_fields']} (person-verified)")
+    return f"By hand: {by_hand} · BillBack: {secs(policy_secs)} per new policy (cached hospital ~0 s) · fields correct: {correct}"
+
+
+def timing_section(bench_stats: dict[str, Any], rep: Optional[dict[str, Any]], hh: Optional[dict[str, Any]],
+                   live: Optional[dict[str, Any]] = None, pb: Optional[dict[str, Any]] = None) -> list[str]:
     lines = ["## 5. Speed and cost (rubric V2)", ""]
     a = bench_stats.get("a") or {}
-    policy_secs = [p["avg_seconds"] for p in (rep or {}).get("policies", [])]
-    policy_cost = [p["avg_cost_usd"] for p in (rep or {}).get("policies", [])]
-    avg_policy = sum(policy_secs) / len(policy_secs) if policy_secs else None
+    policy_secs = _mean([p["avg_seconds"] for p in (rep or {}).get("policies", [])])
+    policy_cost = _mean([p["avg_cost_usd"] for p in (rep or {}).get("policies", [])])
+    live_ok = [r for r in (live or {}).get("rows", []) if "error" not in r]
+    live_secs, live_cost = _mean([r["seconds"] for r in live_ok]), _mean([r["cost_usd"] for r in live_ok if r.get("cost_usd")])
+    bill_cost = a.get("avg_cost_usd")
     lines += ["| Step | Average | Source |", "|---|---|---|",
-              f"| Bill read (AI) | {secs(a.get('avg_seconds'))}, {money(a.get('avg_cost_usd'))} | bill benchmark, Method A |",
-              f"| Policy read, first time a hospital is seen (AI) | {secs(avg_policy)}, "
-              f"{money(sum(policy_cost) / len(policy_cost) if policy_cost else None)} | repeat runs (3 policies × {(rep or {}).get('runs', '—')}) |",
+              f"| Bill read (AI) | {secs(a.get('avg_seconds'))}, {money(bill_cost)} | bill benchmark, Method A ({a.get('bills_run', '—')} bills) |",
+              f"| Policy read, first time a curated hospital is seen (AI) | {secs(policy_secs)}, {money(policy_cost)} | "
+              f"repeat runs (3 policies × {(rep or {}).get('runs', '—')}) |",
+              f"| Policy read, live mode, a hospital we'd never seen (fetch + AI) | {secs(live_secs)}, {money(live_cost)} | "
+              f"live-mode check ({len(live_ok)} hospitals) |",
               "| Policy read, cached hospital | ~0 s, $0 | cache lookup, no model call |",
-              f"| Rules engine + packet, per household | {secs(sum(r['seconds'] for r in hh['rows']) / len(hh['rows']) if hh else None)} (incl. match) | households end to end |",
-              "", "The app also logs these per step in memory and shows them on the dev panel (`?dev=1`).", ""]
-    rows = _manual_rows()
-    filled = [r for r in rows if r["minutes_to_find_6_fields"] and TODO not in r["minutes_to_find_6_fields"]]
-    lines += ["### A person vs. BillBack, finding the 6 fields in a policy", ""]
-    if not filled:
-        lines += [f"Pending: {TODO} fill in `eval/manual_timing.csv` (time yourself finding the 6 fields in 3 policies); "
-                  "this table fills itself in on the next run.", ""]
+              f"| Rules engine + packet, per household | {secs(_mean([r['seconds'] for r in hh['rows']]) if hh else None)} (incl. match) | households end to end |",
+              "", "The app also logs these per step in memory and shows them on the dev panel (`?dev=1`). Timings for the "
+              "week-2 flows (multi-page and messy bills, insurance statements) are added when their evals write results.", ""]
+    if bill_cost is not None and policy_cost is not None:
+        first = bill_cost + policy_cost
+        verdict = "under" if first < BILL_COST_TARGET_USD else "over"
+        lines += [f"**Cost against the $0.05-per-bill target:** a bill at a hospital we've already read costs "
+                  f"{money(bill_cost)} (under). The first bill at a new hospital also pays for reading its policy once: "
+                  f"{money(bill_cost)} + {money(policy_cost)} = {money(first)}, which is **{verdict}** the target; every "
+                  "later bill at that hospital uses the saved reading. Trimming pages with no financial-assistance words "
+                  "before sending the policy is the planned fix.", ""]
+    lines += ["### A person vs. BillBack, finding the 6 fields in a policy", "", manual_vs_billback(rep, (pb or {}).get("accuracy")), ""]
+    rows = [r for r in _manual_rows() if r["minutes_to_find_6_fields"] and TODO not in r["minutes_to_find_6_fields"]]
+    if not rows:
+        lines += [f"{TODO}: fill in `eval/manual_timing.csv` (3 people × 3 policies, stopwatch minutes to find the 6 fields "
+                  "by reading the PDF); this table fills itself in on the next run.", ""]
     else:
         lines += ["| Policy | Person | Person (minutes) | BillBack policy read (seconds) |", "|---|---|---|---|"]
-        lines += [f"| {r['policy']} | {r['reader']} | {r['minutes_to_find_6_fields']} | {secs(avg_policy)} |" for r in filled]
+        lines += [f"| {r['policy']} | {r['reader']} | {r['minutes_to_find_6_fields']} | {secs(policy_secs)} |" for r in rows]
         lines.append("")
+    lines += ["Why manual reading matters: Dollar For's staff built their database by reading hospital policies by hand, "
+              "two researchers per policy ([Health Affairs, 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC12230784/)).", ""]
     return lines
 
 
-def low_conf_section(bench_stats: dict[str, Any]) -> list[str]:
+# Rubric R3: each failure the app handles, how plain code detects it, what the patient sees, and the test that covers it.
+# run_all checks every test listed here still exists, so the table can't silently point at a deleted test.
+FAILURES = [
+    ("Blurry, dark or tiny photo",
+     "plain code: sharpness (variance of the Laplacian) < 150, short side < 500 px, or mean brightness < 40; unreadable "
+     "if > 2 fields are missing or under 0.5 confidence", "warning: the photo is hard to read → *Retake* or *Enter by hand*, "
+     "pre-filled with what was read",
+     ["backend/tests/test_failures.py::test_blurred_copy_is_detected_as_blurry",
+      "backend/tests/test_failures.py::test_blurry_photo_with_shaky_fields_is_unreadable_but_keeps_what_was_read",
+      "backend/tests/test_failures.py::test_tiny_photo_is_too_small"]),
+    ("AI service down, slow or rate-limited",
+     "transient error → 3 tries with backoff, each try capped (12 s bills), 30 s total; then `ai_unavailable` (503)",
+     "error: the reader is busy → *Try again* or *Enter by hand*; curated hospitals don't need the AI after the bill",
+     ["backend/tests/test_failures.py::test_three_failures_raise_model_unavailable",
+      "backend/tests/test_failures.py::test_one_hung_call_cannot_use_the_whole_budget",
+      "backend/tests/test_failures.py::test_api_returns_clean_503_with_code_and_no_stack_trace",
+      "backend/tests/test_demo_triggers.py::test_ai_down_runs_every_retry_then_says_ai_unavailable"]),
+    ("A bill field the AI isn't sure of",
+     "confidence < 0.8 or a failed code check → `fields_to_confirm`", "the field is highlighted for the patient to confirm",
+     ["backend/tests/test_failures.py::test_fields_under_point_eight_must_be_confirmed"]),
+    ("Policy link that isn't a policy",
+     "typed codes: `not_pdf`, `no_pdf_link`, `not_policy`, `pdf_encrypted`, `pdf_empty`, `too_short`, `fetch_timeout`, `bad_url`",
+     "a plain message for each, plus *upload the PDF* or *type the two limits yourself*",
+     ["backend/tests/test_live_mode.py::test_unreadable_documents_get_a_clear_code",
+      "backend/tests/test_live_mode.py::test_fetch_failures_map_to_codes",
+      "backend/tests/test_live_mode.py::test_html_page_without_a_policy",
+      "backend/tests/test_live_mode.py::test_download_timeout"]),
+    ("A policy quote that isn't in the document",
+     "code checks every quote against the PDF text (normalized, fuzzy ≥ 0.90); not found → confidence capped",
+     "the rule shows “needs checking” and is never used as a pass (“we can't tell” instead)",
+     ["backend/tests/test_live_mode.py::test_quote_missing_from_the_pdf_needs_checking_and_is_never_a_pass"]),
+    ("Invalid household answers",
+     "size 1–20, income 0–10,000,000, state code; checked in the API and the form",
+     "an inline message on the field, in English or Spanish",
+     ["backend/tests/test_failures.py::test_invalid_household_input_is_rejected_with_the_field_named"]),
+    ("Hospital not in our list",
+     "fuzzy search must match every word of the query; no confident wrong match",
+     "how to find the policy, paste a link or upload it, type the limits, or Dollar For: never a dead end",
+     ["backend/tests/test_live_mode.py::test_search_does_not_match_a_different_hospital_on_a_shared_word",
+      "backend/tests/test_live_mode.py::test_unknown_hospital_is_not_matched"]),
+]
+
+
+def _test_exists(node: str) -> bool:
+    path, _, name = node.partition("::")
+    file = REPO / path
+    return file.exists() and re.search(rf"^def {re.escape(name)}\(", file.read_text(), re.M) is not None
+
+
+def failures_section() -> list[str]:
+    lines = ["## 10. Failures the app handles (rubric R3)", "",
+             "| Failure | How plain code detects it | What the patient sees | Tests |", "|---|---|---|---|"]
+    missing = []
+    for what, detect, message, tests in FAILURES:
+        missing += [t for t in tests if not _test_exists(t)]
+        names = "<br>".join(f"`{t.split('::')[1]}`" for t in tests)
+        lines.append(f"| {what} | {detect} | {message} | {names} |")
+    lines += ["", ("All listed tests exist and run in `pytest` (section 7)." if not missing else
+                   "**Listed tests that no longer exist:** " + ", ".join(f"`{t}`" for t in missing)),
+              "Both failures shown in the video use the shipping code: the blurry-photo sample is a real fixture "
+              "(`eval/data/bills/bill_12_very_blurry.jpg`) through the real check, and `?simulate=ai_down` (only with "
+              "`DEMO_TRIGGERS=1`) swaps in a model client that times out, so the real retry path runs.", ""]
+    return lines
+
+
+def confirm_stats(a: dict[str, Any]) -> dict[str, int]:
+    """Wrong bill fields, how many the confirm step sent back to the patient, and how many got past it."""
+    wrong = a["total"] - a["correct"]
+    missed = a.get("wrong_and_not_sent_to_patient", 0) or 0
+    return {"wrong": wrong, "caught": wrong - missed, "got_past": missed}
+
+
+def confirm_row(a: dict[str, Any], g: Optional[dict[str, Any]]) -> tuple[str, str]:
+    c = confirm_stats(a)
+    policy = f"; policy fields flagged “needs checking”: {g['flags']['flagged']}/{g['flags']['fields']}" if g else ""
+    return ("Patient asked to confirm (AI reads, code checks, patient confirms)",
+            f"bill fields {a['fields_to_confirm']}/{a['total']}{policy}; wrong bill fields that got past the confirm step: "
+            f"**{c['got_past']}** of {c['wrong']}")
+
+
+def low_conf_section(bench_stats: dict[str, Any], g: Optional[dict[str, Any]] = None) -> list[str]:
     a = bench_stats.get("a")
     if not a:
         return []
-    total = a["total"]
-    return ["## 6. Fields sent back to the patient", "",
-            f"Bill fields under 0.8 confidence: {a['low_confidence_fields']}/{total}; fields the app asked the patient to "
-            f"confirm (low confidence or failed a code check): {a['fields_to_confirm']}/{total}. The app counts this per session "
-            "in memory (dev panel) and stores nothing.", ""]
+    total, c = a["total"], confirm_stats(a)
+    lines = ["## 6. Fields sent back to the patient (rubric A2)", "",
+             "AI reads; plain code checks (quote found in the document, sanity ranges, image quality); anything under 0.8 "
+             "confidence or failing a check goes to the patient to confirm; plain code decides.", "",
+             "| | Count |", "|---|---|",
+             f"| Bill fields under 0.8 confidence | {a['low_confidence_fields']}/{total} |",
+             f"| Bill fields the app asked the patient to confirm (low confidence or failed a code check) | {a['fields_to_confirm']}/{total} |",
+             f"| Bill fields the AI got wrong (a wrong value or a blank) | {c['wrong']}/{total} |",
+             f"| …of those, sent to the patient to confirm | {c['caught']}/{c['wrong']} |",
+             f"| …of those, that would have gone through without the confirm step | {c['caught']} |",
+             f"| …of those, that got past the confirm step | **{c['got_past']}** |"]
+    if g:
+        f = g["flags"]
+        lines.append(f"| Policy rule fields flagged “needs checking” (shown to the patient, never used silently) | {f['flagged']}/{f['fields']} |")
+    lines += ["", "This table covers the 12 benchmark bills. Messy documents (multi-page, collections letters, payment "
+              "plans, EOBs, ...) are scored in section 10 (`eval/results/bench_messy_bills.json`). The app counts "
+              "confirmations per session in memory (dev panel) and stores nothing.", ""]
+    return lines
 
 
 def tests_section(pt: Optional[dict[str, Any]]) -> list[str]:
@@ -367,7 +598,7 @@ def messy_section(m: Optional[dict[str, Any]]) -> list[str]:
     return lines
 
 
-def summary_table(bench_stats, g, rep, hh, pt, messy=None) -> list[str]:
+def summary_table(bench_stats, g, rep, hh, pt, pb=None, messy=None) -> list[str]:
     a, b = bench_stats.get("a"), bench_stats.get("b")
     rows = []
     if a and b and bench_stats.get("b_complete"):
@@ -389,13 +620,13 @@ def summary_table(bench_stats, g, rep, hh, pt, messy=None) -> list[str]:
         rows.append(("Policy quotes found word for word in the PDF", f"{g['flags']['quotes_verified']}/{g['flags']['stated']}"))
         rows.append(("Policy fields flagged “needs checking”", f"{g['flags']['flagged']}/{g['flags']['fields']} (precision: "
                      + ("pending" if acc["status"] == "pending" else pct(acc["flagged_and_wrong"], acc["flagged_rows"])) + ")"))
+    if a:
+        rows.append(confirm_row(a, g))
+    rows.append(("A person vs. BillBack (finding the 6 policy fields)", manual_vs_billback(rep, (pb or {}).get("accuracy"))))
+    if pb:
+        rows.append(policy_bench_row(pb))
     if rep:
-        n = rep["runs"]
-        same_bills = sum(b_["all_identical"] for b_ in rep["bills"])
-        same_rules = sum(p["decision_values_identical_runs"] == n for p in rep["policies"])
-        same_elig = sum(p["eligibility_identical_runs"] == n for p in rep["policies"])
-        rows.append((f"Repeat runs ({n}×): bills / policy decision values / eligibility identical",
-                     f"{same_bills}/{len(rep['bills'])} bills, {same_rules}/{len(rep['policies'])} policies, {same_elig}/{len(rep['policies'])} policies"))
+        rows.append(repeat_summary_row(rep))
     if hh:
         rows.append(("Households correct end to end", f"{hh['correct']}/{hh['total']}"))
     if messy and messy.get("summary"):
@@ -407,35 +638,51 @@ def summary_table(bench_stats, g, rep, hh, pt, messy=None) -> list[str]:
     return ["| Measure | Result |", "|---|---|", *[f"| {k} | {v} |" for k, v in rows], ""]
 
 
+def live_section(live: Optional[dict[str, Any]]) -> list[str]:
+    if not (live and live.get("rows")):
+        return [f"Pending: {TODO} add 2–3 policy links for hospitals not in our set to `eval/live_mode_check.py`, run it, "
+                "and fill in the hand-check column.", ""]
+    from eval.live_mode_check import hand_check_status
+
+    hc = hand_check_status()
+    ok = [r for r in live["rows"] if "error" not in r]
+    lines = [stamp(live), "", f"Read in memory only (nothing cached), the way the app does it: {len(ok)} of {len(live['rows'])} "
+             "links worked. Extracted rules for a person to check: `eval/results/live_mode_check.csv` (columns "
+             "`hand_check_value`, `reader_right`, `checked_by`).", "",
+             "**Hand-checked by the team: " + (f"{hc['right']}/{hc['checked']} fields right ✓ ({hc['checked']} of {hc['fields']} checked)**"
+                                               if hc["checked"] else f"not yet checked** ({TODO}, A)"), ""]
+    for r in live["rows"]:
+        if "error" in r:
+            lines += [f"- **Did not work:** {r['url']}: `{r.get('code', '')}`: {r['error']}", ""]
+            continue
+        mine = (hc.get("by_url") or {}).get(r["url"], {})
+        check = f"{mine['right']}/{mine['checked']} right" if mine.get("checked") else "not yet checked"
+        lines += [f"**{r['hospital']}** ({r.get('state') or '?'}), {'a hospital web page; the reader found the policy PDF on it' if r.get('kind') == 'pdf' and not r['url'].lower().split('?')[0].endswith('.pdf') else 'a direct PDF link' if r.get('kind') == 'pdf' else 'policy text on a web page'}, "
+                  f"read in {secs(r.get('seconds'))} for {money(r.get('cost_usd'))} from {r['url']}. Hand check: {check}.", "",
+                  "| Rule | What the reader found | Page | Quote found in the document | Needs checking |",
+                  "|---|---|---|---|---|",
+                  *[f"| {k} | {f['value']} | {f['page'] or '—'} | {f['verified'] if f['verified'] is not None else '—'} | "
+                    f"{'yes' if f['needs_checking'] else 'no'} |" for k, f in r["fields"].items()], ""]
+    return lines
+
+
 def write_results(step_errors: dict[str, Optional[str]]) -> str:
     bench, g, rep = load_result("bench_bill_reader"), load_result("policy_grounding"), load_result("repeat_runs")
     hh, pt, live = load_result("households_e2e"), load_result("pytest"), load_result("live_mode_check")
+    pb = load_result("bench_policy_reader")
     messy = load_result("bench_messy_bills")
     bill_lines, bench_stats = bill_section(bench)
     lines = ["# BillBack results", "",
              "Generated by `python eval/run_all.py` (do not edit by hand; edit the scripts in `eval/`). Every number comes "
              "from a script run recorded in `eval/results/*.json` with its time, model and commit. Bills and households are fictional.", "",
-             *summary_table(bench_stats, g, rep, hh, pt, messy),
-             *bill_lines, *policy_section(g), *repeat_section(rep), *households_section(hh),
-             *timing_section(bench_stats, rep, hh), *low_conf_section(bench_stats), *tests_section(pt),
+             *summary_table(bench_stats, g, rep, hh, pt, pb, messy),
+             *bill_lines, *policy_section(g), *policy_bench_section(pb), *repeat_section(rep), *households_section(hh),
+             *timing_section(bench_stats, rep, hh, live, pb), *low_conf_section(bench_stats, g), *tests_section(pt),
              "## 8. How fields are compared", "", compare.RULES_TEXT + " (Code: `eval/compare.py`, tests: `backend/tests/test_compare.py`.)", "",
              "## 9. Live mode on hospitals we hadn't seen", ""]
-    if live and live.get("rows"):
-        lines += [stamp(live), "", "Extracted rules for a person to check: `eval/results/live_mode_check.csv`.", ""]
-        for r in live["rows"]:
-            if "error" in r:
-                lines += [f"- {r['url']}: error `{r.get('code', '')}`: {r['error']}", ""]
-                continue
-            lines += [f"**{r['hospital']}** ({r.get('state') or '?'}), read in {secs(r.get('seconds'))} for {money(r.get('cost_usd'))} "
-                      f"from {r['url']}", "",
-                      "| Rule | What the reader found | Page | Quote found in the document | Needs checking | Checked by a person |",
-                      "|---|---|---|---|---|---|",
-                      *[f"| {k} | {f['value']} | {f['page'] or '—'} | {f['verified'] if f['verified'] is not None else '—'} | "
-                        f"{'yes' if f['needs_checking'] else 'no'} | {TODO} |" for k, f in r["fields"].items()], ""]
-    else:
-        lines += [f"Pending: {TODO} add 2–3 policy links for hospitals not in our set to `eval/live_mode_check.py`, run it, "
-                  "and fill in the hand-check column.", ""]
+    lines += live_section(live)
     lines += messy_section(messy)
+    lines += failures_section()
     failed = {k: v for k, v in step_errors.items() if v}
     if failed:
         lines += ["", "## Steps that failed on the last run", "", *[f"- {k}: {v}" for k, v in failed.items()]]

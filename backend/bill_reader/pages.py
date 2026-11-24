@@ -22,6 +22,7 @@ from typing import Any, Optional, Sequence
 
 from backend.policy_reader.llm_clients import ModelClient
 from backend.policy_reader.validate import normalize
+from backend.security import injection
 
 from . import reader as _reader
 from . import triage
@@ -68,6 +69,14 @@ class MergedBill:
         return sum(p.output_tokens for p in self.pages)
 
     @property
+    def injection(self) -> injection.InjectionScan:
+        """S1 across pages: any flagged page flags the document (then the patient confirms every field)."""
+        scan = injection.CLEAN
+        for p in self.pages:
+            scan = scan.merge(p.injection)
+        return scan
+
+    @property
     def weak_fields(self) -> list[str]:
         return [n for n, f in self.fields.items() if f.value is None or f.confidence < WEAK_FIELD_CONFIDENCE]
 
@@ -87,9 +96,12 @@ class MergedBill:
             single = self.pages[0].to_dict()
             return {**single, "pages": self._pages_dict()}
         t = self.decide()
+        scan = self.injection
+        confirm = set(triage.fields_to_confirm(self.fields, t)) | (set(FIELD_NAMES) if scan.flagged else set())
         return {
             "fields": {k: v.model_dump() for k, v in self.fields.items()},
-            "fields_to_confirm": triage.fields_to_confirm(self.fields, t),
+            "fields_to_confirm": [n for n in FIELD_NAMES if n in confirm],
+            "injection": scan.to_dict(),
             "seconds": round(self.seconds, 2),
             "model": self.model,
             "quality": _worst_quality(self.pages),
@@ -183,14 +195,24 @@ def _jobs(files: Sequence[tuple[bytes, str]]) -> tuple[list[tuple[str, Any]], in
     jobs: list[tuple[str, Any]] = []
     for data, ctype in files:
         if data.startswith(b"%PDF"):
-            texts, total = pdf_pages(data)
+            texts, total, scan = pdf_pages(data)
             # Split only when every page has a text layer: a scanned page (or one past the first few) would
             # otherwise be dropped without a word. Anything else goes to the model as the whole PDF.
             if 2 <= total == len(texts) and all(len(t.strip()) >= TEXT_PDF_MIN_CHARS for t in texts):
-                jobs += [("text", t) for t in texts]
+                jobs += [("text", (t, scan)) for t in texts]
                 continue
         jobs.append(("file", (data, ctype)))
     return jobs[:MAX_PAGES], max(0, len(jobs) - MAX_PAGES)
+
+
+def needs_pages(files: Sequence[tuple[bytes, str]]) -> bool:
+    """True when the upload is more than one page to read: several files, or a text PDF that is split per page."""
+    if len(files) > 1:
+        return True
+    try:
+        return len(_jobs(files)[0]) > 1
+    except BillReadError:
+        return False  # can't open it: let the reader report the problem itself
 
 
 def read_pages(files: Sequence[tuple[bytes, str]], *, client: Optional[ModelClient] = None) -> MergedBill:
@@ -205,7 +227,11 @@ def read_pages(files: Sequence[tuple[bytes, str]], *, client: Optional[ModelClie
 
     def run(job: tuple[str, Any]) -> BillResult:
         kind, payload = job
-        return read_bill_text(payload, client=client) if kind == "text" else read_bill(*payload, client=client)
+        # Looked up on the reader module at call time, so a test (or a demo trigger) that swaps it is honored.
+        if kind == "text":
+            text, scan = payload
+            return _reader.read_bill_text(text, client=client, scan=scan)
+        return _reader.read_bill(*payload, client=client)
 
     if len(jobs) == 1:
         results = [run(jobs[0])]

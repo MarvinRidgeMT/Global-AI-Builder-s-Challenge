@@ -12,16 +12,21 @@ from starlette.formparsers import MultiPartParser
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
-from backend import demo_mode, errors, fpl, hospital_form, packet, policies
+from backend import demo_mode, demo_triggers, errors, follow_up, fpl, hospital_form, packet, policies, schedule_h
 from backend.body_limit import BodyLimitMiddleware, BodyLimitState
 from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
 from backend.bill_reader import pages as bill_pages
 from backend.bill_reader import reader as bill_reader
+from backend.eob_reader import reader as eob_reader
+from backend.eob_reader.compare import BillSnapshot, reconcile
+from backend.eob_reader.letters import build_insurance_letter
+from backend.eob_reader.schema import EobDocument
 from backend.eligibility import eligibility_result_to_api_response, load_fpl_table_from_json, run_eligibility
 from backend import live_session, manual_policy, rate_limit
 from backend.policy_reader import grounding
+from backend.security import injection
 from backend.policy_reader.extract_text import DocumentError
 from backend.policy_reader.fetch import MAX_BYTES, FetchError, fetch_policy
 from backend.policy_reader.reader import PolicyReaderError, read_policy, read_policy_text
@@ -32,20 +37,54 @@ MAX_REQUEST_BYTES = MAX_BYTES + 1024 * 1024  # 25 MB file + form overhead; enfor
 # threshold is above the request cap, and BodyLimitMiddleware stops reading at the cap (even for chunked uploads).
 MultiPartParser.spool_max_size = MAX_REQUEST_BYTES + 1024 * 1024
 
-app = FastAPI(title="BillBack API")
+app = FastAPI(
+    title="BillBack API",
+    summary="Hospital bill -> charity-care eligibility (plain-code rules engine) -> application packet.",
+    description=(
+        "AI reads bills and policies; plain code decides eligibility; anything under 0.8 confidence goes to the "
+        "person to confirm. Nothing about the person is stored. Results are 'likely', not a guarantee. "
+        "The same lookups are available to AI assistants over MCP: see docs/MCP.md."
+    ),
+    version="1.0.0",
+    # Under /api so the docs work behind the front end's /api proxy and Vercel's /api rewrite.
+    docs_url="/api/docs",
+    openapi_url="/api/openapi.json",
+    redoc_url=None,
+)
 errors.install(app)
 body_limit_state = BodyLimitState(max_bytes=MAX_REQUEST_BYTES)
 app.add_middleware(BodyLimitMiddleware, state=body_limit_state)
 MAX_HOUSEHOLD = 20  # API and UI agree: 1-20 people
 
 
-def _envelope(data: Any = None, error: str | None = None) -> dict[str, Any]:
-    return {"success": error is None, "data": data, "error": error}
+def _envelope(data: Any = None, error: str | None = None, *, cached: Optional[list[str]] = None) -> dict[str, Any]:
+    """`cached` (rubric R1, honest demo): pass it on every response built from AI output. [] = read live just now;
+    ["sample_bill"] / ["saved_policy"] = a saved reading was reused. Adds `source: "live" | "cache"`."""
+    out = {"success": error is None, "data": data, "error": error}
+    if cached is not None:
+        out.update(source="cache" if cached else "live", cached=cached)
+    return out
+
+
+def _policy_cached(slug: str) -> list[str]:
+    """A curated slug's rules are a saved reading; a live-* slug was read (or typed in) in this session."""
+    return [] if live_session.is_live_slug(slug) else ["saved_policy"]
 
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     return _envelope({"ok": True})
+
+
+@app.get("/api/schedule-h/{hospital_slug}")
+def schedule_h_crosscheck(hospital_slug: str) -> dict[str, Any]:
+    """Return a public IRS filing comparison; it never changes eligibility."""
+    if len(hospital_slug) > 100:
+        raise HTTPException(400, "hospital slug is too long")
+    record = schedule_h.for_hospital(hospital_slug)
+    if record is None:
+        raise HTTPException(404, "no conservatively matched Schedule H filing")
+    return _envelope(record)
 
 
 @dataclass(frozen=True)
@@ -90,15 +129,23 @@ async def _policy_input(request: Request) -> _PolicyInput:
     raise HTTPException(415, "send multipart/form-data with 'file', or JSON with 'url'")
 
 
-def _policy_payload(rules: Any, slug: str, *, source: str, cached: bool, seconds: float, beta: bool) -> dict[str, Any]:
+def _policy_payload(rules: Any, slug: str, *, source: str, cached: bool, seconds: float, beta: bool,
+                    scan: Optional[injection.InjectionScan] = None) -> dict[str, Any]:
+    """`injection` (S1) is the scan of the document just read; for a cached policy it comes from the warning the reader
+    saved (every curated PDF is scanned clean by backend/tests/test_injection.py::test_curated_policies_scan_clean);
+    None for typed-in policies."""
+    if scan is None and source == "curated":
+        scan = injection.from_cached_warnings(rules.warnings)
+    flagged = bool(scan and scan.flagged)
     return {
         "slug": slug,
         "source": source,  # "curated" (read and checked earlier) | "live" (read just now, memory only) | "manual"
         "hospital_name": rules.hospital_name,
         "state": rules.hospital_state,
         "rules": rules.model_dump(mode="json"),
-        "grounded": grounding.grounded_view(rules),
-        "needs_checking": grounding.needs_checking(rules),
+        "grounded": grounding.grounded_view(rules, flagged),
+        "needs_checking": grounding.needs_checking(rules, flagged),
+        "injection": scan.to_dict() if scan is not None else None,
         "cached": cached,
         "seconds": round(seconds, 2),
         "timings": {"policy_read_s": round(seconds, 2)},
@@ -130,27 +177,31 @@ async def policy_read(request: Request) -> dict[str, Any]:
     got = await _policy_input(request)
     beta = got.url is not None
     sha = policy_cache.sha256_bytes(got.pdf_bytes) if got.pdf_bytes else None
+    outage = demo_triggers.client_for(request.query_params.get("simulate"))
     curated = got.curated_slug or (_curated_slug_for_sha(sha) if sha else None) or policies.curated_slug_for_url(got.url)
-    if curated:
-        return _envelope(_curated(curated, time.perf_counter() - started, beta))
-    if demo_mode.demo_cache_only():
+    if curated and outage is None:
+        return _envelope(_curated(curated, time.perf_counter() - started, beta), cached=["saved_policy"])
+    if demo_mode.demo_cache_only() and outage is None:
         raise AppError("demo_only", "demo mode: this policy isn't cached, so it can't be read right now")
     try:
         if got.pdf_bytes:
-            result = await run_in_threadpool(lambda: read_policy(got.pdf_bytes, url=got.url, persist=False))
+            result = await run_in_threadpool(lambda: read_policy(got.pdf_bytes, url=got.url, persist=False, client=outage,
+                                                                  use_cache=outage is None))
         else:
-            result = await run_in_threadpool(lambda: read_policy_text(got.text, url=got.url))
+            result = await run_in_threadpool(lambda: read_policy_text(got.text, url=got.url, client=outage))
     except DocumentError as exc:
         raise AppError(exc.code, str(exc)) from exc
     except ModelUnavailable as exc:
         log.warning("policy reader: model unavailable after retries: %s", exc)
-        raise AppError("ai_unavailable", "the policy reader is busy right now; try again or enter the limits by hand") from exc
+        raise AppError("ai_unavailable", "the policy reader is busy right now; try again or enter the limits by hand",
+                       extra={"simulated": True, "tries": outage.tries} if outage else None) from exc
     except PolicyReaderError as exc:
         log.exception("policy reader failed")
         raise AppError("ai_invalid", "could not read that policy; try the PDF or enter the limits by hand") from exc
     key = (sha or policy_cache.sha256_bytes(got.text.encode("utf-8")))[: live_session.SLUG_HEX]
     slug = live_session.put(f"{live_session.PREFIX}{key}", result.rules)
-    return _envelope(_policy_payload(result.rules, slug, source="live", cached=False, seconds=result.seconds, beta=beta))
+    return _envelope(_policy_payload(result.rules, slug, source="live", cached=False, seconds=result.seconds, beta=beta,
+                                     scan=result.injection), cached=[])
 
 
 class ManualPolicyRequest(BaseModel):
@@ -169,13 +220,14 @@ def policy_manual(req: ManualPolicyRequest, request: Request) -> dict[str, Any]:
                        extra={"fields": ["discount_max_percent"]})
     rules = manual_policy.build(req.hospital_name, req.state, req.free_max_percent, req.discount_max_percent)
     slug = live_session.put(manual_policy.slug_for(rules), rules)
-    return _envelope(_policy_payload(rules, slug, source="manual", cached=False, seconds=0.0, beta=False))
+    return _envelope(_policy_payload(rules, slug, source="manual", cached=False, seconds=0.0, beta=False), cached=[])
 
 
 @app.post("/api/bill/read")
 async def bill_read(request: Request, file: Optional[UploadFile] = File(None),
-                    files: Optional[list[UploadFile]] = File(None)) -> dict[str, Any]:
-    """Multipart 'file' (one photo or PDF) or 'files' (1-4 pages of one document). In memory only; never saved."""
+                    files: Optional[list[UploadFile]] = File(None), simulate: Optional[str] = None) -> dict[str, Any]:
+    """Multipart 'file' (one photo or PDF) or 'files' (1-4 pages of one document). In memory only; never saved.
+    `simulate=ai_down` only works with DEMO_TRIGGERS=1 (backend/demo_triggers.py): the real retry path, then ai_unavailable."""
     rate_limit.check(request, "bill_read")
     uploads = ([file] if file else []) + list(files or [])
     if not uploads:
@@ -183,24 +235,103 @@ async def bill_read(request: Request, file: Optional[UploadFile] = File(None),
     if len(uploads) > bill_pages.MAX_FILES:
         raise AppError("bad_file", f"add up to {bill_pages.MAX_FILES} pages at a time")
     datas = [(await u.read(bill_reader.MAX_BILL_BYTES + 1), u.content_type or "") for u in uploads]
-    if demo_mode.bill_cache_only():
+    outage = demo_triggers.client_for(simulate)
+    if demo_mode.bill_cache_only() and outage is None:
         hit = demo_mode.cached_bill(demo_mode.upload_key([d for d, _ in datas]))
         if hit is None:
             raise AppError("demo_only", "demo mode: only the sample bills can be read right now")
-        return _envelope({**hit, "cached": True})
+        return _envelope({**hit, "cached": True}, cached=["sample_bill"])
     if any(len(d) > bill_reader.MAX_BILL_BYTES for d, _ in datas):
         raise AppError("too_large", "file is larger than 15 MB")
     try:
-        result = await run_in_threadpool(bill_pages.read_pages, datas)
+        if bill_pages.needs_pages(datas):
+            result = await run_in_threadpool(lambda: bill_pages.read_pages(datas, client=outage))
+        else:
+            result = await run_in_threadpool(lambda: bill_reader.read_bill(datas[0][0], datas[0][1], client=outage))
     except bill_reader.BillReadError as exc:
         raise AppError("bad_file", str(exc)) from exc
     except ModelUnavailable as exc:
         log.warning("bill reader: model unavailable after retries: %s", exc)
-        raise AppError("ai_unavailable", "the bill reader is busy right now; type the details in instead") from exc
+        raise AppError("ai_unavailable", "the bill reader is busy right now; type the details in instead",
+                       extra={"simulated": True, "tries": outage.tries} if outage else None) from exc
     except PolicyReaderError as exc:
         log.exception("bill reader failed")
         raise AppError("ai_invalid", "could not read that bill; please try again") from exc
+    return _envelope(result.to_dict(), cached=[])
+
+
+@app.post("/api/eob/read")
+async def eob_read(file: UploadFile) -> dict[str, Any]:
+    """Read an insurer's statement in memory. Patient/member identifiers are not extracted."""
+    data = await file.read(eob_reader.MAX_EOB_BYTES + 1)
+    try:
+        result = await run_in_threadpool(eob_reader.read_eob, data, file.content_type or "")
+    except eob_reader.EobReadError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except PolicyReaderError as exc:
+        log.exception("insurance statement reader failed")
+        raise HTTPException(502, "could not read that insurance statement; please try again") from exc
     return _envelope(result.to_dict())
+
+
+class EobCompareRequest(BaseModel):
+    bill: BillSnapshot
+    eob: EobDocument
+
+
+@app.post("/api/eob/compare")
+def eob_compare(req: EobCompareRequest) -> dict[str, Any]:
+    """Compare already-confirmed bill/EOB values using plain deterministic code."""
+    return _envelope(reconcile(req.bill, req.eob).model_dump(mode="json"))
+
+
+class InsuranceLetterRequest(BaseModel):
+    kind: Literal["itemized_bill", "billing_hold"]
+    lang: Literal["en", "es"] = "en"
+    hospital: str = Field("", max_length=300)
+    account_number: str = Field("", max_length=60)
+    service_date: str = Field("", max_length=40)
+    bill_amount: str = Field("", max_length=40)
+    eob_patient_responsibility: str = Field("", max_length=40)
+    claim_status: str = Field("", max_length=40)
+
+
+@app.post("/api/eob/letter")
+def insurance_letter(req: InsuranceLetterRequest) -> Response:
+    """Create an editable request letter in memory and stream it to the browser."""
+    pdf = build_insurance_letter(**req.model_dump())
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="BillBack-{req.kind.replace("_", "-")}.pdf"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+class FollowUpLetterRequest(BaseModel):
+    kind: Literal["status_request", "more_documents", "eca_pause_request"]
+    lang: Literal["en", "es"] = "en"
+    hospital: str = Field("", max_length=300)
+    account_number: str = Field("", max_length=60)
+    service_date: str = Field("", max_length=40)
+    application_date: str = Field("", max_length=40)
+    documents: list[Literal["income", "residency", "tax", "bank", "insurance", "benefits"]] = Field(default_factory=list, max_length=6)
+
+
+@app.post("/api/follow-up/letter")
+def follow_up_letter(req: FollowUpLetterRequest) -> Response:
+    """Create a follow-up request in memory and stream it without storage."""
+    pdf = follow_up.build_follow_up_letter(**req.model_dump())
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="BillBack-{req.kind.replace("_", "-")}.pdf"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 class EligibilityRequest(BaseModel):
@@ -252,7 +383,8 @@ def eligibility(req: EligibilityRequest) -> dict[str, Any]:
         residency_state=req.residency_state,
     )
     data = eligibility_result_to_api_response(result, rules, pct, policies.source_url_for(rules))
-    return _envelope({**data, "timings": {"rules_s": round(time.perf_counter() - started, 4)}})
+    return _envelope({**data, "timings": {"rules_s": round(time.perf_counter() - started, 4)}},
+                     cached=_policy_cached(req.hospital_slug))
 
 
 class PacketBill(BaseModel):
@@ -311,6 +443,7 @@ def packet_pdf(req: PacketRequest) -> Response:
             headers={
                 "Content-Disposition": f'attachment; filename="BillBack-appeal-{req.hospital_slug}.pdf"',
                 "Cache-Control": "no-store",
+                "X-BillBack-Source": "cache" if _policy_cached(req.hospital_slug) else "live",
             },
         )
     own_form = hospital_form.form_for(req.hospital_slug, req.lang)
@@ -336,7 +469,8 @@ def packet_pdf(req: PacketRequest) -> Response:
         content=pdf,
         media_type="application/pdf",
         headers={"Content-Disposition": f'attachment; filename="{filename}"', "Cache-Control": "no-store",
-                 "X-Packet-Seconds": f"{time.perf_counter() - started:.3f}"},
+                 "X-Packet-Seconds": f"{time.perf_counter() - started:.3f}",
+                 "X-BillBack-Source": "cache" if _policy_cached(req.hospital_slug) else "live"},
     )
 
 

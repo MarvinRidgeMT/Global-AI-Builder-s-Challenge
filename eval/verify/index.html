@@ -5,101 +5,193 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verify policy fields</title>
 <style>
-  :root { --bg:#f7f7f4; --card:#fff; --ink:#1d1d1b; --muted:#666; --line:#ddd; --ok:#1f7a4d; --bad:#b3261e; --hi:#fff3b0; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#161615; --card:#222220; --ink:#eee; --muted:#aaa; --line:#3a3a38; --ok:#5cc28d; --bad:#ff8a80; --hi:#5a4f00; } }
+  :root { --bg:#f7f7f4; --card:#fff; --ink:#1d1d1b; --muted:#5f5f5a; --line:#d6d6d0; --ok:#1f7a4d; --bad:#b3261e; --hi:#fff3b0; --focus:#1d4ed8; --box:rgba(234,88,12,.9); }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161615; --card:#222220; --ink:#eee; --muted:#b0b0aa; --line:#3a3a38; --ok:#5cc28d; --bad:#ff8a80; --hi:#5a4f00; --focus:#93c5fd; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
-  header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; z-index:1; }
-  header input { padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink); }
-  main { max-width:900px; margin:0 auto; padding:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; z-index:2; }
+  header input[type=text] { padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink); }
+  header input.missing { border-color:var(--bad); outline:2px solid var(--bad); }
+  .keys { color:var(--muted); font-size:13px; }
+  kbd { font:12px ui-monospace, monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px; background:var(--card); }
+  main { max-width:1280px; margin:0 auto; padding:16px; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:16px; align-items:start; }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; } #pagepane { position:static; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:12px; }
+  .card.current { outline:3px solid var(--focus); outline-offset:1px; }
   .card.done-yes { border-left:6px solid var(--ok); } .card.done-no { border-left:6px solid var(--bad); }
   .meta { color:var(--muted); font-size:13px; }
   h2 { font-size:17px; margin:4px 0 8px; }
   .val { font-weight:600; }
   .quote { border-left:3px solid var(--line); padding-left:10px; margin:8px 0; font-style:italic; }
-  .ev { white-space:pre-wrap; font:13px/1.45 ui-monospace, monospace; background:var(--bg); border-radius:6px; padding:8px; max-height:220px; overflow:auto; }
+  .ev { white-space:pre-wrap; font:13px/1.45 ui-monospace, monospace; background:var(--bg); border-radius:6px; padding:8px; max-height:160px; overflow:auto; }
   mark { background:var(--hi); color:inherit; }
   .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
   button { padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; font:inherit; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
   button.ok { border-color:var(--ok); color:var(--ok); } button.bad { border-color:var(--bad); color:var(--bad); }
   button.primary { background:var(--ink); color:var(--bg); }
-  .fix { flex:1 1 260px; padding:8px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+  .fix { flex:1 1 220px; padding:8px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+  #pagepane { position:sticky; top:72px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; max-height:calc(100vh - 90px); overflow:auto; }
+  .pagewrap { position:relative; }
+  .pagewrap img { width:100%; height:auto; display:block; border:1px solid var(--line); }
+  .qbox { position:absolute; border:3px solid var(--box); border-radius:3px; background:rgba(251,146,60,.12); }
   a { color:inherit; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 </style>
 </head>
 <body>
 <header>
   <strong>Verify policy fields</strong>
-  <label>Your name <input id="who" placeholder="required to count a row"></label>
-  <span id="progress" class="meta"></span>
+  <label>Your name <input type="text" id="who" placeholder="required to count a row" autocomplete="name"></label>
+  <span id="progress" class="meta" aria-live="polite"></span>
+  <label class="meta"><input type="checkbox" id="onlyOpen"> Unchecked only</label>
   <button class="primary" id="export">Export CSV</button>
+  <span class="keys"><kbd>J</kbd>/<kbd>K</kbd> next/previous · <kbd>Y</kbd> reader right · <kbd>N</kbd> wrong → type the value, <kbd>Enter</kbd> · <kbd>U</kbd> next unchecked</span>
 </header>
 <main>
-  <p class="meta">Open the PDF, read the page, then mark the reader right or wrong. Only rows with your name count in the benchmark.
-  When done, click <b>Export CSV</b> and save it over <code>eval/verify/answer_key.csv</code>, then run
-  <code>python -m eval.policy_benchmark eval/verify/answer_key.csv --require-verifier --out eval/results/policy_benchmark_verified.md</code>.</p>
-  <div id="list"></div>
+  <section aria-label="Fields to check">
+    <p class="meta">Read the policy page on the right (the reader's quote is boxed), then mark the reader right or wrong.
+      Judge the value from the document, not from the reader's quote. Only rows with your name count.
+      When done, <b>Export CSV</b> and save it over <code>eval/verify/answer_key.csv</code>, then run
+      <code>python eval/run_all.py --offline</code>.</p>
+    <div id="list"></div>
+  </section>
+  <aside id="pagepane" aria-label="Policy page"><p class="meta">Select a field to see its page.</p></aside>
 </main>
+<p id="status" class="sr" role="status" aria-live="polite"></p>
 <script src="rows.js"></script>
+<script src="slugs.js"></script>
 <script>
   const KEY = "billback-verify-v1";
   const rows = (window.VERIFY_ROWS || []).map(r => ({ ...r }));
   const cols = window.VERIFY_COLUMNS || Object.keys(rows[0] || {});
+  const slugs = window.VERIFY_SLUGS || {};
   const words = /(free|100%|poverty|FPL|discount|asset|resident|reside|days|apply)/gi;
+  const served = location.protocol.startsWith("http");
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
   const id = r => r.policy_id + "|" + r.field;
   rows.forEach(r => Object.assign(r, saved[id(r)] || {}));
   const who = document.getElementById("who");
+  const onlyOpen = document.getElementById("onlyOpen");
   try { who.value = localStorage.getItem(KEY + "-who") || ""; } catch (e) {}
-  who.addEventListener("input", () => { try { localStorage.setItem(KEY + "-who", who.value); } catch (e) {} });
+  who.addEventListener("input", () => { who.classList.remove("missing"); try { localStorage.setItem(KEY + "-who", who.value); } catch (e) {} });
+  let cur = Math.max(0, rows.findIndex(r => !r.is_correct));
+  const pageCache = new Map();
 
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const say = t => { document.getElementById("status").textContent = t; };
   const persist = () => {
     const o = {};
     rows.forEach(r => { if (r.is_correct) o[id(r)] = { correct_value: r.correct_value, is_correct: r.is_correct, verified_by: r.verified_by }; });
     try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
   };
+  const visible = () => rows.map((r, i) => i).filter(i => !onlyOpen.checked || !rows[i].is_correct || i === cur);
+  function needName() {
+    if (who.value.trim()) return false;
+    who.classList.add("missing"); who.focus(); say("Type your name first; rows without a name don't count.");
+    return true;
+  }
+  function nextOpen(from) {
+    for (let k = 1; k <= rows.length; k++) { const i = (from + k) % rows.length; if (!rows[i].is_correct) return i; }
+    return from;
+  }
   function mark(i, ok) {
     const r = rows[i];
-    if (!who.value.trim()) { alert("Type your name at the top first."); who.focus(); return; }
+    if (needName()) return;
     if (ok) { r.is_correct = "yes"; r.correct_value = r.reader_value; }
     else {
-      const v = document.getElementById("fix" + i).value.trim();
-      if (!v) { alert("Type the correct value from the PDF."); return; }
+      const box = document.getElementById("fix" + i);
+      const v = box.value.trim();
+      if (!v) { box.focus(); say("Type the correct value from the document, then press Enter."); return; }
       r.is_correct = "no"; r.correct_value = v;
     }
     r.verified_by = who.value.trim();
-    persist(); render();
+    persist();
+    say(`${r.policy_id} ${r.field}: marked ${ok ? "right" : "wrong"}.`);
+    go(nextOpen(i));
+  }
+  function go(i) { cur = Math.min(Math.max(i, 0), rows.length - 1); render(); showPage(); }
+  function progress() {
+    const done = rows.filter(r => r.is_correct).length;
+    const pols = [...new Set(rows.map(r => r.policy_id))];
+    const full = pols.filter(p => rows.filter(r => r.policy_id === p).every(r => r.is_correct)).length;
+    document.getElementById("progress").textContent = `${done} of ${rows.length} fields checked · ${full} of ${pols.length} policies done`;
   }
   function render() {
-    const done = rows.filter(r => r.is_correct).length;
-    document.getElementById("progress").textContent = `${done} of ${rows.length} checked`;
-    document.getElementById("list").innerHTML = rows.map((r, i) => {
+    progress();
+    document.getElementById("list").innerHTML = visible().map(i => {
+      const r = rows[i];
       const pdf = r.pdf_path ? `<a href="../../${esc(r.pdf_path)}#page=${esc(r.page)}" target="_blank">open PDF p${esc(r.page)}</a>` : "";
       const url = r.pdf_url ? `<a href="${esc(r.pdf_url)}" target="_blank" rel="noopener">hospital's PDF</a>` : "";
       const state = r.is_correct ? ` · <b>${r.is_correct === "yes" ? "right" : "wrong → " + esc(r.correct_value)}</b> (${esc(r.verified_by)})` : "";
-      return `<div class="card ${r.is_correct ? "done-" + r.is_correct : ""}">
-        <div class="meta">${esc(r.policy_id)} · ${esc(r.hospital)} · ${pdf} ${url}${state}</div>
+      return `<div class="card ${r.is_correct ? "done-" + r.is_correct : ""} ${i === cur ? "current" : ""}" id="card${i}" ${i === cur ? 'aria-current="true"' : ""} onclick="if (cur !== ${i}) go(${i})">
+        <div class="meta">${i + 1}/${rows.length} · ${esc(r.policy_id)} · ${esc(r.hospital)} · ${pdf} ${url}${state}</div>
         <h2>${esc(r.field)}: <span class="val">${esc(r.reader_value)}</span></h2>
         ${r.reader_quote ? `<div class="quote">“${esc(r.reader_quote)}” (p${esc(r.page)})</div>` : `<div class="meta">No quote (reader says not stated).</div>`}
         <div class="ev">${esc(r.evidence).replace(words, "<mark>$1</mark>")}</div>
         <div class="row">
-          <button class="ok" onclick="mark(${i}, true)">Reader is right</button>
-          <input class="fix" id="fix${i}" placeholder="Reader is wrong → type the correct value" value="${r.is_correct === "no" ? esc(r.correct_value) : ""}">
-          <button class="bad" onclick="mark(${i}, false)">Reader is wrong</button>
+          <button class="ok" onclick="event.stopPropagation(); mark(${i}, true)">Reader is right <kbd>Y</kbd></button>
+          <label class="sr" for="fix${i}">Correct value for ${esc(r.field)}</label>
+          <input class="fix" id="fix${i}" data-i="${i}" placeholder="Reader is wrong → type the correct value, Enter" value="${r.is_correct === "no" ? esc(r.correct_value) : ""}">
+          <button class="bad" onclick="event.stopPropagation(); mark(${i}, false)">Reader is wrong</button>
         </div></div>`;
     }).join("");
+    const el = document.getElementById("card" + cur);
+    if (el) el.scrollIntoView({ block: "nearest" });
   }
+  async function showPage() {
+    const r = rows[cur], pane = document.getElementById("pagepane");
+    const slug = slugs[r.policy_id];
+    const head = `<div class="meta">${esc(r.hospital)} · page ${esc(r.page || "?")}</div>`;
+    if (!r.page) { pane.innerHTML = head + `<p class="meta">The reader gave no page (it says the policy doesn't state this). Search the PDF yourself.</p>`; return; }
+    if (!r.pdf_path || !slug) { pane.innerHTML = head + `<p class="meta">This policy's PDF isn't saved in the repo: open the hospital's PDF link on the card.</p>`; return; }
+    if (!served) { pane.innerHTML = head + `<p class="meta">To see the page here with the quote boxed, run <code>python -m eval.verify_serve</code> and open the link it prints. Or use “open PDF” on the card.</p>`; return; }
+    const key = `${slug}|${r.page}|${r.reader_quote}`;
+    pane.innerHTML = head + `<p class="meta">Loading page…</p>`;
+    try {
+      if (!pageCache.has(key)) {
+        const q = new URLSearchParams({ slug, page: r.page, quote: r.reader_quote || "" });
+        const res = await fetch(`/api/policy/page?${q}`);
+        pageCache.set(key, await res.json());
+      }
+      const d = pageCache.get(key);
+      if (rows[cur] !== r) return;  // moved on while loading
+      if (d.error) { pane.innerHTML = head + `<p class="meta">${esc(d.error)}</p>`; return; }
+      const boxes = d.boxes.map(b => `<div class="qbox" style="left:${b.x0 / d.width * 100}%;top:${b.y0 / d.height * 100}%;width:${(b.x1 - b.x0) / d.width * 100}%;height:${(b.y1 - b.y0) / d.height * 100}%"></div>`).join("");
+      pane.innerHTML = head + `<p class="meta">${d.found ? "The reader's quote is boxed." : "The reader's quote wasn't found word for word on this page; read the page yourself."}</p>
+        <div class="pagewrap"><img src="${d.image}" alt="Page ${esc(r.page)} of the ${esc(r.hospital)} policy">${boxes}</div>`;
+      const first = pane.querySelector(".qbox");
+      if (first) first.scrollIntoView({ block: "center" });
+    } catch (e) {
+      pane.innerHTML = head + `<p class="meta">Couldn't load the page (${esc(e.message)}). Use “open PDF” on the card.</p>`;
+    }
+  }
+  document.addEventListener("keydown", e => {
+    const t = e.target;
+    if (t.classList && t.classList.contains("fix")) {
+      if (e.key === "Enter") { e.preventDefault(); mark(Number(t.dataset.i), false); }
+      if (e.key === "Escape") { t.blur(); }
+      return;
+    }
+    if (t.tagName === "INPUT" || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "j" || e.key === "ArrowDown") { e.preventDefault(); go(cur + 1); }
+    else if (k === "k" || e.key === "ArrowUp") { e.preventDefault(); go(cur - 1); }
+    else if (k === "u") { e.preventDefault(); go(nextOpen(cur)); }
+    else if (k === "y") { e.preventDefault(); mark(cur, true); }  // preventDefault: the key must not type into a field that gets focus
+    else if (k === "n") { e.preventDefault(); if (!needName()) document.getElementById("fix" + cur)?.focus(); }
+  });
+  onlyOpen.addEventListener("change", render);
   document.getElementById("export").addEventListener("click", () => {
     const q = v => /[",\n]/.test(String(v ?? "")) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v ?? "");
     const csv = [cols.join(","), ...rows.map(r => cols.map(c => q(r[c])).join(","))].join("\n") + "\n";
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
     a.download = "answer_key.csv"; a.click();
+    say(`Exported ${rows.filter(r => r.is_correct).length} checked rows.`);
   });
-  render();
+  render(); showPage();
 </script>
 </body>
 </html>

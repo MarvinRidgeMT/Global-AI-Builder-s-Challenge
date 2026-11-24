@@ -10,6 +10,7 @@ export const PROBLEM_CODES = [
   "low_confidence",
   "not_stated",
   "failed_sanity_check",
+  "instructions_found",
 ] as const;
 export type ProblemCode = (typeof PROBLEM_CODES)[number];
 export type ProblemKey = `problem.${ProblemCode}` | "problem.other";
