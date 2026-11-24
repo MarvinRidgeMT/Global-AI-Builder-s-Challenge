@@ -25,10 +25,15 @@ from backend.policy_reader.llm_clients import PolicyReaderError
 from backend.policy_reader.reader import read_policy, read_policy_text
 from eval.common import RESULTS, run_meta, save_result
 
-# Hospitals NOT in cache/policies (the script refuses curated ones). Mad River was found with a web search on
-# 2026-11-23 and also run through the app by hand. TODO(team, A): add 1-2 more, at least one a web page, not a PDF.
+# Hospitals NOT in cache/policies (the script refuses curated ones), found with web searches on 2026-11-23.
+# Two are hospital web pages, not PDF links (the reader has to find the policy on the page), in states the curated set
+# doesn't cover. Billings Clinic is kept as a known failure: its page is drawn by JavaScript, so the server sends no
+# links or text, and live mode says it can't find a policy there (the patient is told to paste the PDF link instead).
 UNSEEN_POLICY_URLS: list[str] = [
-    "http://madriverhospital.com/wp-content/uploads/2026/11/Financial_Assistance_Charity_Care_CLEAN.pdf",
+    "http://madriverhospital.com/wp-content/uploads/2026/11/Financial_Assistance_Charity_Care_CLEAN.pdf",  # CA, direct PDF
+    "https://www.bmhvt.org/patients-visitors/patient-information/pfs/charityfree_care/",  # VT (New England), web page
+    "https://stcharleshealthcare.org/patients/billing-and-insurance/patient-financial-assistance",  # OR, web page
+    "https://www.billingsclinic.com/care-at-billings-clinic/your-visit/billing-insurance-financial-information/financial-assistance/",  # MT, JS-only page
 ]
 
 
