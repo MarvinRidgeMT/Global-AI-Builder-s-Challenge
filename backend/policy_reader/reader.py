@@ -13,6 +13,7 @@ from typing import Optional
 from pydantic import ValidationError
 
 from backend import pricing
+from backend.security import injection
 
 from . import cache, extract_text, validate
 from .llm_clients import ModelClient, ModelResult, PolicyReaderError, PromptInput, default_client
@@ -35,6 +36,7 @@ class ReadResult:
     model: str = ""
     cache_path: Optional[Path] = None
     extraction_warnings: tuple[str, ...] = field(default_factory=tuple)
+    injection: injection.InjectionScan = injection.CLEAN  # S1: hidden text / instructions aimed at the AI
 
     def estimated_cost_usd(self) -> Optional[float]:
         return pricing.estimate_cost_usd(self.model, self.input_tokens, self.output_tokens)
@@ -44,8 +46,13 @@ def _raw_path(cache_dir: Path, sha: str) -> Path:
     return Path(cache_dir) / "raw" / f"{sha[:8]}.raw.json"
 
 
+def _scan(doc: extract_text.ExtractedDoc, source_pdf: Optional[bytes]) -> injection.InjectionScan:
+    return injection.scan_document(source_pdf, doc.page_map(), doc.hidden_spans)
+
+
 def _finish(
-    raw: PolicyRules, doc: extract_text.ExtractedDoc, sha: str, url: Optional[str], retrieved_at: Optional[str] = None
+    raw: PolicyRules, doc: extract_text.ExtractedDoc, sha: str, url: Optional[str], retrieved_at: Optional[str] = None,
+    scan: injection.InjectionScan = injection.CLEAN,
 ) -> PolicyRules:
     with_source = raw.model_copy(
         update={
@@ -54,7 +61,9 @@ def _finish(
             "warnings": list(doc.warnings) + list(raw.warnings),
         }
     )
-    return validate.post_validate(with_source, doc.page_map())
+    # Grounding runs on doc.page_map(): visible text only, so a quote copied from hidden text is not verified.
+    rules = validate.post_validate(with_source, doc.page_map())
+    return validate.flag_injection(rules, injection.INSTRUCTION_WARNING) if scan.flagged else rules
 
 
 def revalidate_cached(
@@ -69,7 +78,8 @@ def revalidate_cached(
     url = url or (previous.source.url if previous and previous.source else None)
     retrieved = previous.source.retrieved_at if previous and previous.source else None  # keep the download date
     raw = PolicyRules.model_validate_json(raw_file.read_text())
-    rules = _finish(raw, extract_text.extract_pages(pdf_bytes), sha, url, retrieved_at=retrieved)
+    doc = extract_text.extract_pages(pdf_bytes)
+    rules = _finish(raw, doc, sha, url, retrieved_at=retrieved, scan=_scan(doc, pdf_bytes))
     cache.save(rules, cache_dir)
     return rules
 
@@ -120,14 +130,15 @@ def read_policy(
             return ReadResult(rules=hit, cached=True, seconds=time.perf_counter() - start)
     doc = extract_text.extract_pages(pdf_bytes) if persist else extract_text.extract_checked(pdf_bytes)
     return _read_doc(doc, sha, url, client, cache_dir if persist else None, start,
-                     pdf_bytes=pdf_bytes if doc.needs_raw_pdf else None)
+                     pdf_bytes=pdf_bytes if doc.needs_raw_pdf else None, scan=_scan(doc, pdf_bytes))
 
 
 def read_policy_text(text: str, *, url: Optional[str] = None, client: Optional[ModelClient] = None) -> ReadResult:
     """A policy published as a web page (live mode only; never written to disk)."""
     start = time.perf_counter()
     doc = extract_text.doc_from_text(text)
-    return _read_doc(doc, cache.sha256_bytes(text.encode("utf-8")), url, client, None, start)
+    return _read_doc(doc, cache.sha256_bytes(text.encode("utf-8")), url, client, None, start,
+                     scan=injection.scan_text(text, page=1))
 
 
 def _read_doc(
@@ -138,6 +149,7 @@ def _read_doc(
     cache_dir: Optional[Path],
     start: float,
     pdf_bytes: Optional[bytes] = None,
+    scan: injection.InjectionScan = injection.CLEAN,
 ) -> ReadResult:
     """One model call (plus one retry on a schema error), then code checks. cache_dir=None: memory only."""
     prompt = PromptInput(
@@ -147,7 +159,9 @@ def _read_doc(
     )
     raw, last, tokens_in, tokens_out = _parse_with_retry(client or default_client(), prompt)
     path = None
-    rules = _finish(raw, doc, sha, url)
+    rules = _finish(raw, doc, sha, url, scan=scan)
+    if scan.flagged:
+        log.warning("policy reader: document flagged for possible prompt injection: %s", ",".join(scan.reasons))
     if cache_dir is not None:
         raw_file = _raw_path(cache_dir, sha)
         raw_file.parent.mkdir(parents=True, exist_ok=True)
@@ -162,4 +176,5 @@ def _read_doc(
         model=last.model,
         cache_path=path,
         extraction_warnings=doc.warnings,
+        injection=scan,
     )
