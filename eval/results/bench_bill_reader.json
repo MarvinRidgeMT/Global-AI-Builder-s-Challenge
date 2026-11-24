@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-24T05:05:38+00:00",
+  "generated_at": "2026-11-24T05:09:26+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "22569c1+uncommitted",
+  "git_commit": "371fa5d+uncommitted",
   "method_a": "AI bill reader shipped in the app (backend/bill_reader/reader.py)",
   "method_b": "Tesseract OCR + regex/heuristics (eval/baselines/tesseract_extract.py)",
   "rules": "Text is Unicode-normalized, case-folded and whitespace-collapsed before comparing. Money must match to the cent. Dates must be the same calendar day after parsing. Hospital names and addresses match if equal after normalization or if the fuzzy ratio (token sort) is \u2265 0.90; for addresses every number (street number, ZIP) must also be exactly the same. Account numbers: case and whitespace ignored, separators kept. % of the poverty line must match exactly.",
@@ -605,8 +605,8 @@
           "service_date": 7,
           "account_number": 6
         },
-        "avg_seconds": 1.1537374512602885,
-        "max_seconds": 1.7533636251464486,
+        "avg_seconds": 1.231353760289494,
+        "max_seconds": 1.8560567500535399,
         "avg_cost_usd": 0.0,
         "low_confidence_fields": 0,
         "fields_to_confirm": 0,
@@ -627,7 +627,7 @@
             "account_number": "UH-4471902"
           },
           "method": "ocr",
-          "seconds": 1.608524665934965,
+          "seconds": 1.671531582949683,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": true,
@@ -648,7 +648,7 @@
             "account_number": "BT-00938815"
           },
           "method": "pdf_text",
-          "seconds": 0.03010645811446011,
+          "seconds": 0.029272292042151093,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": true,
@@ -669,7 +669,7 @@
             "account_number": "FH 7720-1145"
           },
           "method": "ocr",
-          "seconds": 1.250069082947448,
+          "seconds": 1.3359837911557406,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": true,
@@ -690,7 +690,7 @@
             "account_number": "MC-55293975"
           },
           "method": "ocr",
-          "seconds": 1.0248329578898847,
+          "seconds": 1.0822392909321934,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": true,
@@ -711,7 +711,7 @@
             "account_number": "ADH-3309184"
           },
           "method": "ocr",
-          "seconds": 1.5216501250397414,
+          "seconds": 1.8314734168816358,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": false,
@@ -732,7 +732,7 @@
             "account_number": "MS 39705"
           },
           "method": "ocr",
-          "seconds": 1.5684398331213742,
+          "seconds": 1.8560567500535399,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": true,
@@ -753,7 +753,7 @@
             "account_number": "UH-4489315"
           },
           "method": "ocr",
-          "seconds": 1.7533636251464486,
+          "seconds": 1.8262233748100698,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": true,
@@ -774,7 +774,7 @@
             "account_number": "91347722"
           },
           "method": "ocr",
-          "seconds": 1.0548846658784896,
+          "seconds": 1.077902332879603,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": false,
@@ -795,7 +795,7 @@
             "account_number": "MC-55418820"
           },
           "method": "pdf_text",
-          "seconds": 0.005114624975249171,
+          "seconds": 0.00509516685269773,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": true,
@@ -816,7 +816,7 @@
             "account_number": "FH 7735-0995"
           },
           "method": "ocr",
-          "seconds": 1.7130024589132518,
+          "seconds": 1.7919067500624806,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": true,
@@ -837,7 +837,7 @@
             "account_number": "4471902"
           },
           "method": "ocr",
-          "seconds": 1.6392006671521813,
+          "seconds": 1.6688359999097884,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": true,
@@ -858,7 +858,7 @@
             "account_number": null
           },
           "method": "ocr",
-          "seconds": 0.6756602500099689,
+          "seconds": 0.5997243749443442,
           "cost_usd": 0.0,
           "checks": {
             "hospital_name": false,
@@ -870,9 +870,9 @@
         }
       ],
       "meta": {
-        "generated_at": "2026-11-24T05:05:24+00:00",
+        "generated_at": "2026-11-24T05:09:11+00:00",
         "model": "claude-sonnet-5-5",
-        "git_commit": "22569c1+uncommitted"
+        "git_commit": "371fa5d+uncommitted"
       }
     }
   }

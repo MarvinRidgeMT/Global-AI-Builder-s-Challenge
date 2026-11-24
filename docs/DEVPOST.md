@@ -78,10 +78,11 @@ Results (from `docs/RESULTS.md`; bills and households are fictional):
 | Policy quotes found word for word in the PDF | 64/67 |
 | Policy fields flagged “needs checking” | 34/110 (precision: pending) |
 | Patient asked to confirm (AI reads, code checks, patient confirms) | bill fields 6/60; policy fields flagged “needs checking”: 34/110; wrong bill fields that got past the confirm step: **0** of 3 |
+| A person vs. BillBack (finding the 6 policy fields) | By hand: pending (TODO(team): stopwatch rows) · BillBack: 9.7 s per new policy (cached hospital ~0 s) · fields correct: pending (person-verified key) |
 | Policy income limits, AI reader vs. regex baseline | agree on 24/38 fields (19 policies); which is right: pending (no person-verified key yet) |
 | Repeat runs identical (5× each, 3 bills + 3 policies; values the app uses) | 30/30 runs; eligibility 15/15. Unseen live-mode hospitals (3× each): 6/9 runs; eligibility 9/9 |
 | Households correct end to end | 9/10 |
-| Tests | 499 passed, 5 skipped in 7.22s |
+| Tests | 501 passed, 5 skipped in 7.37s |
 
 Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
 
