@@ -254,6 +254,17 @@ const DEV_SAMPLE: TimingSnapshot = {
   fields: 10,
 };
 
+function Section({ title, children }: { title: MessageKey; children: ReactNode }) {
+  const t = useT();
+  return (
+    <section className="states-section">
+      <h2>{t(title)}</h2>
+      {children}
+    </section>
+  );
+}
+
+/** A plain card for pieces shown outside their step (no step bar, no focus moves). */
 // Fictional state and citation: verified in this fixture only. Real rows wait for B (data/state_laws.json).
 const AUTO_SCREENING_FIXTURE: StateLaw = {
   state: "ZZ",
@@ -271,17 +282,6 @@ const AUTO_SCREENING_FIXTURE: StateLaw = {
   },
 };
 
-function Section({ title, children }: { title: MessageKey; children: ReactNode }) {
-  const t = useT();
-  return (
-    <section className="states-section">
-      <h2>{t(title)}</h2>
-      {children}
-    </section>
-  );
-}
-
-/** A plain card for pieces shown outside their step (no step bar, no focus moves). */
 function Card({ children }: { children: ReactNode }) {
   return <div className="panel states-card">{children}</div>;
 }
