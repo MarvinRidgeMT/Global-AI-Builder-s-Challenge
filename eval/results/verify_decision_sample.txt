@@ -1,0 +1,22 @@
+$ python scripts/verify_decision.py eval/results/decision_record_sample.json
+BillBack decision replay
+  policy: Marshfield Clinic Health System (marshfield-clinic-health-system)
+  rules SHA-256 3b2a13fdfbba… matches the record
+  policy file SHA-256 e23ca69e6113… matches the saved policy
+  rules engine: same code as the record (7ac44ee234cb)
+  recorded: 165% ≤ 200% → likely free
+  replayed: 165% ≤ 200% → likely free
+MATCH
+(exit code 0)
+
+$ # same record with annual_income changed to 30000
+BillBack decision replay
+  policy: Marshfield Clinic Health System (marshfield-clinic-health-system)
+  rules SHA-256 3b2a13fdfbba… matches the record
+  policy file SHA-256 e23ca69e6113… matches the saved policy
+  rules engine: same code as the record (7ac44ee234cb)
+  recorded: 165% ≤ 200% → likely free
+  replayed: 110% ≤ 200% → likely free
+  rule.percent_of_fpl differs: recorded 164.71, replayed 109.81
+MISMATCH
+(exit code 1)

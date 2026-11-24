@@ -11,14 +11,14 @@ def test_finds_scores_costs_and_timings_but_not_dates():
 
 def test_a_made_up_number_is_caught(tmp_path):
     doc = tmp_path / "DEVPOST.md"
-    doc.write_text("Bill fields correct: 59/60, in 1.3 s for $0.0041.")
+    doc.write_text("Bill fields correct: 58/61, in 1.3 s for $0.0041.")
     tmp_path_rel = check_numbers.REPO / "docs" / "_check_numbers_probe.md"
     tmp_path_rel.write_text(doc.read_text())
     try:
         bad = check_numbers.unbacked([tmp_path_rel])
     finally:
         tmp_path_rel.unlink()
-    assert set(bad["docs/_check_numbers_probe.md"]) == {"59/60", "1.3 s", "$0.0041"}
+    assert set(bad["docs/_check_numbers_probe.md"]) == {"58/61", "1.3 s", "$0.0041"}  # not 59/60: that is a real RESULTS number now (messy documents)
 
 
 def test_the_real_docs_pass():
