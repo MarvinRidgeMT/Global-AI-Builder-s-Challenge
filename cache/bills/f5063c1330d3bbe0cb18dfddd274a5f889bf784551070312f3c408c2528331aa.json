@@ -3,13 +3,13 @@
     "hospital_name": {
       "value": null,
       "confidence": 0.0,
-      "note": "No hospital name on this page (page 2 of 2, no header).",
+      "note": "No hospital name on this continuation page.",
       "normalized": null
     },
     "hospital_address": {
       "value": null,
       "confidence": 0.0,
-      "note": "No address printed on this page.",
+      "note": "No address on this page.",
       "normalized": null
     },
     "amount_due": {
@@ -21,7 +21,7 @@
     "service_date": {
       "value": null,
       "confidence": 0.0,
-      "note": "No service date on this page.",
+      "note": "No service date visible on this page.",
       "normalized": null
     },
     "account_number": {
@@ -38,7 +38,7 @@
     "service_date",
     "account_number"
   ],
-  "seconds": 4.15,
+  "seconds": 3.54,
   "model": "claude-sonnet-5-5",
   "quality": {
     "ok": true,
@@ -128,7 +128,13 @@
     "updown": 0.17
   },
   "timings": {
-    "bill_read_s": 4.15
+    "bill_read_s": 3.54
+  },
+  "injection": {
+    "flagged": false,
+    "reasons": [],
+    "spans": [],
+    "notes": []
   },
   "pages": {
     "count": 1,

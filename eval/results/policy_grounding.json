@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-24T05:29:17+00:00",
+  "generated_at": "2026-11-24T13:17:52+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "ec90175+uncommitted",
+  "git_commit": "1ad10ff+uncommitted",
   "flags": {
     "policies": 22,
     "fields": 110,

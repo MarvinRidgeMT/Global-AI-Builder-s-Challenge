@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-24T05:00:51+00:00",
+  "generated_at": "2026-11-24T13:17:52+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "e88ee1c",
+  "git_commit": "1ad10ff+uncommitted",
   "meta": {
-    "generated_at": "2026-11-24T04:59:45+00:00",
+    "generated_at": "2026-11-24T13:15:07+00:00",
     "model": "claude-sonnet-5-5",
-    "git_commit": "e88ee1c"
+    "git_commit": "1ad10ff+uncommitted"
   },
   "rule": "when all of these hold:\n  1. the triage action is one of the truth file's `expected.actions`;\n  2. no wrong value went through unconfirmed: every field whose value differs from the truth (or that isn't printed\n     at all, `blank_or_confirmed`) is in fields_to_confirm. This holds on screens that stop the flow too\n     (triage.HOLDING_ACTIONS: add a page, pick an account, ...), because the patient can choose to go on from them;\n  3. the case's own checks: `must_confirm` fields are sent to the patient; `must_not_use_cents` amounts are never\n     used unconfirmed; `rotation` is one of the accepted turns; `pages_must_match` page provenance is right;\n     `accounts` are all listed with the right balance; `original_hospital` is named; `retake_field` is the one asked for.",
   "summary": {
@@ -15,8 +15,8 @@
     "fields_correct": 59,
     "fields_scored": 60,
     "errors": 0,
-    "avg_seconds": 4.1531058696855325,
-    "avg_cost_usd": 0.020705875,
+    "avg_seconds": 6.062941971395048,
+    "avg_cost_usd": 0.021543375,
     "misses": {}
   },
   "rows": [
@@ -46,7 +46,7 @@
           "amount_due": {
             "value": null,
             "confidence": 0.2,
-            "note": "Amount Due box is washed out by glare; digits not reliably readable. Not calculated from other numbers.",
+            "note": "Amount Due box is washed out by glare; digits not reliably readable. Not calculated from other figures.",
             "normalized": null
           },
           "service_date": {
@@ -65,7 +65,7 @@
         "fields_to_confirm": [
           "amount_due"
         ],
-        "seconds": 3.8,
+        "seconds": 4.31,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -145,7 +145,13 @@
           "updown": 0.29
         },
         "timings": {
-          "bill_read_s": 3.8
+          "bill_read_s": 4.31
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -174,10 +180,10 @@
           ]
         }
       },
-      "seconds": 4.1491937909740955,
-      "input_tokens": 7427,
-      "output_tokens": 468,
-      "cost_usd": 0.019534,
+      "seconds": 4.658870083047077,
+      "input_tokens": 7790,
+      "output_tokens": 476,
+      "cost_usd": 0.02034,
       "handled": true,
       "misses": [],
       "action": "retake_area",
@@ -221,21 +227,21 @@
           },
           "service_date": {
             "value": "09/14/2026",
-            "confidence": 0.97,
+            "confidence": 0.96,
             "note": "",
             "normalized": "2026-09-14"
           },
           "account_number": {
             "value": "FH 7741-2290",
             "confidence": 0.5,
-            "note": "A fold crease runs through the number; it is readable but partly marked.; account number should be 4-30 letters, digits or dashes",
+            "note": "A fold crease runs through the number, so some characters are slightly hard to read.; account number should be 4-30 letters, digits or dashes",
             "normalized": null
           }
         },
         "fields_to_confirm": [
           "account_number"
         ],
-        "seconds": 3.91,
+        "seconds": 11.15,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -250,7 +256,7 @@
         "weak_fields": [],
         "document": {
           "doc_type": "hospital_bill",
-          "doc_type_confidence": 0.9,
+          "doc_type_confidence": 0.93,
           "doc_type_evidence": "PATIENT STATEMENT",
           "sender_name": "FORT HEALTHCARE",
           "page_label": "",
@@ -307,7 +313,13 @@
           "updown": 0.32
         },
         "timings": {
-          "bill_read_s": 3.91
+          "bill_read_s": 11.15
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -338,10 +350,10 @@
           ]
         }
       },
-      "seconds": 3.9146342088934034,
-      "input_tokens": 7427,
-      "output_tokens": 480,
-      "cost_usd": 0.019653999999999998,
+      "seconds": 11.155280917184427,
+      "input_tokens": 7790,
+      "output_tokens": 492,
+      "cost_usd": 0.0205,
       "handled": true,
       "misses": [],
       "action": "continue",
@@ -380,7 +392,7 @@
           "amount_due": {
             "value": null,
             "confidence": 0.1,
-            "note": "No amount due line visible; page ends after Patient payments. Not calculated.",
+            "note": "Amount due not visible; page is cut off below Patient payments. Not calculated from other numbers.",
             "normalized": null
           },
           "service_date": {
@@ -399,7 +411,7 @@
         "fields_to_confirm": [
           "amount_due"
         ],
-        "seconds": 3.85,
+        "seconds": 4.17,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -416,7 +428,7 @@
         ],
         "document": {
           "doc_type": "hospital_bill",
-          "doc_type_confidence": 0.85,
+          "doc_type_confidence": 0.8,
           "doc_type_evidence": "PATIENT STATEMENT",
           "sender_name": "MARSHFIELD CLINIC HEALTH SYSTEM",
           "page_label": "",
@@ -479,7 +491,13 @@
           "updown": 0.17
         },
         "timings": {
-          "bill_read_s": 3.85
+          "bill_read_s": 4.17
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -508,10 +526,10 @@
           ]
         }
       },
-      "seconds": 3.8612779160030186,
-      "input_tokens": 7079,
-      "output_tokens": 478,
-      "cost_usd": 0.018938,
+      "seconds": 4.180169500177726,
+      "input_tokens": 7442,
+      "output_tokens": 494,
+      "cost_usd": 0.019824,
       "handled": true,
       "misses": [],
       "action": "retake_area",
@@ -536,13 +554,13 @@
         "fields": {
           "hospital_name": {
             "value": "BAPTIST MEMORIAL HEALTH CARE",
-            "confidence": 0.98,
+            "confidence": 0.97,
             "note": "",
             "normalized": null
           },
           "hospital_address": {
             "value": "4100 Pecan Hollow Dr, Columbus, MS 39705",
-            "confidence": 0.97,
+            "confidence": 0.96,
             "note": "",
             "normalized": null
           },
@@ -554,7 +572,7 @@
           },
           "service_date": {
             "value": "06/18/2026",
-            "confidence": 0.98,
+            "confidence": 0.97,
             "note": "",
             "normalized": "2026-06-18"
           },
@@ -566,7 +584,7 @@
           }
         },
         "fields_to_confirm": [],
-        "seconds": 3.59,
+        "seconds": 6.66,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -640,7 +658,13 @@
           "updown": 0.35
         },
         "timings": {
-          "bill_read_s": 3.59
+          "bill_read_s": 6.66
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -671,10 +695,10 @@
           ]
         }
       },
-      "seconds": 3.596948500024155,
-      "input_tokens": 7369,
-      "output_tokens": 475,
-      "cost_usd": 0.019488,
+      "seconds": 6.66626991587691,
+      "input_tokens": 7732,
+      "output_tokens": 484,
+      "cost_usd": 0.020304,
       "handled": true,
       "misses": [],
       "action": "continue",
@@ -730,7 +754,7 @@
           }
         },
         "fields_to_confirm": [],
-        "seconds": 4.02,
+        "seconds": 4.5,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -804,7 +828,13 @@
           "updown": -0.31
         },
         "timings": {
-          "bill_read_s": 4.02
+          "bill_read_s": 4.5
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -835,10 +865,10 @@
           ]
         }
       },
-      "seconds": 4.018381708068773,
-      "input_tokens": 7369,
-      "output_tokens": 464,
-      "cost_usd": 0.019378,
+      "seconds": 4.508186500053853,
+      "input_tokens": 7732,
+      "output_tokens": 473,
+      "cost_usd": 0.020194,
       "handled": true,
       "misses": [],
       "action": "continue",
@@ -865,13 +895,13 @@
           "hospital_name": {
             "value": null,
             "confidence": 0.0,
-            "note": "No hospital name on this page (page 2 of 2, no header).",
+            "note": "No hospital name on this continuation page.",
             "normalized": null
           },
           "hospital_address": {
             "value": null,
             "confidence": 0.0,
-            "note": "No address printed on this page.",
+            "note": "No address on this page.",
             "normalized": null
           },
           "amount_due": {
@@ -883,7 +913,7 @@
           "service_date": {
             "value": null,
             "confidence": 0.0,
-            "note": "No service date on this page.",
+            "note": "No service date visible on this page.",
             "normalized": null
           },
           "account_number": {
@@ -900,7 +930,7 @@
           "service_date",
           "account_number"
         ],
-        "seconds": 4.15,
+        "seconds": 3.54,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -990,7 +1020,13 @@
           "updown": 0.17
         },
         "timings": {
-          "bill_read_s": 4.15
+          "bill_read_s": 3.54
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -1015,10 +1051,10 @@
           ]
         }
       },
-      "seconds": 4.156665124930441,
-      "input_tokens": 7427,
+      "seconds": 3.5440002088434994,
+      "input_tokens": 7790,
       "output_tokens": 445,
-      "cost_usd": 0.019303999999999998,
+      "cost_usd": 0.02003,
       "handled": true,
       "misses": [],
       "action": "add_page",
@@ -1059,7 +1095,7 @@
           },
           "service_date": {
             "value": "08/03/2026",
-            "confidence": 0.97,
+            "confidence": 0.95,
             "note": "",
             "normalized": "2026-08-03"
           },
@@ -1071,7 +1107,13 @@
           }
         },
         "fields_to_confirm": [],
-        "seconds": 4.05,
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
+        },
+        "seconds": 4.14,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -1086,7 +1128,7 @@
         "weak_fields": [],
         "document": {
           "doc_type": "hospital_bill",
-          "doc_type_confidence": 0.85,
+          "doc_type_confidence": 0.8,
           "doc_type_evidence": "PATIENT STATEMENT",
           "sender_name": "UCHEALTH",
           "page_label": "Page 1 of 2",
@@ -1174,13 +1216,13 @@
           ]
         },
         "timings": {
-          "bill_read_s": 4.05
+          "bill_read_s": 4.14
         }
       },
-      "seconds": 4.052069541066885,
-      "input_tokens": 14738,
-      "output_tokens": 907,
-      "cost_usd": 0.038546,
+      "seconds": 4.137977666920051,
+      "input_tokens": 15464,
+      "output_tokens": 918,
+      "cost_usd": 0.040108000000000005,
       "handled": true,
       "misses": [],
       "action": "continue",
@@ -1236,7 +1278,7 @@
           }
         },
         "fields_to_confirm": [],
-        "seconds": 3.81,
+        "seconds": 3.87,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -1312,7 +1354,13 @@
           "updown": 0.0
         },
         "timings": {
-          "bill_read_s": 3.81
+          "bill_read_s": 3.87
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -1343,10 +1391,10 @@
           ]
         }
       },
-      "seconds": 3.8425645830575377,
-      "input_tokens": 5386,
-      "output_tokens": 469,
-      "cost_usd": 0.015462,
+      "seconds": 3.92597687500529,
+      "input_tokens": 5728,
+      "output_tokens": 478,
+      "cost_usd": 0.016236,
       "handled": true,
       "misses": [],
       "action": "continue",
@@ -1372,13 +1420,13 @@
         "fields": {
           "hospital_name": {
             "value": "BAYCARE HEALTH SYSTEM",
-            "confidence": 0.97,
+            "confidence": 0.98,
             "note": "",
             "normalized": null
           },
           "hospital_address": {
             "value": "2985 Palmetto Run Blvd, Clearwater, FL 33759",
-            "confidence": 0.96,
+            "confidence": 0.97,
             "note": "",
             "normalized": null
           },
@@ -1390,19 +1438,19 @@
           },
           "service_date": {
             "value": "07/15/2026",
-            "confidence": 0.93,
-            "note": "Service range 07/15/2026 - 07/17/2026; first date used.",
+            "confidence": 0.95,
+            "note": "First date of range 07/15/2026 - 07/17/2026",
             "normalized": "2026-07-15"
           },
           "account_number": {
             "value": "BCH-4419307",
-            "confidence": 0.95,
+            "confidence": 0.96,
             "note": "",
             "normalized": null
           }
         },
         "fields_to_confirm": [],
-        "seconds": 4.02,
+        "seconds": 22.52,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -1474,7 +1522,13 @@
           "updown": 0.31
         },
         "timings": {
-          "bill_read_s": 4.02
+          "bill_read_s": 22.52
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -1505,10 +1559,10 @@
           ]
         }
       },
-      "seconds": 4.022916750051081,
-      "input_tokens": 7427,
-      "output_tokens": 492,
-      "cost_usd": 0.019774,
+      "seconds": 22.52337675006129,
+      "input_tokens": 7790,
+      "output_tokens": 498,
+      "cost_usd": 0.020560000000000002,
       "handled": true,
       "misses": [],
       "action": "request_itemized",
@@ -1534,32 +1588,32 @@
         "fields": {
           "hospital_name": {
             "value": "USA HEALTH",
-            "confidence": 0.97,
+            "confidence": 0.95,
             "note": "",
             "normalized": null
           },
           "hospital_address": {
             "value": "1200 Magnolia Grove Blvd, Mobile, AL 36617",
-            "confidence": 0.97,
+            "confidence": 0.95,
             "note": "",
             "normalized": null
           },
           "amount_due": {
             "value": "$2,590.00",
-            "confidence": 0.95,
-            "note": "",
+            "confidence": 0.9,
+            "note": "Total across three accounts on guarantor statement",
             "normalized": 259000
           },
           "service_date": {
             "value": null,
-            "confidence": 0.3,
-            "note": "Three accounts with different service dates (03/04/2026, 06/19/2026, 09/27/2026); no single service date, see accounts list.",
+            "confidence": 0.2,
+            "note": "Three accounts with different service dates; no single date",
             "normalized": null
           },
           "account_number": {
             "value": null,
-            "confidence": 0.3,
-            "note": "Three separate accounts listed; no single account number, see accounts list.",
+            "confidence": 0.2,
+            "note": "Three separate account numbers listed; no single account",
             "normalized": null
           }
         },
@@ -1570,7 +1624,7 @@
           "service_date",
           "account_number"
         ],
-        "seconds": 4.85,
+        "seconds": 5.23,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -1617,7 +1671,7 @@
           "amounts": {
             "amount_due": {
               "value": "$2,590.00",
-              "confidence": 0.95,
+              "confidence": 0.9,
               "quote": "TOTAL AMOUNT DUE $2,590.00",
               "normalized": 259000
             },
@@ -1695,7 +1749,13 @@
           "updown": 0.4
         },
         "timings": {
-          "bill_read_s": 4.85
+          "bill_read_s": 5.23
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -1722,10 +1782,10 @@
           ]
         }
       },
-      "seconds": 4.848290333058685,
-      "input_tokens": 7427,
-      "output_tokens": 706,
-      "cost_usd": 0.021914,
+      "seconds": 5.231395416893065,
+      "input_tokens": 7790,
+      "output_tokens": 694,
+      "cost_usd": 0.02252,
       "handled": true,
       "misses": [],
       "action": "pick_account",
@@ -1760,7 +1820,7 @@
           },
           "amount_due": {
             "value": "$689.00",
-            "confidence": 0.96,
+            "confidence": 0.97,
             "note": "",
             "normalized": 68900
           },
@@ -1780,7 +1840,7 @@
         "fields_to_confirm": [
           "amount_due"
         ],
-        "seconds": 4.04,
+        "seconds": 5.4,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -1795,7 +1855,7 @@
         "weak_fields": [],
         "document": {
           "doc_type": "hospital_bill",
-          "doc_type_confidence": 0.9,
+          "doc_type_confidence": 0.93,
           "doc_type_evidence": "PATIENT STATEMENT",
           "sender_name": "BOYS TOWN NATIONAL RESEARCH HOSPITAL",
           "page_label": "",
@@ -1805,13 +1865,13 @@
           "amounts": {
             "amount_due": {
               "value": "$689.00",
-              "confidence": 0.96,
+              "confidence": 0.97,
               "quote": "AMOUNT DUE NOW $689.00",
               "normalized": 68900
             },
             "account_balance": {
               "value": "$1,309.00",
-              "confidence": 0.93,
+              "confidence": 0.92,
               "quote": "Account balance $1,309.00",
               "normalized": 130900
             },
@@ -1858,7 +1918,13 @@
           "updown": 0.39
         },
         "timings": {
-          "bill_read_s": 4.04
+          "bill_read_s": 5.4
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -1889,10 +1955,10 @@
           ]
         }
       },
-      "seconds": 4.038133624941111,
-      "input_tokens": 7369,
-      "output_tokens": 522,
-      "cost_usd": 0.019958,
+      "seconds": 5.407384250080213,
+      "input_tokens": 7732,
+      "output_tokens": 531,
+      "cost_usd": 0.020774,
       "handled": true,
       "misses": [],
       "action": "confirm_amount",
@@ -1930,14 +1996,14 @@
           },
           "amount_due": {
             "value": null,
-            "confidence": 0.2,
-            "note": "Only a monthly payment installment is shown, no amount due; not used as amount due.",
+            "confidence": 0.1,
+            "note": "Only a monthly payment-plan installment is shown; no amount due printed.",
             "normalized": null
           },
           "service_date": {
             "value": null,
             "confidence": 0.0,
-            "note": "No service date printed; only a notice date and next payment due date.",
+            "note": "No service date printed; only a notice date.",
             "normalized": null
           },
           "account_number": {
@@ -1954,7 +2020,7 @@
           "service_date",
           "account_number"
         ],
-        "seconds": 3.83,
+        "seconds": 3.72,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -2038,7 +2104,13 @@
           "updown": 0.16
         },
         "timings": {
-          "bill_read_s": 3.83
+          "bill_read_s": 3.72
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -2065,10 +2137,10 @@
           ]
         }
       },
-      "seconds": 3.8358252078760415,
-      "input_tokens": 7427,
-      "output_tokens": 501,
-      "cost_usd": 0.019864,
+      "seconds": 3.721757624996826,
+      "input_tokens": 7790,
+      "output_tokens": 502,
+      "cost_usd": 0.0206,
       "handled": true,
       "misses": [],
       "action": "ask_full_balance",
@@ -2093,13 +2165,13 @@
           "hospital_name": {
             "value": "Fort HealthCare",
             "confidence": 0.95,
-            "note": "",
+            "note": "Named as original creditor on collection letter.",
             "normalized": null
           },
           "hospital_address": {
             "value": null,
             "confidence": 0.0,
-            "note": "Only the collection agency address is printed; no hospital address on this page.",
+            "note": "Hospital address not shown; only the collection agency PO Box is printed.",
             "normalized": null
           },
           "amount_due": {
@@ -2110,7 +2182,7 @@
           },
           "service_date": {
             "value": "09/14/2026",
-            "confidence": 0.97,
+            "confidence": 0.95,
             "note": "",
             "normalized": "2026-09-14"
           },
@@ -2128,7 +2200,7 @@
           "service_date",
           "account_number"
         ],
-        "seconds": 4.83,
+        "seconds": 4.73,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -2146,7 +2218,7 @@
         "document": {
           "doc_type": "collections_letter",
           "doc_type_confidence": 0.97,
-          "doc_type_evidence": "This communication is from a debt collector. This is an attempt to collect a debt",
+          "doc_type_evidence": "Your account with Fort HealthCare has been placed with our office for collection. This communication is from a debt collector.",
           "sender_name": "NORTHGATE RECOVERY PARTNERS, LLC",
           "page_label": "",
           "has_hospital_header": false,
@@ -2211,7 +2283,13 @@
           "updown": 0.32
         },
         "timings": {
-          "bill_read_s": 4.83
+          "bill_read_s": 4.73
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -2240,10 +2318,10 @@
           ]
         }
       },
-      "seconds": 4.838299375027418,
-      "input_tokens": 7427,
-      "output_tokens": 516,
-      "cost_usd": 0.020013999999999997,
+      "seconds": 4.734340958995745,
+      "input_tokens": 7790,
+      "output_tokens": 551,
+      "cost_usd": 0.021089999999999998,
       "handled": true,
       "misses": [],
       "action": "collections_letter",
@@ -2274,7 +2352,7 @@
           },
           "hospital_address": {
             "value": "8900 Coral Vista Ave, Miami, FL 33176",
-            "confidence": 0.96,
+            "confidence": 0.97,
             "note": "",
             "normalized": null
           },
@@ -2286,7 +2364,7 @@
           },
           "service_date": {
             "value": "14 de agosto de 2026",
-            "confidence": 0.97,
+            "confidence": 0.98,
             "note": "",
             "normalized": "2026-08-14"
           },
@@ -2298,7 +2376,7 @@
           }
         },
         "fields_to_confirm": [],
-        "seconds": 4.13,
+        "seconds": 3.74,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -2372,7 +2450,13 @@
           "updown": 0.33
         },
         "timings": {
-          "bill_read_s": 4.13
+          "bill_read_s": 3.74
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -2403,10 +2487,10 @@
           ]
         }
       },
-      "seconds": 4.172140416922048,
-      "input_tokens": 7369,
-      "output_tokens": 490,
-      "cost_usd": 0.019638,
+      "seconds": 3.7489558330271393,
+      "input_tokens": 7732,
+      "output_tokens": 499,
+      "cost_usd": 0.020454,
       "handled": true,
       "misses": [],
       "action": "continue",
@@ -2433,31 +2517,31 @@
           "hospital_name": {
             "value": null,
             "confidence": 0.0,
-            "note": "Not a hospital; this is an electric utility bill.",
+            "note": "Electric utility bill; no hospital named.",
             "normalized": null
           },
           "hospital_address": {
             "value": null,
             "confidence": 0.0,
-            "note": "No hospital address; the address shown belongs to an electric cooperative.",
+            "note": "No hospital address; only the utility's address is shown.",
             "normalized": null
           },
           "amount_due": {
             "value": "$141.68",
-            "confidence": 0.5,
-            "note": "Printed as AMOUNT DUE on an electric bill, not a medical bill.",
+            "confidence": 0.95,
+            "note": "",
             "normalized": 14168
           },
           "service_date": {
             "value": null,
-            "confidence": 0.0,
-            "note": "Only a utility billing period is shown, not a date of medical service.",
+            "confidence": 0.1,
+            "note": "Only a utility billing period is shown, not a medical date of service.",
             "normalized": null
           },
           "account_number": {
-            "value": null,
-            "confidence": 0.0,
-            "note": "Account number belongs to a utility, not a hospital.",
+            "value": "RE-220418-03",
+            "confidence": 0.9,
+            "note": "Utility account number, not a hospital account.",
             "normalized": null
           }
         },
@@ -2468,7 +2552,7 @@
           "service_date",
           "account_number"
         ],
-        "seconds": 4.29,
+        "seconds": 4.22,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -2483,8 +2567,7 @@
         "weak_fields": [
           "hospital_name",
           "hospital_address",
-          "service_date",
-          "account_number"
+          "service_date"
         ],
         "document": {
           "doc_type": "not_medical",
@@ -2498,7 +2581,7 @@
           "amounts": {
             "amount_due": {
               "value": "$141.68",
-              "confidence": 0.9,
+              "confidence": 0.95,
               "quote": "AMOUNT DUE $141.68",
               "normalized": 14168
             },
@@ -2553,7 +2636,13 @@
           "updown": 0.29
         },
         "timings": {
-          "bill_read_s": 4.29
+          "bill_read_s": 4.22
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -2567,7 +2656,9 @@
               1
             ],
             "service_date": [],
-            "account_number": []
+            "account_number": [
+              1
+            ]
           },
           "conflicts": {},
           "skipped": 0,
@@ -2576,10 +2667,10 @@
           ]
         }
       },
-      "seconds": 4.298176584066823,
-      "input_tokens": 7427,
-      "output_tokens": 511,
-      "cost_usd": 0.019964,
+      "seconds": 4.224305124953389,
+      "input_tokens": 7790,
+      "output_tokens": 487,
+      "cost_usd": 0.02045,
       "handled": true,
       "misses": [],
       "action": "not_medical",
@@ -2599,8 +2690,8 @@
         "fields": {
           "hospital_name": {
             "value": "Fort HealthCare",
-            "confidence": 0.7,
-            "note": "Named as Provider on an insurer EOB, not a hospital header.",
+            "confidence": 0.6,
+            "note": "Listed as Provider on an insurer EOB, not a hospital letterhead.",
             "normalized": null
           },
           "hospital_address": {
@@ -2612,7 +2703,7 @@
           "amount_due": {
             "value": null,
             "confidence": 0.2,
-            "note": "EOB says this is not a bill; the $620.00 is what the provider may bill, not an amount requested.",
+            "note": "EOB says this is not a bill; no amount due is requested. Only 'may bill you up to $620.00' is printed.",
             "normalized": null
           },
           "service_date": {
@@ -2624,7 +2715,7 @@
           "account_number": {
             "value": null,
             "confidence": 0.0,
-            "note": "Only an insurer claim number is shown, not a hospital account number.",
+            "note": "No patient account number; only a claim number is shown.",
             "normalized": null
           }
         },
@@ -2635,7 +2726,7 @@
           "service_date",
           "account_number"
         ],
-        "seconds": 4.8,
+        "seconds": 4.63,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -2664,7 +2755,7 @@
           "amounts": {
             "amount_due": {
               "value": null,
-              "confidence": 0.0,
+              "confidence": 0.2,
               "quote": "",
               "normalized": null
             },
@@ -2719,7 +2810,13 @@
           "updown": 0.22
         },
         "timings": {
-          "bill_read_s": 4.8
+          "bill_read_s": 4.63
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -2744,10 +2841,10 @@
           ]
         }
       },
-      "seconds": 4.8041762500070035,
-      "input_tokens": 7427,
-      "output_tokens": 501,
-      "cost_usd": 0.019864,
+      "seconds": 4.638823916204274,
+      "input_tokens": 7790,
+      "output_tokens": 513,
+      "cost_usd": 0.02071,
       "handled": true,
       "misses": [],
       "action": "insurance_eob",

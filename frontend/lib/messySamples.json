@@ -1,5 +1,5 @@
 {
-  "source": "eval/results/bench_messy_bills.json (run 2026-11-24T04:59:45+00:00, commit e88ee1c)",
+  "source": "eval/results/bench_messy_bills.json (run 2026-11-24T13:15:07+00:00, commit 1ad10ff+uncommitted)",
   "samples": [
     {
       "id": "collections",
@@ -9,13 +9,13 @@
           "hospital_name": {
             "value": "Fort HealthCare",
             "confidence": 0.95,
-            "note": "",
+            "note": "Named as original creditor on collection letter.",
             "normalized": null
           },
           "hospital_address": {
             "value": null,
             "confidence": 0.0,
-            "note": "Only the collection agency address is printed; no hospital address on this page.",
+            "note": "Hospital address not shown; only the collection agency PO Box is printed.",
             "normalized": null
           },
           "amount_due": {
@@ -26,7 +26,7 @@
           },
           "service_date": {
             "value": "09/14/2026",
-            "confidence": 0.97,
+            "confidence": 0.95,
             "note": "",
             "normalized": "2026-09-14"
           },
@@ -44,7 +44,7 @@
           "service_date",
           "account_number"
         ],
-        "seconds": 4.83,
+        "seconds": 4.73,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -62,7 +62,7 @@
         "document": {
           "doc_type": "collections_letter",
           "doc_type_confidence": 0.97,
-          "doc_type_evidence": "This communication is from a debt collector. This is an attempt to collect a debt",
+          "doc_type_evidence": "Your account with Fort HealthCare has been placed with our office for collection. This communication is from a debt collector.",
           "sender_name": "NORTHGATE RECOVERY PARTNERS, LLC",
           "page_label": "",
           "has_hospital_header": false,
@@ -127,7 +127,13 @@
           "updown": 0.32
         },
         "timings": {
-          "bill_read_s": 4.83
+          "bill_read_s": 4.73
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -165,13 +171,13 @@
           "hospital_name": {
             "value": null,
             "confidence": 0.0,
-            "note": "No hospital name on this page (page 2 of 2, no header).",
+            "note": "No hospital name on this continuation page.",
             "normalized": null
           },
           "hospital_address": {
             "value": null,
             "confidence": 0.0,
-            "note": "No address printed on this page.",
+            "note": "No address on this page.",
             "normalized": null
           },
           "amount_due": {
@@ -183,7 +189,7 @@
           "service_date": {
             "value": null,
             "confidence": 0.0,
-            "note": "No service date on this page.",
+            "note": "No service date visible on this page.",
             "normalized": null
           },
           "account_number": {
@@ -200,7 +206,7 @@
           "service_date",
           "account_number"
         ],
-        "seconds": 4.15,
+        "seconds": 3.54,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -290,7 +296,13 @@
           "updown": 0.17
         },
         "timings": {
-          "bill_read_s": 4.15
+          "bill_read_s": 3.54
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
@@ -323,32 +335,32 @@
         "fields": {
           "hospital_name": {
             "value": "USA HEALTH",
-            "confidence": 0.97,
+            "confidence": 0.95,
             "note": "",
             "normalized": null
           },
           "hospital_address": {
             "value": "1200 Magnolia Grove Blvd, Mobile, AL 36617",
-            "confidence": 0.97,
+            "confidence": 0.95,
             "note": "",
             "normalized": null
           },
           "amount_due": {
             "value": "$2,590.00",
-            "confidence": 0.95,
-            "note": "",
+            "confidence": 0.9,
+            "note": "Total across three accounts on guarantor statement",
             "normalized": 259000
           },
           "service_date": {
             "value": null,
-            "confidence": 0.3,
-            "note": "Three accounts with different service dates (03/04/2026, 06/19/2026, 09/27/2026); no single service date, see accounts list.",
+            "confidence": 0.2,
+            "note": "Three accounts with different service dates; no single date",
             "normalized": null
           },
           "account_number": {
             "value": null,
-            "confidence": 0.3,
-            "note": "Three separate accounts listed; no single account number, see accounts list.",
+            "confidence": 0.2,
+            "note": "Three separate account numbers listed; no single account",
             "normalized": null
           }
         },
@@ -359,7 +371,7 @@
           "service_date",
           "account_number"
         ],
-        "seconds": 4.85,
+        "seconds": 5.23,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -406,7 +418,7 @@
           "amounts": {
             "amount_due": {
               "value": "$2,590.00",
-              "confidence": 0.95,
+              "confidence": 0.9,
               "quote": "TOTAL AMOUNT DUE $2,590.00",
               "normalized": 259000
             },
@@ -484,7 +496,13 @@
           "updown": 0.4
         },
         "timings": {
-          "bill_read_s": 4.85
+          "bill_read_s": 5.23
+        },
+        "injection": {
+          "flagged": false,
+          "reasons": [],
+          "spans": [],
+          "notes": []
         },
         "pages": {
           "count": 1,
