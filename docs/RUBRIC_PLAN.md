@@ -11,10 +11,8 @@ proves it today, the gap, who owns the gap, and when the video shows it. Updated
 
 ## Base branch (read first)
 
-PR #1 (`claude/billback-code-prompt-7afec5`: evals, live mode, StatusBanner, `/states`) and PR #2 (`codex/expansion`:
-insurance mode, Playwright + axe, easy-read, navigator) are **open, not merged**. `main` has neither. Until W2 merges them,
-rubric branches are cut from PR #1's tip and their PRs target PR #1's branch (GitHub retargets them to `main` when it
-merges). Front-end rubric items need PR #2's Playwright/axe setup, so they start after the merge.
+PR #1 and PR #2 are merged into `main` (Nov 24). Every rubric PR now targets `main` directly; no more stacking on
+another PR's branch (stacking is how #4 and #5 ended up merged into PR #1's branch instead of `main`; #7 fixes that).
 
 ## Planned video timeline (proposal for C; 3:55 total)
 
@@ -93,6 +91,33 @@ E2E-10 is a Texas household at Fort HealthCare (Wisconsin), whose policy limits 
 | Risk | A wrong "not eligible" tells a patient not to apply (the worse error). | None for patients; the households score becomes 10/10 by changing the key, so RESULTS must say the expectation was changed and why. |
 | Recommendation (for B to accept or not) | — | Option 2 is the safer product answer, but only if B agrees the hand answer was wrong. |
 
+**What the code does today (checked Nov 24):** the household's state is already passed as its residency state
+(`backend/eligibility.py::build_household_facts`, `residency_state or state`). Fort's residency rule is stated and
+verified (confidence 0.85), so the adapter builds a residency condition with the hospital's state (WI). For a TX
+household, B's engine returns `NEEDS_MORE_INFORMATION` (shown as "we can't tell"); for a WI household the same call is
+`likely_free`. So option 1 is a change in `billback/eligibility.py` (how a *failed* required condition is reported),
+not in the adapter.
+
+Test for option 1 (B adds it next to the engine tests if B picks this):
+
+```python
+def test_out_of_state_household_with_stated_residency_is_probably_not_eligible():
+    resp = client.post("/api/eligibility", json={"hospital_slug": "fort-healthcare-inc", "household_size": 2,
+                                                 "annual_income": 30000, "state": "TX"})
+    assert resp.json()["data"]["status"] == "probably_not_eligible"
+```
+
+Test for option 2 (the expectation changes; the engine stays):
+
+```python
+def test_e2e10_out_of_state_is_cannot_determine():
+    hh = {h["id"]: h for h in json.loads((REPO / "eval/data/households.json").read_text())["households"]}
+    assert hh["E2E-10"]["expected_status"] == "cannot_determine"  # changed by B, with the reason in "worked"
+    resp = client.post("/api/eligibility", json={"hospital_slug": "fort-healthcare-inc", "household_size": 2,
+                                                 "annual_income": 30000, "state": "TX"})
+    assert resp.json()["data"]["status"] == "cannot_determine"
+```
+
 ## Engine property 6: a flagged free-care limit still decides "likely free" (for B; from the engineering session)
 
 Found by `backend/tests/test_engine_properties.py` (Hypothesis, 2,236 cases, 6 of 7 properties hold; saved in
@@ -149,3 +174,34 @@ Found by `backend/tests/test_engine_properties.py` (Hypothesis, 2,236 cases, 6 o
 
 ### Mon Nov 23
 - Read the repo, PR #1, PR #2. Wrote this plan. Findings 1–5 above.
+
+### Tue Nov 24, 1am
+
+**PR merge order:** #7 (lands #4 + #5, which merged into PR #1's branch after #1 merged, so they weren't on `main`)
+→ #6 → #8 → #16 (docs, this file). #9, #10, #11 are independent and based on `main`. #2 merged at ~1am; front-end
+rubric work starts now.
+
+| Box | Pts | Status now | Evidence (PR) |
+|---|---|---|---|
+| R1 honest demo | 6 | 🟡 backend done | `source: live\|cache` + `cached` on every AI-backed response (#9). Badge UI next. |
+| R2 ordinary #2 | 3 | 🔴 | sample-2 button + Playwright e2e next |
+| R2 demanding | 6 | 🟡 | 3 unseen hospitals incl. 2 web pages (VT, OR) + 1 recorded failure (MT, JS-only page); fixed live mode picking the application form over the policy (#8). Split screen + chip next. ⏳ A hand check. |
+| R2 repeat | 4 | ✅ | `income_basis` proven unused (test on 22 policies); 30/30 runs, eligibility 15/15; unseen hospitals 6/9, eligibility 9/9 (#7, #8) |
+| R3 failures | 8 | 🟡 backend done | `?simulate=ai_down` (DEMO_TRIGGERS=1) through the real retry path (#10). Buttons + Playwright next. |
+| A1 AI choice | 6 | 🟡 | policy regex baseline: agree 24/38, accuracy pending B; benchmark card `docs/img/benchmark.png` (#6). Gemini: no key. ⏳ A approves "why" wording. |
+| A2 | keep | ✅ | RESULTS §6: 0 of 3 wrong bill fields got past the confirm step (#6); architecture Mermaid in README (#16) |
+| A3 | 8 | ⏳ B | verify page: keys, quote boxed on the page, progress (#11); `run_all` fills accuracy, precision and baseline scores when B's CSV lands; Limits from real misses (#16) |
+| A4 | 6 | ✅ | dev log hashes fixed, entries 13–14; `scripts/a4_demo.sh` (#7). ⏳ team story |
+| V1 | keep | ✅ | 6 facts checked in primary sources; 4 reworded (`docs/research/week2-facts.md`, #16) |
+| V2 | 5 | ⏳ team | stopwatch rows still TODO; per-step timings exist |
+| V3 | 4 | 🟡 | README "What a patient needs" ✅; UI line + Playwright "not listed" next |
+| D2 | 4 | 🔴 | audit of PR #2's screens next (now merged) |
+| Docs | — | ✅ draft | DEVPOST (category paragraphs, AI disclosure, dated changes), VIDEO_SHOTS (3:55 shot list), SUBMIT_CHECKLIST, `scripts/check_numbers.py` (#16) |
+
+Findings: live mode on hospital *web pages* had never been tested and failed on both first tries (one bug, fixed; one
+real limit, a JavaScript-only page, kept as a recorded failure). The A4 demo script printed FAIL on an import error
+until it required a real test failure (dev log entry 13). The verify page let a shortcut key type itself into the name
+box (fixed). The pitch's KFF figure is mostly 2017 data, not "2019"; the Dollar For figures were out of date.
+
+At risk for Wed: the front-end items (R1 badge, R2 sample 2 + split screen, R3 buttons, V3 line, D2 audit, axe) are
+now unblocked but not started. A3 and V2 still need people (B's key, stopwatch rows).
