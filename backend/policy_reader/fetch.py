@@ -48,6 +48,14 @@ ALLOWED_PORTS = (80, 443)
 FETCH_DEADLINE_S = 45.0  # wall clock for the whole fetch, so a server dripping bytes can't hold a worker
 
 
+def _ip_literal(host: str) -> Optional[ipaddress.IPv4Address | ipaddress.IPv6Address]:
+    """The address if `host` is an IP literal (a scoped IPv6 zone like `%eth0` is dropped first), else None."""
+    try:
+        return ipaddress.ip_address(host.split("%", 1)[0])
+    except ValueError:
+        return None
+
+
 def _resolve_public(url: str) -> tuple[str, str]:
     """(hostname, one public IP for it). Raises FetchError for non-http(s), odd ports or non-public addresses."""
     parsed = urlparse(url)
@@ -59,6 +67,11 @@ def _resolve_public(url: str) -> tuple[str, str]:
         raise FetchError("that link has an invalid port", "bad_url") from exc
     if port is not None and port not in ALLOWED_PORTS:
         raise FetchError("that link uses an unusual port", "bad_url")
+    literal = _ip_literal(parsed.hostname)
+    if literal is not None:  # judged by code, not by the OS resolver (which differs between macOS and Linux)
+        if "%" in parsed.hostname or not literal.is_global:
+            raise FetchError("that address is not a public website", "bad_url")
+        return parsed.hostname, str(literal)
     try:
         infos = socket.getaddrinfo(parsed.hostname, port or (443 if parsed.scheme == "https" else 80),
                                    proto=socket.IPPROTO_TCP)

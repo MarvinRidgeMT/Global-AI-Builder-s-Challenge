@@ -3,7 +3,7 @@
 #   frontend - typecheck, lint, build, then Playwright + axe (once frontend/playwright.config.ts exists)
 #   evals    - python eval/run_all.py --offline (no API key; must pass without one)
 #   security - gitleaks (full history), npm audit (high+), pip-audit
-# CodeQL runs in codeql.yml. Third-party actions are pinned to a commit SHA (tag in the comment).
+# Runners are pinned to ubuntu-24.04 (Playwright can't install its deps on 26.04 yet). CodeQL runs in codeql.yml. Third-party actions are pinned to a commit SHA (tag in the comment).
 name: CI
 
 on:
@@ -30,7 +30,7 @@ env:
 jobs:
   backend:
     name: backend
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,7 +48,7 @@ jobs:
 
   frontend:
     name: frontend
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
@@ -71,6 +71,9 @@ jobs:
           npx tsc --noEmit
       - name: Lint
         run: npm run lint
+      - name: i18n unit tests
+        run: |
+          if [ -f lib/i18n.test.mjs ]; then npm run test:i18n; else echo "no i18n tests on this branch"; fi
       - name: Build
         run: npm run build
         env:
@@ -103,7 +106,7 @@ jobs:
           cat "$RUNNER_TEMP/backend.log"; exit 1
       - name: Install Playwright browsers
         if: steps.pw.outputs.present == 'true'
-        run: npx playwright install --with-deps chrome chromium
+        run: npx playwright install --with-deps chrome
       - name: Playwright journeys + axe
         if: steps.pw.outputs.present == 'true'
         env:
@@ -125,7 +128,7 @@ jobs:
 
   evals:
     name: evals
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -157,7 +160,7 @@ jobs:
 
   security:
     name: security
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       GITLEAKS_VERSION: "8.30.1"
