@@ -125,7 +125,8 @@ def run_billback(scenarios: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "lang": s["lang"]})
         packet_text = ""
         if packet.status_code == 200 and packet.content.startswith(b"%PDF"):
-            (PACKETS / f"{s['id']}.pdf").write_bytes(packet.content)
+            if not (PACKETS / f"{s['id']}.pdf").exists():  # keep the saved packet; a re-score must not churn it
+                (PACKETS / f"{s['id']}.pdf").write_bytes(packet.content)
             with pdfplumber.open(io.BytesIO(packet.content)) as pdf:
                 packet_text = "\n".join(page.extract_text() or "" for page in pdf.pages)
         text = "\n".join([elig.get("explanation") or "", *(elig.get("caveats") or []), packet_text])
@@ -330,6 +331,8 @@ def write_md(payload: dict[str, Any]) -> None:
              "|---|" + "---|" * len(arms)]
     for c, text in crit.items():
         cells = ["TODO(team)" if c == "C5" else _cell(s[a], c) for a in arms]
+        if c == "C2":
+            cells = [f"{x} · person: TODO(team)" for x in cells]
         if c == "C2" and "billback" in arms:
             cells[arms.index("billback")] += " (reference = engine; by construction)"
         lines.append(f"| {text} | " + " | ".join(cells) + " |")
@@ -354,6 +357,21 @@ def notes_for(payload: dict[str, Any], scenarios: list[dict[str, Any]]) -> list[
                          "of 10 per run). On C1 it does well.")
         else:
             notes.append(f"- {name} mentioned financial assistance / charity care in {'/'.join(map(str, c1))} of 10 answers per run.")
+    bb = s.get("billback", {}).get("C2", {}).get("per_run") or []
+    if bb and bb[0] < 10:
+        notes.append(f"- **C2 code scores are not reliable.** The phrase classifier gives BillBack, which *is* the reference, "
+                     f"only {bb[0]}/10: long answers mention several outcome words (\"may qualify\", \"discount\", \"check with "
+                     "the hospital\"), which the rubric scores as hedged. Read C2 from the person column "
+                     "(`eval/chatbot_person_scoring_TODO.csv`), as the rubric says. The rubric was not changed after the run.")
+    names = {"C1": "mentioning financial assistance", "C3": "giving the correct free-care limit",
+             "C4": "mentioning the application window"}
+    for c, what in names.items():
+        bb_c = (s.get("billback", {}).get(c, {}).get("per_run") or [None])[0]
+        for arm, name in (("b1", "the chatbot alone"), ("b2", "the chatbot with the policy PDF")):
+            runs = s.get(arm, {}).get(c, {}).get("per_run") or []
+            if bb_c is not None and runs and statistics.mean(runs) > bb_c:
+                notes.append(f"- On {what} ({c}), {name} does better than BillBack: {'/'.join(map(str, runs))} of 10 per "
+                             f"run vs BillBack {bb_c}/10.")
     mismatch = [r for r in payload["billback_rows"] if r["reference_class"] != r["hand_worked_expected"]]
     if mismatch:
         notes.append("- Engine output differs from the hand-worked expectation for: "
