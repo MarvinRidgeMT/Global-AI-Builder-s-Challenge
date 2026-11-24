@@ -13,25 +13,24 @@ from a person reading the hospital's PDF, because our AI re-reading the PDF woul
 
 All three were retried once at 11:40am (one search on the official site for the current PDF); see `eval/results/b_real_policies.md`.
 
-## How to verify (about 20 seconds a field)
-1. Open `eval/verify/index.html` in a browser (double-click it; no server needed).
-2. Type your name at the top.
-3. For each card: read the reader's value, its quote, and the page text around the keywords
-   (free, 100%, poverty, FPL, discount, asset, resident, days, apply). Open the PDF if the snippet isn't enough.
-4. Click **Reader is right**, or type the correct value and click **Reader is wrong**. Progress is saved in your browser.
+## How to verify (about 15 seconds a field)
+1. From the repo root: `.venv/bin/python -m eval.verify_serve`, then open the link it prints
+   (http://127.0.0.1:8765/eval/verify/). The policy page shows on the right with the reader's quote **boxed**.
+   (Double-clicking `index.html` also works, without the page image.)
+2. Type your name at the top. A row only counts with a name.
+3. Keyboard: **J/K** next/previous field · **Y** reader is right · **N** reader is wrong → type the correct value, **Enter** ·
+   **U** next unchecked. After each mark it jumps to the next unchecked field. "Unchecked only" hides finished rows.
+   Judge from the document, not from the reader's quote: if the box is in the wrong place, the reader is wrong.
+4. Progress (fields and whole policies) is at the top and saved in your browser.
 5. Click **Export CSV** and save it over `eval/verify/answer_key.csv`.
-6. Score it (counts only rows with `verified_by` filled in), then rebuild the summary:
-   ```
-   .venv/bin/python -m eval.policy_benchmark eval/verify/answer_key.csv --require-verifier --out eval/results/policy_benchmark_verified.md
-   .venv/bin/python -m eval.summary
-   ```
-   The headline reads "X of Y scored fields correct across N hospital policies", where N counts only policies with verified rows.
+6. Run `python eval/run_all.py --offline`. RESULTS.md then fills in "Policy fields correct: x/y (person-verified)",
+   the grounding check's precision, the AI-vs-regex policy comparison, and every miss.
 
 LA County, Mercy and Ochsner PDFs aren't saved in the repo; their cards link to the hospital's PDF instead of a local page.
 
 ## Files
 - `answer_key.csv`: one row per field. `correct_value`, `is_correct`, `verified_by` are BLANK.
-- `rows.js`: the same rows for `index.html`.
+- `rows.js`: the same rows for `index.html`; `slugs.js`: policy id → cached policy (for the page image).
 - Rebuild both from the cached reader outputs (no AI calls): `.venv/bin/python -m eval.verify_pack`.
 
 ## Field meanings
