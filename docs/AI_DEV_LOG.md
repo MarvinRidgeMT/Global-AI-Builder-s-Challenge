@@ -227,7 +227,7 @@ runs it on the fix (it passes). `scripts/a4_demo.sh ocr-money` does the same for
   so a relative Python path no longer pointed anywhere. Entry 13's check had used an absolute path, so it missed this.
 - Decision: **changed**: the script makes the path absolute before changing folders and refuses a path that doesn't
   exist. Re-ran with a relative path, an absolute path, the default `.venv` and a bad path.
-- Commit: `COMMIT_15`
+- Commit: `3f18b13`
 
 ---
 
