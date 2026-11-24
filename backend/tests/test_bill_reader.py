@@ -41,10 +41,12 @@ class FakeClient:
 # ---------- schema / privacy ----------
 
 def test_schema_has_only_the_five_bill_fields_and_no_patient_data():
+    # Week 2 adds the `document` block (document type, page label, amounts); still no patient fields.
     schema = bill_strict_schema()
-    assert set(schema["properties"]) == set(FIELD_NAMES) | {"suspicious_text"}  # S1: instructions the model saw
+    # S1 (suspicious_text: instructions the model saw) and week 2 (document: type, pages, amounts); no patient fields.
+    assert set(schema["properties"]) == set(FIELD_NAMES) | {"suspicious_text", "document"}
     text = json.dumps(schema).lower()
-    for banned in ("patient_name", "date_of_birth", "dob", "insurance"):
+    for banned in ("patient_name", "date_of_birth", "dob", "member_id", "ssn", "social_security"):
         assert banned not in text
 
 

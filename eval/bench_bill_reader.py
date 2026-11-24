@@ -112,6 +112,21 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def keep_previous(method: str, *, only: Optional[str], previous: dict[str, Any], tesseract_ok: bool) -> bool:
+    """Reuse the saved rows for this method instead of re-running it.
+
+    --only keeps the other method. Without Tesseract on PATH, Method B can only score the text PDFs, so a complete
+    saved baseline is kept rather than replaced by a partial one (found Nov 23: an offline run on a shell without
+    ~/.local/ocr on PATH turned 37/60 on 12 bills into 10/10 on 2).
+    """
+    if only and only != method:
+        return True
+    if method != "B" or tesseract_ok:
+        return False
+    rows = previous.get("methods", {}).get("B", {}).get("rows", [])
+    return bool(rows) and not any(r.get("not_run") for r in rows)
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", choices=("A", "B"), help="run one method; the other is kept from the last saved run")
@@ -121,8 +136,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     by_name = {t["name"]: t for t in truths}
     methods: dict[str, list] = {"A": [], "B": []}
     metas: dict[str, dict] = {}
+    tesseract_ok = tesseract_extract.tesseract_available()
     for m in ("A", "B"):
-        if args.only and args.only != m:
+        if keep_previous(m, only=args.only, previous=previous, tesseract_ok=tesseract_ok):
+            if m == "B" and not tesseract_ok and args.only != "A":
+                print("[B] tesseract not on PATH: keeping the last complete baseline run (re-scored with today's rules)")
             kept = previous.get("methods", {}).get(m, {})
             # Re-score the saved reads with today's comparison rules (no model call); keep when they were read.
             methods[m] = [rescore(r, by_name.get(r["bill"])) for r in kept.get("rows", [])]

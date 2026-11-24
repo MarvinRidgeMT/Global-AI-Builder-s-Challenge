@@ -71,6 +71,8 @@ def run_steps(offline: bool, runs: int) -> dict[str, Optional[str]]:
     else:
         errors["bench"] = _step("bill reader benchmark", _main_of("bench_bill_reader"), [])
         errors["repeat"] = _step("repeat runs", _main_of("repeat_runs"), ["--runs", str(runs)])
+    errors["messy"] = _step("messy documents" + (" (re-scored, no model call)" if offline else ""),
+                            _main_of("bench_messy_bills"), ["--rescore"] if offline else [])
     errors["grounding"] = _step("policy grounding + accuracy", _main_of("policy_grounding"), [])
     errors["policy_bench"] = _step("policy reader vs regex baseline", _main_of("bench_policy_reader"), [])
     errors["households"] = _step("households end to end", _main_of("run_households"), [])
@@ -547,8 +549,8 @@ def low_conf_section(bench_stats: dict[str, Any], g: Optional[dict[str, Any]] = 
     if g:
         f = g["flags"]
         lines.append(f"| Policy rule fields flagged “needs checking” (shown to the patient, never used silently) | {f['flagged']}/{f['fields']} |")
-    lines += ["", "Messy real-world bills (multi-page, mixed documents) are added here when their eval lands "
-              "(`eval/results/messy_bills.json`); until then this table covers the 12 benchmark bills. The app counts "
+    lines += ["", "This table covers the 12 benchmark bills. Messy documents (multi-page, collections letters, payment "
+              "plans, EOBs, ...) are scored in section 10 (`eval/results/bench_messy_bills.json`). The app counts "
               "confirmations per session in memory (dev panel) and stores nothing.", ""]
     return lines
 
@@ -559,7 +561,50 @@ def tests_section(pt: Optional[dict[str, Any]]) -> list[str]:
     return ["## 7. Tests", "", f"`pytest`: {pt.get('line', '')} ({stamp(pt)[1:-1]}).", ""]
 
 
-def summary_table(bench_stats, g, rep, hh, pt, pb=None) -> list[str]:
+MESSY_ACTION_WORDS = {
+    "continue": "read, then confirm anything under 0.8", "retake_area": "asks to retake that part or type it",
+    "add_page": "asks for the missing page", "pick_account": "patient picks the account",
+    "confirm_amount": "shows both amounts; patient confirms", "ask_full_balance": "asks for the full balance",
+    "collections_letter": "names the original hospital; patient confirms", "request_itemized": "suggests asking for the itemized bill",
+    "not_medical": "says it isn't a hospital bill", "insurance_eob": "says it's an insurance statement, not the bill", "unreadable": "retake or type it",
+}
+
+
+def _rule_lines(rule: str) -> list[str]:
+    """The bench's rule text (from its docstring) as a lead-in line plus one numbered line per condition."""
+    head, *items = re.split(r"\n\s*(?=\d\.\s)", rule.strip())
+    return [" ".join(head.split()), *[" ".join(i.split()) for i in items]]
+
+
+def messy_section(m: Optional[dict[str, Any]]) -> list[str]:
+    lines = ["## 10. Messy documents (EvoHacks II judges' feedback)", ""]
+    if not m or not m.get("rows"):
+        return lines + [f"Not run yet: `python -m eval.bench_messy_bills` ({TODO} needs an API key).", ""]
+    s = m["summary"]
+    lines += [stamp(m.get("meta") or m), "",
+              "16 fictional documents for the brief's 15 cases (`eval/data/messy/make_messy.py`; truth written when each "
+              "document was drawn). Each goes through the app's own path: orientation check, per-page read, merge, then "
+              "plain-code triage (`backend/bill_reader/triage.py`). A document counts as handled correctly "
+              + _rule_lines(m["rule"])[0], "", *_rule_lines(m["rule"])[1:], "",
+              f"**Handled correctly: {s['handled']}/{s['documents']} documents ({s['cases']} cases).** "
+              f"Fields printed on the documents read correctly: {frac(s['fields_correct'], s['fields_scored'])}. "
+              f"Average {secs(s['avg_seconds'])} and {money(s['avg_cost_usd'])} per document.", "",
+              "| # | Document | What BillBack did | Expected | Handled | Fields right |", "|---|---|---|---|---|---|"]
+    for r in m["rows"]:
+        did = MESSY_ACTION_WORDS.get(r["action"] or "", r["action"] or "error")
+        lines.append(f"| {r['case']} | {r['title']} | `{r['action']}`: {did} | {', '.join(r['expected_actions'])} | "
+                     f"{'yes' if r['handled'] else '**no**'} | {r['fields_correct']}/{r['fields_scored']} |")
+    lines.append("")
+    misses = s.get("misses") or {}
+    lines += ["Every miss:", "", *([f"- {k}: {'; '.join(v)}" for k, v in misses.items()] or ["- none on this run"]), ""]
+    wrong_fields = [f"{r['name']} `{f}`" for r in m["rows"] for f, ok in r["field_checks"].items() if not ok]
+    if wrong_fields:
+        lines += ["Fields not read correctly (each was blank or sent to the patient to confirm unless listed as a miss "
+                  "above): " + ", ".join(wrong_fields) + ".", ""]
+    return lines
+
+
+def summary_table(bench_stats, g, rep, hh, pt, pb=None, messy=None) -> list[str]:
     a, b = bench_stats.get("a"), bench_stats.get("b")
     rows = []
     if a and b and bench_stats.get("b_complete"):
@@ -590,6 +635,10 @@ def summary_table(bench_stats, g, rep, hh, pt, pb=None) -> list[str]:
         rows.append(repeat_summary_row(rep))
     if hh:
         rows.append(("Households correct end to end", f"{hh['correct']}/{hh['total']}"))
+    if messy and messy.get("summary"):
+        ms = messy["summary"]
+        rows.append(("Messy documents handled correctly", f"{ms['handled']}/{ms['documents']} ({ms['cases']} cases); "
+                     f"fields {frac(ms['fields_correct'], ms['fields_scored'])}"))
     if pt:
         rows.append(("Tests", pt.get("line", "")))
     return ["| Measure | Result |", "|---|---|", *[f"| {k} | {v} |" for k, v in rows], ""]
@@ -627,16 +676,18 @@ def write_results(step_errors: dict[str, Optional[str]]) -> str:
     bench, g, rep = load_result("bench_bill_reader"), load_result("policy_grounding"), load_result("repeat_runs")
     hh, pt, live = load_result("households_e2e"), load_result("pytest"), load_result("live_mode_check")
     pb = load_result("bench_policy_reader")
+    messy = load_result("bench_messy_bills")
     bill_lines, bench_stats = bill_section(bench)
     lines = ["# BillBack results", "",
              "Generated by `python eval/run_all.py` (do not edit by hand; edit the scripts in `eval/`). Every number comes "
              "from a script run recorded in `eval/results/*.json` with its time, model and commit. Bills and households are fictional.", "",
-             *summary_table(bench_stats, g, rep, hh, pt, pb),
+             *summary_table(bench_stats, g, rep, hh, pt, pb, messy),
              *bill_lines, *policy_section(g), *policy_bench_section(pb), *repeat_section(rep), *households_section(hh),
              *timing_section(bench_stats, rep, hh, live, pb), *low_conf_section(bench_stats, g), *tests_section(pt),
              "## 8. How fields are compared", "", compare.RULES_TEXT + " (Code: `eval/compare.py`, tests: `backend/tests/test_compare.py`.)", "",
              "## 9. Live mode on hospitals we hadn't seen", ""]
     lines += live_section(live)
+    lines += messy_section(messy)
     lines += failures_section()
     failed = {k: v for k, v in step_errors.items() if v}
     if failed:

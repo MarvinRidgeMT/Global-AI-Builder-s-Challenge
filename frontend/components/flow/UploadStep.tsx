@@ -8,6 +8,7 @@ import { useI18n, type MessageKey } from "@/lib/i18n";
 import { checkPhoto, type PhotoCheck } from "@/lib/photoCheck";
 import { DemoSampleButtons } from "./DemoTools";
 import { AiPausedBanner, reasonsText } from "./ReadingBanners";
+import { MessySamples } from "./MessySamples";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
 const MAX_BYTES = 15 * 1024 * 1024;
@@ -20,13 +21,13 @@ const TYPE_BY_EXTENSION: Record<string, string> = {
   pdf: "application/pdf",
 };
 const ALLOWED_TYPES = new Set(Object.values(TYPE_BY_EXTENSION));
-const ACCEPT = ".jpg,.jpeg,.png,.heic,.heif,.pdf,image/jpeg,image/png,image/heic,image/heif,application/pdf";
+export const ACCEPT = ".jpg,.jpeg,.png,.heic,.heif,.pdf,image/jpeg,image/png,image/heic,image/heif,application/pdf";
 const SAMPLE_URL = "/samples/sample-bill.jpg";
 /** Sample 2 (rubric R2): a different hospital (Marshfield, WI) than sample 1. Same bytes as sample_bills/bill_04. */
 const SAMPLE_2_URL = "/samples/sample-bill-2.jpg";
 
 /** Returns a file the backend will accept, or null. Checked here so a bad file never gets uploaded. */
-function acceptable(file: File): File | null {
+export function acceptable(file: File): File | null {
   if (file.size === 0 || file.size > MAX_BYTES) return null;
   if (ALLOWED_TYPES.has(file.type)) return file;
   // Some browsers leave the type empty for HEIC. Go by the extension and label it for the backend.
@@ -261,6 +262,7 @@ export function UploadStep({
           </Button>
         )}
       </div>
+      <MessySamples onFile={(f) => onFile(f, null)} disabled={loadingSample} />
       <DemoSampleButtons onTry={(url, name) => trySample(url, name)} disabled={loadingSample} />
       <p className="hint all-you-need">{t("footer.all_you_need")}</p>
     </StepCard>

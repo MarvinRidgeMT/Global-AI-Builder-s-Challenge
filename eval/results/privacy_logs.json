@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-24T05:20:35+00:00",
+  "generated_at": "2026-11-24T14:20:47+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "8c70368",
+  "git_commit": "1e04971+uncommitted",
   "check": "no patient value in any log record with the root logger at DEBUG (PDF parsers pinned to WARNING by backend/security/log_policy.py), whole flow on fictional data",
   "level": "DEBUG",
   "steps": [

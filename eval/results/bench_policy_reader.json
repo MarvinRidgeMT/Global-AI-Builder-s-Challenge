@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-24T13:46:49+00:00",
+  "generated_at": "2026-11-24T14:20:45+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "4ba42ff+uncommitted",
+  "git_commit": "1e04971+uncommitted",
   "method_a": "AI policy reader (backend/policy_reader), saved reads in cache/policies/ (no new model call)",
   "method_b": "keyword + regex baseline (eval/baselines/policy_regex.py) on the same extracted text the AI reader gets",
   "fields": [
@@ -165,7 +165,7 @@
       "policy": "adena-health-system",
       "hospital": "Adena Health System",
       "pdf": "data/policies/adena-health-oh.pdf",
-      "baseline_seconds": 0.328,
+      "baseline_seconds": 0.425,
       "fields": {
         "free_care": {
           "ai": 200.0,
@@ -187,7 +187,7 @@
       "policy": "banner-health",
       "hospital": "Banner Health",
       "pdf": "data/policies/banner-health.pdf",
-      "baseline_seconds": 0.402,
+      "baseline_seconds": 0.563,
       "fields": {
         "free_care": {
           "ai": 200.0,
@@ -209,7 +209,7 @@
       "policy": "baptist-health-south-florida",
       "hospital": "Baptist Health South Florida",
       "pdf": "data/policies/baptist-health-south-florida.pdf",
-      "baseline_seconds": 0.663,
+      "baseline_seconds": 0.956,
       "fields": {
         "free_care": {
           "ai": 300.0,
@@ -231,7 +231,7 @@
       "policy": "baptist-memorial-health-care-corporation",
       "hospital": "Baptist Memorial Health Care Corporation",
       "pdf": "data/policies/och-ms.pdf",
-      "baseline_seconds": 0.578,
+      "baseline_seconds": 0.794,
       "fields": {
         "free_care": {
           "ai": 200.0,
@@ -253,7 +253,7 @@
       "policy": "baycare-health-system",
       "hospital": "BayCare Health System",
       "pdf": "data/policies/baycare-health-system.pdf",
-      "baseline_seconds": 0.257,
+      "baseline_seconds": 0.354,
       "fields": {
         "free_care": {
           "ai": 250.0,
@@ -275,7 +275,7 @@
       "policy": "boys-town-national-research-hospital",
       "hospital": "Boys Town National Research Hospital",
       "pdf": "data/policies/boys-town-ne.pdf",
-      "baseline_seconds": 0.244,
+      "baseline_seconds": 0.331,
       "fields": {
         "free_care": {
           "ai": 200.0,
@@ -297,7 +297,7 @@
       "policy": "children-s-hospital-colorado",
       "hospital": "Children's Hospital Colorado",
       "pdf": "data/policies/children-s-hospital-colorado.pdf",
-      "baseline_seconds": 0.071,
+      "baseline_seconds": 0.1,
       "fields": {
         "free_care": {
           "ai": null,
@@ -319,7 +319,7 @@
       "policy": "deaconess-regional-healthcare-services-illinois-inc-heartlan",
       "hospital": "Deaconess Regional Healthcare Services Illinois, Inc. (Heartland Regional Medical Center)",
       "pdf": "data/policies/deaconess-regional-healthcare-services-illinois-inc-heartlan.pdf",
-      "baseline_seconds": 0.194,
+      "baseline_seconds": 0.267,
       "fields": {
         "free_care": {
           "ai": 200.0,
@@ -341,7 +341,7 @@
       "policy": "duke-university-health-system",
       "hospital": "Duke University Health System",
       "pdf": "data/policies/duke-university-health-system.pdf",
-      "baseline_seconds": 0.072,
+      "baseline_seconds": 0.097,
       "fields": {
         "free_care": {
           "ai": null,
@@ -363,7 +363,7 @@
       "policy": "emory-healthcare",
       "hospital": "Emory Healthcare",
       "pdf": "data/policies/emory-healthcare.pdf",
-      "baseline_seconds": 0.528,
+      "baseline_seconds": 0.705,
       "fields": {
         "free_care": {
           "ai": 200.0,
@@ -385,7 +385,7 @@
       "policy": "fort-healthcare-inc",
       "hospital": "Fort HealthCare, Inc.",
       "pdf": "data/policies/fort-healthcare-wi.pdf",
-      "baseline_seconds": 0.602,
+      "baseline_seconds": 0.819,
       "fields": {
         "free_care": {
           "ai": 200.0,
@@ -407,7 +407,7 @@
       "policy": "heartland-health-services",
       "hospital": "Heartland Health Services",
       "pdf": "data/policies/heartland-health-services.pdf",
-      "baseline_seconds": 0.161,
+      "baseline_seconds": 0.219,
       "fields": {
         "free_care": {
           "ai": null,
@@ -435,7 +435,7 @@
       "policy": "marshfield-clinic-health-system",
       "hospital": "Marshfield Clinic Health System",
       "pdf": "data/policies/marshfield-clinic-wi.pdf",
-      "baseline_seconds": 0.596,
+      "baseline_seconds": 0.828,
       "fields": {
         "free_care": {
           "ai": 200.0,
@@ -463,7 +463,7 @@
       "policy": "novant-health-north-carolina-hospitals-provider-based-clinic",
       "hospital": "Novant Health (North Carolina Hospitals, Provider-based clinics)",
       "pdf": "data/policies/novant-health-north-carolina-hospitals-provider-based-clinic.pdf",
-      "baseline_seconds": 0.405,
+      "baseline_seconds": 0.576,
       "fields": {
         "free_care": {
           "ai": 300.0,
@@ -491,7 +491,7 @@
       "policy": "texas-health-resources-texas-health",
       "hospital": "Texas Health Resources (Texas Health)",
       "pdf": "data/policies/texas-health-resources-texas-health.pdf",
-      "baseline_seconds": 0.683,
+      "baseline_seconds": 0.985,
       "fields": {
         "free_care": {
           "ai": 250.0,
@@ -513,7 +513,7 @@
       "policy": "uchealth",
       "hospital": "UCHealth",
       "pdf": "data/policies/uchealth.pdf",
-      "baseline_seconds": 0.443,
+      "baseline_seconds": 0.656,
       "fields": {
         "free_care": {
           "ai": 250.0,
@@ -535,7 +535,7 @@
       "policy": "usa-health",
       "hospital": "USA Health",
       "pdf": "data/policies/usa-health-al.pdf",
-      "baseline_seconds": 0.247,
+      "baseline_seconds": 0.351,
       "fields": {
         "free_care": {
           "ai": 200.0,
@@ -557,7 +557,7 @@
       "policy": "uw-medicine-harborview-medical-center-uw-medical-center-airl",
       "hospital": "UW Medicine (Harborview Medical Center, UW Medical Center, Airlift Northwest, UW Physicians, UW Medicine Primary Care)",
       "pdf": "data/policies/uw-medicine-harborview-medical-center-uw-medical-center-airl.pdf",
-      "baseline_seconds": 0.366,
+      "baseline_seconds": 0.523,
       "fields": {
         "free_care": {
           "ai": 300.0,
@@ -579,7 +579,7 @@
       "policy": "washington-hospital-healthcare-system",
       "hospital": "Washington Hospital Healthcare System",
       "pdf": "data/policies/washington-hospital-healthcare-system.pdf",
-      "baseline_seconds": 0.346,
+      "baseline_seconds": 0.484,
       "fields": {
         "free_care": {
           "ai": 400.0,

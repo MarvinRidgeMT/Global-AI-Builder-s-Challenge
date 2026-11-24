@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-24T13:19:00+00:00",
+  "generated_at": "2026-11-24T14:20:47+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "2976c45+uncommitted",
+  "git_commit": "1e04971+uncommitted",
   "reader": [
     "live-mode reader @ be6359c"
   ],

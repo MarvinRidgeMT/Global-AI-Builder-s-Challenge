@@ -7,12 +7,10 @@ import time
 from dataclasses import dataclass
 from typing import Any, Literal, Optional
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Response, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, UploadFile
 from starlette.formparsers import MultiPartParser
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
-
-import hashlib
 
 from backend import decision, demo_mode, demo_triggers, errors, follow_up, hospital_form, packet, policies, schedule_h
 from backend.body_limit import BodyLimitMiddleware, BodyLimitState
@@ -20,6 +18,7 @@ from backend.security.headers import SecurityHeadersMiddleware
 from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
+from backend.bill_reader import pages as bill_pages
 from backend.bill_reader import quality as bill_quality
 from backend.bill_reader import reader as bill_reader
 from backend.bill_reader import second_opinion
@@ -289,29 +288,44 @@ def _photo_check_only(data: bytes) -> Optional[dict[str, Any]]:
 
 
 @app.post("/api/bill/read", dependencies=[Depends(rate_limit.rate_limited("bill_read"))])
-async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[str, Any]:
-    """Multipart 'file' (photo or PDF). Read into memory only; never saved.
+async def bill_read(file: Optional[UploadFile] = File(None), files: Optional[list[UploadFile]] = File(None),
+                    simulate: Optional[str] = None) -> dict[str, Any]:
+    """Multipart 'file' (one photo or PDF) or 'files' (1-4 pages of one document). In memory only; never saved.
     `simulate=ai_down` only works with DEMO_TRIGGERS=1 (backend/demo_triggers.py): the real retry path, then ai_unavailable."""
-    data = await file.read(bill_reader.MAX_BILL_BYTES + 1)
+    parts = ([file] if file else []) + list(files or [])
+    if not parts:
+        raise AppError("bad_file", "add a photo or PDF of the bill")
+    if len(parts) > bill_pages.MAX_FILES:
+        raise AppError("bad_file", f"add up to {bill_pages.MAX_FILES} pages at a time")
+    datas = [(await u.read(bill_reader.MAX_BILL_BYTES + 1), u.content_type or "") for u in parts]
+    key = demo_mode.upload_key([d for d, _ in datas])
     outage = demo_triggers.client_for(simulate)
     if demo_mode.bill_cache_only() and outage is None:
-        hit = demo_mode.cached_bill(hashlib.sha256(data).hexdigest())
+        hit = demo_mode.cached_bill(key)
         if hit is None:
-            checked = _photo_check_only(data)  # plain code, no AI: a blurry photo still gets the real answer
+            # Plain code, no AI: a blurry photo still gets the real answer (single uploads only).
+            checked = _photo_check_only(datas[0][0]) if len(datas) == 1 else None
             if checked is not None:
                 return _envelope(checked, cached=[])
             raise AppError("demo_only", "demo mode: only the sample bills can be read right now")
         return _envelope({**hit, "cached": True}, cached=["sample_bill"])
-    upload_precheck.precheck(data, bill_reader.MAX_BILL_BYTES, what="bill")  # junk never reaches the budget
+    for data, _ in datas:
+        upload_precheck.precheck(data, bill_reader.MAX_BILL_BYTES, what="bill")  # junk never reaches the budget
     if spend.paused_reason():  # AI is paused: the sample bills still work from their saved reading
-        hit = demo_mode.cached_bill(hashlib.sha256(data).hexdigest())
+        hit = demo_mode.cached_bill(key)
         if hit is not None:
             return _envelope({**hit, "cached": True, "ai_paused": True}, cached=["sample_bill"])
-    reservation = None if outage else _reserve_ai("bill_read")  # a simulated outage calls no real model
+    multi = bill_pages.needs_pages(datas)
+    calls = bill_pages.page_count(datas) if multi else 1  # one model call per page read
+    reservations = [] if outage else [_reserve_ai("bill_read") for _ in range(calls)]
     try:
-        result = await run_in_threadpool(lambda: bill_reader.read_bill(data, file.content_type or "", client=outage))
+        if multi:
+            result = await run_in_threadpool(lambda: bill_pages.read_pages(datas, client=outage))
+        else:
+            result = await run_in_threadpool(lambda: bill_reader.read_bill(datas[0][0], datas[0][1], client=outage))
     except bill_reader.BillReadError as exc:
-        _release_ai(reservation)  # refused before any model call
+        for r in reservations:
+            _release_ai(r)  # refused before any model call
         raise AppError(exc.code, str(exc)) from exc
     except ModelUnavailable as exc:
         log.warning("bill reader: model unavailable after retries: %s", exc)
@@ -320,12 +334,15 @@ async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[st
     except PolicyReaderError as exc:
         log.exception("bill reader failed")
         raise AppError("ai_invalid", "could not read that bill; please try again") from exc
-    _settle_ai(reservation, result)
-    # OCR_SECOND_OPINION=1 + tesseract installed: a second reader checks money, dates, account numbers (off on Vercel).
-    # Local OCR, no AI call: it doesn't touch the spend budget settled above.
-    payload = await run_in_threadpool(second_opinion.apply, result.to_dict(), data)
+    for reservation, page in zip(reservations, getattr(result, "pages", (result,))):
+        _settle_ai(reservation, page)
+    payload = result.to_dict()
+    if not multi:
+        # OCR_SECOND_OPINION=1 + tesseract installed: a second reader checks money, dates, account numbers (off on
+        # Vercel). Local OCR, no AI call: it doesn't touch the spend budget. It compares one image with its read, so
+        # multi-page reads skip it.
+        payload = await run_in_threadpool(second_opinion.apply, payload, datas[0][0])
     return _envelope(payload, cached=[])
-
 
 @app.post("/api/eob/read", dependencies=[Depends(rate_limit.rate_limited("eob_read"))])
 async def eob_read(file: UploadFile) -> dict[str, Any]:

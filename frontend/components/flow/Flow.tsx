@@ -55,8 +55,9 @@ type Step = "hero" | "upload" | "batch" | "reading" | "insurance" | "manual" | "
 
 interface Reading {
   attempt: number;
-  /** Kept in memory only, so "Try again" can resend it. Null for the sample reading. */
-  file: File | null;
+  /** Kept in memory only, so "Try again" can resend them and "Add page 1" can read them with the new page.
+   *  Empty for the sample reading. */
+  files: File[];
   eobFile: File | null;
   promise: Promise<BillReadData>;
   eobPromise: Promise<EobReadData> | null;
@@ -168,17 +169,17 @@ function FlowInner() {
     if (navigatorMode && step !== "hero" && step !== "batch") ensureNavigatorCase();
   }, [ensureNavigatorCase, navigatorMode, step]);
 
-  const startReading = useCallback(
-    (file: File | null, eobFile: File | null = null) => {
+  const startReadingPages = useCallback(
+    (files: File[], eobFile: File | null = null) => {
       ensureNavigatorCase();
       attempts.current += 1;
       setReading({
         attempt: attempts.current,
-        file,
+        files,
         eobFile,
-        sample: file === null,
+        sample: files.length === 0,
         sampleInsurance: false,
-        promise: quiet(file ? readBill(file) : Promise.resolve(MOCK_BILL_READ)),
+        promise: quiet(files.length ? readBill(files) : Promise.resolve(MOCK_BILL_READ)),
         eobPromise: eobFile ? quiet(readEob(eobFile)) : null,
       });
       go("reading");
@@ -186,12 +187,17 @@ function FlowInner() {
     [ensureNavigatorCase, go],
   );
 
+  const startReading = useCallback(
+    (file: File | null, eobFile: File | null = null) => startReadingPages(file ? [file] : [], eobFile),
+    [startReadingPages],
+  );
+
   const startSampleInsurance = useCallback(() => {
     ensureNavigatorCase();
     attempts.current += 1;
     setReading({
       attempt: attempts.current,
-      file: null,
+      files: [],
       eobFile: null,
       sample: true,
       sampleInsurance: true,
@@ -421,7 +427,7 @@ function FlowInner() {
     attempts.current += 1;
     setReading({
       attempt: attempts.current,
-      file: row.file,
+      files: [row.file],
       eobFile: null,
       sample: false,
       sampleInsurance: false,
@@ -525,7 +531,8 @@ function FlowInner() {
                 sample={reading.sample}
                 onConfirm={onConfirm}
                 onNotListed={onNotListed}
-                onRetry={() => (reading.file ? startReading(reading.file, reading.eobFile) : go("upload"))}
+                onRetry={() => (reading.files.length ? startReadingPages(reading.files, reading.eobFile) : go("upload"))}
+                onAddPages={(more) => startReadingPages([...reading.files, ...more], reading.eobFile)}
                 onRetake={() => go("upload")}
                 onManual={(initial) => {
                   ensureNavigatorCase();

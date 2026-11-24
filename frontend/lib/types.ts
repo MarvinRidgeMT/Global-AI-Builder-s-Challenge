@@ -3,6 +3,8 @@ import type { Provenance } from "./provenance";
 // Shapes of the backend contract (backend/app.py, bill_reader/schema.py,
 // eligibility_stub.py, policy_reader/schema.py). The front end only reads these.
 
+import type { BillTriage } from "./triage";
+
 export const FIELD_NAMES = [
   "hospital_name",
   "hospital_address",
@@ -58,6 +60,10 @@ export interface BillReadData {
   timings?: { bill_read_s?: number };
   /** Flagged: every field is in fields_to_confirm. Missing on cached sample reads. */
   injection?: InjectionScan | null;
+  /** Week 2: what kind of document this is and the next step, decided in plain code (backend/bill_reader/triage.py). */
+  triage?: BillTriage;
+  /** How many pages were read together (1 for a single photo). */
+  page_count?: number;
 }
 
 export type EligibilityStatus =
