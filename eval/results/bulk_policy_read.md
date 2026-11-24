@@ -1,6 +1,6 @@
 # Bulk policy read (G2)
 
-Generated 2026-11-24T14:03:36+00:00 · commit 9ce28be+uncommitted · reader: live-mode reader @ be6359c · model: claude-sonnet-5-5
+Generated 2026-11-24T14:20:47+00:00 · commit 1e04971+uncommitted · reader: live-mode reader @ be6359c · model: claude-sonnet-5-5
 
 - Hidden-instruction detector (backend/security/injection.py (S1) @ 3173cf7): scanned 93 of the policies read (93 the exact document read, 0 changed since; 4 could not be re-fetched) · flagged and excluded: **8** {'hidden_text_color': 5, 'hidden_text_covered': 3}
 - Attempted **200** of 200 targets · read OK **89** · failed 111

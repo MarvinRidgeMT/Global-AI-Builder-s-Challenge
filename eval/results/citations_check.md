@@ -1,6 +1,6 @@
 # Second check with the Citations API (G4)
 
-Generated 2026-11-24T12:19:12+00:00 · commit 9ce28be+uncommitted · `claude-sonnet-5-5` with `citations: {enabled: true}` · docs: https://platform.claude.com/docs/en/build-with-claude/citations
+Generated 2026-11-24T12:19:12+00:00 · commit 1e04971+uncommitted · `claude-sonnet-5-5` with `citations: {enabled: true}` · docs: https://platform.claude.com/docs/en/build-with-claude/citations
 
 **Two independent checks agree: 61/64 (free), 50/62 (discount); same page: 114/125.**
 

@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-11-24T12:19:12+00:00",
-  "git_commit": "9ce28be+uncommitted",
+  "git_commit": "1e04971+uncommitted",
   "model": "claude-sonnet-5-5",
   "docs": "https://platform.claude.com/docs/en/build-with-claude/citations",
   "question": "What household income limit, as a percent of the federal poverty guidelines, qualifies for free care? For discounted care?\n\nAnswer in exactly two lines and cite the policy for each:\nFREE: <number>% (or NONE if the policy gives no such limit)\nDISCOUNT: <number>% (or NONE)",
@@ -9686,5 +9686,5 @@
       "skipped": "budget"
     }
   ],
-  "rescored_at": "2026-11-24T14:03:36+00:00"
+  "rescored_at": "2026-11-24T14:20:48+00:00"
 }

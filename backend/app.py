@@ -21,6 +21,7 @@ from backend.policy_reader import cache as policy_cache
 from backend.bill_reader import pages as bill_pages
 from backend.bill_reader import quality as bill_quality
 from backend.bill_reader import reader as bill_reader
+from backend.bill_reader import second_opinion
 from backend.bill_reader.schema import FIELD_NAMES as BILL_FIELD_NAMES
 from backend.eob_reader import reader as eob_reader
 from backend.eob_reader.compare import BillSnapshot, reconcile
@@ -335,7 +336,13 @@ async def bill_read(file: Optional[UploadFile] = File(None), files: Optional[lis
         raise AppError("ai_invalid", "could not read that bill; please try again") from exc
     for reservation, page in zip(reservations, getattr(result, "pages", (result,))):
         _settle_ai(reservation, page)
-    return _envelope(result.to_dict(), cached=[])
+    payload = result.to_dict()
+    if not multi:
+        # OCR_SECOND_OPINION=1 + tesseract installed: a second reader checks money, dates, account numbers (off on
+        # Vercel). Local OCR, no AI call: it doesn't touch the spend budget. It compares one image with its read, so
+        # multi-page reads skip it.
+        payload = await run_in_threadpool(second_opinion.apply, payload, datas[0][0])
+    return _envelope(payload, cached=[])
 
 @app.post("/api/eob/read", dependencies=[Depends(rate_limit.rate_limited("eob_read"))])
 async def eob_read(file: UploadFile) -> dict[str, Any]:

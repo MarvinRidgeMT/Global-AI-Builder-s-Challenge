@@ -10,6 +10,7 @@ import { InsuranceStep } from "@/components/flow/InsuranceStep";
 import { GroundedRows, LiveErrorBanner, LivePolicyStep } from "@/components/flow/LivePolicyStep";
 import { LiveReview } from "@/components/flow/LiveReview";
 import { MedicaidReferral } from "@/components/flow/MedicaidReferral";
+import { BatchStep } from "@/components/flow/BatchStep";
 import { NavigatorPanel } from "@/components/flow/NavigatorPanel";
 import { NotListed, type PolicyInput } from "@/components/flow/NotListed";
 import { QuestionsStep } from "@/components/flow/QuestionsStep";
@@ -24,6 +25,7 @@ import { StatusBanner } from "@/components/ui/StatusBanner";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { I18nProvider, useT, type Lang, type MessageKey } from "@/lib/i18n";
+import { countRows, newRow, type BatchRow } from "@/lib/batch";
 import { MOCK_BILL_READ, MOCK_DECISION, MOCK_ELIGIBILITY, MOCK_ELIGIBILITY_DEFAULT, MOCK_EOB_READ } from "@/lib/mock";
 import { MESSY_SAMPLES } from "@/lib/messy";
 import type { NavigatorCase } from "@/lib/navigator";
@@ -312,6 +314,21 @@ const DEV_SAMPLE: TimingSnapshot = {
 
 // Module-level so each ReadingStep gets one stable promise (a new one per render would re-run its effect forever).
 const MESSY_READS = MESSY_SAMPLES.map((s) => ({ id: s.id, reading: Promise.resolve(s.read) }));
+
+// Batch mode: one row in each state the table can show. Fictional files; nothing is read.
+const FAKE_FILE = (name: string) => ({ name }) as File;
+const BATCH_DEADLINE = { kind: "at_least" as const, date: new Date(Date.UTC(2027, 3, 18)), days: 240, service: null, daysLeft: 145 };
+const BATCH_ROWS: BatchRow[] = [
+  { ...newRow(FAKE_FILE("bill_01_clean.jpg"), 0, "case-1"), status: "ready", read: MOCK_BILL_READ, hospital: BILL.hospital,
+    deadline: BATCH_DEADLINE, toConfirm: [], insuredCanApply: true },
+  { ...newRow(FAKE_FILE("bill_04_angled_blur.jpg"), 1, "case-2"), status: "ready", read: MOCK_BILL_READ, hospital: null,
+    deadline: null, toConfirm: ["amount_due", "account_number"], insuredCanApply: null },
+  { ...newRow(FAKE_FILE("bill_05_crumpled.jpg"), 2, "case-3"), status: "retrying", retryInSeconds: 15 },
+  { ...newRow(FAKE_FILE("bill_06_crumpled.jpg"), 3, "case-4"), status: "reading" },
+  { ...newRow(FAKE_FILE("bill_07_dim.jpg"), 4, "case-5"), status: "failed", errorCode: "ai_unavailable" },
+  { ...newRow(FAKE_FILE("bill_08_dim_angled.jpg"), 5, "case-6"), status: "paused" },
+  { ...newRow(FAKE_FILE("bill_09_text.pdf"), 6, "case-7"), status: "waiting" },
+];
 
 function Section({ title, children }: { title: MessageKey; children: ReactNode }) {
   const t = useT();
@@ -668,6 +685,25 @@ function Column() {
           <NavigatorPanel cases={NAVIGATOR_CASES} onDownloaded={noop} />
           <NavigatorPanel cases={NAVIGATOR_CASES} onDownloaded={noop} initialFailed />
         </Card>
+      </Section>
+
+      <Section title="states.batch">
+        <BatchStep
+          entrance="step"
+          reduce
+          rows={BATCH_ROWS}
+          counts={countRows(BATCH_ROWS)}
+          leftOut={2}
+          paused
+          running
+          cases={NAVIGATOR_CASES}
+          onFiles={noop}
+          onReview={noop}
+          onRetry={noop}
+          onClear={noop}
+          onBack={noop}
+          onDownloaded={noop}
+        />
       </Section>
 
       <Section title="states.follow_up">
