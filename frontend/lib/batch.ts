@@ -8,8 +8,11 @@ import type { Deadline } from "./deadline";
 export const MAX_BATCH = 10;
 /** Bills read at the same time. Small, so one batch never looks like abuse to the rate limiter. */
 export const CONCURRENCY = 2;
-/** Waits before re-trying a read the backend said was too many at once (429 `rate_limited`). */
+/** Waits before re-trying a read the backend said was too many at once (429 `rate_limited`), used when the
+ * response has no Retry-After. With one, batch mode waits exactly that long. */
 export const RATE_LIMIT_WAITS_S: readonly number[] = [15, 30];
+/** Longest single wait batch mode sits through for one bill. Longer: the row stops and says how long to wait. */
+export const MAX_RETRY_WAIT_S = 90;
 /** Same line as everywhere else: under it, the person confirms the field. */
 export const CONFIRM_BELOW = 0.8;
 
@@ -29,6 +32,8 @@ export interface BatchRow {
   /** What the hospital's policy says about insured patients: true / false / null (policy doesn't say or no match). */
   insuredCanApply: boolean | null;
   errorCode: string | null;
+  /** For a failed `rate_limited` row: the server's Retry-After, so the message can say how long. */
+  errorRetryAfter: number | null;
   retryInSeconds: number | null;
 }
 
@@ -45,6 +50,7 @@ export function newRow(file: File, index: number, caseId: string): BatchRow {
     toConfirm: [],
     insuredCanApply: null,
     errorCode: null,
+    errorRetryAfter: null,
     retryInSeconds: null,
   };
 }
@@ -109,19 +115,26 @@ export async function runLimited<T>(
 export type ReadOutcome<R> =
   | { kind: "ok"; value: R }
   | { kind: "paused" }
-  | { kind: "failed"; code: string | null };
+  | { kind: "failed"; code: string | null; retryAfter: number | null };
 
 interface CodedError {
   code?: string | null;
+  retryAfter?: number | null;
 }
 
 function codeOf(err: unknown): string | null {
   return err && typeof err === "object" && typeof (err as CodedError).code === "string" ? (err as CodedError).code ?? null : null;
 }
 
+function retryAfterOf(err: unknown): number | null {
+  const value = err && typeof err === "object" ? (err as CodedError).retryAfter : null;
+  return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null;
+}
+
 /**
- * One read with the rate limiter respected: `rate_limited` waits and tries again (RATE_LIMIT_WAITS_S),
- * `ai_paused` (the spend cap or kill switch) stops trying, anything else fails with its code.
+ * One read with the rate limiter respected: `rate_limited` waits for the server's Retry-After (or RATE_LIMIT_WAITS_S
+ * when there is none) and tries again, at most twice; a wait over MAX_RETRY_WAIT_S fails the row with that wait.
+ * `ai_paused` (the spend cap or kill switch) stops trying; anything else fails with its code.
  */
 export async function readWithBackoff<R>(
   read: () => Promise<R>,
@@ -134,13 +147,15 @@ export async function readWithBackoff<R>(
     } catch (err) {
       const code = codeOf(err);
       if (code === "ai_paused") return { kind: "paused" };
+      const asked = retryAfterOf(err);
       if (code === "rate_limited" && attempt < RATE_LIMIT_WAITS_S.length) {
-        const wait = RATE_LIMIT_WAITS_S[attempt];
+        const wait = asked ?? RATE_LIMIT_WAITS_S[attempt];
+        if (wait > MAX_RETRY_WAIT_S) return { kind: "failed", code, retryAfter: wait };
         onWait(wait);
         await sleep(wait * 1000);
         continue;
       }
-      return { kind: "failed", code };
+      return { kind: "failed", code, retryAfter: asked };
     }
   }
 }

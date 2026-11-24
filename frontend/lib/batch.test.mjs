@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   CONCURRENCY,
   MAX_BATCH,
+  MAX_RETRY_WAIT_S,
   RATE_LIMIT_WAITS_S,
   countRows,
   fieldsToConfirm,
@@ -16,7 +17,7 @@ import {
 
 const FIELDS = ["hospital_name", "hospital_address", "amount_due", "service_date", "account_number"];
 const file = (name) => ({ name });
-const coded = (code) => Object.assign(new Error(code), { code });
+const coded = (code, retryAfter = null) => Object.assign(new Error(code), { code, retryAfter });
 
 test("never runs more than the limit at once, and runs every item once", async () => {
   let inFlight = 0;
@@ -101,7 +102,26 @@ test("rate_limited waits and tries again, then succeeds", async () => {
 
 test("rate_limited too many times fails with its code", async () => {
   const out = await readWithBackoff(async () => { throw coded("rate_limited"); }, () => {}, async () => {});
-  assert.deepEqual(out, { kind: "failed", code: "rate_limited" });
+  assert.deepEqual(out, { kind: "failed", code: "rate_limited", retryAfter: null });
+});
+
+test("waits exactly as long as the server's Retry-After says", async () => {
+  let calls = 0;
+  const waits = [];
+  const out = await readWithBackoff(async () => {
+    calls += 1;
+    if (calls === 1) throw coded("rate_limited", 61);
+    return "read";
+  }, (s) => waits.push(s), async () => {});
+  assert.deepEqual(out, { kind: "ok", value: "read" });
+  assert.deepEqual(waits, [61]);
+});
+
+test("a Retry-After longer than MAX_RETRY_WAIT_S fails the row at once, keeping the wait", async () => {
+  const waits = [];
+  const out = await readWithBackoff(async () => { throw coded("rate_limited", MAX_RETRY_WAIT_S + 1); }, (s) => waits.push(s), async () => {});
+  assert.deepEqual(out, { kind: "failed", code: "rate_limited", retryAfter: MAX_RETRY_WAIT_S + 1 });
+  assert.deepEqual(waits, []);
 });
 
 test("ai_paused stops at once, with no waiting", async () => {
@@ -112,6 +132,6 @@ test("ai_paused stops at once, with no waiting", async () => {
 });
 
 test("any other error fails right away with its code (or null)", async () => {
-  assert.deepEqual(await readWithBackoff(async () => { throw coded("demo_only"); }, () => {}), { kind: "failed", code: "demo_only" });
-  assert.deepEqual(await readWithBackoff(async () => { throw new Error("x"); }, () => {}), { kind: "failed", code: null });
+  assert.deepEqual(await readWithBackoff(async () => { throw coded("demo_only"); }, () => {}), { kind: "failed", code: "demo_only", retryAfter: null });
+  assert.deepEqual(await readWithBackoff(async () => { throw new Error("x"); }, () => {}), { kind: "failed", code: null, retryAfter: null });
 });

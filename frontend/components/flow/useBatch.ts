@@ -69,7 +69,7 @@ export function useBatch(): BatchState {
       patch(runId, row.id, { status: "paused" });
       return;
     }
-    patch(runId, row.id, { status: "reading", errorCode: null, retryInSeconds: null });
+    patch(runId, row.id, { status: "reading", errorCode: null, errorRetryAfter: null, retryInSeconds: null });
     const out = await readWithBackoff(
       () => readBill(row.file),
       (seconds) => patch(runId, row.id, { status: "retrying", retryInSeconds: seconds }),
@@ -81,7 +81,7 @@ export function useBatch(): BatchState {
       return;
     }
     if (out.kind === "failed") {
-      patch(runId, row.id, { status: "failed", errorCode: out.code, retryInSeconds: null });
+      patch(runId, row.id, { status: "failed", errorCode: out.code, errorRetryAfter: out.retryAfter, retryInSeconds: null });
       return;
     }
     await triage(runId, row, out.value);

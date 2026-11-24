@@ -19,9 +19,9 @@ export const ERROR_CODES = [
   "not_policy",
   "ai_unavailable",
   "ai_invalid",
-  "server_error",
-  "rate_limited",
   "ai_paused",
+  "rate_limited",
+  "server_error",
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
@@ -72,9 +72,16 @@ export function liveActions(code: string | null): LiveAction[] {
   if (code === "live_off") return ["upload"];
   if (code !== null && LINK_PROBLEMS.includes(code)) return ["upload", "manual"];
   if (code === "ai_unavailable") return ["retry", "manual"];
+  if (code === "ai_paused") return ["manual"]; // AI reads are off for now: retrying can't help
+  if (code === "rate_limited") return ["retry", "manual"];
   if (code === "invalid_input") return ["manual"];
   if (code !== null && UNREADABLE.includes(code)) return ["manual", "upload"];
   return ["retry", "manual"];
+}
+
+/** AI reads are paused (daily budget or kill switch, backend/spend.py): lead with typing it in or a sample. */
+export function isAiPaused(code: string | null): boolean {
+  return code === "ai_paused";
 }
 
 /** Bill-read failures where sending the same file again can't help: pick another file instead. */

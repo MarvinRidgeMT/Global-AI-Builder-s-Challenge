@@ -1,8 +1,44 @@
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Route } from "@playwright/test";
 
-// Caseworker batch mode, end to end against the real backend in cache-only mode (DEMO_CACHE_ONLY=1 BILL_CACHE_ONLY=1:
-// the 8 fictional sample bills are read from cache/bills, no AI call). Driven with the keyboard (Enter on each control).
+// Caseworker batch mode, end to end against the real backend in cache-only mode (DEMO_CACHE_ONLY=1 BILL_CACHE_ONLY=1).
+// Hospital matching, policy facts, the rules engine and the packet are the real backend. Bill reads are answered here
+// from the same cache/bills/<sha256>.json files the backend serves in demo mode: the per-IP bill_read rate limit
+// (security S4: burst 10, then 1 a minute) would otherwise make the two Playwright projects starve each other.
+// Driven with the keyboard (Enter on each control).
+
+const REPO = path.resolve(__dirname, "../..");
+
+/** What the backend returns for a sample bill in BILL_CACHE_ONLY mode (backend/app.py bill_read). */
+function cachedRead(body: Buffer): unknown {
+  const sha = crypto.createHash("sha256").update(body).digest("hex");
+  const hit = JSON.parse(fs.readFileSync(path.join(REPO, "cache/bills", `${sha}.json`), "utf8"));
+  return { success: true, data: { ...hit, cached: true }, error: null };
+}
+
+function fileBytes(route: Route): Buffer {
+  // multipart/form-data: the file is the only part; cut it out between the part headers and the closing boundary.
+  const raw = route.request().postDataBuffer() ?? Buffer.alloc(0);
+  const start = raw.indexOf("\r\n\r\n") + 4;
+  const end = raw.lastIndexOf(Buffer.from("\r\n--"));
+  return raw.subarray(start, end);
+}
+
+async function serveCachedReads(page: Page, first429For?: string) {
+  let sent429 = false;
+  await page.route("**/api/bill/read", async (route) => {
+    const name = /filename="([^"]+)"/.exec(route.request().postDataBuffer()?.toString("latin1") ?? "")?.[1];
+    if (first429For && name === first429For && !sent429) {
+      sent429 = true;
+      return route.fulfill({ status: 429, headers: { "Retry-After": "1" },
+        json: { detail: "too many requests", success: false, data: null, error: "too many requests", code: "rate_limited" } });
+    }
+    return route.fulfill({ json: cachedRead(fileBytes(route)) });
+  });
+}
 
 async function auditZero(page: Page, label: string) {
   await page.waitForTimeout(700); // let motion settle so axe measures final colors
@@ -19,6 +55,7 @@ async function press(page: Page, name: string | RegExp) {
 }
 
 test("batch mode: 8 sample bills -> triage table -> review one -> result in the table -> one ZIP", async ({ page }) => {
+  await serveCachedReads(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.getByLabel("I'm helping someone else").check();
@@ -67,4 +104,18 @@ test("batch mode: 8 sample bills -> triage table -> review one -> result in the 
 
   await press(page, "Clear this batch");
   await expect(rows).toHaveCount(0);
+});
+
+test("a 429 with Retry-After makes that row wait, then read; the rest of the batch keeps going", async ({ page }) => {
+  await serveCachedReads(page, "bill_03_angled.jpg");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByLabel("I'm helping someone else").check();
+  await press(page, /check my bill/i);
+  await press(page, "Check several bills at once");
+  await press(page, "Try a batch (8 sample bills)");
+  const row = page.locator("tbody tr.batch-row").filter({ hasText: "bill_03_angled.jpg" });
+  await expect(row).toContainText("Busy, trying again in 1 s");
+  await expect(page.getByText("All 8 bills read. Open each one to confirm it and see the result.")).toBeVisible({ timeout: 30_000 });
+  await expect(row).toContainText("Fort HealthCare");
 });

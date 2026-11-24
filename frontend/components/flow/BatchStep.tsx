@@ -5,7 +5,9 @@ import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import type { BatchCounts, BatchRow } from "@/lib/batch";
 import type { Deadline } from "@/lib/deadline";
-import { errorKey, isFileProblem } from "@/lib/errors";
+import { ApiError } from "@/lib/api";
+import { apiErrorText } from "@/lib/errorText";
+import { isFileProblem } from "@/lib/errors";
 import { useI18n, type Lang, type MessageKey, type Translate } from "@/lib/i18n";
 import type { NavigatorCase } from "@/lib/navigator";
 import { NavigatorPanel } from "./NavigatorPanel";
@@ -62,8 +64,8 @@ function insuredText(value: boolean | null, matched: boolean, t: Translate): str
 
 function rowError(row: BatchRow, t: Translate): string {
   if (row.status === "paused") return t("batch.row_paused");
-  const key = errorKey({ code: row.errorCode, kind: row.errorCode ? "rejected" : "unavailable" });
-  return t((key ?? "err.server_error") as MessageKey);
+  // The same wording as every other screen (lib/errorText.ts), including "try again in N minutes" on a 429.
+  return apiErrorText(new ApiError(row.errorCode ? "rejected" : "unavailable", null, "", row.errorCode, row.errorRetryAfter), t);
 }
 
 export function BatchStep(props: BatchStepProps) {
