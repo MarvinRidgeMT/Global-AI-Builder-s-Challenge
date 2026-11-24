@@ -93,6 +93,25 @@ E2E-10 is a Texas household at Fort HealthCare (Wisconsin), whose policy limits 
 | Risk | A wrong "not eligible" tells a patient not to apply (the worse error). | None for patients; the households score becomes 10/10 by changing the key, so RESULTS must say the expectation was changed and why. |
 | Recommendation (for B to accept or not) | — | Option 2 is the safer product answer, but only if B agrees the hand answer was wrong. |
 
+## Engine property 6: a flagged free-care limit still decides "likely free" (for B; from the engineering session)
+
+Found by `backend/tests/test_engine_properties.py` (Hypothesis, 2,236 cases, 6 of 7 properties hold; saved in
+`eval/results/engine_properties.json`). The engine is **not** edited; B decides.
+
+- **What fails:** when the reader flags `free_care` (confidence < 0.8, quote not found in the PDF, or `status: unclear`),
+  `backend/eligibility.py::policy_rules_to_hospital_policy` still builds the free tier from `free_care.fpl_max_percent`
+  with no condition, so the engine returns `likely_free`. Residency and asset rules get an `unresolved_*` condition when
+  flagged; the income limits don't. The answer does carry "Please double-check with the hospital: the free-care income
+  limit" (a separate property checks that it always does), so it is not silent, but the status itself is confident.
+- **Minimal example (Hypothesis shrank it):** 1 person in AL, income $0; policy free care ≤ 110% FPL with
+  `free_care.evidence.status = "unclear"`, everything else clean → `likely_free`.
+- **Real cached cases:** Mercy (free care ≤ 200%, confidence 0.5, quote not found), Novant (0.6), Baptist Memorial (0.7):
+  a 2-person household at $1,000 gets `likely_free` on each.
+- **Options for B:** (1) flagged income limit → add an `unresolved_income_limit` condition so the result is
+  `cannot_determine` with the field named (mirrors residency/asset); (2) keep `likely_free` but return a separate
+  `needs_checking: ["free_care"]` the UI shows next to the status; (3) accept as is and say so in Limits.
+  Test that flips when fixed: `test_a_flagged_free_care_limit_never_gives_likely_free_by_itself` (xfail, strict).
+
 ## Requests to week-2 session
 
 - When you merge PR #1 and PR #2, please keep PR #2's `frontend/playwright.config.ts` and `@axe-core/playwright`; the
