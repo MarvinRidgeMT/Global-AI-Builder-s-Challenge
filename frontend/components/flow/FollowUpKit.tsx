@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CalendarClock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { downloadFollowUpLetter, type FollowUpLetterRequest } from "@/lib/api";
@@ -14,7 +15,14 @@ type DownloadKind = FollowUpLetterRequest["kind"] | "appeal";
 const STEPS: Step[] = ["applied", "documents", "decision", "appeal"];
 const DOCUMENTS: DocumentKind[] = ["income", "residency", "tax", "bank", "insurance", "benefits"];
 
-export function FollowUpKit({ bill, onAppeal }: { bill: ConfirmedBill; onAppeal: () => Promise<void> }) {
+interface FollowUpKitProps {
+  bill: ConfirmedBill;
+  onAppeal: () => Promise<void>;
+  /** True when the Medicaid "apply before January 1, 2027" alert shows above (verified states only). */
+  medicaidDue?: boolean;
+}
+
+export function FollowUpKit({ bill, onAppeal, medicaidDue = false }: FollowUpKitProps) {
   const { t, lang } = useI18n();
   const [step, setStep] = useState<Step>("applied");
   const [applicationDate, setApplicationDate] = useState("");
@@ -67,6 +75,14 @@ export function FollowUpKit({ bill, onAppeal }: { bill: ConfirmedBill; onAppeal:
     <section className="follow-up-kit" aria-labelledby="follow-up-title">
       <h2 id="follow-up-title">{t("follow_up.title")}</h2>
       <p>{t("follow_up.sub")}</p>
+      {medicaidDue && (
+        <ul className="follow-up-todo">
+          <li>
+            <CalendarClock aria-hidden="true" size={18} />
+            <span>{t("follow_up.medicaid_todo")}</span>
+          </li>
+        </ul>
+      )}
       <ol className="follow-up-steps">
         {STEPS.map((item, index) => (
           <li key={item}>

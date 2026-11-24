@@ -28,7 +28,8 @@ import { ResultExtras } from "./ResultExtras";
 import { ScheduleHBadge } from "./ScheduleHBadge";
 import { NavigatorPanel } from "./NavigatorPanel";
 import { FollowUpKit } from "./FollowUpKit";
-import { MedicaidReferral } from "./MedicaidReferral";
+import { MedicaidReferral, useBrowserToday } from "./MedicaidReferral";
+import { showsMedicaidDateAlert } from "@/lib/medicaid";
 import type { NavigatorCase } from "@/lib/navigator";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 import { FLIP_S, ScrapBurst } from "./ZeroFinale";
@@ -273,6 +274,7 @@ function Verdict({
   onNavigatorDownloaded,
 }: VerdictProps) {
   const { t, lang } = useI18n();
+  const browserToday = useBrowserToday();
   const stamp = stampText(data, t);
   const [stamped, setStamped] = useState(reduce);
   const [packet, setPacket] = useState<PacketState>("idle");
@@ -497,9 +499,20 @@ function Verdict({
 
       <ResultExtras data={data} bill={bill} benefits={benefits} sample={sample} />
 
-      {!sample && <MedicaidReferral state={bill.hospital.state} percentOfFpl={data.percent_of_fpl} />}
+      {!sample && (
+        <MedicaidReferral state={bill.hospital.state} percentOfFpl={data.percent_of_fpl} serviceDate={bill.fields.service_date} />
+      )}
 
-      {!sample && <FollowUpKit bill={bill} onAppeal={() => getPacket("appeal")} />}
+      {!sample && (
+        <FollowUpKit
+          bill={bill}
+          onAppeal={() => getPacket("appeal")}
+          medicaidDue={showsMedicaidDateAlert(bill.hospital.state, data.percent_of_fpl, {
+            serviceDate: bill.fields.service_date,
+            today: browserToday,
+          })}
+        />
+      )}
 
       {navigator && onNavigatorDownloaded && (
         <NavigatorPanel cases={navigatorCases} onDownloaded={onNavigatorDownloaded} />
