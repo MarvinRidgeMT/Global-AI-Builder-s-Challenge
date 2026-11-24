@@ -214,7 +214,7 @@ Status: PR open. `backend/security/uploads.py`:
 
 #### S6 SECURITY.md + threat model (`sec/s6-docs`)
 
-Status: PR open. `SECURITY.md` (how to report, every control → code → test), `docs/THREAT_MODEL.md` (assets, STRIDE,
+Status: PR #29. `SECURITY.md` (how to report, every control → code → test), `docs/THREAT_MODEL.md` (assets, STRIDE,
 Mermaid data flow, honest limits, Anthropic API data handling).
 - **For rubric-gaps (Trust page U3, README privacy line):** verified wording, checked Nov 24, 2026 against Anthropic's
   Privacy Center and API docs (sources in `docs/THREAT_MODEL.md#anthropic-api-data-handling`): "Your bill is sent to
