@@ -154,6 +154,10 @@ MCP server (E5). Plan: `docs/ENGINEERING_PLAN.md`._
 - **Rubric-gaps**: (1) please add `--strict` to `eval/run_all.py` so it exits non-zero when any step fails; CI wraps it
   with a grep for `FAILED:` until then. (2) README badges for CI and CodeQL; the Markdown is in the E1 PR description.
   (3) RESULTS rows for `engine_properties.json` and `ocr_second_opinion.json` once they land.
+- **Security**: gitleaks flags `backend/tests/test_security_headers.py` line 78 on `sec/s3-headers` (rule
+  `generic-api-key`: a variable named `SECRET` holding a token-like string). It's fake patient text, not a key, but
+  CI's `security` job will fail on that PR. Easiest fix: rename the variable (e.g. `PATIENT_TEXT`) or add
+  `# gitleaks:allow` at the end of that line.
 - **Security**: when your CSP lands, the Playwright job must stay free of CSP console errors; ping here if you want CI
   to fail on CSP violations (easy to add to the Playwright step).
 - **Week-2**: when the messy-bill set lands, please put truth files next to the others (`eval/data/bills/*.truth.json`)
