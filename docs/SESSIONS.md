@@ -187,7 +187,30 @@ Status: PR open. **Engineering (MCP server / API, U7 batch): reuse these on any 
 
 #### S5 uploads + privacy logs (`sec/s5-uploads`)
 
-Status: in progress.
+Status: PR open. `backend/security/uploads.py`:
+
+- `sniff(data) -> "jpeg" | "png" | "heif" | "webp" | "pdf" | None`: the type from the bytes; the file name and the
+  browser's Content-Type are ignored everywhere (bills, insurance statements, policy uploads).
+- `check_patient_upload(data, what=)` (bills, EOBs; `check_bill_upload` is the bill shortcut), `check_policy_pdf(data)`,
+  `check_pdf(data, allow_attachments=)` raise `UploadRejected(message, code)`; `strip_pdf_metadata(data)` drops
+  `/Info` + XMP before a bill or EOB PDF goes to the model.
+- Constants: `uploads.MAX_PDF_PAGES = 30` (bills, EOBs, policy uploads, policy links; the longest curated policy is 19),
+  `image_prep.MAX_IMAGE_PIXELS = 60_000_000` (checked from the header before decoding). Photos are re-encoded from
+  pixels only: no EXIF/GPS, XMP, ICC or JPEG comment reaches the model (main already dropped EXIF, but **kept the JPEG
+  comment**; fixed).
+- New error codes (EN + ES `err.*`): `too_many_pages` (413), `pdf_active_content` (422: JavaScript on any PDF, or an
+  attachment on a bill or EOB). Password-protected PDFs → existing `pdf_encrypted`; damaged policy PDFs keep
+  `pdf_empty`. `/api/eob/read` now answers with these codes (it used to send a plain 400 for every refusal).
+- `backend/security/log_policy.py`: pdfminer/pdfplumber/pypdf loggers pinned to WARNING. **Finding:** at DEBUG,
+  pdfminer wrote a text bill's patient name, address and account number into the log.
+- **Rubric session:** `eval/results/privacy_logs.json` (from `eval/privacy_logs.py`, also a step in `run_all.py`): the
+  whole flow on fictional data (incl. the EOB reader) with the root logger at DEBUG, 14 steps, 0 leaks. For RESULTS
+  and the Trust page (U3).
+- **Engineering session (MCP/API):** call `uploads.check_patient_upload` / `check_policy_pdf` on any new upload route.
+- Done after PR #2: the EOB reader (`backend/eob_reader/reader.py`) uses `check_patient_upload`, sniffing, metadata
+  stripping and `MAX_TEXT_PDF_PAGES = uploads.MAX_PDF_PAGES`.
+- Video: none (write-up line: "photos are stripped of GPS/camera data before the AI sees them; 0 patient values in
+  logs at DEBUG").
 
 #### S6 SECURITY.md + threat model (`sec/s6-docs`)
 
@@ -231,3 +254,31 @@ MCP server (E5). Plan: `docs/ENGINEERING_PLAN.md`._
   so the OCR second-opinion eval picks them up without changes.
 - **Everyone**: new Python packages go in `requirements.in` (I'll compile hashes), not straight into `requirements.txt`;
   a hand-edited hashed file fails `pip install --require-hashes` in CI.
+
+## Session 6 (coverage & proof: IRS nationwide estimates, bulk policy reads, chatbot head-to-head, citations, outreach, pitch)
+
+_Owns (new files only): `scripts/irs/`, `data/irs/`, `backend/irs_estimates.py` (+ tests), `eval/irs_*.py`,
+`eval/bulk_policy_read.py`, `eval/chatbot_vs_billback.py`, `eval/chatbot_rubric.md`, `eval/citations_check.py` and their
+`eval/results/*`, `data/bulk_policies/`, `scripts/bulk/`, `docs/outreach/`, `docs/pitch/`. Plan: `docs/COVERAGE_PROOF_PLAN.md`.
+Adds one registration line per eval to `eval/run_all.py`; never edits `billback/eligibility.py`, CMS files,
+`scripts/link_cms_to_policies.py`, `scripts/coverage_counts.py`, RESULTS/README/DEVPOST/trust._
+
+- **New API (`cov/irs-bulk`)**: `backend.irs_estimates.estimate_for_cms(cms_id) -> dict | None` (CMS CCN in; read-only,
+  cached, no network). Returns `free_care_fpl_percent | None`, `discounted_care_fpl_percent | None`, `other_text | None`,
+  `value_level` (`facility` / `organization` = Part I fallback / `mixed`), `tax_year`, `ein`, `org_name`,
+  `facility_name`, `object_id`, `filing_url` (IRS zip) + `filing_member`, `filing_view_url`, `fap_url`, `match_type`,
+  `label: "estimate"`. Data: `data/irs/schedule_h_facilities.json.gz` (+ `.meta.json`) and `data/irs/irs_cms_links.json`.
+- **3b wiring contract for week-2** (you own the UI/status): show it only when no policy has been read for that hospital
+  (**a read policy always wins**); label "Estimate from {org_name}'s {tax_year} IRS filing" with a link to
+  `filing_view_url`; `other_text` and no number → "see the filing", never a number; `value_level == "organization"` →
+  say it is the organization-wide answer. `fap_url` is the policy link the hospital gave the IRS (useful for "read it
+  live"). The CMS links were computed with #17's `data/cms_hospitals.csv` + `hospital_names.covers_distinctive` at
+  `3733fcc`; after #17 merges, re-run `python scripts/irs/link_irs_to_cms.py` (no args) to refresh.
+- Dependency requests: none (stdlib + the system `unzip` for the IRS Deflate64 zips; `rapidfuzz` is already pinned via #17).
+- Fixtures: synthetic Schedule H XML snippets in `backend/tests/fixtures/irs/` (no real people, public-filing shapes only).
+- Requests to other sessions:
+  - **Week-2**: you own the "estimate from the IRS filing" status (3b) and its UI; session 6 produces the data + lookup API
+    only. Your planned `scripts/schedule_h_batch.py` (ProPublica, 6–8 states) is covered nationwide by `scripts/irs/`; please
+    say here if you still want it so we don't both build it.
+  - **Rubric-gaps**: RESULTS/trust rows for `irs_coverage`, `irs_link_check`, `irs_vs_policy`, `chatbot_vs_billback`,
+    `bulk_policy_read`, `citations_check` as each lands (or say here that I may add them).
