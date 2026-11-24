@@ -253,3 +253,67 @@ def test_refusal_messages_never_include_file_contents():
         with pytest.raises(uploads.UploadRejected) as err:
             uploads.check_bill_upload(data)
         assert "SECRET" not in str(err.value) and "Statement" not in str(err.value)
+
+
+# ---------- insurance statements (EOB reader, from PR #2) ----------
+
+from backend.eob_reader import reader as eob_reader  # noqa: E402
+from backend.tests.test_eob_reader import FakeClient as EobFakeClient, payload as eob_payload  # noqa: E402
+
+SAMPLE_EOB = REPO / "frontend" / "public" / "samples" / "eob-clean.pdf"
+
+
+def test_eob_page_cap_is_the_shared_cap():
+    assert eob_reader.MAX_TEXT_PDF_PAGES == uploads.MAX_PDF_PAGES == 30
+
+
+def test_eob_type_comes_from_bytes_not_content_type():
+    fake = EobFakeClient(eob_payload())
+    eob_reader.read_eob(SAMPLE_EOB.read_bytes(), "image/png", client=fake)  # a PDF labelled as a photo
+    assert fake.prompts[0].images == () and "INSURANCE STATEMENT TEXT" in fake.prompts[0].policy_text
+    with pytest.raises(eob_reader.EobReadError) as err:
+        eob_reader.read_eob(b"<html>not an eob</html>", "application/pdf", client=EobFakeClient(eob_payload()))
+    assert err.value.code == "bad_file"
+
+
+def test_eob_photo_sent_to_the_model_has_no_exif_gps(gps_photo):
+    fake = EobFakeClient(eob_payload())
+    eob_reader.read_eob(gps_photo, "image/jpeg", client=fake)
+    sent = fake.prompts[0].images[0].data
+    assert len(Image.open(io.BytesIO(sent)).getexif()) == 0
+    for marker in (b"Exif", CAMERA_MAKE.encode(), b"fake-icc", b"xmpmeta"):
+        assert marker not in sent, marker
+
+
+def test_scanned_eob_pdf_sent_raw_has_no_document_metadata():
+    writer = PdfWriter()
+    writer.append(PdfReader(io.BytesIO(make_pdf(["", ""]))))
+    writer.add_metadata({"/Author": "Rosalind Q. Testperson", "/Subject": "Member ID 99-ABC"})
+    out = io.BytesIO()
+    writer.write(out)
+    fake = EobFakeClient(eob_payload())
+    eob_reader.read_eob(out.getvalue(), "application/pdf", client=fake)
+    sent = fake.prompts[0].pdf_bytes
+    assert sent and PdfReader(io.BytesIO(sent)).metadata is None
+    assert b"Testperson" not in sent and b"99-ABC" not in sent
+
+
+@pytest.mark.parametrize("make,code,status", [
+    (lambda: make_pdf(["claim"] * 31), "too_many_pages", 413),
+    (_js_pdf, "pdf_active_content", 422),
+    (_attachment_pdf, "pdf_active_content", 422),
+    (_locked_pdf, "pdf_encrypted", 422),
+])
+def test_eob_api_refuses_risky_pdfs_with_a_code(make, code, status):
+    resp = client.post("/api/eob/read", files={"file": ("eob.pdf", make(), "application/pdf")})
+    assert resp.status_code == status and resp.json()["code"] == code
+
+
+def test_eob_api_refuses_a_bomb_with_a_clear_400():
+    resp = client.post("/api/eob/read", files={"file": ("eob.png", _png_header_claiming(30000, 30000), "image/png")})
+    assert resp.status_code == 400 and resp.json()["code"] == "bad_file" and "too large" in resp.json()["error"]
+
+
+def test_every_sample_eob_passes_the_checks():
+    for path in sorted((REPO / "frontend" / "public" / "samples").glob("eob-*.pdf")):
+        assert uploads.check_patient_upload(path.read_bytes(), what="insurance statement") == "pdf", path

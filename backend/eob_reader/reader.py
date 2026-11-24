@@ -17,6 +17,7 @@ from pydantic import ValidationError
 from backend.bill_reader import image_prep
 from backend.bill_reader.validate import parse_cents, parse_service_date
 from backend.policy_reader.llm_clients import ModelClient, ModelResult, PolicyReaderError, PromptInput, default_client
+from backend.security import uploads
 
 from .schema import CONFIRM_THRESHOLD, EobDocument, EobField, eob_strict_schema
 
@@ -25,8 +26,7 @@ log = logging.getLogger(__name__)
 PROMPT_PATH = Path(__file__).resolve().parents[1] / "prompts" / "eob_reader.md"
 MAX_EOB_BYTES = 15 * 1024 * 1024
 TEXT_PDF_MIN_CHARS = 50
-MAX_TEXT_PDF_PAGES = 30
-IMAGE_TYPES = {"image/jpeg", "image/jpg", "image/png", "image/heic", "image/heif", "image/webp"}
+MAX_TEXT_PDF_PAGES = uploads.MAX_PDF_PAGES  # one cap for every PDF (backend/security/uploads.py)
 MONEY_FIELDS = {
     "billed_amount",
     "allowed_amount",
@@ -39,7 +39,11 @@ MONEY_FIELDS = {
 
 
 class EobReadError(ValueError):
-    """The upload cannot be read as an insurance statement. Safe to show users."""
+    """The upload cannot be read as an insurance statement. Safe to show users; `code` is a backend/errors.py code."""
+
+    def __init__(self, message: str, code: str = "bad_file"):
+        super().__init__(message)
+        self.code = code
 
 
 @dataclass(frozen=True)
@@ -64,7 +68,8 @@ def _pdf_text(data: bytes) -> str:
     try:
         with pdfplumber.open(io.BytesIO(data)) as pdf:
             if len(pdf.pages) > MAX_TEXT_PDF_PAGES:
-                raise EobReadError(f"insurance statement has more than {MAX_TEXT_PDF_PAGES} pages; split it into smaller files")
+                raise EobReadError(f"insurance statement has more than {MAX_TEXT_PDF_PAGES} pages; split it into smaller files",
+                                   "too_many_pages")
             return "\n".join((page.extract_text() or "") for page in pdf.pages)
     except EobReadError:
         raise
@@ -72,7 +77,8 @@ def _pdf_text(data: bytes) -> str:
         raise EobReadError("could not open that insurance statement PDF") from exc
 
 
-def _build_prompt(data: bytes, content_type: str) -> tuple[PromptInput, str | None]:
+def _build_prompt(data: bytes, kind: uploads.Kind) -> tuple[PromptInput, str | None]:
+    """`kind` comes from the file's bytes (uploads.sniff), never the browser's Content-Type."""
     schema = eob_strict_schema()
     base = PromptInput(
         instructions=PROMPT_PATH.read_text(),
@@ -80,13 +86,11 @@ def _build_prompt(data: bytes, content_type: str) -> tuple[PromptInput, str | No
         strict_schema=schema,
         loose_schema=schema,
     )
-    if data.startswith(b"%PDF"):
+    if kind == "pdf":
         text = _pdf_text(data)
         if len(text.strip()) >= TEXT_PDF_MIN_CHARS:
             return dataclasses.replace(base, policy_text=f"=== INSURANCE STATEMENT TEXT ===\n{text}"), text
-        return dataclasses.replace(base, pdf_bytes=data), None
-    if content_type.lower() not in IMAGE_TYPES:
-        raise EobReadError("upload a photo or PDF of the insurance statement")
+        return dataclasses.replace(base, pdf_bytes=uploads.strip_pdf_metadata(data)), None
     try:
         image = image_prep.prepare_image(data)
     except image_prep.ImageError as exc:
@@ -158,13 +162,18 @@ def validate_document(raw: EobDocument, pdf_text: str | None) -> tuple[EobDocume
     return EobDocument(plan_name=plan, claims=claims), confirm
 
 
-def read_eob(data: bytes, content_type: str, *, client: ModelClient | None = None) -> EobResult:
+def read_eob(data: bytes, content_type: str = "", *, client: ModelClient | None = None) -> EobResult:
+    """`content_type` is the browser's claim and is ignored: the type comes from the bytes."""
     if not data:
         raise EobReadError("the file is empty")
     if len(data) > MAX_EOB_BYTES:
-        raise EobReadError("file is larger than 15 MB")
+        raise EobReadError("file is larger than 15 MB", "too_large")
     start = time.perf_counter()
-    prompt, pdf_text = _build_prompt(data, content_type)
+    try:
+        kind = uploads.check_patient_upload(data, what="insurance statement")
+        prompt, pdf_text = _build_prompt(data, kind)
+    except uploads.UploadRejected as exc:
+        raise EobReadError(str(exc), exc.code) from exc
     client = client or default_client()
     result: ModelResult = client.generate(prompt)
     input_tokens, output_tokens = result.input_tokens, result.output_tokens

@@ -242,7 +242,7 @@ async def eob_read(file: UploadFile) -> dict[str, Any]:
     try:
         result = await run_in_threadpool(eob_reader.read_eob, data, file.content_type or "")
     except eob_reader.EobReadError as exc:
-        raise HTTPException(400, str(exc)) from exc
+        raise AppError(exc.code, str(exc)) from exc
     except PolicyReaderError as exc:
         log.exception("insurance statement reader failed")
         raise HTTPException(502, "could not read that insurance statement; please try again") from exc

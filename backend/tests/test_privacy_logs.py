@@ -30,6 +30,8 @@ def test_the_flow_really_ran_and_logs_were_captured(result):
     assert statuses["bill read: model busy once, then answers (retry path)"] == 200
     assert statuses["bill read: invalid output twice (schema-retry + error path)"] == 502
     assert statuses["bill read: refused file"] == 400
+    assert statuses["insurance statement text-PDF read"] == 200
+    assert statuses["insurance statement: invalid output twice"] == 502
     assert statuses["eligibility"] == 200 and statuses["eligibility: invalid input"] == 422
     assert statuses["application packet (EN)"] == 200 and statuses["appeal letter"] == 200
     assert result["log_records"] > 0

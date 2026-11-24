@@ -111,6 +111,19 @@ def _text_bill_pdf() -> bytes:
                      f"Amount due: {PATIENT['amount_due']}"])
 
 
+def _eob_output() -> str:
+    """What the insurance-statement reader's model returns, carrying the patient's own amount and date."""
+    def f(value: str) -> dict[str, Any]:
+        return {"value": value, "confidence": 0.95, "location": "page 1", "note": ""}
+
+    claim = {name: f("$100.00") for name in ("allowed_amount", "plan_paid", "patient_responsibility", "deductible",
+                                            "copay", "coinsurance")}
+    claim.update(service_date=f(PATIENT["service_date"]), provider=f("Fort HealthCare"),
+                 billed_amount=f(PATIENT["amount_due"]), status="paid", status_confidence=0.95,
+                 status_location="page 1", remark_codes=[])
+    return json.dumps({"plan_name": f("Fictional Health Plan"), "claims": [claim]})
+
+
 def _steps() -> list[tuple[str, Any, Any]]:
     """(name, fake model or None, request function taking a TestClient)."""
     from backend.policy_reader.llm_clients import TransientModelError
@@ -129,8 +142,8 @@ def _steps() -> list[tuple[str, Any, Any]]:
               "eligibility": {"status": "likely_free", "percent_of_fpl": 141.2, "quote": "", "page": 1,
                               "fpl_year": 2026}}
 
-    def upload(data: bytes, name: str, ctype: str):
-        return lambda c: c.post("/api/bill/read", files={"file": (name, data, ctype)})
+    def upload(data: bytes, name: str, ctype: str, route: str = "/api/bill/read"):
+        return lambda c: c.post(route, files={"file": (name, data, ctype)})
 
     return [
         ("bill photo read", _FakeModel(good), upload(photo, "bill.jpg", "image/jpeg")),
@@ -142,6 +155,10 @@ def _steps() -> list[tuple[str, Any, Any]]:
          upload(photo, "bill.jpg", "image/jpeg")),
         ("bill read: refused file", None, upload(b"<html>" + PATIENT["account_number"].encode(), "bill.jpg",
                                                  "image/jpeg")),
+        ("insurance statement text-PDF read", _FakeModel(_eob_output()),
+         upload(_text_bill_pdf(), "eob.pdf", "application/pdf", "/api/eob/read")),
+        ("insurance statement: invalid output twice", _FakeModel(leaky_invalid, leaky_invalid),
+         upload(photo, "eob.jpg", "image/jpeg", "/api/eob/read")),
         ("eligibility", None, lambda c: c.post("/api/eligibility", json=household)),
         ("eligibility: invalid input", None,
          lambda c: c.post("/api/eligibility", json={**household, "household_size": 0})),
@@ -172,18 +189,22 @@ def check() -> dict[str, Any]:
 
     from backend.app import app
     from backend.bill_reader import reader as bill_reader
+    from backend.eob_reader import reader as eob_reader
 
     client = TestClient(app)
-    original = bill_reader.default_client
+    readers = (bill_reader, eob_reader)
+    originals = [r.default_client for r in readers]
     steps = []
     try:
         with capture_all_logs() as logs:
             for name, fake, call in _steps():
-                bill_reader.default_client = (lambda f=fake: f) if fake else original
+                for module, original in zip(readers, originals):
+                    module.default_client = (lambda f=fake: f) if fake else original
                 status = call(client).status_code
                 steps.append({"step": name, "http_status": status})
     finally:
-        bill_reader.default_client = original
+        for module, original in zip(readers, originals):
+            module.default_client = original
     leaks = find_leaks(logs.lines)
     return {
         "check": "no patient value in any log record with the root logger at DEBUG (PDF parsers pinned to "

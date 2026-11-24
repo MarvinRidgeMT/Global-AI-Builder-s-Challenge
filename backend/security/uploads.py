@@ -5,7 +5,7 @@ message that is safe to show; it never includes anything read from the file.
 
 - The type comes from magic bytes, never the file name or the browser's Content-Type.
 - PDFs: at most MAX_PDF_PAGES pages; refused if password-protected (can't open), or if they carry JavaScript.
-  Bills are also refused if they carry attached files. Policies with attachments are not refused: Duke's real policy
+  Bills and insurance statements (EOBs) are also refused if they carry attached files. Policies with attachments are not refused: Duke's real policy
   embeds Acrobat's accessibility report; the prompt-injection check (S1) flags those for checking instead.
 - strip_pdf_metadata() drops the document info dictionary and XMP metadata before a bill PDF is sent to the model.
   Photos are stripped in backend/bill_reader/image_prep.py (re-encoded from pixels only).
@@ -20,8 +20,8 @@ from backend.security.pdf_structure import PdfFeatures, PdfStructureError, pdf_f
 
 Kind = Literal["jpeg", "png", "heif", "webp", "pdf"]
 IMAGE_KINDS: frozenset[str] = frozenset({"jpeg", "png", "heif", "webp"})
-# One page cap for every PDF we read (bills, policy uploads, policy links). Codex's insurance reader uses 30 for EOBs;
-# the longest curated policy is 19 pages.
+# One page cap for every PDF we read (bills, insurance statements, policy uploads, policy links). The longest curated
+# policy is 19 pages; the insurance reader's own limit was already 30.
 MAX_PDF_PAGES = 30
 # ISO base-media brands for HEIC/HEIF photos (what iPhones save). AVIF and video brands are not accepted.
 HEIF_BRANDS = frozenset({b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"mif1", b"msf1"})
@@ -77,14 +77,19 @@ def check_pdf(data: bytes, *, allow_attachments: bool) -> PdfFeatures:
     return features
 
 
-def check_bill_upload(data: bytes) -> Kind:
-    """A bill: a photo (JPEG, PNG, HEIC, WebP) or a PDF, by its bytes."""
+def check_patient_upload(data: bytes, *, what: str = "bill") -> Kind:
+    """A patient's own document (bill, insurance statement): a photo (JPEG, PNG, HEIC, WebP) or a PDF, by its bytes.
+    PDFs with attachments are refused (unlike policies)."""
     kind = sniff(data)
     if kind is None:
-        raise UploadRejected("upload a photo (JPG, PNG, HEIC) or a PDF of the bill")
+        raise UploadRejected(f"upload a photo (JPG, PNG, HEIC) or a PDF of the {what}")
     if kind == "pdf":
         check_pdf(data, allow_attachments=False)
     return kind
+
+
+def check_bill_upload(data: bytes) -> Kind:
+    return check_patient_upload(data, what="bill")
 
 
 def check_policy_pdf(data: bytes) -> PdfFeatures:
