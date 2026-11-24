@@ -1,0 +1,37 @@
+{
+ "bytes": 405275,
+ "cms_ids": [],
+ "detail": "that document doesn't look like a financial assistance policy",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "not_policy",
+ "fetched_url": "https://larabida.org/Financial-Assistance",
+ "final_url": "https://larabida.org/wp-content/uploads/2023/05/Financial-Assistance-Policy-v7_Spanish_02-26-23-Update.pdf",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631359349312968"
+  }
+ ],
+ "kind": "pdf",
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:19+00:00",
+ "robots": "robots.txt allows",
+ "sha256": "2f0ea266b08c6370d53fe486fdd8b149b3367f5346911109c99e0b95937b9dd1",
+ "source_url": "https://larabida.org/Financial-Assistance",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "362170143",
+  "facility_indexes": "1",
+  "facility_name": "La Rabida Children's Hospital",
+  "object_id": "202631359349312968",
+  "org_name": "La Rabida Children's Hospital",
+  "rank": "58",
+  "raw_fap_url": "larabida.org/Financial-Assistance",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://larabida.org/Financial-Assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

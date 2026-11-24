@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "381321"
+ ],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202640759349300969"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:35+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.grh.org/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "381321",
+  "ein": "930505325",
+  "facility_indexes": "1",
+  "facility_name": "GRANDE RONDE HOSPITAL INC",
+  "object_id": "202640759349300969",
+  "org_name": "GRANDE RONDE HOSPITAL INC",
+  "rank": "153",
+  "raw_fap_url": "WWW.GRH.ORG",
+  "reason": "a: presumptive-eligibility state OR",
+  "state": "OR",
+  "tax_year": "2024",
+  "url": "https://www.grh.org/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202630489349301918"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:31+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.legacyhealth.org/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "930281321",
+  "facility_indexes": "1",
+  "facility_name": "Silverton Hospital",
+  "object_id": "202630489349301918",
+  "org_name": "SILVERTON HEALTH DBA LEGACY SILVERTON HEALTH",
+  "rank": "147",
+  "raw_fap_url": "www.legacyhealth.org",
+  "reason": "a: presumptive-eligibility state OR",
+  "state": "OR",
+  "tax_year": "2024",
+  "url": "https://www.legacyhealth.org/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

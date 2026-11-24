@@ -1,0 +1,148 @@
+{
+ "bytes": 530009,
+ "cms_ids": [
+  "381325"
+ ],
+ "cost_usd": 0.03452,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:45+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.gshealth.org/wp-content/uploads/GSH_Patient_Financial_Assistance_Policy_2022.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.gshealth.org/PAYING-FOR-YOUR-CARE",
+ "final_url": "https://www.gshealth.org/wp-content/uploads/GSH_Patient_Financial_Assistance_Policy_2022.pdf",
+ "input_tokens": 10896,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631259349300038"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1273,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:33+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.75,
+    "page": 3,
+    "quote": "GSHCS will accept and process completed FAP applications for an additional 120 days following the Notification Period.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Property regarded as having value and available to meet debts may be considered as income; asset consideration applies to Hospital Inpatient accounts only.",
+   "evidence": {
+    "confidence": 0.9,
+    "page": 4,
+    "quote": "However, asset consideration as an available source of household income applies to Hospital Inpatient accounts only.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 1,
+    "quote": "Good Shepherd Health Care System (GSHCS) will provide financial assistance according to a sliding scale from 200% up to 400% of Federal Poverty Guideline (FPG).",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Sliding scale from 200% up to 400% of FPG; eligible services may receive allowances up to 100%. Once eligible, patient is not charged more than AGB.",
+     "discount_type": "sliding_scale",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 200.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 1,
+    "quote": "Good Shepherd Health Care System (GSHCS) will provide financial assistance according to a sliding scale from 200% up to 400% of Federal Poverty Guideline (FPG).",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Good Shepherd Health Care System",
+  "hospital_state": "OR",
+  "how_to_apply": "FAP applications are available at any Patient Financial Representative (PFR) office, Good Shepherd Medical Group Business Offices, or GSHealth.org; PFR phone 541-667-3450, email pfs@gshealth.org.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "The summary mentions a 'presumptive charity score' for determining income of self-employed applicants, but no presumptive eligibility rules are given.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 6,
+   "retrieved_at": "2026-11-24",
+   "sha256": "727426e9a32acede4fd80610c02d98fcd3a45d0294bfc910f7f91ad379bf884e",
+   "url": "https://www.gshealth.org/wp-content/uploads/GSH_Patient_Financial_Assistance_Policy_2022.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy does not state a free-care FPL limit; 200% is the start of the sliding scale and the text says allowances up to 100% are possible, so the 100%-free threshold is unclear and the 200% value is only the low end of the scale.",
+   "Sliding scale has no fixed percentages; the policy text names 200% to 400% FPG without stating discount values per band.",
+   "Application deadline is the 120-day Notification Period (starting on first day of care and ending 120 days after the first billing statement) plus 120 days Application Period; 240 days counted from the first billing statement is an interpretation.",
+   "Eligibility is capped at household income of $100,000 in the policy and $80,000 in the summary (conflict).",
+   "Policy has service-specific caps: orthopedic joint replacements up to 90%, elective sterilization and self-employed up to 75%, Phase III Cardiac Rehab and those who chose not to apply for available insurance up to 50%; elective procedures and services with expected third-party settlement are excluded.",
+   "Residency requirement not mentioned.",
+   "Effective date not stated; 'See Overview tab' references a properties page not included.",
+   "Hospital state inferred from the policy's Oregon-area contacts is not stated in the text; verify.",
+   "Insured patient eligibility is not clearly stated; patients eligible for insurance but not applying are limited to 50%."
+  ]
+ },
+ "seconds": 9.34,
+ "sha256": "727426e9a32acede4fd80610c02d98fcd3a45d0294bfc910f7f91ad379bf884e",
+ "source_url": "https://www.gshealth.org/PAYING-FOR-YOUR-CARE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "381325",
+  "ein": "930425580",
+  "facility_indexes": "1",
+  "facility_name": "GOOD SHEPHERD HEALTH CARE SYSTEM GOOD SHEPHERD HEALTH CARE SYSTEM",
+  "object_id": "202631259349300038",
+  "org_name": "GOOD SHEPHERD HEALTH CARE SYSTEM",
+  "rank": "151",
+  "raw_fap_url": "WWW.GSHEALTH.ORG/PAYING-FOR-YOUR-CARE",
+  "reason": "a: presumptive-eligibility state OR",
+  "state": "OR",
+  "tax_year": "2024",
+  "url": "https://www.gshealth.org/PAYING-FOR-YOUR-CARE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

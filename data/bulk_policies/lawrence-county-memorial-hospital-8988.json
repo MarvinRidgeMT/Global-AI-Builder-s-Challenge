@@ -1,0 +1,145 @@
+{
+ "bytes": 150501,
+ "cms_ids": [
+  "141344"
+ ],
+ "cost_usd": 0.0353,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:02+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.lcmhosp.org/getmedia/13d90fbb-2deb-4d9b-83b0-d05d609b8c44/nhsc-financial-assistance-policy-revised-11-07-22.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.lcmhosp.org/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.lcmhosp.org/getmedia/13d90fbb-2deb-4d9b-83b0-d05d609b8c44/nhsc-financial-assistance-policy-revised-11-07-22.pdf",
+ "input_tokens": 11516,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621329349303062"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1227,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:50+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "other",
+   "days": 60,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 2,
+    "quote": "Applications must be received within 60 days from the date of discharge or date of service.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Application-based eligibility requires proof of income for asset testing; patient must provide items to determine assets, including financial obligations, living expenses, loan obligations and debt ratio. Specific asset limits not stated.",
+   "evidence": {
+    "confidence": 0.65,
+    "page": 2,
+    "quote": "Proof of current income will be required for asset testing.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 4,
+    "quote": "Patients whose family income is above 200% and up to 400% of the FPL are eligible to receive services at a discount rate.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Above 200% and up to 400% of FPL eligible for services at a discount rate; services on a sliding fee scale. Financial Assistance patients will not be charged more than amounts generally billed to insured. No fixed percentage stated.",
+     "discount_type": "sliding_scale",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 200.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.97,
+    "page": 4,
+    "quote": "Patients whose family income is at or below 200% of the FPL are eligible to receive free care.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Lawrence County Memorial Hospital",
+  "hospital_state": "IL",
+  "how_to_apply": "Complete a Financial Assistance application (Presumptive Charity Application at registration); contact Hospital Business Office at (618) 943-1000; website www.lcmhosp.org",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "4/25/07 (revised 7/24/24)",
+  "presumptive_eligibility": "Presumptive eligibility for uninsured Lawrence County residents based on life circumstances (e.g., homeless, no income, WIC, food stamp eligibility), granting 100% assistance.",
+  "residency": {
+   "area": "Lawrence County (presumptive eligibility); must live in Illinois at time of service for the Illinois Uninsured discount; mission refers to residents of Lawrence County, Illinois and defined service areas",
+   "evidence": {
+    "confidence": 0.8,
+    "page": 2,
+    "quote": "Patient must be a resident of Lawrence County. Proof of residency will be required.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "asset_test"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 6,
+   "retrieved_at": "2026-11-24",
+   "sha256": "65f65b73118c23be7b4c49c1a7cd6f84b66d6e32d17ff906a676e0f6fb7480f5",
+   "url": "https://www.lcmhosp.org/getmedia/13d90fbb-2deb-4d9b-83b0-d05d609b8c44/nhsc-financial-assistance-policy-revised-11-07-22.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy applies to underinsured or uninsured patients; 'limited or no health insurance' is eligible, so insured patients may qualify but this is not fully explicit.",
+   "Patients above 400% FPL may be eligible for discounts case-by-case (catastrophic illness or medical indigence) at LCMH's discretion.",
+   "Deadline is 60 days from date of discharge or date of service (either); counted_from set to other.",
+   "Asset testing is mentioned but no asset limits are given; policy also states discounts are based on income and family size only, which is in tension with asset testing.",
+   "Residency: presumptive eligibility requires Lawrence County residency; Illinois Uninsured discount requires living in Illinois; applicability to application-based eligibility in general not fully clear.",
+   "Policy states it covers uninsured patients under the Illinois Hospital Uninsured Patient Discount Act; some providers/services are not covered (listed on page 6).",
+   "Fixed discount percentages are not stated; patient may call the Business Office for the discount percentage."
+  ]
+ },
+ "seconds": 9.98,
+ "sha256": "65f65b73118c23be7b4c49c1a7cd6f84b66d6e32d17ff906a676e0f6fb7480f5",
+ "source_url": "https://www.lcmhosp.org/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "141344",
+  "ein": "800618988",
+  "facility_indexes": "1",
+  "facility_name": "LAWRENCE COUNTY MEMORIAL HOSPITAL",
+  "object_id": "202621329349303062",
+  "org_name": "LAWRENCE COUNTY MEMORIAL HOSPITAL",
+  "rank": "93",
+  "raw_fap_url": "WWW.LCMHOSP.ORG/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.lcmhosp.org/PAY-MY-BILL/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

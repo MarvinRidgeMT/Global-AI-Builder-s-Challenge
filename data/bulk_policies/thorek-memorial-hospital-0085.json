@@ -1,0 +1,171 @@
+{
+ "bytes": 225515,
+ "cms_ids": [
+  "140115"
+ ],
+ "cost_usd": 0.03228,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:36+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.thorek.org/hubfs/Financial%20Assistance%20Policy_Updated_08_30_2024%20_Website%20(1).pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.thorek.org/patients-and-visitors/patient-financial-services/financial-assistance",
+ "final_url": "https://www.thorek.org/hubfs/Financial%20Assistance%20Policy_Updated_08_30_2024%20_Website%20(1).pdf",
+ "input_tokens": 9096,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202620999349301007"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202620999349301007"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1409,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:36+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "other",
+   "days": 60,
+   "evidence": {
+    "confidence": 0.8,
+    "page": 2,
+    "quote": "Application and all supporting documentation are received at time of service or within 60 days of service date or determination of patient responsibility.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Assets are reviewed (asset and liability worksheet, bank statements, 'Other patient assets available to pay the bill'). Under the Uninsured Discount Act, the 25% of income cap does not apply to uninsured patients with assets over 600% FPL (excluding primary residence, exempt personal property, certain retirement amounts).",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 2,
+    "quote": "Other patient assets available to pay the bill,",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.6,
+    "page": 2,
+    "quote": "Above 301% at or below 350% FPG - 25% discount",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Above 201% at or below 250% FPG - 75% discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 250.0,
+     "fpl_min_percent": 201.0,
+     "value": 75.0
+    },
+    {
+     "description": "Above 251% at or below 300% FPG - 50% discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 251.0,
+     "value": 50.0
+    },
+    {
+     "description": "Above 301% at or below 350% FPG - 25% discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 350.0,
+     "fpl_min_percent": 301.0,
+     "value": 25.0
+    },
+    {
+     "description": "Uninsured Illinois residents with income 201%-400% FPL are considered for a discount under the Illinois Hospital Uninsured Patient Discount Act: charges multiplied by a discount factor of 135% of costs; max collected in 12 months is 25% of family income.",
+     "discount_type": "other",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 351.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 2,
+    "quote": "200% at or below FPG - 100% discount",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Thorek Memorial Hospital",
+  "hospital_state": "IL",
+  "how_to_apply": "Submit application (Attachment B) in person, by mail, email or fax to Thorek Memorial Hospital, 850 W. Irving Park Road, Chicago, IL 60613, Attn: Patient Financial Services (Financial Counselor); Tel 773-975-6843; Fax 773-975-3220; www.thorek.org",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "Uninsured patients who are homeless, deceased with no estate, enrolled in programs like WIC/SNAP/LIHEAP, Medicaid-eligible, etc. are presumptively eligible.",
+  "residency": {
+   "area": "Illinois resident (for the Uninsured Patient Discount under the Illinois Act); general FAP residency not stated",
+   "evidence": {
+    "confidence": 0.6,
+    "page": 3,
+    "quote": "For purposes of this provision, an \"uninsured patient\" means an uninsured Illinois resident,",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "discount",
+   "residency"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 5,
+   "retrieved_at": "2026-11-24",
+   "sha256": "1706819436bdef28b4283608c4bfc9546ae99f18d3de54c673377825aa188910",
+   "url": "https://www.thorek.org/hubfs/Financial%20Assistance%20Policy_Updated_08_30_2024%20_Website%20(1).pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy contradicts itself: page 1 says income below 400% FPL is considered, but the table lists 'Above 350% FPG' as patient pays balances unless qualifying under the Illinois Uninsured Discount Act (201%-400% FPL).",
+   "Table bands start at 201/251/301 though stated as 'Above' these values; boundaries are ambiguous.",
+   "The 351-400% tier applies via the Illinois Act to uninsured patients only; discount is based on 135% of costs, not a fixed percent.",
+   "Application window counted from either service date or determination of patient responsibility.",
+   "No policy effective date stated.",
+   "Residency requirement applies to the Illinois Act uninsured discount; the general financial assistance policy does not state residency.",
+   "Policy also mentions eligibility factors such as credit score and patient cooperation."
+  ]
+ },
+ "seconds": 9.7,
+ "sha256": "1706819436bdef28b4283608c4bfc9546ae99f18d3de54c673377825aa188910",
+ "source_url": "https://www.thorek.org/patients-and-visitors/patient-financial-services/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "140115",
+  "ein": "366000085",
+  "facility_indexes": "1 2",
+  "facility_name": "THOREK MEMORIAL HOSPITAL",
+  "object_id": "202620999349301007",
+  "org_name": "Thorek Memorial Hospital",
+  "rank": "75",
+  "raw_fap_url": "https://www.thorek.org/patients-and-visitors/patient-financial-services/financial-assistance",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.thorek.org/patients-and-visitors/patient-financial-services/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}
