@@ -129,6 +129,8 @@ def main() -> int:
         writer = csv.DictWriter(fh, fieldnames=COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
+    (OUT_DIR / "slugs.js").write_text("// policy_id -> cached policy slug (for the page image). Built from eval/verify_pack.POLICIES.\n"
+                                      "window.VERIFY_SLUGS = " + json.dumps({p: s for p, _, s in POLICIES if s}, indent=1) + ";\n")
     (OUT_DIR / "rows.js").write_text("window.VERIFY_ROWS = " + json.dumps(rows, indent=1) + ";\n"
                                      "window.VERIFY_COLUMNS = " + json.dumps(COLUMNS) + ";\n")
     n_pol = len({r["policy_id"] for r in rows})

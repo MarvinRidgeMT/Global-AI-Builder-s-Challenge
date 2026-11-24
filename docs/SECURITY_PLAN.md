@@ -3,8 +3,8 @@
 Written Mon Nov 23, 2026 after reading `main` at `5942d24`. Freeze: **Wed Nov 25, 11:59pm ET**. One branch and one PR per
 item (`sec/<item>`), each rebased on `origin/main`; Anish merges. The order below is the cut order.
 
-Baseline on `main`: `pytest -q` 415 passed, 5 skipped. Playwright + axe are **not on `main`** (they arrive with PR #2,
-which is open and conflicting); see "Playwright before PR #2" at the end.
+Baseline on `main` at `5942d24`: `pytest -q` 415 passed, 5 skipped. PR #2 (Playwright + axe, insurance mode) merged on
+Nov 24; front-end specs use its `frontend/playwright.config.ts`.
 
 ## What `main` already has (extend, don't duplicate)
 
@@ -51,12 +51,10 @@ which is open and conflicting); see "Playwright before PR #2" at the end.
 - **Engineering session** owns `requirements.in`; this plan adds no Python dependency. CSP and the reusable rate-limit
   dependency are documented in `docs/SESSIONS.md` for its CI and MCP/API work.
 
-## Playwright before PR #2
+## PR #2 follow-ups (merged Nov 24)
 
-`main` has no Playwright or axe. Front-end specs here use the same layout as PR #2 (`frontend/tests/*.spec.ts`,
-`frontend/playwright.config.ts`, port 3002, projects `desktop` + `phone-390`). If PR #2 is still open when a front-end
-PR is ready, that PR adds `@playwright/test` and `@axe-core/playwright` at PR #2's versions and a `playwright.config.ts`
-identical to PR #2's, so whoever merges second keeps PR #2's copy of those files.
+The insurance-statement reader gets the S1 scan and the S5 upload checks; follow-up letters get S2's "How this was
+decided" block. Front-end specs live in `frontend/tests/security-*.spec.ts` under PR #2's Playwright config.
 
 ## TODO(team)
 
