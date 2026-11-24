@@ -110,3 +110,11 @@ See `docs/SESSIONS.md` (engineering section). Daily report at the bottom of this
 - E3 #21 (stacked on #20): 2,236 Hypothesis cases, 6/7 properties hold; property 6 reported to B.
 - E4 #19: OCR second opinion built + measured; 0 AI errors to catch, 8 false alarms on 12 bills → off by default.
 - PR #2 merged Nov 24 → U7 unblocked.
+
+### Daily report to Anish (Tue Nov 24, early morning)
+- **Open PRs, none merged:** #12 plan · #15 CI (green) · #20 pinning (green, on #15) · #21 properties (green, on #20) · #19 OCR second opinion · #26 U7 batch mode · #30 MCP + /api/docs (on #20) · #31 weekly policy refresh (on #20). Merge order: #15 → #20 → #21/#30/#31; #19 and #26 any time (CI runs on them once #15 is in).
+- **Proof:** CI 3.6 min, Playwright 8/8 + axe 0; npm audit 4 → 0; 51 hashed pins; 2,236 property cases (6/7 hold); OCR 2nd opinion 0 AI errors caught, 8 false alarms (off by default); batch Playwright desktop + 390px, axe 0 EN/ES; MCP 10 tests incl. stdio; policy refresh 22/22 unchanged.
+- **Branch protection:** steps above ("Branch protection steps for Anish"), after #15 merges.
+- **TODO(team):** B: engine property 6 (RUBRIC_PLAN). A: confirm next Vercel deploy installs the hashed requirements.txt; record the Claude Desktop MCP shot. C: pick engineering shots in VIDEO_SHOTS.md.
+- **Not done:** E5.2 in-browser blur check (not started). Stacked branches need `main` merged in before merging (force-push is blocked here, so I didn't rebase).
+- **Risk to the freeze:** low; everything left is optional.
