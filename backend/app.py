@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 
 import hashlib
 
-from backend import demo_mode, errors, follow_up, fpl, hospital_form, packet, policies, schedule_h
+from backend import demo_mode, demo_triggers, errors, follow_up, fpl, hospital_form, packet, policies, schedule_h
 from backend.body_limit import BodyLimitMiddleware, BodyLimitState
 from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
@@ -157,21 +157,24 @@ async def policy_read(request: Request) -> dict[str, Any]:
     got = await _policy_input(request)
     beta = got.url is not None
     sha = policy_cache.sha256_bytes(got.pdf_bytes) if got.pdf_bytes else None
+    outage = demo_triggers.client_for(request.query_params.get("simulate"))
     curated = got.curated_slug or (_curated_slug_for_sha(sha) if sha else None) or policies.curated_slug_for_url(got.url)
-    if curated:
+    if curated and outage is None:
         return _envelope(_curated(curated, time.perf_counter() - started, beta), cached=["saved_policy"])
-    if demo_mode.demo_cache_only():
+    if demo_mode.demo_cache_only() and outage is None:
         raise AppError("demo_only", "demo mode: this policy isn't cached, so it can't be read right now")
     try:
         if got.pdf_bytes:
-            result = await run_in_threadpool(lambda: read_policy(got.pdf_bytes, url=got.url, persist=False))
+            result = await run_in_threadpool(lambda: read_policy(got.pdf_bytes, url=got.url, persist=False, client=outage,
+                                                                  use_cache=outage is None))
         else:
-            result = await run_in_threadpool(lambda: read_policy_text(got.text, url=got.url))
+            result = await run_in_threadpool(lambda: read_policy_text(got.text, url=got.url, client=outage))
     except DocumentError as exc:
         raise AppError(exc.code, str(exc)) from exc
     except ModelUnavailable as exc:
         log.warning("policy reader: model unavailable after retries: %s", exc)
-        raise AppError("ai_unavailable", "the policy reader is busy right now; try again or enter the limits by hand") from exc
+        raise AppError("ai_unavailable", "the policy reader is busy right now; try again or enter the limits by hand",
+                       extra={"simulated": True, "tries": outage.tries} if outage else None) from exc
     except PolicyReaderError as exc:
         log.exception("policy reader failed")
         raise AppError("ai_invalid", "could not read that policy; try the PDF or enter the limits by hand") from exc
@@ -201,10 +204,12 @@ def policy_manual(req: ManualPolicyRequest, request: Request) -> dict[str, Any]:
 
 
 @app.post("/api/bill/read")
-async def bill_read(file: UploadFile) -> dict[str, Any]:
-    """Multipart 'file' (photo or PDF). Read into memory only; never saved."""
+async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[str, Any]:
+    """Multipart 'file' (photo or PDF). Read into memory only; never saved.
+    `simulate=ai_down` only works with DEMO_TRIGGERS=1 (backend/demo_triggers.py): the real retry path, then ai_unavailable."""
     data = await file.read(bill_reader.MAX_BILL_BYTES + 1)
-    if demo_mode.bill_cache_only():
+    outage = demo_triggers.client_for(simulate)
+    if demo_mode.bill_cache_only() and outage is None:
         hit = demo_mode.cached_bill(hashlib.sha256(data).hexdigest())
         if hit is None:
             raise AppError("demo_only", "demo mode: only the sample bills can be read right now")
@@ -212,12 +217,13 @@ async def bill_read(file: UploadFile) -> dict[str, Any]:
     if len(data) > bill_reader.MAX_BILL_BYTES:
         raise AppError("too_large", "file is larger than 15 MB")
     try:
-        result = await run_in_threadpool(bill_reader.read_bill, data, file.content_type or "")
+        result = await run_in_threadpool(lambda: bill_reader.read_bill(data, file.content_type or "", client=outage))
     except bill_reader.BillReadError as exc:
         raise AppError("bad_file", str(exc)) from exc
     except ModelUnavailable as exc:
         log.warning("bill reader: model unavailable after retries: %s", exc)
-        raise AppError("ai_unavailable", "the bill reader is busy right now; type the details in instead") from exc
+        raise AppError("ai_unavailable", "the bill reader is busy right now; type the details in instead",
+                       extra={"simulated": True, "tries": outage.tries} if outage else None) from exc
     except PolicyReaderError as exc:
         log.exception("bill reader failed")
         raise AppError("ai_invalid", "could not read that bill; please try again") from exc

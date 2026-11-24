@@ -13,13 +13,15 @@ Built at EvoHacks II (Nov 22, 2026) and upgraded during the Global AI Builder's 
 
 Medical debt is common. In December 2025, **26.6% of U.S. adults** said they or a family member had medical debt, and **15.4%** had bills past due or that they couldn't pay. Of adults with medical debt, **more than half owed $1,000 or more**, and **about 1 in 3 had been contacted by a collection agency** in the past year ([Urban Institute, 2026](https://www.urban.org/research/publication/more-one-quarter-us-adults-had-medical-debt-2025)).
 
-Nonprofit hospitals have to offer free or discounted care to low-income patients, but most patients never hear about it. Hospitals reported sending **$2.7 billion** in bills over one year to patients who probably qualified for free or discounted care ([KFF Health News, 2019](https://kffhealthnews.org/news/patients-eligible-for-charity-care-instead-get-big-bills/)).
+Nonprofit hospitals have to offer free or discounted care to low-income patients, but most patients never hear about it. Hospitals reported writing off about **$2.7 billion** in one year of bills to patients they estimated probably qualified for free or discounted care (IRS filings, mostly 2017; [KFF Health News, 2019](https://kffhealthnews.org/health-care-costs/patients-eligible-for-charity-care-instead-get-big-bills/)). In a 2023 survey by the nonprofit Dollar For, only **29%** of people with hospital bills they couldn't afford managed to learn about, apply for, and get charity care ([Dollar For, 2024](https://dollarfor.org/wp-content/uploads/2024/04/Dollar_For_Path.pdf)).
 
-The rules are buried in long PDF policies that differ from hospital to hospital. The nonprofit Dollar For has helped file more than 17,000 applications and get more than $60 million in medical debt relieved. To do that, its staff read every hospital policy by hand, with two researchers checking each one ([Messac et al., *Health Affairs*, 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC12230784/)).
+The rules are buried in long PDF policies that differ from hospital to hospital. Dollar For has submitted nearly **58,000** applications and crushed more than **$180 million** in medical debt ([dollarfor.org](https://dollarfor.org/impact-numbers/), as of Nov 4, 2026). To build its policy database, its staff read nearly 3,000 hospitals' policies **by hand**, with two researchers reviewing each one ([Messac et al., *Health Affairs*, 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC12230784/)). Screening works when it's automatic: after Oregon required it (in effect July 2024), the share of OHSU patients getting financial aid rose from **12% to 64%** in the law's early months ([Tradeoffs / KFF Health News, 2026](https://tradeoffs.org/2026/10/21/states-are-forcing-hospitals-to-offer-more-people-financial-aid-in-oregon-its-working/)).
+
+Every figure above was opened in its source on Nov 23, 2026: [docs/research/week2-facts.md](docs/research/week2-facts.md).
 
 ## How BillBack is different
 
-Dollar For proves this works: its advocates have filed 17,000+ applications ([Health Affairs Scholar](https://pmc.ncbi.nlm.nih.gov/articles/PMC12230784/)). BillBack is the self-serve, instant version: it reads the hospital's own policy, shows the exact line, and lets a rule (not AI) decide. Undue Medical Debt buys and erases old debt after the fact ([2025 impact report](https://unduemedicaldebt.org/wp-content/uploads/2026/05/Undue-Medical-Debt-2025-Impact-Report_Digital.pdf)), while BillBack tries to stop an eligible bill from becoming debt. Paid advocates like Goodbill take a share of the savings ([Goodbill pricing](https://help.goodbill.com/en/articles/254209)); BillBack is free.
+Dollar For proves this works: nearly 58,000 applications submitted ([dollarfor.org](https://dollarfor.org/impact-numbers/)), each policy read by hand ([*Health Affairs*, 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC12230784/)). BillBack is the self-serve, instant version: it reads the hospital's own policy, shows the exact line, and lets a rule (not AI) decide. Undue Medical Debt buys and erases old debt after the fact ([2025 impact report](https://unduemedicaldebt.org/wp-content/uploads/2026/05/Undue-Medical-Debt-2025-Impact-Report_Digital.pdf)), while BillBack tries to stop an eligible bill from becoming debt. Paid advocates like Goodbill take a share of the savings ([Goodbill pricing](https://help.goodbill.com/en/articles/254209)); BillBack is free.
 
 ## Who it's for
 
@@ -28,6 +30,19 @@ Uninsured or underinsured people with low incomes who got a hospital bill, and t
 **What a patient needs:** a phone with a camera, or any browser; the bill (a photo, a PDF, or just typing the details in); and their household size and yearly income. No account, no app to install, no printer: the application is a PDF they can email, or print at the hospital's billing office or a library.
 
 ## How it works
+
+AI reads; plain code checks and decides; the patient confirms. Nothing about the patient is stored.
+
+```mermaid
+flowchart LR
+    A["Bill photo or PDF<br/>hospital policy PDF or link"] --> B["AI extracts<br/>(Claude Sonnet 5.5, JSON schema)<br/>value + quote + page + confidence"]
+    B --> C{"Plain-code checks<br/>quote found in the document?<br/>sanity ranges? photo sharp enough?"}
+    C -- "confidence < 0.8<br/>or a check fails" --> D["Patient confirms<br/>or types it in"]
+    C -- "passes" --> E["Rules engine (plain Python)<br/>2026 HHS poverty guidelines"]
+    D --> E
+    E --> F["Likely free / discounted / not eligible / we can't tell<br/>with the policy's own sentence"]
+    F --> G["Application PDF (EN/ES)<br/>built in memory, never saved"]
+```
 
 **AI reads → code decides → the patient confirms.**
 
@@ -89,9 +104,12 @@ From [docs/RESULTS.md](docs/RESULTS.md), generated by `python eval/run_all.py` o
 | Policy fields correct (of 120) | pending (no person-verified key yet) |
 | Policy quotes found word for word in the PDF | 64/67 |
 | Policy fields flagged “needs checking” | 34/110 (precision: pending) |
-| Repeat runs (5×): bills / policy decision values / eligibility identical | 3/3 bills, 2/3 policies, 3/3 policies |
+| Patient asked to confirm (AI reads, code checks, patient confirms) | bill fields 6/60; policy fields flagged “needs checking”: 34/110; wrong bill fields that got past the confirm step: **0** of 3 |
+| A person vs. BillBack (finding the 6 policy fields) | By hand: pending (TODO(team): stopwatch rows) · BillBack: 9.7 s per new policy (cached hospital ~0 s) · fields correct: pending (person-verified key) |
+| Policy income limits, AI reader vs. regex baseline | agree on 24/38 fields (19 policies); which is right: pending (no person-verified key yet) |
+| Repeat runs identical (5× each, 3 bills + 3 policies; values the app uses) | 30/30 runs; eligibility 15/15. Unseen live-mode hospitals (3× each): 6/9 runs; eligibility 9/9 |
 | Households correct end to end | 9/10 |
-| Tests | 411 passed, 5 skipped in 11.48s |
+| Tests | 516 passed, 5 skipped in 22.01s |
 
 On the 12 test bills the AI and an OCR baseline (Tesseract + rules) tie on clean bills; on angled, crumpled, dim and blurry photos the baseline falls to 27–70% while the AI stays at 80–100%, and the baseline returns 15 wrong values with nothing to flag them against the AI's 0. Pending, and said so instead of estimated: policy-reader accuracy against a key a person verified (none verified yet) and the grounding check's precision (needs the same key).
 
@@ -145,12 +163,19 @@ How these were measured: [eval/results/SUMMARY.md](eval/results/SUMMARY.md) (reb
 - **Source documents.** Two of the policy links we were given point to an application form (Duke) and a clinic sliding-fee schedule (Heartland), not a hospital policy. Both are flagged for review. **3 of 20** real policies could not be read even after one retry: the hospital site blocked automated download or moved the policy (Adventist Health: HTTP 403; Mission Health and Ascension Michigan: no policy PDF).
 - **Not covered:** applying state charity-care laws to the result, insurance statements (EOBs) and billing-error detection.
 - **Cost:** the first bill for a hospital we haven't read yet costs more than a cached one, because the policy has to be read once (see [docs/RESULTS.md](docs/RESULTS.md) section 5). The fix is to skip pages with no financial-assistance words before sending the text.
-- **Reading a policy from a pasted link is beta** (`LIVE_MODE=1` turns it on). It works for hospitals we've never seen (tested on Mad River Community Hospital, CA: read in 8.1 s, result and application PDF, nothing saved), but nobody has hand-checked its answers yet; every rule whose quote isn't found in the document is shown as "needs checking".
+- **Reading a policy from a pasted link is beta** (`LIVE_MODE=1` turns it on). On three hospitals we had never seen, it worked: Mad River Community Hospital (CA, a PDF link), and Brattleboro Memorial (VT) and St. Charles Health (OR), given as the hospital's **web page** (it finds the policy PDF on the page). It failed on Billings Clinic (MT), whose page is drawn by JavaScript, so our server sees no links; the app says it couldn't find a policy there and asks for the PDF link. Its answers haven't been hand-checked yet, and in repeat reads a discount rule sometimes flips between "stated" and "unclear" (eligibility stayed the same in 9 of 9 runs); see [docs/RESULTS.md](docs/RESULTS.md) sections 3 and 9.
 - **Policy-reader accuracy** comes from hand spot-checks of 2 policies (11 of 12 fields). The full 120-field benchmark needs a person to verify the answer key; until then [docs/RESULTS.md](docs/RESULTS.md) reports it as pending.
 - **One policy shape we can't represent:** Novant Health gives uninsured patients free care up to 300% of the poverty line but insured patients only discounts above 200%. Our rules have one free-care limit, so the policy is flagged for a person to check (found by a test on Nov 23).
 - **Out-of-area patients:** for a Texas household at a Wisconsin hospital whose policy covers only its service area, the engine says "we can't tell" where reading the policy says "probably not eligible" (end-to-end household E2E-10). It never says "free", but it isn't the right answer either.
 - **Run-to-run variation is measured,** not assumed away: Claude Sonnet 5.5 doesn't accept a temperature or seed, so [docs/RESULTS.md](docs/RESULTS.md) section 3 reports how often repeat runs agree and lists every difference.
 - **Asset questions:** the app doesn't ask about savings yet, so hospitals with an asset test (USA Health, Boys Town) return "we can't tell" until it does. The API already accepts `assets_usd`.
+
+- **An honest miss, on purpose:** our very blurry test photo (`bill_12_very_blurry`). The AI read the hospital name and amount but left the address, service date and account number blank (marked unsure). The image check flagged the photo as unreadable, so the patient is offered *Retake* or *Enter by hand* (pre-filled with what was read). The OCR baseline got 0 of 5 fields on the same photo.
+- **Agreement isn't accuracy.** The AI reader and a plain regex baseline agree on 24 of 38 policy income limits; until a person verifies the answer key we don't say which one is right ([docs/RESULTS.md](docs/RESULTS.md) section 2b).
+- **Numbers from tax filings are old.** Anything taken from hospitals' IRS Schedule H filings (and the $2.7 billion figure above, mostly 2017) describes past years, not today.
+- **Translations:** English and Spanish are the app's languages; other languages are labeled machine-translated previews.
+- **Accessibility:** automated checks (axe, keyboard, 390 px, reduced motion) aren't a study with real users; a screen-reader pass by a person is on our list.
+- **What is and isn't stored:** we don't save your bill or your answers; requests are processed in memory. The bill image is sent to our AI provider (Anthropic) to be read.
 
 ## What's next
 
@@ -167,8 +192,8 @@ Need help now? [Dollar For](https://dollarfor.org) helps people apply for free, 
 Needs Python 3.11+ and Node 20+.
 
 ```bash
-git clone https://github.com/MarvinRidgeMT/BillBack.git
-cd BillBack
+git clone https://github.com/MarvinRidgeMT/Global-AI-Builder-s-Challenge.git
+cd Global-AI-Builder-s-Challenge
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env          # then put your ANTHROPIC_API_KEY in .env
