@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-11-24T11:59:14+00:00",
+  "model": "none (no AI: public IRS filings + plain code)",
+  "git_commit": "e462b94+uncommitted",
+  "sources": {
+    "dataset": "data/irs/schedule_h_facilities.json.gz",
+    "meta": "data/irs/schedule_h_facilities.meta.json",
+    "links": "data/irs/irs_cms_links.json",
+    "cms_source": "PR #17 (claude/nationwide @ 3733fcc): data/cms_hospitals.csv + backend/hospital_names.py, read unchanged"
+  },
+  "irs_dataset_generated_at": "2026-11-24T11:55:16+00:00",
+  "links_generated_at": "2026-11-24T11:57:39+00:00",
+  "orgs_with_schedule_h": 2284,
+  "facilities_parsed": 3772,
+  "facilities_numeric_free_care": 3526,
+  "facilities_numeric_discounted_care": 3150,
+  "facilities_with_fap_url": 3539,
+  "facility_section_b_links": {
+    "exact_name": 1931,
+    "line_number": 210,
+    "none": 164,
+    "reporting_group_letter": 1311,
+    "single_section_b": 156
+  },
+  "cms_hospitals": 5435,
+  "cms_hospitals_linked": 2105,
+  "cms_hospitals_with_numeric_estimate": 2095,
+  "cms_hospitals_with_numeric_free_care_estimate": 2083,
+  "cms_hospitals_see_filing_only": 0,
+  "cms_estimates_using_org_level_part_i": 49,
+  "share_of_cms_with_numeric_estimate": 0.3855,
+  "cms_nonprofit_hospitals": 2952,
+  "cms_nonprofit_linked": 1846,
+  "share_of_cms_nonprofit_linked": 0.6253,
+  "irs_facilities_unmatched": 1667,
+  "irs_unmatched_by_reason": {
+    "ambiguous_several_cms": 7,
+    "cms_claimed_by_several_irs_facilities": 145,
+    "name_rule_failed": 1024,
+    "no_cms_hospital_in_zip": 483,
+    "no_state": 8
+  },
+  "harvest": {
+    "bytes_downloaded": 7833531357,
+    "finished_at": "2026-11-24T05:32:53.104167+00:00",
+    "latest_990_eins": 378209,
+    "seconds": 501.1,
+    "zips_done": 27
+  },
+  "note": "Estimates are what each hospital reported to the IRS for its latest return in the 2025/2026 IRS publication years; a read policy always wins. Non-profit share uses CMS 'Hospital Ownership'."
+}

@@ -76,6 +76,8 @@ def run_steps(offline: bool, runs: int) -> dict[str, Optional[str]]:
     errors["households"] = _step("households end to end", _main_of("run_households"), [])
     if load_result("live_mode_check") is None:
         errors["live_mode"] = _step("live mode check", _main_of("live_mode_check"), [])
+    errors["irs_coverage"] = _step("IRS Schedule H coverage (committed data)", _main_of("irs_coverage"), [])
+    errors["irs_link_check"] = _step("IRS -> CMS link checks", _main_of("irs_link_check"), [])
     return errors
 
 

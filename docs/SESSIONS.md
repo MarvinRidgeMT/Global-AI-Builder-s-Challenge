@@ -173,8 +173,17 @@ _Owns (new files only): `scripts/irs/`, `data/irs/`, `backend/irs_estimates.py` 
 Adds one registration line per eval to `eval/run_all.py`; never edits `billback/eligibility.py`, CMS files,
 `scripts/link_cms_to_policies.py`, `scripts/coverage_counts.py`, RESULTS/README/DEVPOST/trust._
 
-- New APIs (coming in `cov/irs-bulk`): `backend.irs_estimates.estimate_for_cms(cms_id) -> dict | None`. Details and the
-  3b wiring contract for week-2 are added here when the PR opens.
+- **New API (`cov/irs-bulk`)**: `backend.irs_estimates.estimate_for_cms(cms_id) -> dict | None` (CMS CCN in; read-only,
+  cached, no network). Returns `free_care_fpl_percent | None`, `discounted_care_fpl_percent | None`, `other_text | None`,
+  `value_level` (`facility` / `organization` = Part I fallback / `mixed`), `tax_year`, `ein`, `org_name`,
+  `facility_name`, `object_id`, `filing_url` (IRS zip) + `filing_member`, `filing_view_url`, `fap_url`, `match_type`,
+  `label: "estimate"`. Data: `data/irs/schedule_h_facilities.json.gz` (+ `.meta.json`) and `data/irs/irs_cms_links.json`.
+- **3b wiring contract for week-2** (you own the UI/status): show it only when no policy has been read for that hospital
+  (**a read policy always wins**); label "Estimate from {org_name}'s {tax_year} IRS filing" with a link to
+  `filing_view_url`; `other_text` and no number → "see the filing", never a number; `value_level == "organization"` →
+  say it is the organization-wide answer. `fap_url` is the policy link the hospital gave the IRS (useful for "read it
+  live"). The CMS links were computed with #17's `data/cms_hospitals.csv` + `hospital_names.covers_distinctive` at
+  `3733fcc`; after #17 merges, re-run `python scripts/irs/link_irs_to_cms.py` (no args) to refresh.
 - Dependency requests: none (stdlib + the system `unzip` for the IRS Deflate64 zips; `rapidfuzz` is already pinned via #17).
 - Fixtures: synthetic Schedule H XML snippets in `backend/tests/fixtures/irs/` (no real people, public-filing shapes only).
 - Requests to other sessions:
