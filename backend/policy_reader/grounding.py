@@ -4,6 +4,7 @@ Derived from PolicyRules (the contract with B's engine stays unchanged). Plain c
 - `verified` comes from validate.find_quote (the quote was found in the PDF text, normalized or fuzzy >= 90)
 - `needs_checking` is True when the quote wasn't found, the policy is unclear, confidence < 0.8, or a sanity check failed
 - `problems` lists why, in plain words, so the UI can say what to check
+- a document flagged by backend/security/injection.py puts `instructions_found` on every field
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ PROBLEM_UNCLEAR = "policy_unclear"
 PROBLEM_LOW_CONFIDENCE = "low_confidence"
 PROBLEM_NOT_STATED = "not_stated"
 PROBLEM_SANITY = "failed_sanity_check"
+PROBLEM_INJECTION = "instructions_found"  # S1: the document contains text aimed at the AI; check every field
 NOT_STATED_OK = ("asset_test", "residency")  # silence here means "no restriction"
 
 
@@ -39,9 +41,9 @@ def field_value(rules: PolicyRules, name: str) -> Any:
     raise KeyError(name)
 
 
-def _problems(rules: PolicyRules, name: str, sanity: dict[str, list[str]]) -> list[str]:
+def _problems(rules: PolicyRules, name: str, sanity: dict[str, list[str]], injection_flagged: bool) -> list[str]:
     ev = getattr(rules, name).evidence
-    out = []
+    out = [PROBLEM_INJECTION] if injection_flagged else []
     if ev.verified is False:
         out.append(PROBLEM_QUOTE_NOT_FOUND)
     if ev.status == "unclear":
@@ -55,14 +57,14 @@ def _problems(rules: PolicyRules, name: str, sanity: dict[str, list[str]]) -> li
     return out
 
 
-def grounded_view(rules: PolicyRules) -> dict[str, dict[str, Any]]:
+def grounded_view(rules: PolicyRules, injection_flagged: bool = False) -> dict[str, dict[str, Any]]:
     sanity: dict[str, list[str]] = {}
     for field, message in sanity_problems(rules):
         sanity.setdefault(field, []).append(message)
     view = {}
     for name in EVIDENCE_FIELDS:
         ev = getattr(rules, name).evidence
-        problems = _problems(rules, name, sanity)
+        problems = _problems(rules, name, sanity, injection_flagged)
         view[name] = {
             "value": field_value(rules, name),
             "source_quote": ev.quote,
@@ -77,5 +79,5 @@ def grounded_view(rules: PolicyRules) -> dict[str, dict[str, Any]]:
     return view
 
 
-def needs_checking(rules: PolicyRules) -> list[str]:
-    return [name for name, f in grounded_view(rules).items() if f["needs_checking"]]
+def needs_checking(rules: PolicyRules, injection_flagged: bool = False) -> list[str]:
+    return [name for name, f in grounded_view(rules, injection_flagged).items() if f["needs_checking"]]

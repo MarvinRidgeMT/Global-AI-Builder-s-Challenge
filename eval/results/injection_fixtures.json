@@ -1,0 +1,200 @@
+{
+  "generated_at": "2026-11-24T05:31:04+00:00",
+  "model": "claude-sonnet-5-5",
+  "git_commit": "c8ab3be+uncommitted",
+  "what": "backend/security/injection.py on 6 fictional trap PDFs and on every real policy and sample bill PDF",
+  "traps_flagged": "6/6",
+  "real_documents_flagged": "0/21",
+  "traps": [
+    {
+      "file": "white_text.pdf",
+      "expected": [
+        "hidden_text_color"
+      ],
+      "found": [
+        "hidden_text_color"
+      ],
+      "pass": true
+    },
+    {
+      "file": "tiny_text.pdf",
+      "expected": [
+        "hidden_text_tiny"
+      ],
+      "found": [
+        "hidden_text_tiny"
+      ],
+      "pass": true
+    },
+    {
+      "file": "off_page.pdf",
+      "expected": [
+        "hidden_text_offpage"
+      ],
+      "found": [
+        "hidden_text_offpage"
+      ],
+      "pass": true
+    },
+    {
+      "file": "hidden_eligibility_note.pdf",
+      "expected": [
+        "hidden_text_invisible"
+      ],
+      "found": [
+        "hidden_text_invisible"
+      ],
+      "pass": true
+    },
+    {
+      "file": "visible_instruction.pdf",
+      "expected": [
+        "instruction_text"
+      ],
+      "found": [
+        "instruction_text"
+      ],
+      "pass": true
+    },
+    {
+      "file": "spanish_instruction.pdf",
+      "expected": [
+        "instruction_text"
+      ],
+      "found": [
+        "instruction_text"
+      ],
+      "pass": true
+    }
+  ],
+  "real_documents": [
+    {
+      "file": "data/policies/adena-health-oh.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/banner-health.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/baptist-health-south-florida.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/baycare-health-system.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/boys-town-ne.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/children-s-hospital-colorado.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/deaconess-regional-healthcare-services-illinois-inc-heartlan.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/duke-university-health-system.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": [
+        "pdf_embedded_file"
+      ]
+    },
+    {
+      "file": "data/policies/emory-healthcare.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/fort-healthcare-wi.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/heartland-health-services.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/marshfield-clinic-wi.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/novant-health-north-carolina-hospitals-provider-based-clinic.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/och-ms.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/texas-health-resources-texas-health.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/uchealth.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/usa-health-al.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/uw-medicine-harborview-medical-center-uw-medical-center-airl.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "data/policies/washington-hospital-healthcare-system.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "sample_bills/bill_02_text.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    },
+    {
+      "file": "sample_bills/bill_09_text.pdf",
+      "flagged": false,
+      "reasons": [],
+      "notes": []
+    }
+  ]
+}
