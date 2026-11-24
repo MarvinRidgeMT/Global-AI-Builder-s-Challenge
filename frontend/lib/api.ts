@@ -1,3 +1,4 @@
+import { asCmsFacility, type CmsFacility } from "./cmsPick";
 import { parseTriage } from "./triage";
 import { sentence } from "./format";
 import { recordBillRead, recordTiming } from "./timings";
@@ -330,19 +331,39 @@ function groundedField(raw: unknown): GroundedField {
 
 export interface HospitalHit extends Hospital {
   city: string | null;
+  /** From the national CMS list: "policy" = a policy we read covers it; "none" = no policy yet. Absent for the
+   *  curated list (always "policy"). */
+  status?: "policy" | "none";
+  /** Set for national-list hospitals: the facility, with its phone number for the "not listed" screen. */
+  cms?: CmsFacility;
 }
 
-/** GET /api/hospitals/search?q=. [] means no match. Throws ApiError when the search itself fails. */
+/** GET /api/hospitals/search?q=. [] means no match. Throws ApiError when the search itself fails.
+ *  Policies we read come first; then every other US hospital (CMS). A hospital with no policy yet gets the
+ *  placeholder slug `cms-<CCN>` and must go to the "not listed" path, never to an eligibility check. */
 export async function searchHospitals(q: string, signal?: AbortSignal): Promise<HospitalHit[]> {
   const rows = await request<unknown>(`/api/hospitals/search?q=${encodeURIComponent(q)}`, { signal }, SEARCH_TIMEOUT_MS);
   if (!Array.isArray(rows)) throw new ApiError("failed", 200);
-  return rows
-    .filter((h): h is Record<string, unknown> => !!h && typeof h === "object")
-    .filter((h) => typeof h.slug === "string" && typeof h.name === "string")
-    .map((h) => ({
-      slug: h.slug as string,
-      name: h.name as string,
-      state: typeof h.state === "string" ? h.state : "",
-      city: typeof h.city === "string" ? h.city : null,
-    }));
+  const seen = new Set<string>();
+  const hits: HospitalHit[] = [];
+  for (const h of rows) {
+    if (!h || typeof h !== "object") continue;
+    const r = h as Record<string, unknown>;
+    if (typeof r.name !== "string") continue;
+    const cms = r.source === "cms" ? asCmsFacility(r) : null;
+    const slug = typeof r.slug === "string" ? r.slug : cms ? `cms-${cms.ccn}` : null;
+    if (!slug) continue;
+    const key = cms ? `cms-${cms.ccn}` : slug;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    hits.push({
+      slug,
+      name: r.name,
+      state: typeof r.state === "string" ? r.state : "",
+      city: typeof r.city === "string" ? r.city : null,
+      status: r.status === "none" ? "none" : "policy",
+      ...(cms ? { cms } : {}),
+    });
+  }
+  return hits;
 }

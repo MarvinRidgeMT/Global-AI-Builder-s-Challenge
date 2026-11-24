@@ -583,3 +583,20 @@
   outline-offset: 2px;
   border-radius: 6px;
 }
+
+/* Hospital search rows from the national (CMS) list: a small honest status next to the name (week 2). */
+.hit-status {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 600;
+  background: var(--status-success-bg, color-mix(in srgb, var(--mint) 45%, transparent));
+  color: var(--status-success-fg, var(--ink));
+  vertical-align: 1px;
+}
+.hit-status.none {
+  background: var(--status-info-bg);
+  color: var(--status-info-fg);
+}

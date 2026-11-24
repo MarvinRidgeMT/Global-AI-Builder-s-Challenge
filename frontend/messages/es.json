@@ -434,5 +434,12 @@
   "upload.messy.page2": "Solo la página 2 de 2",
   "upload.messy.accounts": "Varias cuentas",
   "states.messy": "Documentos difíciles: esto es lo que encontramos",
-  "err.rate_limited": "Demasiados intentos desde aquí en poco tiempo. Espere unos minutos o escriba los datos."
+  "err.rate_limited": "Demasiados intentos desde aquí en poco tiempo. Espere unos minutos o escriba los datos.",
+  "hospital.status_policy": "Política leída",
+  "hospital.status_none": "Sin política todavía",
+  "hospital.no_policy_hint": "Todavía no hemos leído la política de {hospital}. A continuación le mostramos cómo conseguirla, con el teléfono del hospital.",
+  "notlisted.call_hospital": "Llame a {hospital} ({city}) al {phone}. Pida la “política de asistencia financiera” y el “resumen en lenguaje sencillo”.",
+  "map.coverage": "Políticas leídas: {policies} (cubren {covered} hospitales) · Hospitales que puede buscar: {searchable}",
+  "map.coverage_estimates": "Estimaciones de declaraciones de impuestos al IRS: {estimates}",
+  "map.coverage_source": "Lista de hospitales: CMS Hospital General Information, publicada el {date}."
 }

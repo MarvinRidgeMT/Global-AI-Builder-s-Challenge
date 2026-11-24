@@ -5,6 +5,7 @@ import { FileUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import type { ManualPolicyRequest } from "@/lib/api";
+import { lookupCms, type CmsFacility } from "@/lib/cmsPick";
 import { useT, type MessageKey } from "@/lib/i18n";
 import {
   checkLimit,
@@ -77,6 +78,17 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
 
   const current = (): NotListedDraft => ({ url, hospital, state, free, discount });
   const name = hospital.trim();
+  // The hospital's own phone number from the national CMS list, when we can tell which hospital it is.
+  const [facility, setFacility] = useState<CmsFacility | null>(null);
+  const lookupName = draft.hospital.trim();
+  const lookupState = draft.state.trim();
+  useEffect(() => {
+    let live = true;
+    lookupCms(lookupName, lookupState).then((f) => live && setFacility(f && f.phone ? f : null));
+    return () => {
+      live = false;
+    };
+  }, [lookupName, lookupState]);
 
   // Coming back from a failed read: land on the way forward that was offered. Runs after the heading's own focus.
   useEffect(() => {
@@ -228,7 +240,11 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
           <ul className="find-list">
             <li>{t("notlisted.find_search", { hospital: name || t("notlisted.your_hospital") })}</li>
             <li>{t("notlisted.find_billing")}</li>
-            <li>{t("notlisted.find_call")}</li>
+            <li>
+              {facility
+                ? t("notlisted.call_hospital", { hospital: facility.name, city: facility.city, phone: facility.phone })
+                : t("notlisted.find_call")}
+            </li>
           </ul>
         </li>
 
