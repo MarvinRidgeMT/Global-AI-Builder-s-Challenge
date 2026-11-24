@@ -75,7 +75,16 @@ Status: in progress.
 
 #### S2 receipts + decision record (`sec/s2-receipts`)
 
-Status: in progress.
+Status: PR open. New API: `POST /api/eligibility` now returns `data.decision` (`backend/decision.py`, schema
+`billback.decision/1`): `{status, rule: {kind, tier_id, tier_type, op, threshold_percent, percent_of_fpl, percent_text,
+text: "146% ≤ 200% → likely free", missing?}, tiers_checked[], inputs, policy: {slug, source_url, retrieved_at, sha256,
+sha256_short, rules_sha256, rules}, versions: {engine_version, engine_source_sha256, reader_model (null for saved
+policies: not recorded, never guessed), fpl_year, fpl_table_sha256}}`. `decision.evaluate(rules, Inputs, ...)` is the one
+call for API, PDFs and replay (U7 batch / MCP can reuse it). `POST /api/packet` takes optional `state`;
+`POST /api/follow-up/letter` takes optional `decision_inputs` → both add the "How this was decided" block (EN/ES, QR via
+ReportLab, full hashes in PDF keywords). Replay: `python scripts/verify_decision.py <record.json>` → MATCH/MISMATCH (exit 0/1).
+Proof: `eval/results/decision_record_sample.json`, `eval/results/verify_decision_sample.txt`.
+Video shot: terminal `verify_decision.py` on a downloaded record → **MATCH**; zoom on the PDF's QR block.
 
 #### U1 evidence map (`sec/u1-evidence-map`)
 

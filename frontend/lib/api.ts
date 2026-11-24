@@ -1,3 +1,4 @@
+import { isDecision } from "./decisionRecord";
 import { sentence } from "./format";
 import { normalizeCalendarDate } from "./date";
 import { recordBillRead, recordTiming } from "./timings";
@@ -239,6 +240,8 @@ export interface FollowUpLetterRequest {
   service_date: string;
   application_date: string;
   documents: Array<"income" | "residency" | "tax" | "bank" | "insurance" | "benefits">;
+  /** Optional: adds the same "How this was decided" block as the application (re-run on the server). */
+  decision_inputs?: { hospital_slug: string; household_size: number; annual_income: number; state: string };
 }
 
 export async function downloadFollowUpLetter(body: FollowUpLetterRequest): Promise<void> {
@@ -301,6 +304,7 @@ export async function checkEligibility(body: EligibilityRequest): Promise<Eligib
     caveats: Array.isArray(data.caveats) ? data.caveats.filter((c) => typeof c === "string") : [],
     disclaimer: typeof data.disclaimer === "string" ? data.disclaimer : "",
     source_url: typeof data.source_url === "string" ? data.source_url : null,
+    decision: isDecision(data.decision) ? data.decision : undefined,
   };
 }
 
@@ -343,6 +347,8 @@ export interface PacketRequest {
   kind?: "application" | "appeal";
   /** Optional SNAP/Medicaid/WIC answer: adds the benefit letter to the checklist. */
   benefits?: boolean;
+  /** The state the eligibility check used; the PDF's "How this was decided" block re-runs the same rule. */
+  state?: string;
 }
 
 /** POST /api/packet. The PDF is built in memory on the backend and handed straight to the browser. */
