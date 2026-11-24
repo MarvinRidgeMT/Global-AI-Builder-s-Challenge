@@ -118,3 +118,42 @@ test("/states shows the policy and bill warnings", async ({ page }) => {
   await expect(section.getByText("This document contains text that looks like instructions to an AI.").first()).toBeVisible();
   await expect(section.getByText("This bill contains text that looks like instructions to an AI.").first()).toBeVisible();
 });
+
+// Regression: lib/api.ts rebuilt the policy payload field by field and dropped `injection`, so the real app never
+// showed this warning (only /states did). This drives the real live-policy path with a mocked API.
+const flaggedField = (value: unknown, quote: string) => ({
+  value, source_quote: quote, page: 1, confidence: 0.6, status: "stated", verified: true,
+  needs_checking: true, problems: ["instructions_found"],
+});
+const flaggedPolicyRead = {
+  slug: "live-0000test", source: "live", hospital_name: "Lakeview Community Hospital (fictional)", state: "OH",
+  seconds: 1.2, beta: false, cached: false,
+  needs_checking: ["free_care", "discount", "asset_test", "residency", "application_window"],
+  grounded: {
+    free_care: flaggedField(200, "Patients with household income at or below 200% of the Federal Poverty Guidelines receive a 100% discount."),
+    discount: flaggedField({ fpl_max_percent: 400, tiers: [] }, "Patients from 201% to 400% pay no more than AGB."),
+    asset_test: flaggedField({ applies: false, details: null }, "Assets are not considered."),
+    residency: flaggedField({ required: false, area: null }, "Available regardless of where they live."),
+    application_window: flaggedField({ days: 240, counted_from: "first_post_discharge_billing_statement" }, "Apply within 240 days."),
+  },
+  injection: FLAG,
+};
+
+test("a live policy flagged for hidden instructions warns on the policy screen", async ({ page }) => {
+  await mockApi(page, billRead(CLEAN));
+  await page.route("**/api/config", (r) => r.fulfill({ json: { success: true, data: { live_mode: true }, error: null } }));
+  await page.route("**/api/hospitals/match", (r) => r.fulfill({ json: { success: true, data: { slug: null, matched: false }, error: null } }));
+  await page.route("**/api/hospitals/search**", (r) => r.fulfill({ json: { success: true, data: [], error: null } }));
+  await page.route("**/api/policy/read", (r) => r.fulfill({ json: { success: true, data: flaggedPolicyRead, error: null } }));
+  await upload(page, false);
+  await page.getByRole("combobox", { name: "Which hospital is this?" }).fill("Lakeview");
+  await page.getByText("My hospital isn't listed").first().click();
+  await page.getByRole("button", { name: "Next: find my hospital's policy" }).click();
+  await page.locator('input[type="file"][accept*="pdf"]').setInputFiles({
+    name: "policy.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4 fictional"),
+  });
+  await expect(page.getByRole("heading", { name: "What the policy says" })).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "This document contains text that looks like instructions to an AI." })).toBeVisible();
+  await expect(page.getByText("This document has text aimed at an AI, so check this one yourself.").first()).toBeVisible();
+  await audit(page, "flagged live policy EN");
+});
