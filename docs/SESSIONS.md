@@ -88,7 +88,14 @@ Video shot: terminal `verify_decision.py` on a downloaded record → **MATCH**; 
 
 #### U1 evidence map (`sec/u1-evidence-map`)
 
-Status: in progress.
+Status: PR open (includes S2's commits). `frontend/components/flow/EvidenceMap.tsx` on the result screen: an `<ol>` of
+disclosure steps, bill → (insurance statement) → household → policy quote (boxed on the PDF page via the receipt
+endpoint) → the coded rule (S2's `decision.rule`) → result. Each step says **"Checked by code"** (quote found by code /
+rule evaluated) or **"You confirmed"** (patient-confirmed values, typed-in limits); an unmatched quote or a flagged policy
+says "Needs checking". Never "verified" for a patient value. S1 slot: `ResultStep`/`EvidenceMap` take
+`injection: {flagged, reasons[], spans[], notes[]} | null`; Flow still has to pass the policy payload's `injection`.
+`/states` → "Evidence map" shows a clean and a flagged variant. Test: `frontend/tests/security-evidence-map.spec.ts`.
+Video shot: Run 1 "Likely free" → scroll to "How this was decided" → open the policy step (boxed page) and the rule step.
 
 #### S3 security headers (`sec/s3-headers`)
 
