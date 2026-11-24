@@ -22,6 +22,8 @@ TIMEOUT_SECONDS = 20.0
 MAX_BYTES = 25 * 1024 * 1024
 MAX_REDIRECTS = 5
 PDF_LINK_WORDS = ("financial", "assistance", "charity", "fap")
+NOT_POLICY_LINK_RE = re.compile(r"applica|(?<![a-z])forms?(?![a-z])|(?<![a-z])apply(?![a-z])")  # not "information"
+SUMMARY_LINK_RE = re.compile(r"summary|plain[-_ ]?language|(?<![a-z])pls(?![a-z])")
 POLICY_WORDS = ("financial assistance", "charity care", "poverty", "fpl", "discount", "uninsured")
 MIN_HTML_POLICY_CHARS = 1500
 USER_AGENT = "BillBack-policy-reader/0.2 (charity-care prototype)"
@@ -48,6 +50,14 @@ ALLOWED_PORTS = (80, 443)
 FETCH_DEADLINE_S = 45.0  # wall clock for the whole fetch, so a server dripping bytes can't hold a worker
 
 
+def _ip_literal(host: str) -> Optional[ipaddress.IPv4Address | ipaddress.IPv6Address]:
+    """The address if `host` is an IP literal (a scoped IPv6 zone like `%eth0` is dropped first), else None."""
+    try:
+        return ipaddress.ip_address(host.split("%", 1)[0])
+    except ValueError:
+        return None
+
+
 def _resolve_public(url: str) -> tuple[str, str]:
     """(hostname, one public IP for it). Raises FetchError for non-http(s), odd ports or non-public addresses."""
     parsed = urlparse(url)
@@ -59,6 +69,11 @@ def _resolve_public(url: str) -> tuple[str, str]:
         raise FetchError("that link has an invalid port", "bad_url") from exc
     if port is not None and port not in ALLOWED_PORTS:
         raise FetchError("that link uses an unusual port", "bad_url")
+    literal = _ip_literal(parsed.hostname)
+    if literal is not None:  # judged by code, not by the OS resolver (which differs between macOS and Linux)
+        if "%" in parsed.hostname or not literal.is_global:
+            raise FetchError("that address is not a public website", "bad_url")
+        return parsed.hostname, str(literal)
     try:
         infos = socket.getaddrinfo(parsed.hostname, port or (443 if parsed.scheme == "https" else 80),
                                    proto=socket.IPPROTO_TCP)
@@ -120,11 +135,22 @@ def _get_capped(client: httpx.Client, url: str, deadline: float | None = None) -
     raise FetchError("too many redirects", "fetch_failed")
 
 
+def _link_score(href: str) -> int:
+    """Higher = more likely the policy itself. Pages often list the application form or a summary first."""
+    low = href.lower()
+    score = sum(word in low for word in PDF_LINK_WORDS)
+    score += 3 if "polic" in low else 0
+    score -= 3 if NOT_POLICY_LINK_RE.search(low) else 0
+    score -= 1 if SUMMARY_LINK_RE.search(low) else 0
+    return score
+
+
 def _find_policy_pdf_link(html: str, base_url: str) -> Optional[str]:
-    for href in _HREF_RE.findall(html):
-        if any(word in href.lower() for word in PDF_LINK_WORDS):
-            return urljoin(base_url, html_lib.unescape(href))
-    return None
+    candidates = [h for h in _HREF_RE.findall(html) if any(word in h.lower() for word in PDF_LINK_WORDS)]
+    if not candidates:
+        return None
+    best = max(candidates, key=_link_score)  # max() keeps the first of equal scores (page order)
+    return urljoin(base_url, html_lib.unescape(best))
 
 
 class _TextOnly(HTMLParser):
