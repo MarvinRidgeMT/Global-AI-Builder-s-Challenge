@@ -1926,3 +1926,28 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Rubric R1: "saved results" badge (compact StatusBanner, data from the API's source/cached). */
+.saved-badges {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.saved-badges > .status {
+  margin: 0;
+}
+/* Rubric R3: demo-only tools (NEXT_PUBLIC_DEMO_TRIGGERS=1) */
+.demo-tools {
+  margin-top: 18px;
+}
+.simulation-notice {
+  position: relative;
+  z-index: 8;
+  margin: 0 max(5vw, 16px) 10px;
+}
+.simulation-notice > .status {
+  margin: 0;
+}
+.all-you-need {
+  margin: 16px 0 0;
+}

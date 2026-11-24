@@ -13,6 +13,7 @@ import type { GroundedField, Hospital, PolicyReadData } from "@/lib/types";
 import { checkState } from "@/lib/validation";
 import { InjectionWarning } from "./InjectionWarning";
 import type { PolicyInput } from "./NotListed";
+import { SavedResultsBadge } from "./SavedResultsBadge";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
 const FIELD_LABELS: Record<GroundedName, MessageKey> = {
@@ -141,6 +142,7 @@ function Found({ data, fallbackName, fallbackState, onContinue, onBack }: LivePo
         <strong>{data.hospital_name || fallbackName}</strong>
         {data.source === "live" && data.seconds > 0 && <> · {t("live.seconds", { seconds: data.seconds.toFixed(1) })}</>}
       </p>
+      <SavedResultsBadge provenance={data.provenance} />
       <StatusBanner variant="info" title={note.title}>
         <p>{note.body}</p>
       </StatusBanner>

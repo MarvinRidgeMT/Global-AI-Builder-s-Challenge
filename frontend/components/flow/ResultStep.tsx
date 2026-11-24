@@ -25,6 +25,7 @@ import { InsuranceReview } from "./InsuranceReview";
 import { PolicyReceipt } from "./PolicyReceipt";
 import { ReadAloud } from "./ReadAloud";
 import { ResultExtras } from "./ResultExtras";
+import { SavedResultsBadge } from "./SavedResultsBadge";
 import { ScheduleHBadge } from "./ScheduleHBadge";
 import { NavigatorPanel } from "./NavigatorPanel";
 import { FollowUpKit } from "./FollowUpKit";
@@ -353,6 +354,7 @@ function Verdict({
           <p>{t("result.sample_banner")}</p>
         </StatusBanner>
       )}
+      {!sample && <SavedResultsBadge provenance={data.provenance} />}
 
       <div className={`verdict ${TONE[data.status]}`}>
         <motion.div

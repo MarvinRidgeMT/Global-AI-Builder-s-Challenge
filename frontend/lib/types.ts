@@ -1,3 +1,5 @@
+import type { Provenance } from "./provenance";
+
 // Shapes of the backend contract (backend/app.py, bill_reader/schema.py,
 // eligibility_stub.py, policy_reader/schema.py). The front end only reads these.
 
@@ -42,6 +44,8 @@ export interface InjectionScan {
 }
 
 export interface BillReadData {
+  /** Rubric R1: from the API envelope's source/cached (lib/provenance.ts). Missing = not reported. */
+  provenance?: Provenance | null;
   fields: Record<FieldName, BillField>;
   fields_to_confirm: string[];
   seconds: number;
@@ -84,6 +88,8 @@ export interface DiscountTier {
 }
 
 export interface EligibilityData {
+  /** Rubric R1: from the API envelope's source/cached (lib/provenance.ts). Missing = not reported. */
+  provenance?: Provenance | null;
   status: EligibilityStatus;
   tier: DiscountTier | null;
   evidence: Evidence;
@@ -134,6 +140,8 @@ export type Grounded = Record<
 
 /** POST /api/policy/read and /api/policy/manual. Live and manual policies are kept in backend memory only. */
 export interface PolicyReadData {
+  /** Rubric R1: from the API envelope's source/cached (lib/provenance.ts). Missing = not reported. */
+  provenance?: Provenance | null;
   /** "live-xxxxxxxx" for a policy read now, or a curated slug when we had already read it. */
   slug: string;
   source: "curated" | "live" | "manual";
