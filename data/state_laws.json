@@ -1,5 +1,5 @@
 {
-  "_note": "Information only, not legal advice. Each entry was checked against the official page on checked_on. NY, IL and CO were left out because their official pages could not be confirmed that day.",
+  "_note": "Information only, not legal advice. Each entry was checked against the official page on checked_on. NY, IL and CO were left out because their official pages could not be confirmed that day. Each optional `presumptive` block (automatic screening) is a candidate drafted from the primary sources listed in docs/law/presumptive_sources.md; it stays hidden until B confirms it and fills verified_by. Rows with presumptive_only exist only for that block.",
   "states": [
     {
       "state": "WA",
@@ -19,7 +19,16 @@
       "summary_es": "La Ley de Precios Justos de Hospitales de California dice que los pacientes sin seguro, o con gastos médicos altos, cuyo ingreso familiar llega hasta el 400% de la línea de pobreza califican para atención gratuita o con descuento",
       "citation": "Health & Safety Code §§127400–127446 (Hospital Fair Pricing Act)",
       "url": "https://hcai.ca.gov/affordability/hospital-fair-billing-program/hospital-bill-complaint-program/frequently-asked-questions/",
-      "checked_on": "2026-11-22"
+      "checked_on": "2026-11-22",
+      "presumptive": {
+        "summary_en": "From July 1, 2027, California hospitals must screen uninsured patients and presume eligible, without an application, patients whose families get CalFresh, CalWORKs, WIC or certain other programs, or who are homeless",
+        "summary_es": "Desde el 1 de julio de 2027, los hospitales de California deben evaluar a los pacientes sin seguro y considerar elegibles, sin solicitud, a los pacientes cuyas familias reciben CalFresh, CalWORKs, WIC u otros programas, o que no tienen hogar",
+        "citation": "Health & Safety Code §127406 (AB 1312)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=127406.",
+        "effective": "2027-07-01",
+        "checked_on": "2026-11-24",
+        "verified_by": ""
+      }
     },
     {
       "state": "MD",
@@ -29,7 +38,16 @@
       "summary_es": "La ley de Maryland exige atención hospitalaria gratis con un ingreso familiar de hasta el 200% de la línea de pobreza, y costos más bajos del 201% al 300% (75% de descuento hasta el 250%, 60% hasta el 300%)",
       "citation": "Md. Code, Health-General §19-214.1",
       "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&section=19-214.1",
-      "checked_on": "2026-11-22"
+      "checked_on": "2026-11-22",
+      "presumptive": {
+        "summary_en": "Maryland hospitals must give free care, without proof of income, to patients who are not eligible for Medicaid and who live with a child getting free or reduced-price school meals, or who get SNAP, energy assistance or WIC",
+        "summary_es": "Los hospitales de Maryland deben dar atención gratis, sin comprobante de ingresos, a pacientes que no califican para Medicaid y que viven con un niño que recibe comidas escolares gratis o a precio reducido, o que reciben SNAP, ayuda de energía o WIC",
+        "citation": "Md. Code, Health-General §19-214.1(b)(7)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&section=19-214.1&enactments=false",
+        "effective": "2025-10-01",
+        "checked_on": "2026-11-24",
+        "verified_by": ""
+      }
     },
     {
       "state": "OR",
@@ -39,7 +57,16 @@
       "summary_es": "La ley de Oregón exige que los hospitales sin fines de lucro den atención gratis hasta el 200% de la línea de pobreza, y por lo menos 75% de descuento hasta el 300%, 50% hasta el 350% y 25% hasta el 400%",
       "citation": "ORS 442.614",
       "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors442.html",
-      "checked_on": "2026-11-22"
+      "checked_on": "2026-11-22",
+      "presumptive": {
+        "summary_en": "Before sending a bill, Oregon hospitals must screen patients who are uninsured, on the Oregon Health Plan, or owe more than $1,500 for one visit, and apply any assistance they qualify for without asking for documents",
+        "summary_es": "Antes de enviar una factura, los hospitales de Oregón deben evaluar a los pacientes sin seguro, con el Oregon Health Plan o que deben más de $1,500 por una visita, y aplicar la ayuda que les corresponda sin pedir documentos",
+        "citation": "ORS 442.615; OAR 409-023-0120",
+        "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors442.html",
+        "effective": "2024-07-01",
+        "checked_on": "2026-11-24",
+        "verified_by": ""
+      }
     },
     {
       "state": "NJ",
@@ -50,6 +77,51 @@
       "citation": "N.J. Charity Care Program (N.J.A.C. 10:52)",
       "url": "https://nj.gov/health/hcf/charity-care/overview/",
       "checked_on": "2026-11-22"
+    },
+    {
+      "state": "DE",
+      "name_en": "Delaware",
+      "name_es": "Delaware",
+      "presumptive_only": true,
+      "presumptive": {
+        "summary_en": "Delaware hospitals must run a presumptive eligibility program: patients in certain public-benefit, housing or homeless-services programs can't be made to fill out a full application (starts by July 1, 2027)",
+        "summary_es": "Los hospitales de Delaware deben tener un programa de elegibilidad presunta: a los pacientes en ciertos programas de beneficios públicos, vivienda o servicios para personas sin hogar no se les puede exigir una solicitud completa (empieza a más tardar el 1 de julio de 2027)",
+        "citation": "16 Del. C. §9964",
+        "url": "https://delcode.delaware.gov/title16/c099/sc07/index.html",
+        "effective": "2027-07-01",
+        "checked_on": "2026-11-24",
+        "verified_by": ""
+      }
+    },
+    {
+      "state": "IL",
+      "name_en": "Illinois",
+      "name_es": "Illinois",
+      "presumptive_only": true,
+      "presumptive": {
+        "summary_en": "Illinois hospitals must check uninsured patients against presumptive eligibility rules before the first bill; patients who are homeless or enrolled in programs like SNAP, WIC or LIHEAP are deemed eligible",
+        "summary_es": "Los hospitales de Illinois deben revisar a los pacientes sin seguro con las reglas de elegibilidad presunta antes de la primera factura; los pacientes sin hogar o inscritos en programas como SNAP, WIC o LIHEAP se consideran elegibles",
+        "citation": "210 ILCS 88/16; 77 Ill. Adm. Code 4500.40",
+        "url": "https://www.ilga.gov/ftp/ILCS/Ch%200210/Act%200088/021000880K16.html",
+        "effective": "2024-01-01",
+        "checked_on": "2026-11-24",
+        "verified_by": ""
+      }
+    },
+    {
+      "state": "NC",
+      "name_en": "North Carolina",
+      "name_es": "Carolina del Norte",
+      "presumptive_only": true,
+      "presumptive": {
+        "summary_en": "Hospitals in North Carolina's HASP Medicaid payment program presume patients eligible for financial assistance if they get WIC, SNAP or Medicaid, are homeless, or have household income up to 300% of the poverty line",
+        "summary_es": "Los hospitales del programa de pagos de Medicaid HASP de Carolina del Norte consideran elegibles para asistencia financiera a los pacientes que reciben WIC, SNAP o Medicaid, que no tienen hogar o cuyo ingreso familiar llega hasta el 300% de la línea de pobreza",
+        "citation": "TODO(B): find statute (no statute or rule found; NCDHHS HASP Hospital Commitment Letter, Policy 3)",
+        "url": "https://www.ncdhhs.gov/medicaldebt",
+        "effective": "2025-01-01",
+        "checked_on": "2026-11-24",
+        "verified_by": ""
+      }
     }
   ]
 }
