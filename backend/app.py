@@ -201,6 +201,8 @@ async def policy_read(request: Request) -> dict[str, Any]:
         raise AppError("ai_invalid", "could not read that policy; try the PDF or enter the limits by hand") from exc
     key = (sha or policy_cache.sha256_bytes(got.text.encode("utf-8")))[: live_session.SLUG_HEX]
     slug = live_session.put(f"{live_session.PREFIX}{key}", result.rules)
+    if got.pdf_bytes:  # memory only, same TTL: lets the review screen box the quotes on the real page
+        live_session.put_pdf(slug, got.pdf_bytes)
     return _envelope(_policy_payload(result.rules, slug, source="live", cached=False, seconds=result.seconds, beta=beta,
                                      scan=result.injection), cached=[])
 

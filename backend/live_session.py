@@ -55,6 +55,36 @@ def get(slug: str) -> Optional[PolicyRules]:
 def clear() -> None:
     with _lock:
         _store.clear()
+        _pdfs.clear()
+
+
+# The live policy's own PDF, so the review screen can box the reader's quotes on the real page (rubric R2).
+# Same rules as the policies above: memory only, same TTL, same cap, gone on restart.
+_pdfs: "OrderedDict[str, tuple[float, bytes]]" = OrderedDict()
+
+
+def _expire_pdfs(now: float) -> None:
+    for slug in [s for s, (at, _) in _pdfs.items() if now - at > TTL_SECONDS]:
+        del _pdfs[slug]
+
+
+def put_pdf(slug: str, data: bytes) -> None:
+    if not is_live_slug(slug):
+        raise ValueError(f"live slugs start with {PREFIX!r}")
+    with _lock:
+        now = _clock()
+        _expire_pdfs(now)
+        _pdfs[slug] = (now, data)
+        _pdfs.move_to_end(slug)
+        while len(_pdfs) > MAX_ENTRIES:
+            _pdfs.popitem(last=False)
+
+
+def get_pdf(slug: str) -> Optional[bytes]:
+    with _lock:
+        _expire_pdfs(_clock())
+        hit = _pdfs.get(slug)
+        return hit[1] if hit else None
 
 
 def size() -> int:
