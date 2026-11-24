@@ -1,0 +1,155 @@
+{
+ "cms_ids": [
+  "450424",
+  "450709",
+  "450844",
+  "670077",
+  "670122"
+ ],
+ "cost_usd": 0.02047,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "https://houstonmethodist.org/PAY-YOUR-BILL/NEW-POLICIES/",
+ "final_url": "https://www.houstonmethodist.org/pay-your-bill/new-policies/",
+ "input_tokens": 7662,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202533119349302358"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202533119349302358"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202533119349302358"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202533119349302358"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202533119349302358"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202533119349302358"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202533119349302358"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 515,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:55+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Houston Methodist",
+  "hospital_state": "TX",
+  "how_to_apply": null,
+  "income_basis": "unclear",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "4fefbdffbbdde95bf74000f4142a7ac006d3f9ca5ae251088e93cd4fca2c1393",
+   "url": "https://www.houstonmethodist.org/pay-your-bill/new-policies/"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "The provided text is only a web landing page that links to the full Financial Assistance Policy PDF; it does not contain the policy's eligibility thresholds, so all rule fields are not stated.",
+   "Page says assistance is for patients who are uninsured or underinsured and ineligible for a government program, or otherwise unable to pay, but gives no specific criteria.",
+   "Hospital state (TX) inferred from the Houston Methodist name; not stated in the text."
+  ]
+ },
+ "seconds": 3.42,
+ "sha256": "4fefbdffbbdde95bf74000f4142a7ac006d3f9ca5ae251088e93cd4fca2c1393",
+ "source_url": "https://houstonmethodist.org/PAY-YOUR-BILL/NEW-POLICIES/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "450424 450709 450844 670077 670122",
+  "ein": "352410801",
+  "facility_indexes": "1 2 3 4 5 6 7",
+  "facility_name": "HOUSTON METHODIST SUGAR LAND HOSPITAL",
+  "object_id": "202533119349302358",
+  "org_name": "METHODIST HOSPITAL GROUP",
+  "rank": "170",
+  "raw_fap_url": "HOUSTONMETHODIST.ORG/PAY-YOUR-BILL/NEW-POLICIES/",
+  "reason": "b: system with 5 linked CMS hospitals",
+  "state": "TX",
+  "tax_year": "2024",
+  "url": "https://houstonmethodist.org/PAY-YOUR-BILL/NEW-POLICIES/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

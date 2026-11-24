@@ -1,0 +1,157 @@
+{
+ "cms_ids": [
+  "440104",
+  "441306",
+  "444026"
+ ],
+ "cost_usd": 0.01866,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "https://www.erlanger.org/FAP",
+ "final_url": "https://www.erlanger.org/patient-and-family-resources/billing-and-insurance/financial-assistance-policy",
+ "input_tokens": 6431,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601359349310545"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202601359349310545"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202601359349310545"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202601359349310545"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202601359349310545"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202601359349310545"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202601359349310545"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202601359349310545"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 580,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:27+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Erlanger",
+  "hospital_state": "TN",
+  "how_to_apply": "Mail completed application to Erlanger Financial Assistance, 975 E 3rd Street, Box 243, Chattanooga, TN 37403; financial counselors at 423-778-9805.",
+  "income_basis": "unclear",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "454443f433614ebdc8a64b4e862ae45a48a49146f4a1e348abd457406cfacc09",
+   "url": "https://www.erlanger.org/patient-and-family-resources/billing-and-insurance/financial-assistance-policy"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "This is a web landing page, not the full policy; it contains no FPL thresholds, asset, residency or application-deadline rules. The full Financial Assistance Policy PDF is linked but not included.",
+   "Self-pay discount follows Tennessee Code Annotated 68-11-262 (set by Tennessee Hospital Association); no specific percentage given.",
+   "Erlanger Western Carolina Hospital (NC) is also mentioned and may have separate rules."
+  ]
+ },
+ "seconds": 4.96,
+ "sha256": "454443f433614ebdc8a64b4e862ae45a48a49146f4a1e348abd457406cfacc09",
+ "source_url": "https://www.erlanger.org/FAP",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "440104 441306 444026",
+  "ein": "883616696",
+  "facility_indexes": "1 2 3 4 5 6 7 8",
+  "facility_name": "ERLANGER MEDICAL CENTER",
+  "object_id": "202601359349310545",
+  "org_name": "ERLANGER HEALTH",
+  "rank": "189",
+  "raw_fap_url": "WWW.ERLANGER.ORG/FAP",
+  "reason": "b: system with 3 linked CMS hospitals",
+  "state": "TN",
+  "tax_year": "2024",
+  "url": "https://www.erlanger.org/FAP"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

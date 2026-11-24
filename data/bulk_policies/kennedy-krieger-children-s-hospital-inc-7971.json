@@ -1,0 +1,132 @@
+{
+ "bytes": 314742,
+ "cms_ids": [],
+ "cost_usd": 0.03835,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "http://www.kennedykrieger.org/FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.kennedykrieger.org/sites/default/files/library/documents/about-us/Financial%20Docs/Financial%20Assistance%20Program%20Policy%202026.pdf",
+ "input_tokens": 12630,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631349349305783"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1309,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:07+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 2,
+    "quote": "The Application Period begins on the date of service and ends 240 days after the first billing statement has been sent to the patient.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Assets and liabilities at the date of application submission are considered in determining eligibility; net worth may also affect the amount of assistance.",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 5,
+    "quote": "Assets and liabilities at the date of application submission.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 3,
+    "quote": "Patients whose individual or family income is less than or equal to 400% of the Federal Poverty Guidelines are eligible for a Financial Assistance discount on a sliding scale as outlined in Attachment A.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Sliding scale per Attachment A income table: 80%, 60%, 40%, 20% discounts in bands above the free-care limit up to 400% FPL (table bands in dollars; e.g. family of 1: $31,921-$39,900 80%, $39,901-$47,880 60%, $47,881-$55,860 40%, $55,861-$63,840 20%).",
+     "discount_type": "sliding_scale",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": null,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 3,
+    "quote": "Patients whose individual or family income is less than or equal to 200% of the Federal Poverty Guidelines are eligible for free care (100% Financial Assistance discount).",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Kennedy Krieger Institute",
+  "hospital_state": "MD",
+  "how_to_apply": "Apply via www.kennedykreiger.org/Financial-Assistance and submit with documentation to Patient Accounting, Kennedy Krieger Institute, 1741 Ashland Avenue, 6th Floor, Baltimore, MD 21205; 443-923-1870.",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "February 2026",
+  "presumptive_eligibility": "Patients who are beneficiaries/recipients of a social services program (WIC, SNAP, etc.) may qualify by providing proof of enrollment.",
+  "residency": {
+   "area": "Patients who reside in a foreign country are not eligible; no specific state required (non-Maryland residents are told to seek help from their local office for Medicaid).",
+   "evidence": {
+    "confidence": 0.6,
+    "page": 3,
+    "quote": "Children and patients who reside in a foreign country are not eligible for Financial Assistance.",
+    "status": "unclear",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "residency"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 9,
+   "retrieved_at": "2026-11-24",
+   "sha256": "808bec164444b829236158369195e2bbb6d11caa9bb690d76a02e0dcec4ef11a",
+   "url": "https://www.kennedykrieger.org/sites/default/files/library/documents/about-us/Financial%20Docs/Financial%20Assistance%20Program%20Policy%202026.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "Residency: the policy only excludes patients residing in a foreign country, and the sentence as written ('Children and patients who reside in a foreign country') is ambiguous; no state/county requirement stated.",
+   "Catastrophic Assistance (70%-40% discounts) is available above 400% FPL if medical bills exceed 60% of income; not included as a tier.",
+   "Attachment A gives dollar income bands by family size; the 200% and 400% FPL limits are stated in the text. The five table bands appear to be 0-200%, 201-250%, 251-300%, 301-350%, 351-400% FPL, but percent boundaries are not explicitly stated.",
+   "Insurance coverage: patients with out-of-network commercial insurance may be ineligible; insured/underinsured patients can qualify.",
+   "Excluded providers include Johns Hopkins entities, Kennedy Krieger Schools and others (Attachment B).",
+   "Applications after the Application Period are considered case by case; exceptions require VP of Finance approval."
+  ]
+ },
+ "seconds": 9.36,
+ "sha256": "808bec164444b829236158369195e2bbb6d11caa9bb690d76a02e0dcec4ef11a",
+ "source_url": "http://www.kennedykrieger.org/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "520607971",
+  "facility_indexes": "1",
+  "facility_name": "KENNEDY KRIEGER CHILDREN'S HOSPITAL INC",
+  "object_id": "202631349349305783",
+  "org_name": "KENNEDY KRIEGER CHILDREN'S HOSPITAL INC",
+  "rank": "112",
+  "raw_fap_url": "HTTP://WWW.KENNEDYKRIEGER.ORG/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state MD",
+  "state": "MD",
+  "tax_year": "2024",
+  "url": "http://www.kennedykrieger.org/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,126 @@
+{
+ "cms_ids": [],
+ "cost_usd": 0.01937,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "https://www.umms.org/patients-visitors/umms-financial-assistance",
+ "final_url": "https://www.umms.org/patients-visitors/umms-financial-assistance",
+ "input_tokens": 6609,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621339349303947"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 615,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:09+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "University of Maryland Medical System",
+  "hospital_state": "MD",
+  "how_to_apply": "Fill out a Financial Assistance Application Form; apply online via MyChart, fax to 410-630-5341, or mail to Financial Assistance Department, University of Maryland Medical System, 11311 McCormick Road, Suite. 230, Hunt Valley, MD 21031; phone 410-821-4140 or 877-632-4909 (toll free).",
+  "income_basis": "unclear",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "ead961da65bb240b17ab66d4aefb700502d46b71691d41fdeb745dc5ceda6f1e",
+   "url": "https://www.umms.org/patients-visitors/umms-financial-assistance"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "This document is a web-page plain language summary, not the full policy; it gives no FPL thresholds, discount tiers, asset rules, residency rules, or application deadline.",
+   "Page states the hospital must screen patients for Medicaid before giving financial help.",
+   "Policy covers multiple UMMS hospitals; rules for individual hospitals are not given here.",
+   "No policy effective date is stated."
+  ]
+ },
+ "seconds": 5.12,
+ "sha256": "ead961da65bb240b17ab66d4aefb700502d46b71691d41fdeb745dc5ceda6f1e",
+ "source_url": "https://www.umms.org/patients-visitors/umms-financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "520610538",
+  "facility_indexes": "1",
+  "facility_name": "UM SHORE MEDICAL CENTER AT EASTON",
+  "object_id": "202621339349303947",
+  "org_name": "Shore Health System Inc",
+  "rank": "114",
+  "raw_fap_url": "https://www.umms.org/patients-visitors/umms-financial-assistance",
+  "reason": "a: presumptive-eligibility state MD",
+  "state": "MD",
+  "tax_year": "2024",
+  "url": "https://www.umms.org/patients-visitors/umms-financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,128 @@
+{
+ "bytes": 215064,
+ "cms_ids": [
+  "210005"
+ ],
+ "cost_usd": 0.06765,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.frederickhealth.org/ABOUT/BILLING-FINANCIAL-ASSISTANCE/",
+ "final_url": "https://www.frederickhealth.org/documents/page links/billing & finance/Financial-Assistance-Self-Pay-Collections-and-Payment-Plan-Policy-FN-100-032026.pdf",
+ "input_tokens": 27845,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621349349308817"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1196,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:03+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.85,
+    "page": 5,
+    "quote": "refusal to apply for or provide requested documentation or information required to complete a Financial Assistance Application within the 240 days after the patient receives the first post-discharge billing statement (approximately 8 months).",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Household monetary assets are generally not considered unless substantial enough to cover all or part of the patient's responsibility; only monetary assets in excess of $100,000 may be considered; retirement assets with preferential tax treatment are excluded.",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 8,
+    "quote": "Household monetary assets are generally not considered as part of a patient's Financial Assistance eligibility determination unless they are deemed substantial enough to cover all or part of the patient's responsibility without causing undue hardship.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.7,
+    "page": 8,
+    "quote": "FHH/FHMG's standard Financial Assistance program provides for a greater than 20% reduction in the cost of medically necessary care for patients with a family income at or below 500% of the federal poverty level as indicated on Appendix A of this Policy.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 500.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Frederick Health Hospital",
+  "hospital_state": "MD",
+  "how_to_apply": "Maryland State Uniform Financial Assistance Application; help at 400 West Seventh St. Frederick, MD 21701; phone 240-566-4214; application available at https://www.frederickhealth.org/about/billing-financial-assistance/",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "03/2026",
+  "presumptive_eligibility": "Patients may be presumptively eligible for free care on the date of service only, based on circumstances such as homelessness, WIC, SNAP, or active Medical Assistance pharmacy coverage.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 22,
+   "retrieved_at": "2026-11-24",
+   "sha256": "572c8bfd0bd5c3b051eaddf0a1e2f4bcb4d2d9ada75652e0f44daa543a5c58fd",
+   "url": "https://www.frederickhealth.org/documents/page links/billing & finance/Financial-Assistance-Self-Pay-Collections-and-Payment-Plan-Policy-FN-100-032026.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "The FPL thresholds for free care and each discount tier are in Appendix A (a separate attached PDF not included in the text), so free-care FPL limit and tiers could not be extracted.",
+   "The 500% FPL upper limit for discounts comes from the Medical Hardship section, which says the standard program gives a greater than 20% reduction at or below 500% FPL.",
+   "Policy says services are on a sliding fee scale based on federal poverty guidelines (Appendix A).",
+   "Insurance exclusions: patients whose insurance denies coverage (HMO, PPO, Workers Compensation, Medicaid) are excluded, with possible exceptions at the hospital's discretion; underinsured patients may be eligible.",
+   "Residency is not addressed for financial assistance; the policy says citizenship or immigration status is not an eligibility requirement; patients residing outside the US get date-of-service-only assistance.",
+   "Medical Hardship Program gives 20% reduction for patients above 500% FPL whose family medical debt exceeds 25% of household income in 12 months.",
+   "Policy also covers Frederick Health Medical Group (FHMG), with some exclusions listed in Appendix B."
+  ]
+ },
+ "seconds": 8.84,
+ "sha256": "572c8bfd0bd5c3b051eaddf0a1e2f4bcb4d2d9ada75652e0f44daa543a5c58fd",
+ "source_url": "https://www.frederickhealth.org/ABOUT/BILLING-FINANCIAL-ASSISTANCE/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "210005",
+  "ein": "520591612",
+  "facility_indexes": "1",
+  "facility_name": "FREDERICK HEALTH HOSPITAL INC",
+  "object_id": "202621349349308817",
+  "org_name": "Frederick Health Hospital Inc",
+  "rank": "104",
+  "raw_fap_url": "HTTPS://WWW.FREDERICKHEALTH.ORG/ABOUT/BILLING-FINANCIAL-ASSISTANCE/",
+  "reason": "a: presumptive-eligibility state MD",
+  "state": "MD",
+  "tax_year": "2024",
+  "url": "https://www.frederickhealth.org/ABOUT/BILLING-FINANCIAL-ASSISTANCE/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

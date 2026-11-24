@@ -1,0 +1,140 @@
+{
+ "bytes": 444943,
+ "cms_ids": [
+  "080004",
+  "080009"
+ ],
+ "cost_usd": 0.03613,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.bayhealth.org/PATIENTS/BILLING",
+ "final_url": "https://www.bayhealth.org/-/media/files/patients-and-visitors/billing-financial-aid/english---financial-brochure-march-2023.pdf",
+ "input_tokens": 13113,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631349349307788"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202631349349307788"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 990,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:57+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.5,
+    "page": 4,
+    "quote": "Patients have 240 days from the first statement date after the care was provided to apply for financial assistance.",
+    "status": "stated",
+    "verified": false
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Financial assessment includes a review of bank statements and the patient's available funds and other financial resources.",
+   "evidence": {
+    "confidence": 0.5,
+    "page": 4,
+    "quote": "Financial assessment includes a review of a completed application; the prior year\u2019s tax return or W2, current pay stubs and bank statements;",
+    "status": "stated",
+    "verified": false
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 4,
+    "quote": "Financial Assistance applies to all emergent and medically necessary services provided at Bayhealth owned and operated entities for patients whose income is at or below 250 percent of the Federal Poverty Level.",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 250.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 4,
+    "quote": "FAP approved individuals receive a 100 percent discount on patient responsibility balances;",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 250.0
+  },
+  "hospital_name": "Bayhealth Medical Center",
+  "hospital_state": "DE",
+  "how_to_apply": "Contact Billing Support at 877-744-7081, visit Bayhealth Hospital Kent Campus, 522 South State St., Dover, DE 19901 or Sussex Campus, 100 Wellness Way, Milford, DE 19963, or see Bayhealth.org/Financial-Assistance-Program. Applications can be mailed or returned in person.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "06/2019",
+  "presumptive_eligibility": "Uninsured admitted patients will be screened for Medicaid eligibility; no presumptive FAP eligibility is described.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.5,
+    "page": 3,
+    "quote": "Bayhealth Medical Center is committed to providing healthcare services to patients in Kent and Sussex counties and surrounding areas regardless of their ability to pay.",
+    "status": "unclear",
+    "verified": false
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "asset_test",
+   "residency",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 12,
+   "retrieved_at": "2026-11-24",
+   "sha256": "084a2b226d60af89b0939a6bb7b71b221968a0f128e44bb22c83e50a432c36d1",
+   "url": "https://www.bayhealth.org/-/media/files/patients-and-visitors/billing-financial-aid/english---financial-brochure-march-2023.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "This is a patient brochure summary, not the full policy; the full policy and application are on the website.",
+   "Residency: the brochure mentions serving Kent and Sussex counties and surrounding areas but does not clearly state a residency requirement.",
+   "Free care at 250% FPL is inferred: the 100% discount applies to FAP-approved individuals whose income is at or below 250% FPL; no sliding-scale tiers are given.",
+   "Policy states patients are not charged more than AGB; no partial discount tiers are listed.",
+   "Elective and cosmetic services are excluded.",
+   "Brochure dated 06/2019; may be outdated.",
+   "free_care: quote could not be found in the policy text",
+   "discount: quote could not be found in the policy text",
+   "asset_test: quote could not be found in the policy text",
+   "residency: quote could not be found in the policy text",
+   "application_window: quote could not be found in the policy text"
+  ]
+ },
+ "seconds": 7.27,
+ "sha256": "084a2b226d60af89b0939a6bb7b71b221968a0f128e44bb22c83e50a432c36d1",
+ "source_url": "https://www.bayhealth.org/PATIENTS/BILLING",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "080004 080009",
+  "ein": "510064318",
+  "facility_indexes": "1 2",
+  "facility_name": "BAYHEALTH KENT CAMPUS",
+  "object_id": "202631349349307788",
+  "org_name": "BAYHEALTH MEDICAL CENTER INC",
+  "rank": "45",
+  "raw_fap_url": "HTTPS://WWW.BAYHEALTH.ORG/PATIENTS/BILLING",
+  "reason": "a: presumptive-eligibility state DE",
+  "state": "DE",
+  "tax_year": "2024",
+  "url": "https://www.bayhealth.org/PATIENTS/BILLING"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

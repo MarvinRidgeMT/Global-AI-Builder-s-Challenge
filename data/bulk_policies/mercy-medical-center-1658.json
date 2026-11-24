@@ -1,0 +1,182 @@
+{
+ "bytes": 981926,
+ "cms_ids": [
+  "210008"
+ ],
+ "cost_usd": 0.06065,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [
+  "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable"
+ ],
+ "fetched_url": "https://mdmercy.com/patients-and-visitors/billing-and-insurance/financial-assistance",
+ "final_url": "https://mdmercy.com/-/media/files/about-mercy/policies-and-documents/mmc-policy-and-procedure-patient-finanical-services-financial-assistance-policy-revised-april-2026-f.pdf",
+ "input_tokens": 21277,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202640989349300809"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1810,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:05+00:00",
+ "robots": "robots.txt HTTP 404; treated as allowed",
+ "rules": {
+  "application_window": {
+   "counted_from": "other",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.5,
+    "page": 3,
+    "quote": "A patient may apply for Financial Assistance at any time up to 240 days after the patient's receipt of the initial hospital bill.",
+    "status": "stated",
+    "verified": false
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Household Monetary Assets of $100,000 or less required for free and reduced-cost categories; only assets in excess of $100,000 are considered; IRS-preferred retirement accounts are excluded.",
+   "evidence": {
+    "confidence": 0.5,
+    "page": 9,
+    "quote": "MMC may consider only household assets in excess of $100,000 when determining eligibility for free and reduced-cost care under this financial assistance policy.",
+    "status": "stated",
+    "verified": false
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 5,
+    "quote": "A patient with Family Income at or below 500% of FPL, with $100,000 or less in household Monetary Assets qualifies for partial Financial Assistance in the form of reduced-cost Medically Necessary Care.",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 500.0,
+   "tiers": [
+    {
+     "description": "Reduction of out-of-pocket expense 75% (Reduced Cost Care)",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 250.0,
+     "fpl_min_percent": 201.0,
+     "value": 75.0
+    },
+    {
+     "description": "Reduction of out-of-pocket expense 60% (Reduced Cost Care)",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 251.0,
+     "value": 60.0
+    },
+    {
+     "description": "Financial Hardship category: also requires Medical Debt exceeding 25% of Family Income in prior 12 months",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 350.0,
+     "fpl_min_percent": 301.0,
+     "value": 50.0
+    },
+    {
+     "description": "Financial Hardship category: also requires Medical Debt exceeding 25% of Family Income in prior 12 months",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 351.0,
+     "value": 45.0
+    },
+    {
+     "description": "Financial Hardship category: also requires Medical Debt exceeding 25% of Family Income in prior 12 months",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 450.0,
+     "fpl_min_percent": 401.0,
+     "value": 40.0
+    },
+    {
+     "description": "Financial Hardship category: also requires Medical Debt exceeding 25% of Family Income in prior 12 months",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 500.0,
+     "fpl_min_percent": 451.0,
+     "value": 35.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 5,
+    "quote": "A patient with Family Income at or below 200% of the Federal Poverty Level (\"FPL\"), with $100,000 or less in household Monetary Assets qualifies for full Financial Assistance in the form of free Medically Necessary Care.",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Mercy Medical Center",
+  "hospital_state": "MD",
+  "how_to_apply": "Complete the Maryland Uniform Financial Assistance Application (UFAA); download at https://mdmercy.com/patients-and-visitors/billing-and-insurance/financial-assistance, call Customer Service 410-951-1700 or Financial Counseling 410-332-9273, or visit the billing office, admissions office, business office, or emergency department.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "REVISED: 4/2026",
+  "presumptive_eligibility": "Patients not eligible for Medical Assistance who receive means-tested benefits (e.g., SNAP, WIC, Maryland Energy Assistance, free/reduced meals) are deemed eligible for free care if they submit proof of enrollment within 30 days; unhoused patients also qualify for free care.",
+  "residency": {
+   "area": "Qualified Maryland Resident (lived in Maryland more than 6 months of the year or primary residence in Maryland); need not reside in MMC's service area. Emergency care is provided regardless of ability to pay; non-residents are ineligible only for elective, non-emergent care.",
+   "evidence": {
+    "confidence": 0.5,
+    "page": 4,
+    "quote": "In order to qualify for Financial Assistance, a patient must be a Qualified Maryland Resident who qualifies under at least one of the following categories, regardless of whether the patient resides in MMC's service area.",
+    "status": "stated",
+    "verified": false
+   },
+   "required": true
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "asset_test",
+   "residency",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 10,
+   "retrieved_at": "2026-11-24",
+   "sha256": "2d4c969e3dbc461b58725edbd1e7d8d3ef55fe6349cc1e4318e88a0a0aec70b5",
+   "url": "https://mdmercy.com/-/media/files/about-mercy/policies-and-documents/mmc-policy-and-procedure-patient-finanical-services-financial-assistance-policy-revised-april-2026-f.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable",
+   "The 301%-500% FPL tiers are under the Financial Hardship category and also require Medical Debt exceeding 25% of Family Income within the prior 12 months.",
+   "The 240-day application window runs from the patient's receipt of the initial hospital bill, which does not exactly match the schema options, so counted_from is 'other'.",
+   "Residency: non-Maryland residents are ineligible only for elective, non-emergent care; emergency care is provided regardless of ability to pay.",
+   "Asset limit: $100,000 in household Monetary Assets applies to the free and reduced-cost categories.",
+   "Policy covers facility/hospital charges only; physician professional charges are billed separately and physicians make their own financial assistance determinations.",
+   "Case-by-case review is available for patients who do not qualify under the listed categories.",
+   "Policy page text was read from images; no text layer was available.",
+   "free_care: quote could not be found in the policy text",
+   "discount: quote could not be found in the policy text",
+   "asset_test: quote could not be found in the policy text",
+   "residency: quote could not be found in the policy text",
+   "application_window: quote could not be found in the policy text"
+  ]
+ },
+ "seconds": 12.54,
+ "sha256": "2d4c969e3dbc461b58725edbd1e7d8d3ef55fe6349cc1e4318e88a0a0aec70b5",
+ "source_url": "https://mdmercy.com/patients-and-visitors/billing-and-insurance/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "210008",
+  "ein": "520591658",
+  "facility_indexes": "1",
+  "facility_name": "MERCY MEDICAL CENTER INC",
+  "object_id": "202640989349300809",
+  "org_name": "Mercy Medical Center",
+  "rank": "107",
+  "raw_fap_url": "https://mdmercy.com/patients-and-visitors/billing-and-insurance/financial-assistance",
+  "reason": "a: presumptive-eligibility state MD",
+  "state": "MD",
+  "tax_year": "2024",
+  "url": "https://mdmercy.com/patients-and-visitors/billing-and-insurance/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

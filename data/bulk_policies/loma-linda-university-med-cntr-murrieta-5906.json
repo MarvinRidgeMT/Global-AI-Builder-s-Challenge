@@ -1,0 +1,155 @@
+{
+ "bytes": 122182,
+ "cms_ids": [
+  "050770"
+ ],
+ "cost_usd": 0.06795,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://lluh.org/PATIENTS-VISITORS/PATIENTS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
+ "final_url": "https://lluh.org/sites/lluh.org/files/2024-08/Financial-Assistance-Policy-MC-C-22-Spanish.pdf",
+ "input_tokens": 26530,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601349349304075"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1489,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:27+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": 7,
+    "quote": "Por lo tanto, la Solicitud se puede completar y enviar en cualquier momento.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": false,
+   "details": "Monetary assets such as retirement funds, deferred compensation, the first $10,000 and 50% of assets above $10,000 are not considered; eligibility is based on family size and income. Exceptions: catastrophic-cost cases for patients over 400% FPL consider income and assets, and Medicare patients get an analysis of assets and liabilities.",
+   "evidence": {
+    "confidence": 0.8,
+    "page": 9,
+    "quote": "La elegibilidad de cualquiera o todos los pacientes, cuyos ingresos sean inferiores al cuatrocientos por ciento (400%) de las pautas actuales del FPL, est\u00e1 basada \u00fanicamente en el tama\u00f1o de la familia y la informaci\u00f3n contenida en la declaraci\u00f3n de impuestos o los comprobantes de salario.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 10,
+    "quote": "351 \u2013 400% 15% 85%",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "75% discount off the Medicare amount; patient pays 25% of Medicare-allowed amount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 250.0,
+     "fpl_min_percent": 201.0,
+     "value": 75.0
+    },
+    {
+     "description": "50% discount off the Medicare amount; patient pays 50%",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 251.0,
+     "value": 50.0
+    },
+    {
+     "description": "25% discount off the Medicare amount; patient pays 75%",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 350.0,
+     "fpl_min_percent": 301.0,
+     "value": 25.0
+    },
+    {
+     "description": "15% discount off the Medicare amount; patient pays 85%",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 351.0,
+     "value": 15.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 10,
+    "quote": "Si el ingreso familiar de un paciente no-asegurado es de 200% o menor del nivel federal de pobreza establecido en las pautas actuales del FPL, y el paciente llena todos los dem\u00e1s requisitos para recibir asistencia financiera, su caso califica para atenci\u00f3n caritativa total.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Loma Linda University Medical Center",
+  "hospital_state": "CA",
+  "how_to_apply": "Submit a Financial Assistance Application (FAA) with family size and tax return or recent pay stubs to the Patient Business Office (PTO); mailing address is in the application instructions. Policy online at https://medical-center.lomalindahealth.org/financial-assistance#llumc",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "07/2024",
+  "presumptive_eligibility": "Homeless patients without coverage, deceased patients without insurance or estate, and recent bankruptcy patients are automatically eligible for full charity care.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 18,
+   "retrieved_at": "2026-11-24",
+   "sha256": "0cfbcdba891ab0c414899997b94b165a1282c3706303284173dee1b271b4058f",
+   "url": "https://lluh.org/sites/lluh.org/files/2024-08/Financial-Assistance-Policy-MC-C-22-Spanish.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy is in Spanish. Policy covers several hospitals (LLU East Campus, Surgical Hospital, Beaumont-Banning, Behavioral Medicine Center) with the same rules.",
+   "Free care wording is inconsistent: 'a, o por debajo del 200%' in places and 'por debajo del 200%' in the full charity definition; 200% used as the limit.",
+   "Discount bands start at 201%, but one passage says 'superiores al 201%'.",
+   "Tiers are discounts off the Medicare-allowed amount, not off gross charges; patients above 400% pay 100% of the Medicare amount (uninsured) or Medicare plus 20% (insured).",
+   "Application has no deadline; accepted at any time, even after collections.",
+   "Residency is not required in rules; policy only says LLUMC generally serves Loma Linda area patients.",
+   "Catastrophic cases above 400% FPL may be considered individually and consider assets.",
+   "Asset exception: Medicare patients evaluations include analysis of assets and liabilities."
+  ]
+ },
+ "seconds": 11.45,
+ "sha256": "0cfbcdba891ab0c414899997b94b165a1282c3706303284173dee1b271b4058f",
+ "source_url": "https://lluh.org/PATIENTS-VISITORS/PATIENTS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "050770",
+  "ein": "371705906",
+  "facility_indexes": "1",
+  "facility_name": "LOMA LINDA UNIVERSITY MED CTR-MURRIETA",
+  "object_id": "202601349349304075",
+  "org_name": "LOMA LINDA UNIVERSITY MED CNTR-MURRIETA",
+  "rank": "8",
+  "raw_fap_url": "LLUH.ORG/PATIENTS-VISITORS/PATIENTS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://lluh.org/PATIENTS-VISITORS/PATIENTS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

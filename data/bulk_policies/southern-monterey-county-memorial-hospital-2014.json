@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202642239349300924"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:38+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.meememorial.com/PATIENTS-VISITORS/HELP-PAYING-YOUR-BILL/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "941502014",
+  "facility_indexes": "1",
+  "facility_name": "GEORGE L MEE MEMORIAL HOSPITAL",
+  "object_id": "202642239349300924",
+  "org_name": "SOUTHERN MONTEREY COUNTY MEMORIAL HOSPITAL",
+  "rank": "19",
+  "raw_fap_url": "HTTPS://WWW.MEEMEMORIAL.COM/PATIENTS-VISITORS/HELP-PAYING-YOUR-BILL/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.meememorial.com/PATIENTS-VISITORS/HELP-PAYING-YOUR-BILL/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

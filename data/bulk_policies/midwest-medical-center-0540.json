@@ -1,0 +1,124 @@
+{
+ "bytes": 40652,
+ "cms_ids": [
+  "141302"
+ ],
+ "cost_usd": 0.01698,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.midwestmedicalcenter.org/PATIENTS-VISITORS/INSURANCE-PAYMENT",
+ "final_url": "https://www.midwestmedicalcenter.org/content/pdfs/Providers_not_covered_under_Financial_Assistance_Program_-_updated_10-5-21.pdf",
+ "input_tokens": 6176,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202632189349301108"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 463,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:04+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Midwest Medical Center",
+  "hospital_state": null,
+  "how_to_apply": null,
+  "income_basis": "unclear",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": "October 5, 2021",
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "320878c39f7cfb1743d3b5b2d827473ea64c9921682b5f1da66f5a3a64aadb30",
+   "url": "https://www.midwestmedicalcenter.org/content/pdfs/Providers_not_covered_under_Financial_Assistance_Program_-_updated_10-5-21.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "The provided document is only a list of providers not covered by the Midwest Medical Center Discounts & Financial Assistance Programs; it contains no eligibility thresholds, discounts, asset, residency, or application window rules.",
+   "Hospital state is not stated in the document."
+  ]
+ },
+ "seconds": 3.82,
+ "sha256": "320878c39f7cfb1743d3b5b2d827473ea64c9921682b5f1da66f5a3a64aadb30",
+ "source_url": "https://www.midwestmedicalcenter.org/PATIENTS-VISITORS/INSURANCE-PAYMENT",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "141302",
+  "ein": "204560540",
+  "facility_indexes": "1",
+  "facility_name": "MIDWEST MEDICAL CENTER",
+  "object_id": "202632189349301108",
+  "org_name": "MIDWEST MEDICAL CENTER",
+  "rank": "48",
+  "raw_fap_url": "HTTPS://WWW.MIDWESTMEDICALCENTER.ORG/PATIENTS-VISITORS/INSURANCE-PAYMENT",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.midwestmedicalcenter.org/PATIENTS-VISITORS/INSURANCE-PAYMENT"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

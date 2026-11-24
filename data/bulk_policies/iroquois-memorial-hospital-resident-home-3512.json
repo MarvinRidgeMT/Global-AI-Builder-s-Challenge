@@ -1,0 +1,126 @@
+{
+ "bytes": 255056,
+ "cms_ids": [
+  "141353"
+ ],
+ "cost_usd": 0.02,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://iroquoismemorial.com/FINANCIAL-ASSISTANCE",
+ "final_url": "https://iroquoismemorial.com/files/galleries/Patient_Financial_Assistance_Program_092325.pdf",
+ "input_tokens": 6943,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202622299349301027"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 611,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:47+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "discharge",
+   "days": 90,
+   "evidence": {
+    "confidence": 0.85,
+    "page": 1,
+    "quote": "Please complete the following form and submit to apply for free or discounted care within 90 days following the date of discharge and receipt of outpatient care.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "IMH",
+  "hospital_state": null,
+  "how_to_apply": "Complete and sign the Financial Assistance Application (page 2) with required documents; no address, phone or portal is given.",
+  "income_basis": "unclear",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 2,
+   "retrieved_at": "2026-11-24",
+   "sha256": "413208e72924d685660e79a02971d7bfbf095db75f77fca0b7e50a4daf0a8d4b",
+   "url": "https://iroquoismemorial.com/files/galleries/Patient_Financial_Assistance_Program_092325.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Document does not state FPL thresholds, discount tiers, or free care limits.",
+   "Bank statements for the last 3 months are requested as part of proof of income, but no section says assets are counted in eligibility decisions, so asset test is treated as not stated.",
+   "Hospital full name and state are not given; only the abbreviation IMH appears.",
+   "Insurance copayments and deductibles are typically not eligible, but insured patients' eligibility is not clearly stated.",
+   "Application is for medically necessary services received at an IMH facility only."
+  ]
+ },
+ "seconds": 4.36,
+ "sha256": "413208e72924d685660e79a02971d7bfbf095db75f77fca0b7e50a4daf0a8d4b",
+ "source_url": "https://iroquoismemorial.com/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "141353",
+  "ein": "370673512",
+  "facility_indexes": "1",
+  "facility_name": "IROQUOIS MEMORIAL HOSPITAL",
+  "object_id": "202622299349301027",
+  "org_name": "IROQUOIS MEMORIAL HOSPITAL & RESIDENT HOME",
+  "rank": "87",
+  "raw_fap_url": "HTTPS://IROQUOISMEMORIAL.COM/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://iroquoismemorial.com/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

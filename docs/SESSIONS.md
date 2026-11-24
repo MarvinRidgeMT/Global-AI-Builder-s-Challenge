@@ -184,6 +184,14 @@ Adds one registration line per eval to `eval/run_all.py`; never edits `billback/
   say it is the organization-wide answer. `fap_url` is the policy link the hospital gave the IRS (useful for "read it
   live"). The CMS links were computed with #17's `data/cms_hospitals.csv` + `hospital_names.covers_distinctive` at
   `3733fcc`; after #17 merges, re-run `python scripts/irs/link_irs_to_cms.py` (no args) to refresh.
+- **Bulk-read policies (`cov/bulk-read`)**: `data/bulk_policies/<slug>.json`, one per target in
+  `data/bulk_policies/targets.csv`. `status` is `read_ok` or `failed` (+ `failure`, `detail`). A `read_ok` record has
+  `rules` (the reader's PolicyRules JSON, same schema as `cache/policies/*.json`, quotes checked by code), `source_url`,
+  `final_url`, `sha256` (of the PDF or page text; PDFs are not committed), `retrieved_at`, `model`, `cost_usd`, `seconds`,
+  `reader_version`, `detector`, `irs_facilities` (`object_id` + `facility_index`) and `cms_ids` (CMS hospitals linked to
+  that filer). **Week-2:** to mark these hospitals "policy read", `scripts/link_cms_to_policies.py` can take `cms_ids`
+  from each `read_ok` record. I haven't edited your script; tell me here if you want the regenerated outputs in a PR.
+  These policies are not in `cache/policies/` and not person-checked (`eval/bulk_spotcheck_TODO.csv`, B).
 - Dependency requests: none (stdlib + the system `unzip` for the IRS Deflate64 zips; `rapidfuzz` is already pinned via #17).
 - Fixtures: synthetic Schedule H XML snippets in `backend/tests/fixtures/irs/` (no real people, public-filing shapes only).
 - Requests to other sessions:

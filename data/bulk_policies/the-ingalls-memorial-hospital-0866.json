@@ -1,0 +1,135 @@
+{
+ "bytes": 444878,
+ "cms_ids": [
+  "140191"
+ ],
+ "cost_usd": 0.0729,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://tinyurl.com/Ingalls-FAP",
+ "final_url": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/pdfs/adult-pdfs/patients-and-visitors/patients/ingalls-financial-assistance/a040-financial-assistance-discounts-collections-policy-1--ingalls.pdf",
+ "input_tokens": 31309,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202611349349300726"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1028,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:20+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Application requires patient to certify existence and value of assets owned; assets, liabilities and expenses may also be considered for special circumstances/higher discount.",
+   "evidence": {
+    "confidence": 0.7,
+    "page": 7,
+    "quote": "Certify the existence of assets owned by the patient and provide documentation of the value of such assets.",
+    "status": "unclear",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 4,
+    "quote": "b) For patients whose Family Income is 201% to 600% of the Federal",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "80% discount off total Patient Balance Due; patient billed no more than AGB if lower",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": 201.0,
+     "value": 80.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 3,
+    "quote": "a) For patients whose Family Income is 200% of the Federal Poverty Guidelines or less, the discount will be 100% of the total Patient Balance Due.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Ingalls Memorial Hospital (UChicago Medicine Ingalls Memorial)",
+  "hospital_state": "IL",
+  "how_to_apply": "Call (708) 331-1100; email billinginquiry@uchicagomedicine.org; write to University of Chicago Medicine, Ingalls Memorial FAP Application Processing, One Ingalls Drive, Harvey IL 60426-9988; or visit uchicagomedicine.org.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "Uninsured patients are deemed eligible for a 100% discount if homeless, deceased with no estate, mentally incapacitated, Medicaid eligible, or enrolled in programs such as WIC, SNAP, or LIHEAP.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "asset_test",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 33,
+   "retrieved_at": "2026-11-24",
+   "sha256": "c13dd1854fa7e0858ad7459a6c3c8dabe6e4fee94c238f183171faee19488de6",
+   "url": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/pdfs/adult-pdfs/patients-and-visitors/patients/ingalls-financial-assistance/a040-financial-assistance-discounts-collections-policy-1--ingalls.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy also offers a Medical Indigency Discount (patient not required to pay more than 20% of Family Income) and a 40% self-pay discount for uninsured patients not otherwise qualifying.",
+   "Asset treatment is unclear: assets must be certified on the application, but the policy does not say assets are counted in the eligibility determination.",
+   "No application deadline found; policy says patients may request consideration at any time, including during collections.",
+   "Issue date is blank ('Click here to enter a date'); reviewed dates listed through June 2023; attachments show updates in 2025.",
+   "Applicants must first apply for public assistance programs such as Medicaid.",
+   "Free care band is the 200% FPL limit; discount band begins at 201%."
+  ]
+ },
+ "seconds": 8.5,
+ "sha256": "c13dd1854fa7e0858ad7459a6c3c8dabe6e4fee94c238f183171faee19488de6",
+ "source_url": "https://tinyurl.com/Ingalls-FAP",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "140191",
+  "ein": "362170866",
+  "facility_indexes": "1",
+  "facility_name": "INGALLS MEMORIAL HOSPITAL",
+  "object_id": "202611349349300726",
+  "org_name": "The Ingalls Memorial Hospital",
+  "rank": "62",
+  "raw_fap_url": "https://tinyurl.com/Ingalls-FAP",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://tinyurl.com/Ingalls-FAP"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

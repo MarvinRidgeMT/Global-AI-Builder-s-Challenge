@@ -1,0 +1,165 @@
+{
+ "bytes": 186456,
+ "cms_ids": [],
+ "cost_usd": 0.03734,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+ "final_url": "https://healthcare.ascension.org/-/media/healthcare/financial-assistance/illinois/fap/runningfile_ilchi_english_financial-assistance-policy.pdf",
+ "input_tokens": 11433,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202641349349309474"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202641349349309474"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202641349349309474"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202641349349309474"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202641349349309474"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202641349349309474"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1447,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:25+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "other",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.85,
+    "page": 3,
+    "quote": "submits a financial assistance application (an \"Application\") on or prior to the 240th day after the Patient's first discharge bill and the Application is approved by the Organization.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Patient may be ineligible if deemed to have sufficient assets to pay under an Asset Test based on asset categories in the FAP Application; assets exceeding 600% of the Patient's FPL amount may make the patient ineligible.",
+   "evidence": {
+    "confidence": 0.9,
+    "page": 4,
+    "quote": "A Patient with such assets that exceed 600% of such Patient's FPL amount may not be eligible for financial assistance.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 3,
+    "quote": "401% - 600% FPL 85%",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "Uninsured and insured patients: 95% sliding scale discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 251.0,
+     "value": 95.0
+    },
+    {
+     "description": "Uninsured and insured patients: 90% sliding scale discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 301.0,
+     "value": 90.0
+    },
+    {
+     "description": "Uninsured patients only: 85% sliding scale discount. Insured patients above 400% FPL may qualify only via the Means Test (medical debt).",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": 401.0,
+     "value": 85.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 3,
+    "quote": "Patients with income less than or equal to 250% of the Federal Poverty Level income (\"FPL\"), will be eligible for 100% discount on the portion of the charges in which the Patient is responsible following payment by an insurer, if any,",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 250.0
+  },
+  "hospital_name": "Alexian Brothers Health System, d/b/a Ascension Illinois affiliates",
+  "hospital_state": "IL",
+  "how_to_apply": "Application on the Organization's website, or call 833-272-7585, email amitafinancialassistance@ascension.org, or write Alexian Brothers Health System, Attention: Financial Assistance Department, PO Box 74008855, Chicago, IL 60674-8855",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "Presumptive scoring deems patients eligible for 100% charity care for homelessness, deceased with no estate, certain Medicaid situations, or enrollment in programs such as WIC, SNAP, or LIHEAP.",
+  "residency": {
+   "area": "State of Illinois (Illinois resident); also deemed in the Community if receiving continuity of care after qualifying at another Ascension Illinois affiliate facility",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 3,
+    "quote": "Financial assistance described in this section is limited to Patients that live in the Community:",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 6,
+   "retrieved_at": "2026-11-24",
+   "sha256": "a9b190861438a71368d42d4e776ab08289b9ac9b0a8e26697da9b8dd7526d779",
+   "url": "https://healthcare.ascension.org/-/media/healthcare/financial-assistance/illinois/fap/runningfile_ilchi_english_financial-assistance-policy.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Application window is counted from the patient's first discharge bill; late applications (after day 240) are still eligible but limited to the unpaid balance.",
+   "Insured patients above 400% FPL and uninsured above 600% FPL may qualify only through a Means Test based on medical debt.",
+   "Policy covers multiple hospitals: Alexian Brothers Medical Center - Elk Grove, Saint Joseph Hospital - Chicago, St. Alexius Medical Center - Hoffman Estates, Alexian Brothers Behavioral Health Hospital, and Employed Physician Practices; rules appear the same.",
+   "Insured patients 0-250% FPL get 100%; the 401-600% tier applies only to uninsured patients.",
+   "Policy effective date not stated.",
+   "Uninsured sliding-scale patients also have collections capped at 20% of family income over 12 months.",
+   "Application deadline is the 240th day after first discharge bill; counted_from set to other because it is the first discharge bill, not exactly the discharge date or post-discharge billing statement."
+  ]
+ },
+ "seconds": 9.23,
+ "sha256": "a9b190861438a71368d42d4e776ab08289b9ac9b0a8e26697da9b8dd7526d779",
+ "source_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "362235165",
+  "facility_indexes": "1 2 3 4 5 6",
+  "facility_name": "PRESENCE SAINT JOSEPH HOSPITAL",
+  "object_id": "202641349349309474",
+  "org_name": "Presence Chicago Hospitals Network",
+  "rank": "68",
+  "raw_fap_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://healthcare.ascension.org/financial-assistance/illinois"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

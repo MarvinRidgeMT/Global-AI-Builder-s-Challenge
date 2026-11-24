@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "210040"
+ ],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202641339349300319"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:15+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.lifebridgehealth.org/MAIN/FINANCIAL-ASSISTANCE",
+ "status": "failed",
+ "target": {
+  "cms_ids": "210040",
+  "ein": "521372665",
+  "facility_indexes": "1",
+  "facility_name": "NORTHWEST HOSPITAL CENTER INC",
+  "object_id": "202641339349300319",
+  "org_name": "NORTHWEST HOSPITAL CENTER INC",
+  "rank": "122",
+  "raw_fap_url": "HTTPS://WWW.LIFEBRIDGEHEALTH.ORG/MAIN/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state MD",
+  "state": "MD",
+  "tax_year": "2024",
+  "url": "https://www.lifebridgehealth.org/MAIN/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

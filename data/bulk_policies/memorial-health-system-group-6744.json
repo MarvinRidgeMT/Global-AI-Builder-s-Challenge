@@ -1,0 +1,153 @@
+{
+ "bytes": 135351,
+ "cms_ids": [
+  "140135",
+  "141339",
+  "141352"
+ ],
+ "cost_usd": 0.04559,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://memorial.health/FINANCIAL/ASSISTANCE",
+ "final_url": "https://memorial.health/Resources/624611f7-62c7-450e-8387-282df0132daa/MH-Financial-Assistance-Policy- Accessible.pdf",
+ "input_tokens": 16111,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202622299349301912"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202622299349301912"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202622299349301912"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202622299349301912"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202622299349301912"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1337,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:53+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 5,
+    "quote": "The patient may apply for financial assistance up to 240 days from the first post-discharge billing statement.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "MH examines available assets (checking, savings, stocks, CDs, mutual funds, HSA/FSA) as an indicator of income, excluding $2,000 single/$3,000 married liquid assets plus $500 per additional dependent, primary residence, personal property, vehicles, pension assets, business equity below $50,000, and others at discretion.",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 3,
+    "quote": "MH will examine available assets as an indicator of income for comparison to poverty guidelines, but will exclude from consideration the following Assets:",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.6,
+    "page": 7,
+    "quote": "An Uninsured patient who has Income greater than 301% of federal poverty guidelines will be eligible for partial financial assistance if what is owed is more than the maximum patient out-of-pocket responsibility as identified in the Schedule of Income Guidelines.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": null,
+   "tiers": [
+    {
+     "description": "Uninsured patients above 300% FPL get partial assistance: charges above a maximum out-of-pocket (20% of family income in 12 months) are discounted 100%. An automatic Uninsured Patient Discount applies to all uninsured patients; Exhibit 1 schedule not included.",
+     "discount_type": "other",
+     "fpl_max_percent": null,
+     "fpl_min_percent": 301.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 7,
+    "quote": "An Uninsured patient is eligible for 100% financial assistance with Income up to 300% of federal poverty guidelines.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0
+  },
+  "hospital_name": "Memorial Health (MH) \u2013 Decatur Memorial Hospital and Affiliates",
+  "hospital_state": "IL",
+  "how_to_apply": "Submit the Financial Assistance Application Form with supporting documents by mail, email or in person at Patient Financial Services offices; contact details are in the Memorial Health Facility Directory (Exhibit 5), not included.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "10/01/2016 (last reviewed/approved 08/23/24)",
+  "presumptive_eligibility": "Uninsured patients are presumptively eligible if homeless, deceased with no estate, enrolled in TANF/SNAP/WIC/LIHEAP, bankrupt recently, incarcerated, and similar categories.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "discount"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 10,
+   "retrieved_at": "2026-11-24",
+   "sha256": "817b8a4cd816fb34b3ad1efa58da08656c9645b407bb0a2f607249118b284f3d",
+   "url": "https://memorial.health/Resources/624611f7-62c7-450e-8387-282df0132daa/MH-Financial-Assistance-Policy- Accessible.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Discount above 300% FPL depends on the Schedule of Income Guidelines (Exhibit 1), which is not in the text, so the upper discount limit is null.",
+   "Policy says free care up to 300% FPL but partial assistance for income 'greater than 301%', leaving a gap at 300-301%.",
+   "Insured patients may qualify if income is below 300% FPL and they show proof of listed categories (e.g., Medicaid eligibility, SNAP).",
+   "Policy lists a $0 free-care ceiling inconsistency: uninsured patients receive an automatic Uninsured Patient Discount regardless of income.",
+   "Residency is not a required criterion; policy says assistance is not judged on residency, but this is not an explicit residency rule.",
+   "Maximum out-of-pocket is 20% of family income per 12 months for those above 300% FPL.",
+   "Affiliates covered: Decatur, Lincoln, Jacksonville, Springfield, Taylorville Memorial Hospitals."
+  ]
+ },
+ "seconds": 9.44,
+ "sha256": "817b8a4cd816fb34b3ad1efa58da08656c9645b407bb0a2f607249118b284f3d",
+ "source_url": "https://memorial.health/FINANCIAL/ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "140135 141339 141352",
+  "ein": "900756744",
+  "facility_indexes": "1 2 3 4 5",
+  "facility_name": "SPRINGFIELD MEMORIAL HOSPITAL",
+  "object_id": "202622299349301912",
+  "org_name": "MEMORIAL HEALTH SYSTEM GROUP",
+  "rank": "95",
+  "raw_fap_url": "MEMORIAL.HEALTH/FINANCIAL/ASSISTANCE",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://memorial.health/FINANCIAL/ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

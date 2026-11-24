@@ -1,0 +1,156 @@
+{
+ "bytes": 179534,
+ "cms_ids": [
+  "140103"
+ ],
+ "cost_usd": 0.03006,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.stbh.org/PATIENTS/FINANCIAL-SERVICES/",
+ "final_url": "https://www.stbh.org/wp-content/uploads/Financial-Assistance-Policy-2025.pdf",
+ "input_tokens": 8376,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202612519349301841"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1331,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:30+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.75,
+    "page": 2,
+    "quote": "the hospital will extend a 50% discount to uninsured residents of Illinois whose family income is no more than 600% of the Federal Poverty Guidelines.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "Income above 200% but less than 300% of FPL: financial responsibility of 25% of the bill",
+     "discount_type": "pays_percent_of_charges",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 200.0,
+     "value": 25.0
+    },
+    {
+     "description": "Income above 300% but less than 400% of FPL: responsibility of 50% of the balance",
+     "discount_type": "pays_percent_of_charges",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 300.0,
+     "value": 50.0
+    },
+    {
+     "description": "Income above 400% but less than 500% of FPL: responsibility of 75% of the balance",
+     "discount_type": "pays_percent_of_charges",
+     "fpl_max_percent": 500.0,
+     "fpl_min_percent": 400.0,
+     "value": 75.0
+    },
+    {
+     "description": "Uninsured Illinois residents with family income up to 600% FPL and account balance over $300 get a 50% discount under the Hospital Uninsured Patient Discount Act",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": 500.0,
+     "value": 50.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.8,
+    "page": 2,
+    "quote": "Based on family income standards if the total reported family income falls below 200% of the Federal Poverty (FPL) guidelines, the entire account (excluding luxury items) is charged to charity care.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Saint Bernard Hospital and Health Care Center",
+  "hospital_state": "IL",
+  "how_to_apply": "Application available on the St Bernard Hospital website or from the Patient Accounts Department; hospital at 326 West 64th Street, Chicago, Illinois 60621.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "Uninsured patients are presumptively eligible based on verified homelessness, deceased with no estate, mental incapacitation, Medicaid eligibility, WIC, SNAP, free lunch program, LIHEAP, community program enrollment, or grant assistance.",
+  "residency": {
+   "area": "Illinois residents (required for the 50% uninsured discount under the Hospital Uninsured Patient Discount Act); residency for the charity care tiers is not stated",
+   "evidence": {
+    "confidence": 0.7,
+    "page": 2,
+    "quote": "All uninsured patients (with an account balance greater than $300.00 and a resident of the State of Illinois) will be eligible for this immediate 50 % discount",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "discount",
+   "residency",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 3,
+   "retrieved_at": "2026-11-24",
+   "sha256": "2d77ad001260ffbfe6883ee9279abe160aabee40db4262d6b849819122d2aada",
+   "url": "https://www.stbh.org/wp-content/uploads/Financial-Assistance-Policy-2025.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Tiers for 200-500% FPL are described as 'above X but less than Y'; the boundaries at exactly 200%, 300%, 400% and 500% are not clearly addressed.",
+   "The 50% uninsured discount up to 600% FPL requires Illinois residency and balance over $300; for incomes 200-500% FPL the charity tiers (25%/50%/75% responsibility) may be more generous or less generous than 50% off, so the policy does not clearly say which applies.",
+   "The screening tiers are described for uninsured outpatients through the EIT system, and the same standards are applied to insured patients' self-pay balances.",
+   "Free care threshold says 'below 200%' rather than 'at or below'.",
+   "No application deadline, effective date, or asset test is stated."
+  ]
+ },
+ "seconds": 9.18,
+ "sha256": "2d77ad001260ffbfe6883ee9279abe160aabee40db4262d6b849819122d2aada",
+ "source_url": "https://www.stbh.org/PATIENTS/FINANCIAL-SERVICES/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "140103",
+  "ein": "362264414",
+  "facility_indexes": "1",
+  "facility_name": "ST BERNARD HOSPITAL",
+  "object_id": "202612519349301841",
+  "org_name": "ST BERNARD HOSPITAL",
+  "rank": "70",
+  "raw_fap_url": "HTTPS://WWW.STBH.ORG/PATIENTS/FINANCIAL-SERVICES/",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2025",
+  "url": "https://www.stbh.org/PATIENTS/FINANCIAL-SERVICES/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

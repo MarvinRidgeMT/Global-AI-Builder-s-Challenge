@@ -1,0 +1,164 @@
+{
+ "bytes": 260261,
+ "cms_ids": [
+  "140181"
+ ],
+ "cost_usd": 0.04155,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.southshorehospital.com/fap-summary/",
+ "final_url": "https://www.southshorehospital.com/wp-content/uploads/2023/10/December-2022-FINANCIAL-ASSISTANCE-POLICY-SSH-.pdf",
+ "input_tokens": 13643,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202543189349310174"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1426,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:11+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 360,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 2,
+    "quote": "it ends on the 360th day after Hospital provides the individual with the first Post-Discharge billing statement for the Emergency Treatment or Medically Necessary Care provided.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Financial/demographic information may include liquid assets and a credit report; how assets affect eligibility is not specified.",
+   "evidence": {
+    "confidence": 0.6,
+    "page": 5,
+    "quote": "B. Liquid assets,",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.3,
+    "page": 9,
+    "quote": "Uninsured/Underinsured Discount Grid for Financial Assistance Patients",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "Exhibit A grid: 95% row, income up to 200% FPL (interpretation of garbled grid; percentage likely the discount)",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 200.0,
+     "fpl_min_percent": 100.0,
+     "value": 95.0
+    },
+    {
+     "description": "Exhibit A grid: 90% row up to 300% FPL (interpretation of garbled grid)",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 200.0,
+     "value": 90.0
+    },
+    {
+     "description": "Exhibit A grid: 85% row up to 400% FPL (interpretation of garbled grid)",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 300.0,
+     "value": 85.0
+    },
+    {
+     "description": "Exhibit A grid: 80% row up to 500% FPL (interpretation of garbled grid)",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 500.0,
+     "fpl_min_percent": 400.0,
+     "value": 80.0
+    },
+    {
+     "description": "Grid lists 600% as the top income level; the discount for this band is not clearly stated",
+     "discount_type": "other",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": 500.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 9,
+    "quote": "100% $24,280 $32,920 $41,560 $50,200 $58,840 $67,480 $76,120 $84,760 $93,400 $102,040",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 100.0
+  },
+  "hospital_name": "South Shore Hospital",
+  "hospital_state": "IL",
+  "how_to_apply": "Online at www.southshorehospital.com; call 773-356-5000; in person with a Financial Counselor at 8012 S. Crandon Avenue, Chicago, IL; or mail to South Shore Hospital, 8012 S. Crandon Avenue, Chicago, Illinois, 60617, ATTN: Director Patient Financial Services.",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "January 1, 2021",
+  "presumptive_eligibility": "Homelessness, deceased with no estate, mental incapacitation, Medicaid eligible, or enrollment in WIC, SNAP, free lunch, LIHEAP and similar programs gives a complete write-off.",
+  "residency": {
+   "area": "Illinois resident",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 4,
+    "quote": "Any person seeking Financial Assistance under this Policy must be an Illinois resident.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "asset_test"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 9,
+   "retrieved_at": "2026-11-24",
+   "sha256": "9ab9fa3c852fdd796234107fdd5e7217a95644cab11e67cf4339a9d4f0219271",
+   "url": "https://www.southshorehospital.com/wp-content/uploads/2023/10/December-2022-FINANCIAL-ASSISTANCE-POLICY-SSH-.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "Exhibit A grid is garbled; the meaning of the percentages (95%, 90%, 85%, 80%) and of the FPL bands is inferred, and the free-care limit is not explicitly stated.",
+   "Free care is explicit only via presumptive eligibility; the 100% FPL free-care value is a low-confidence interpretation.",
+   "Self-pay (uninsured) patients get the lesser of AGB or 25% of cost automatically, and the maximum collected from uninsured patients at or below 600% FPL is 25% of household gross income.",
+   "Underinsured assistance is limited to the co-pay, deductible or coinsurance.",
+   "Awards are valid for 180 days.",
+   "Notification Period (120 days) differs from the 360-day Application Period."
+  ]
+ },
+ "seconds": 9.86,
+ "sha256": "9ab9fa3c852fdd796234107fdd5e7217a95644cab11e67cf4339a9d4f0219271",
+ "source_url": "https://www.southshorehospital.com/fap-summary/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "140181",
+  "ein": "361799520",
+  "facility_indexes": "1",
+  "facility_name": "South Shore Hospital Corporation",
+  "object_id": "202543189349310174",
+  "org_name": "South Shore Hospital Corporation",
+  "rank": "55",
+  "raw_fap_url": "https://www.southshorehospital.com/fap-summary/",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.southshorehospital.com/fap-summary/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

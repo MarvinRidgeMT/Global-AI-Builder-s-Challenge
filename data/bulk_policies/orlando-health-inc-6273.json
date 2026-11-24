@@ -1,0 +1,191 @@
+{
+ "bytes": 424738,
+ "cms_ids": [
+  "010101",
+  "100217",
+  "100291",
+  "100302"
+ ],
+ "cost_usd": 0.04216,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.baptisthealthal.com/patient-financial-resources/billing-insurance-questions",
+ "final_url": "https://orlandohealth.getbynder.com/asset/87f94485-6964-4247-8adc-2ad1e494040f/Baptist-Health-Financial-Assistance-Policy-04-2026_English_508.pdf",
+ "input_tokens": 15052,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 11,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 12,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 13,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 14,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 15,
+   "object_id": "202632299349302063"
+  },
+  {
+   "facility_index": 16,
+   "object_id": "202632299349302063"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1206,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:08+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 5,
+    "quote": "This period ends after the 240th day after the first post patient discharge statement.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Applicants must disclose assets convertible to cash and unnecessary for daily living; Baptist Health may clarify assets found or available lines of credit during screening.",
+   "evidence": {
+    "confidence": 0.75,
+    "page": 3,
+    "quote": "e. Disclosure of assets that are convertible to cash and unnecessary for daily living.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.6,
+    "page": 3,
+    "quote": "Uninsured individuals or family/households who meet three hundred percent (300%) or below of FPG will qualify for financial assistance for their financial responsibility for services that are eligible in this policy.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.6,
+    "page": 3,
+    "quote": "Uninsured individuals or family/households who meet three hundred percent (300%) or below of FPG will qualify for financial assistance for their financial responsibility for services that are eligible in this policy.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0
+  },
+  "hospital_name": "Baptist Health",
+  "hospital_state": "AL",
+  "how_to_apply": "Complete and submit a Guarantor Financial Statement Application (GFSA); Brookwood: (888) 233-7868; Citizens, Princeton, Shelby, Walker: (205) 592-1216 or (800) 443-1039; mail: Baptist Health Brookwood Hospital, Centralized Financial Assistance Center, PO Box 223849, Dallas TX 75222-3849; or apply via the Baptist Health website.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "04/01/2026",
+  "presumptive_eligibility": "Uninsured or underinsured patients who are discharged to a skilled nursing facility, documented homeless, deceased with no estate, or have a bankruptcy discharge order are presumed eligible, as are those identified by an independent eligibility assessment scoring.",
+  "residency": {
+   "area": "Patients/Guarantors must reside where Baptist Health operates acute care facilities.",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 3,
+    "quote": "Patients/Guarantors, who meet eligibility requirements and reside where Baptist Health operates acute care facilities, will be offered financial assistance.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "asset_test"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 9,
+   "retrieved_at": "2026-11-24",
+   "sha256": "0d81b3f3ee402a4bf08449192610c8ff1f9183f0ff34ffd5095398c81e10f818",
+   "url": "https://orlandohealth.getbynder.com/asset/87f94485-6964-4247-8adc-2ad1e494040f/Baptist-Health-Financial-Assistance-Policy-04-2026_English_508.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "The policy does not state that the 300% FPG threshold is 100% free care or what discount applies; it says only that patients qualify for financial assistance, so the free-care and discount values are uncertain. It also says it uses guidelines when determining eligibility for free care.",
+   "Insured patients qualify only at 225% FPG or below for their self-pay after insurance balance; uninsured patients qualify at 300% or below.",
+   "Patients with balances exceeding 15% of household income and income up to 500% FPG (medically indigent/catastrophic) will be considered for free care.",
+   "Patients must exhaust all funding sources and apply for Medicaid if they appear to qualify before receiving assistance.",
+   "Exceptions may be granted by leadership in limited circumstances; transplant, elective and other services are excluded.",
+   "The application period ends at the later of 240 days after the first post-discharge statement or at least 30 days after the ECA notice."
+  ]
+ },
+ "seconds": 8.63,
+ "sha256": "0d81b3f3ee402a4bf08449192610c8ff1f9183f0ff34ffd5095398c81e10f818",
+ "source_url": "https://www.baptisthealthal.com/patient-financial-resources/billing-insurance-questions",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "010101 100217 100291 100302",
+  "ein": "591726273",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16",
+  "facility_name": "BAPTIST HEALTH BROOKWOOD HOSPITAL",
+  "object_id": "202632299349302063",
+  "org_name": "ORLANDO HEALTH INC",
+  "rank": "179",
+  "raw_fap_url": "https://www.baptisthealthal.com/patient-financial-resources/billing-insurance-questions",
+  "reason": "b: system with 4 linked CMS hospitals",
+  "state": "AL",
+  "tax_year": "2024",
+  "url": "https://www.baptisthealthal.com/patient-financial-resources/billing-insurance-questions"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

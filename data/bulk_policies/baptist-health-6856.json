@@ -1,0 +1,158 @@
+{
+ "bytes": 57615,
+ "cms_ids": [
+  "040051",
+  "040076",
+  "040114",
+  "041312",
+  "041321"
+ ],
+ "cost_usd": 0.04389,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [
+  "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable"
+ ],
+ "fetched_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+ "final_url": "https://app-bhns01saas32d4fp001.cms.optimizely.com/globalassets/documents/financial-assistance/baptist-health-collection-policy-.pdf",
+ "input_tokens": 18357,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202513179349303796"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202513179349303796"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202513179349303796"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202513179349303796"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202513179349303796"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202513179349303796"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202513179349303796"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 718,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:00+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "other",
+   "days": 120,
+   "evidence": {
+    "confidence": 0.7,
+    "page": 2,
+    "quote": "Patients are given 120 days to apply for financial assistance.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Baptist Health",
+  "hospital_state": "AR",
+  "how_to_apply": "Applications available from Admissions, Social Work, Patient Financial Services or the external patient balance vendor; also at https://www.baptist-health.com/patients-visitors/insurance-financial-assistance/",
+  "income_basis": "unclear",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "Baptist Health uses the PARO predictive software model on public record data to identify patients likely to qualify for financial assistance even if they do not apply.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 5,
+   "retrieved_at": "2026-11-24",
+   "sha256": "628f66a62261d3c82b604a66b67d7874003862aa6736319a8fbb9017d4aa16e4",
+   "url": "https://app-bhns01saas32d4fp001.cms.optimizely.com/globalassets/documents/financial-assistance/baptist-health-collection-policy-.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable",
+   "This document is a Hospital Collection Policy, not a full Financial Assistance Policy; it contains no FPL thresholds, discount tiers, eligibility criteria, or effective date.",
+   "The 120-day application window appears in both the early-out vendor stage and the collection agency stage; the start point is not clearly defined (statements/collection stage timeline), so counted_from is 'other'.",
+   "State inferred from the Arkansas code citation (Ark. Code Ann.); the policy does not name the state explicitly.",
+   "The PARO model mentions asset estimates, but no section states that assets are counted when determining financial assistance eligibility.",
+   "Page 5 has no text layer and appears blank."
+  ]
+ },
+ "seconds": 5.69,
+ "sha256": "628f66a62261d3c82b604a66b67d7874003862aa6736319a8fbb9017d4aa16e4",
+ "source_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "040051 040076 040114 041312 041321",
+  "ein": "710236856",
+  "facility_indexes": "1 2 3 4 5 6 7",
+  "facility_name": "BAPTIST HEALTH MED CTR LITTLE ROCK",
+  "object_id": "202513179349303796",
+  "org_name": "Baptist Health",
+  "rank": "173",
+  "raw_fap_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+  "reason": "b: system with 5 linked CMS hospitals",
+  "state": "AR",
+  "tax_year": "2024",
+  "url": "https://www.baptist-health.com/billing-insurance-financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,126 @@
+{
+ "bytes": 220902,
+ "cms_ids": [],
+ "cost_usd": 0.02938,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://ucsfbenioffchildrens.org/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.ucsfbenioffchildrens.org/-/media/project/ucsf/ucsf-bch/pdf/financial-pdfs/self_pay_discount_policy_30406.pdf?rev=94297002d5a14d7e81937ba9d78a6155",
+ "input_tokens": 10139,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202641359349311044"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 910,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:27+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.4,
+    "page": 2,
+    "quote": "Has Family Income at or below 400% of the Federal Poverty Level (FPL); or",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.75,
+    "page": 1,
+    "quote": "Full Charity Care Patient: A patient who:\n1. Is a Self-Pay Patient; and\n2. Has Family Income at or below 400% of the Federal Poverty Level (FPL).",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0
+  },
+  "hospital_name": "UCSF Medical Center (UCSF Health)",
+  "hospital_state": "CA",
+  "how_to_apply": "This is the self-pay discount policy; no application is needed for uninsured self-pay discounts. Appeals go to Self-Pay Billing Office Assistant Director, UCSF Medical Center, Patient Financial Services, Box 0810, San Francisco, CA 94143-0810.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "Last Approval: 07/2025",
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": "U.S. residents",
+   "evidence": {
+    "confidence": 0.9,
+    "page": 3,
+    "quote": "The policy applies to U.S. residents who are either Self-Pay Patient or Insured Patients (Type I or Type II) with substantial patient liability.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 5,
+   "retrieved_at": "2026-11-24",
+   "sha256": "d20ade66a92b988c2041ad0b3c3575c7a31f0d1915fa09f4f678e278526e1c92",
+   "url": "https://www.ucsfbenioffchildrens.org/-/media/project/ucsf/ucsf-bch/pdf/financial-pdfs/self_pay_discount_policy_30406.pdf?rev=94297002d5a14d7e81937ba9d78a6155"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "This is the Self-Pay Discount Policy (3.04.06); the full financial assistance rules are in policy 3.04.07, which is not provided.",
+   "The Full Charity Care definition requires self-pay status and income at or below 400% FPL, but the policy does not state explicitly that care is 100% free for that group beyond the definition of charity care as free care.",
+   "The High Medical Cost Charity Care definition lists its criteria with 'or' and gives no discount amount.",
+   "The only discount amounts stated are 70% off facility charges and 50% off professional charges for self-pay patients not qualifying for Financial Assistance and for Type I insured patients; these are not tied to FPL, so no tiers were extracted.",
+   "Insured patients are eligible only as High Medical Cost Charity Care or Type I; Type II receives no discount.",
+   "No application deadline was stated."
+  ]
+ },
+ "seconds": 6.68,
+ "sha256": "d20ade66a92b988c2041ad0b3c3575c7a31f0d1915fa09f4f678e278526e1c92",
+ "source_url": "https://ucsfbenioffchildrens.org/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "940382330",
+  "facility_indexes": "1",
+  "facility_name": "CHILDREN'S HOSP & RSRCH CTR AT OAKLAND",
+  "object_id": "202641359349311044",
+  "org_name": "CHILDREN'S HOSPITAL & RESEARCH CENTER AT OAKLAND",
+  "rank": "11",
+  "raw_fap_url": "HTTPS://UCSFBENIOFFCHILDRENS.ORG/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://ucsfbenioffchildrens.org/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

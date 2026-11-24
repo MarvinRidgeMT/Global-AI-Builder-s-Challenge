@@ -1,0 +1,128 @@
+{
+ "bytes": 363972,
+ "cms_ids": [],
+ "cost_usd": 0.04392,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://hph.care/patient-financial-services/",
+ "final_url": "https://hph.care/wp-content/uploads/2026/09/FB.300-Financial-Assistance-Policy-Updated-8.21.26-1.pdf",
+ "input_tokens": 16524,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202612299349301956"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1087,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:10+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 5,
+    "quote": "An application for financial assistance may be submitted up to 240 days after the date of the first post - discharge statement.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Eligibility is based on a combination of family income and assets. Documentation covers checking, savings, money market, CDs, real estate excluding primary residence, exempt personal property, retirement accounts and other investments. The maximum collectible amount protection applies to patients with assets under 600% of FPL.",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 5,
+    "quote": "Eligibility will be based on Illinois residency and a combination of family income and assets.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 4,
+    "quote": "Uninsured patients with annual family incomes exceeding 200% but equal to or less than 600% of the Federal Poverty Income Guidelines will be eligible for a partial discount of 72% off of charges.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "Uninsured patients with incomes exceeding 200% but at or below 600% FPL receive a 72% discount off of charges, based on the amount generally billed.",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": 200.0,
+     "value": 72.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 4,
+    "quote": "For eligible services, full free care will be provided to patients, or their guarantors, who are uninsured and with annual family incomes equal to or less than 200% of the Federal Poverty Income Guidelines.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Humboldt Park Health",
+  "hospital_state": "IL",
+  "how_to_apply": "Submit a signed financial assistance request form to Humboldt Park Health, 1044 N. Francisco Avenue, Chicago, IL 60622; www.HPH.care; 773-302-8708.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": false,
+  "needs_human_review": false,
+  "policy_effective_date": "8/27/2018",
+  "presumptive_eligibility": "Presumptive eligibility may be granted based on circumstances such as homelessness, Medicaid eligibility, SNAP/WIC enrollment, bankruptcy, or an electronic predictive screening model.",
+  "residency": {
+   "area": "Illinois residents; relocating to Illinois solely to receive health care benefits does not satisfy the requirement.",
+   "evidence": {
+    "confidence": 0.97,
+    "page": 4,
+    "quote": "To qualify for assistance, patients must be Illinois residents.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 11,
+   "retrieved_at": "2026-11-24",
+   "sha256": "f52a0704b3d312cedaefbed7bb7c1dc3f3dc7b43e5ec6155739306548746b31e",
+   "url": "https://hph.care/wp-content/uploads/2026/09/FB.300-Financial-Assistance-Policy-Updated-8.21.26-1.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Free care and discounts apply only to uninsured patients.",
+   "Policy also describes a Maximum Collectible Amount (25% of family income) for uninsured patients at or below 600% FPL with assets under 600% FPL.",
+   "Policy mentions a general guideline of 200% of poverty level for comparison if the patient is ineligible for state assistance.",
+   "Review dates list 'August 2026', which may be a typo."
+  ]
+ },
+ "seconds": 7.78,
+ "sha256": "f52a0704b3d312cedaefbed7bb7c1dc3f3dc7b43e5ec6155739306548746b31e",
+ "source_url": "https://hph.care/patient-financial-services/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "361564290",
+  "facility_indexes": "1",
+  "facility_name": "1 HUMBOLDT PARK HEALTH",
+  "object_id": "202612299349301956",
+  "org_name": "HUMBOLDT PARK HEALTH",
+  "rank": "53",
+  "raw_fap_url": "https://hph.care/patient-financial-services/",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://hph.care/patient-financial-services/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

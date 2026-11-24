@@ -1,0 +1,126 @@
+{
+ "bytes": 183784,
+ "cms_ids": [
+  "050026"
+ ],
+ "cost_usd": 0.03923,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.sharp.com/PATIENT/BILLING/FINANCIAL-ASSISTANCE.CFM",
+ "final_url": "https://assets.ctfassets.net/pxcfulgsd9e2/1cvmg5puIn212bCvg4cEK5/04dc069b5d62448b64fe64f829461a91/Sharp_HealthCare_Financial_Assistance_Policy.pdf",
+ "input_tokens": 14482,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202622269349303267"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1027,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:05:48+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.93,
+    "page": 8,
+    "quote": "No Application Deadlines: Hospitals cannot impose time limits for charity care or discounted payment consideration.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": false,
+   "details": "Hospitals will not look at a patient's savings or property when deciding on charity care.",
+   "evidence": {
+    "confidence": 0.97,
+    "page": 7,
+    "quote": "D. No Asset Check: Hospitals will not look at a patient\u2019s savings or property when deciding on charity care.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.6,
+    "page": 6,
+    "quote": "Uninsured patients have family income over 400% of FPL (they may qualify for Cash Price).",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 7,
+    "quote": "Uninsured patients with family income at or below 400% of the Federal Poverty Level (FPL) qualify for free care (Charity Care).",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0
+  },
+  "hospital_name": "Sharp HealthCare",
+  "hospital_state": "CA",
+  "how_to_apply": "Complete the Sharp HealthCare Financial Assistance Application; call 858-499-2400, use sharp.com/billing/financial-assistance or the Sharp app, or mail to Sharp HealthCare, Attn: Charity Care Application, 8695 Spectrum Center Blvd., San Diego, CA 92123.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "6-3-2026",
+  "presumptive_eligibility": "Presumptive charity without application for deceased patients with no spouse, insurance or estate, homeless patients, ED patients who cannot be billed, and domestic violence victims.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "discount"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 11,
+   "retrieved_at": "2026-11-24",
+   "sha256": "c561d005a0b302dbbb39b3a2ceb5f5c754b5787368dee4d7d6aa654a0f1625df",
+   "url": "https://assets.ctfassets.net/pxcfulgsd9e2/1cvmg5puIn212bCvg4cEK5/04dc069b5d62448b64fe64f829461a91/Sharp_HealthCare_Financial_Assistance_Policy.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Insured patients qualify for free care at or below 400% FPL only if out-of-pocket medical expenses exceed 10% of family income in the past 12 months.",
+   "Above 400% FPL: the policy mentions sliding-scale discounts 'within this range' (unclear range), a 25% self-pay discount for uninsured accounts, and Cash Price/flat rates; no FPL-based discount tiers are given, so discount tiers are empty and the discount max FPL of 400 is the free-care limit only.",
+   "Special situations for patients over 400% FPL may be considered with manager approval.",
+   "Policy states there are no application deadlines, so days is 0; the applications note says to apply as soon as possible. Another statement says patients are presumed eligible for 180 days from the notice date.",
+   "Policy covers multiple Sharp hospitals; rules appear shared. Residency is not mentioned.",
+   "Medi-Cal and government program patients can get charity care for amounts those programs do not pay."
+  ]
+ },
+ "seconds": 7.73,
+ "sha256": "c561d005a0b302dbbb39b3a2ceb5f5c754b5787368dee4d7d6aa654a0f1625df",
+ "source_url": "https://www.sharp.com/PATIENT/BILLING/FINANCIAL-ASSISTANCE.CFM",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "050026",
+  "ein": "330449527",
+  "facility_indexes": "1",
+  "facility_name": "GROSSMONT HOSPITAL CORPORATION",
+  "object_id": "202622269349303267",
+  "org_name": "GROSSMONT HOSPITAL CORPORATION",
+  "rank": "5",
+  "raw_fap_url": "https://www.sharp.com/PATIENT/BILLING/FINANCIAL-ASSISTANCE.CFM",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.sharp.com/PATIENT/BILLING/FINANCIAL-ASSISTANCE.CFM"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

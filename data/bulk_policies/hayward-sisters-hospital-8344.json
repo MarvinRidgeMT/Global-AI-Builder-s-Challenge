@@ -1,0 +1,123 @@
+{
+ "bytes": 133149,
+ "cms_ids": [],
+ "cost_usd": 0.03471,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://strosehospital.org/FINANCIAL-ASSISTANCE/",
+ "final_url": "https://strosehospital.org/wp-content/uploads/2026/04/English-Charity-Care-Policy.pdf",
+ "input_tokens": 11855,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202632269349302693"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1100,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:39+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 8,
+    "quote": "There is no time limit for applying for Charity Care under this Charity Care Policy and St. Rose Hospital shall not deny eligibility based on the timing of a patient's application.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": false,
+   "details": "Monetary assets of the Patient Family are not considered for Charity Care eligibility, except as may be required for waiver or reduction of Medicare or Medi-Cal cost sharing amounts.",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 3,
+    "quote": "Except as may be required for waiver or reduction of Medicare or Medi-Cal cost sharing amounts, St. Rose Hospital shall not consider the monetary assets of the Patient Family when determining the Family Income or eligibility for Charity Care.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.7,
+    "page": 3,
+    "quote": "A Financially Qualified Patient is a patient who is both of the following: (i) a Self-Pay Patient or a Patient with High Medical Costs; and (ii) a patient whose Family Income does not exceed 400% of the Federal Poverty Level.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 3,
+    "quote": "A Financially Qualified Patient is a patient who is both of the following: (i) a Self-Pay Patient or a Patient with High Medical Costs; and (ii) a patient whose Family Income does not exceed 400% of the Federal Poverty Level.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0
+  },
+  "hospital_name": "St. Rose Hospital",
+  "hospital_state": "CA",
+  "how_to_apply": "Complete the Charity Care Application Form (Exhibit B); more information at https://www.StRoseHospital.org",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "Last Approved 11/2025",
+  "presumptive_eligibility": "Patients may be presumed eligible based on life circumstances such as homelessness, WIC participation, food stamp eligibility, bankruptcy, or being deceased with no estate.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "discount"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 10,
+   "retrieved_at": "2026-11-24",
+   "sha256": "cfe2bb16af4962fc3d4eadbaabe4cd1e9d92c1fbfa7d4dabf879826a18cbb558",
+   "url": "https://strosehospital.org/wp-content/uploads/2026/04/English-Charity-Care-Policy.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Charity care is 100% write-off for Financially Qualified Patients (family income up to 400% FPL) who are Self-Pay Patients or Patients with High Medical Costs; no separate discount tiers are listed in this policy, although it mentions discounted care under a separate Discounted Care Policy.",
+   "Insured patients are eligible only if they meet High Medical Costs criteria (out-of-pocket costs exceeding 10% of family income) or for Medicare/Medi-Cal cost-sharing waivers; Self-Pay Patients must be uninsured.",
+   "Application deadline: policy says there is no time limit, so days set to 0 and counted_from null.",
+   "Assets may be considered for waiver or reduction of Medicare cost-sharing amounts.",
+   "Residency is not addressed in the policy."
+  ]
+ },
+ "seconds": 7.01,
+ "sha256": "cfe2bb16af4962fc3d4eadbaabe4cd1e9d92c1fbfa7d4dabf879826a18cbb558",
+ "source_url": "https://strosehospital.org/FINANCIAL-ASSISTANCE/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "941668344",
+  "facility_indexes": "1",
+  "facility_name": "HAYWARD SISTERS HOSPITAL",
+  "object_id": "202632269349302693",
+  "org_name": "HAYWARD SISTERS HOSPITAL",
+  "rank": "21",
+  "raw_fap_url": "HTTPS://STROSEHOSPITAL.ORG/FINANCIAL-ASSISTANCE/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://strosehospital.org/FINANCIAL-ASSISTANCE/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

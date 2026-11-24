@@ -1,0 +1,175 @@
+{
+ "bytes": 1468465,
+ "cms_ids": [
+  "141320"
+ ],
+ "cost_usd": 0.08954,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [
+  "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable"
+ ],
+ "fetched_url": "https://www.myhorizonhealth.org/FINANCIALASSISTANCE",
+ "final_url": "https://www.myhorizonhealth.org/documents/financial assistance/FA-Policy-10-12-2026.pdf",
+ "input_tokens": 38650,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202533119349301503"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1224,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:49+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Assets will also be evaluated; no further detail on how.",
+   "evidence": {
+    "confidence": 0.5,
+    "page": 2,
+    "quote": "Assets will also be evaluated.",
+    "status": "stated",
+    "verified": false
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 3,
+    "quote": "231% - 250% 50%",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 250.0,
+   "tiers": [
+    {
+     "description": "90% of balance written off",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 170.0,
+     "fpl_min_percent": 151.0,
+     "value": 90.0
+    },
+    {
+     "description": "80% of balance written off",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 190.0,
+     "fpl_min_percent": 171.0,
+     "value": 80.0
+    },
+    {
+     "description": "70% of balance written off",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 210.0,
+     "fpl_min_percent": 191.0,
+     "value": 70.0
+    },
+    {
+     "description": "60% of balance written off",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 230.0,
+     "fpl_min_percent": 211.0,
+     "value": 60.0
+    },
+    {
+     "description": "50% of balance written off",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 250.0,
+     "fpl_min_percent": 231.0,
+     "value": 50.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 3,
+    "quote": "150% or less 100%",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 150.0
+  },
+  "hospital_name": "Hospital and Medical Foundation of Paris Inc. (dba Horizon Health)",
+  "hospital_state": "IL",
+  "how_to_apply": "Submit Horizon Health's financial assistance application to Horizon Health, 721 East Court St., Paris, IL 61944; phone (217) 466-4257; www.myhorizonhealth.org/financialassistance.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": "Edgar County and Clark County, plus listed surrounding zip codes. Exceptions: Horizon Health employees' covered lives and uninsured/underinsured employees regardless of county, patients who moved out of the service area within the last six months, and other circumstances approved by the CFO.",
+   "evidence": {
+    "confidence": 0.5,
+    "page": 1,
+    "quote": "This policy is applicable to all Horizon Health's patients who live in our service area, which is defined as all of Edgar County and Clark County, and the following zip codes in surrounding areas:",
+    "status": "stated",
+    "verified": false
+   },
+   "required": true
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "asset_test",
+   "residency",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 11,
+   "retrieved_at": "2026-11-24",
+   "sha256": "19ade4325a7f86758322e084404bc8c28336fb8bc2cc4b8a22bb6aa00462339e",
+   "url": "https://www.myhorizonhealth.org/documents/financial assistance/FA-Policy-10-12-2026.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable",
+   "Policy eligibility section (page 2) says household income up to 250% FPL; sliding table confirms 150% free care.",
+   "Patients must be uninsured or under-insured to qualify as Financially In Need; insured patients with adequate coverage may not qualify.",
+   "Patients who may be eligible for Medicaid and fail to apply at Horizon Health's request are ineligible; those at or below 138% FPL may be asked to apply for Medicaid.",
+   "The page 3 table is an image; values were read from the PDF page.",
+   "No application deadline in days was found in the policy; only a 10-day period for completing incomplete applications and a 30-day Medicaid application period.",
+   "Policy effective date not stated; the appendix provider list was updated 10/12/2026.",
+   "Veterans: assistance only for services approved by the VA. Cosmetic, special cash pay and Occupational Health services excluded.",
+   "Independent community physicians are not covered by this policy.",
+   "free_care: quote could not be found in the policy text",
+   "discount: quote could not be found in the policy text",
+   "asset_test: quote could not be found in the policy text",
+   "residency: quote could not be found in the policy text"
+  ]
+ },
+ "seconds": 12.65,
+ "sha256": "19ade4325a7f86758322e084404bc8c28336fb8bc2cc4b8a22bb6aa00462339e",
+ "source_url": "https://www.myhorizonhealth.org/FINANCIALASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "141320",
+  "ein": "370860281",
+  "facility_indexes": "1",
+  "facility_name": "PARIS COMMUNITY HOSPITAL",
+  "object_id": "202533119349301503",
+  "org_name": "HOSPITAL & MEDICAL FOUNDATION OF PARIS INC",
+  "rank": "91",
+  "raw_fap_url": "WWW.MYHORIZONHEALTH.ORG/FINANCIALASSISTANCE",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.myhorizonhealth.org/FINANCIALASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

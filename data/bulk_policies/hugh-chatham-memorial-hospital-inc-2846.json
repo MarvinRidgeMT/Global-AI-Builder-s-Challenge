@@ -1,0 +1,142 @@
+{
+ "bytes": 114151,
+ "cms_ids": [
+  "340097"
+ ],
+ "cost_usd": 0.02897,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://hughchatham.org/patient-visitor-guide/financial-assistance/",
+ "final_url": "https://hughchatham.org/wp-content/uploads/2026/07/Financial-Assistance-Policy-FAP.pdf",
+ "input_tokens": 9055,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202642319349300224"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1086,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:22+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 2,
+    "quote": "Discount of at least 60% for individuals with incomes between 250% - 300%",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0,
+   "tiers": [
+    {
+     "description": "At least 75% discount for incomes between 200% - 250% FPL",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 250.0,
+     "fpl_min_percent": 200.0,
+     "value": 75.0
+    },
+    {
+     "description": "At least 60% discount for incomes between 250% - 300% FPL",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 250.0,
+     "value": 60.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 2,
+    "quote": "Discount of 100% for individuals with incomes below 200% FPL.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Hugh Chatham Memorial Hospital",
+  "hospital_state": "NC",
+  "how_to_apply": "Return completed application form and proof of income to Hugh Chatham Memorial Hospital, PO Box 560, Elkin, NC 28621, Attention: Financial Assistance.",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "12/20/2024",
+  "presumptive_eligibility": "Presumptive eligibility may be granted based on homelessness, WIC, Medicaid enrollment, SNAP, deceased with no estate, and similar circumstances.",
+  "residency": {
+   "area": "Service area; for insured individuals, residents of the state of NC. Emergent services for out-of-state eligible Medicaid recipients may be considered.",
+   "evidence": {
+    "confidence": 0.8,
+    "page": 1,
+    "quote": "This community service will be available to all persons residing in the service area without discrimination based upon race, color, national origin, creed or other grounds unrelated to the individuals need for the service of this facility.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 4,
+   "retrieved_at": "2026-11-24",
+   "sha256": "5cc34c34ffa2330c067a53e8734d358993876449e9400b23bbf35921c7c6c0f6",
+   "url": "https://hughchatham.org/wp-content/uploads/2026/07/Financial-Assistance-Policy-FAP.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "Policy contradicts itself on the free-care boundary: 'below 200% FPL' vs. table/scale '200% = 100%'; the 200% value was used.",
+   "Page 4 says the criteria are based on a scale of 100% to 200% of FPL and that insured patients are processed at 100% of poverty guidelines, which conflicts with the 200-300% tiers.",
+   "Policy says applicants must be denied for Medicaid eligibility.",
+   "Tier boundaries are stated as 'at least' discounts; the 200-250% and 250-300% bands overlap at boundaries.",
+   "Employees with prior payroll deductions are not eligible on that balance; elective, cosmetic procedures and co-pay balances assigned by third party payers are excluded.",
+   "No application deadline stated; policy says a determination may be requested before, after service or after collection actions commence.",
+   "Residency applies to the service area; the insured-individual statement refers to residing in the state of NC."
+  ]
+ },
+ "seconds": 6.7,
+ "sha256": "5cc34c34ffa2330c067a53e8734d358993876449e9400b23bbf35921c7c6c0f6",
+ "source_url": "https://hughchatham.org/patient-visitor-guide/financial-assistance/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "340097",
+  "ein": "560642846",
+  "facility_indexes": "1",
+  "facility_name": "HUGH CHATHAM MEMORIAL HOSPITAL",
+  "object_id": "202642319349300224",
+  "org_name": "HUGH CHATHAM MEMORIAL HOSPITAL INC",
+  "rank": "134",
+  "raw_fap_url": "https://hughchatham.org/patient-visitor-guide/financial-assistance/",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2024",
+  "url": "https://hughchatham.org/patient-visitor-guide/financial-assistance/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

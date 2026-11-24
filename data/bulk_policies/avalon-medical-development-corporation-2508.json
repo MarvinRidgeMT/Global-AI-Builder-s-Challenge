@@ -1,0 +1,134 @@
+{
+ "bytes": 211073,
+ "cms_ids": [
+  "051307"
+ ],
+ "cost_usd": 0.02135,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://catalinaislandhealth.org/NEED-HELP-PAYING-YOUR-BILL/",
+ "final_url": "https://catalinaislandhealth.org/wp-content/uploads/2024/08/Financial-Assistance-Charity-Screening-Form-2024-English.pdf",
+ "input_tokens": 7015,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601289349303475"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 732,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:05:48+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 1,
+    "quote": "Patients whose income is at or below 400% of the federal poverty level will be eligible for some kind of assistance.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Eligible for some kind of assistance; the specific discount is not stated.",
+     "discount_type": "other",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": null,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Catalina Island Health",
+  "hospital_state": "CA",
+  "how_to_apply": "Submit the application and documents to the hospital front desk 24/7, or mail to Catalina Island Health, P.O. Box 1563, Avalon, CA 90704; Business Office (310)510-0700 X112, 8:30 a.m.-4:00 p.m. Mon-Fri.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 3,
+   "retrieved_at": "2026-11-24",
+   "sha256": "dafc9d7332cdf30f1af7272edeb4042779ace8340033d9265da76c1cae8323ce",
+   "url": "https://catalinaislandhealth.org/wp-content/uploads/2024/08/Financial-Assistance-Charity-Screening-Form-2024-English.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Document is a screening letter and application form, not the full policy; free-care threshold, discount amounts, asset treatment, residency and application deadline are not stated.",
+   "All patients must apply for Medi-Cal before charity care funds are considered.",
+   "Underinsured patients with remaining liability must show high-cost medical bills (10% or more of annual household income paid in last 12 months).",
+   "Application requests bank statements, but no section says assets are counted in eligibility, so asset test is not_stated.",
+   "Effective date not stated."
+  ]
+ },
+ "seconds": 5.78,
+ "sha256": "dafc9d7332cdf30f1af7272edeb4042779ace8340033d9265da76c1cae8323ce",
+ "source_url": "https://catalinaislandhealth.org/NEED-HELP-PAYING-YOUR-BILL/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "051307",
+  "ein": "330222508",
+  "facility_indexes": "1",
+  "facility_name": "CATALINA ISLAND MEDICAL CENTER",
+  "object_id": "202601289349303475",
+  "org_name": "AVALON MEDICAL DEVELOPMENT CORPORATION",
+  "rank": "4",
+  "raw_fap_url": "HTTPS://CATALINAISLANDHEALTH.ORG/NEED-HELP-PAYING-YOUR-BILL/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://catalinaislandhealth.org/NEED-HELP-PAYING-YOUR-BILL/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

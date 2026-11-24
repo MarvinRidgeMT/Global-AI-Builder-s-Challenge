@@ -1,0 +1,146 @@
+{
+ "bytes": 1107288,
+ "cms_ids": [
+  "490022",
+  "490140"
+ ],
+ "cost_usd": 0.03818,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.marywashingtonhealthcare.com/ABOUT-US/REGULATORY-DOCUMENTS/",
+ "final_url": "https://www.marywashingtonhealthcare.com/documents/MWHC-Patient-Financial-Assistance-Policy-2022-archive.pdf",
+ "input_tokens": 13005,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202503189349301835"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202503189349301835"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1217,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:33+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.85,
+    "page": 5,
+    "quote": "Requests for Financial Assistance may be made at any point before, during, or after the provision of care, but preferably no later than 240 days after the receipt of the first post-discharge billing statement related to such care.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Consideration may include available assets. Available assets exclude primary residence, one motor vehicle per adult, $10,000 in cash assets; retirement accounts not reviewed. Aggregate household income includes value of available assets.",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 5,
+    "quote": "Consideration for Financial Assistance may include a review of annual household income, household size, available assets, credit history, existing debt, and other indicators of ability to pay.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 4,
+    "quote": "Uninsured patients with Annual household Income of 401% through 500% of the Federal Poverty Level on any remaining balance may be eligible for 60% Financial Assistance.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 500.0,
+   "tiers": [
+    {
+     "description": "70% Financial Assistance on any remaining balance (uninsured and underinsured); may be eligible",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 201.0,
+     "value": 70.0
+    },
+    {
+     "description": "60% Financial Assistance on any remaining balance (uninsured and underinsured); may be eligible",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 500.0,
+     "fpl_min_percent": 401.0,
+     "value": 60.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 4,
+    "quote": "Uninsured patients are presumed to be eligible with Annual Household Income at or below 200% of the Federal Poverty Level; such uninsured patients will be eligible for 100% Financial Assistance;",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Mary Washington Healthcare (Mary Washington Hospital, Stafford Hospital)",
+  "hospital_state": "VA",
+  "how_to_apply": "Complete a Financial Assistance Application and submit it to MWHC Financial Counseling; questions to the Single Billing Office team at 540-741-1041.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "Board of Trustees approval 06/09/2022",
+  "presumptive_eligibility": "Patients with household income at or below 200% FPL are presumed eligible for 100% assistance, and a Presumptive Eligibility Criteria Guideline may be used.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 8,
+   "retrieved_at": "2026-11-24",
+   "sha256": "88db4c0096426695b827a1a619a177bb4dfc3e58b009593f3420e3a1a65899d6",
+   "url": "https://www.marywashingtonhealthcare.com/documents/MWHC-Patient-Financial-Assistance-Policy-2022-archive.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Deadline of 240 days is worded as 'preferably' and 'generally' and may be extended.",
+   "Application deadline of 240 days differs from the 120-day period before extraordinary collection actions.",
+   "Annual out-of-pocket cap of 5% of household income applies at or below 500% FPL.",
+   "Uninsured patients who do not qualify for assistance may get a 50% discount.",
+   "Medical subsidy discounts may adjust accounts to 25% of annual household income for large debts.",
+   "Health, medical savings or flexible spending account balances are not eligible for discounts.",
+   "Residency not addressed in the policy text.",
+   "Assets are counted for the medical subsidy discount ('no available assets') and added to aggregate household income."
+  ]
+ },
+ "seconds": 8.65,
+ "sha256": "88db4c0096426695b827a1a619a177bb4dfc3e58b009593f3420e3a1a65899d6",
+ "source_url": "https://www.marywashingtonhealthcare.com/ABOUT-US/REGULATORY-DOCUMENTS/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "490022 490140",
+  "ein": "201106426",
+  "facility_indexes": "1 2",
+  "facility_name": "MARY WASHINGTON HOSPITAL INC",
+  "object_id": "202503189349301835",
+  "org_name": "MARY WASHINGTON HEALTHCARE GROUP RETURN",
+  "rank": "193",
+  "raw_fap_url": "HTTPS://WWW.MARYWASHINGTONHEALTHCARE.COM/ABOUT-US/REGULATORY-DOCUMENTS/",
+  "reason": "b: system with 2 linked CMS hospitals",
+  "state": "VA",
+  "tax_year": "2024",
+  "url": "https://www.marywashingtonhealthcare.com/ABOUT-US/REGULATORY-DOCUMENTS/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,135 @@
+{
+ "bytes": 598092,
+ "cms_ids": [
+  "141324"
+ ],
+ "cost_usd": 0.04751,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.ferrellhospital.org/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.ferrellhospital.org/getmedia/39eaa446-0dc8-44b1-b645-0a3684a642ac/ferrell-financial-assistance-policy-rev-01012025.pdf",
+ "input_tokens": 17316,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202610449349301036"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1288,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:01+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 5,
+    "quote": "Ferrell Hospital will accept applications for financial assistance for the first 240 days following the first post discharge itemized statement to the patient, including on accounts sent to collections during the application period.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.8,
+    "page": 7,
+    "quote": "Uninsured patients with incomes between 125% and 300% of the Federal Poverty Guideline may only be billed up to 20% of their gross annual income in a 12-month period.\u201d",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0,
+   "tiers": [
+    {
+     "description": "Uninsured patients may only be billed up to 20% of their gross annual income in a 12-month period. Separately, a sliding fee scale based on 200% of FPL applies to underinsured patients, and charges are limited to AGB.",
+     "discount_type": "other",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 125.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.8,
+    "page": 7,
+    "quote": "Uninsured patients with incomes below 125% of the Federal Poverty Guideline qualify for free care.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 125.0
+  },
+  "hospital_name": "Ferrell Hospital Community Foundation",
+  "hospital_state": "IL",
+  "how_to_apply": "Submit the completed application with documents to Ferrell Hospital Community Foundation, 1201 Pine Street, Eldorado, IL 62930-1634, Attn: Financial Counselor; phone 618-273-3361 ext. 1663; www.ferrellhosp.org",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "01012025",
+  "presumptive_eligibility": "Illinois-resident uninsured patients who are homeless, deceased with no estate, or enrolled in WIC, SNAP, TANF, LIHEAP and similar programs are presumed eligible for 100% assistance.",
+  "residency": {
+   "area": "Illinois residency required for the uninsured patient discount and presumptive eligibility; optional for NHSC Sliding Fee Discount accounts. Out-of-state Medicaid patients get automatic criteria for emergency room services.",
+   "evidence": {
+    "confidence": 0.7,
+    "page": 8,
+    "quote": "Proof of Illinois Residency: To verify the Patient\u2019s Illinois residency: Any one of the above documents accepted to verify the Patient\u2019s income.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "residency"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 10,
+   "retrieved_at": "2026-11-24",
+   "sha256": "c8b3fbd284351ad2ac15b52377ed0c117b919a72951925b6dffa0137b18be4bf",
+   "url": "https://www.ferrellhospital.org/getmedia/39eaa446-0dc8-44b1-b645-0a3684a642ac/ferrell-financial-assistance-policy-rev-01012025.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Free care (below 125% FPL) and the 125-300% FPL tier apply to uninsured patients under the Illinois Hospital Uninsured Patient Discount Act. Underinsured patients get a sliding fee schedule based on 200% of FPL, with no percentages stated.",
+   "Policy text says free care for incomes 'below' 125% FPL; the boundary at exactly 125% is not specified.",
+   "The 125-300% tier is capped at 20% of gross annual income rather than a percent off charges; the AGB limit also applies to eligible patients.",
+   "Page 7 says Last Revised 01012025 on page 1, while the revision dates list ends 09/06/2024.",
+   "The policy states asset consideration only in the Medically Indigent definition ('has no other tangible assets'), not in the eligibility rules, so asset test is treated as not stated.",
+   "Application states NHSC Sliding Fee Discount program is based solely on family size and income, with no residency requirement.",
+   "Policy reserves right to grant judgment-based assistance in extenuating circumstances."
+  ]
+ },
+ "seconds": 8.51,
+ "sha256": "c8b3fbd284351ad2ac15b52377ed0c117b919a72951925b6dffa0137b18be4bf",
+ "source_url": "https://www.ferrellhospital.org/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "141324",
+  "ein": "201244058",
+  "facility_indexes": "1",
+  "facility_name": "FERRELL HOSPITAL COMMUNITY FOUNDATION",
+  "object_id": "202610449349301036",
+  "org_name": "FERRELL HOSPITAL COMMUNITY FOUNDATION",
+  "rank": "47",
+  "raw_fap_url": "HTTPS://WWW.FERRELLHOSPITAL.ORG/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.ferrellhospital.org/PAY-MY-BILL/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

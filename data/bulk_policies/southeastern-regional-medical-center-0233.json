@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601359349306285"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:19+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.unchealthsoutheastern.org/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "560530233",
+  "facility_indexes": "1",
+  "facility_name": "SOUTHEASTERN REGIONAL MEDICAL CENTE",
+  "object_id": "202601359349306285",
+  "org_name": "SOUTHEASTERN REGIONAL MEDICAL CENTER",
+  "rank": "125",
+  "raw_fap_url": "WWW.UNCHEALTHSOUTHEASTERN.ORG",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2024",
+  "url": "https://www.unchealthsoutheastern.org/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

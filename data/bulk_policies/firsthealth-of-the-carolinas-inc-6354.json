@@ -1,0 +1,46 @@
+{
+ "cms_ids": [
+  "340115"
+ ],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202612269349302806"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202612269349302806"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202612269349302806"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202612269349302806"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:25+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.firsthealth.org/POLICIES-AND-TERMS/FINANCIAL-ASSISTANCE",
+ "status": "failed",
+ "target": {
+  "cms_ids": "340115",
+  "ein": "561936354",
+  "facility_indexes": "1 2 3 4",
+  "facility_name": "FIRSTHEALTH MOORE REGIONAL HOSPITAL - PINEHURST",
+  "object_id": "202612269349302806",
+  "org_name": "FIRSTHEALTH OF THE CAROLINAS INC",
+  "rank": "137",
+  "raw_fap_url": "HTTPS://WWW.FIRSTHEALTH.ORG/POLICIES-AND-TERMS/FINANCIAL-ASSISTANCE#5",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2024",
+  "url": "https://www.firsthealth.org/POLICIES-AND-TERMS/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

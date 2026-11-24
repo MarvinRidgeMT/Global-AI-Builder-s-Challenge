@@ -1,0 +1,161 @@
+{
+ "bytes": 227062,
+ "cms_ids": [
+  "380004",
+  "380037",
+  "380038",
+  "380061",
+  "380075",
+  "380082",
+  "381303",
+  "381318"
+ ],
+ "cost_usd": 0.03875,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "http://www.providence.org/OBP/OR/FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.providence.org/-/media/project/psjh/shared/files/financial-assistance/policy/covenant/tx/fa-policy-english.pdf?rev=47cb071f6cf4468091f26f4c1cd92501",
+ "input_tokens": 13894,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202543169349301414"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202543169349301414"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202543169349301414"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202543169349301414"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202543169349301414"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202543169349301414"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202543169349301414"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202543169349301414"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1096,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:30+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 5,
+    "quote": "The FAP-Eligible Time Period for (i) hospital services is the 240-day period of time; and (ii) clinic services is the 90-day period, in each case that a patient has to submit a Financial Assistance Application to SJH.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Income, certain assets and expenses are used to assess financial situation; excludes first $100,000 of monetary assets and 50% of the remainder, primary residence equity, retirement plans, vehicles, burial plans, small life insurance. Assets also considered for catastrophic expense determinations.",
+   "evidence": {
+    "confidence": 0.8,
+    "page": 3,
+    "quote": "A patient\u2019s income, certain assets, and expenses will be used in assessing the patient\u2019s individual financial situation.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.7,
+    "page": 8,
+    "quote": "Annual family income, adjusted for family size, is at or below 200% of the current FPL guidelines,",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 8,
+    "quote": "Annual family income, adjusted for family size, is at or below 200% of the current FPL guidelines,",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "St. Joseph Health (SJH) Texas hospitals (Covenant Health, Lubbock)",
+  "hospital_state": "TX",
+  "how_to_apply": "Free application available at the SJH facility, by advising patient financial services staff at or before discharge, by mail, or at www.providence.org/financialhelp; appeals to PH&S Regional Business Office, P.O. Box 31001-3422 Pasadena CA 91110-3422; AGB info line 1-866-747-2455.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "12/01/2025",
+  "presumptive_eligibility": "Patients may be presumptively approved via an industry-recognized financial assessment tool estimating household income at or below 200% FPL, or via Medicaid or other FPL-qualified public assistance program participation.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "discount"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 8,
+   "retrieved_at": "2026-11-24",
+   "sha256": "adf76c9e4621e4d7038b9947fa2c9c332b66384fbc5bd777bd7377e41a42cce9",
+   "url": "https://www.providence.org/-/media/project/psjh/shared/files/financial-assistance/policy/covenant/tx/fa-policy-english.pdf?rev=47cb071f6cf4468091f26f4c1cd92501"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy states patients without insurance will receive a discount and that no eligible patient is charged more than AGB, but no FPL range or tiers above 200% are given, so discount.fpl_max_percent is set to the free-care limit and marked unclear.",
+   "Catastrophic expense rule: liability over $75,000 may qualify for assistance at management discretion with responsibility not exceeding AGB, regardless of income.",
+   "Asset consideration is described mainly in connection with CMS Medicare cost reporting for Medicare patients without Medicaid; the exact scope for all patients is somewhat ambiguous.",
+   "Clinic services have a 90-day application period instead of 240 days.",
+   "No residency requirement stated.",
+   "Policy states SJH has discretion to accept applications at any time."
+  ]
+ },
+ "seconds": 8.66,
+ "sha256": "adf76c9e4621e4d7038b9947fa2c9c332b66384fbc5bd777bd7377e41a42cce9",
+ "source_url": "http://www.providence.org/OBP/OR/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "380004 380037 380038 380061 380075 380082 381303 381318",
+  "ein": "510216587",
+  "facility_indexes": "1 2 3 4 5 6 7 8",
+  "facility_name": "PROVIDENCE PORTLAND MEDICAL CENTER",
+  "object_id": "202543169349301414",
+  "org_name": "PROVIDENCE HEALTH & SERVICES - OREGON",
+  "rank": "144",
+  "raw_fap_url": "HTTP://WWW.PROVIDENCE.ORG/OBP/OR/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state OR",
+  "state": "OR",
+  "tax_year": "2024",
+  "url": "http://www.providence.org/OBP/OR/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

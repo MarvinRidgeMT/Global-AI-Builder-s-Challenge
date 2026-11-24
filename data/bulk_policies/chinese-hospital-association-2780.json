@@ -1,0 +1,141 @@
+{
+ "bytes": 231314,
+ "cms_ids": [
+  "050407"
+ ],
+ "cost_usd": 0.04323,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://chinesehospital-sf.org/FINANCIAL-ASSISTANCE/",
+ "final_url": "https://chinesehospital-sf.org/wp-content/uploads/2026/10/Financial_Assistance_Policy_EN_9-26-26-Tag.pdf",
+ "input_tokens": 15374,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202543219349324224"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1248,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:27+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 6,
+    "quote": "A patient or patient\u2019s guarantor may apply for Financial Assistance at any time. No time limits shall be imposed for applying for charity care or discount payment, nor deny eligibility based on the timing of a patient\u2019s application.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": false,
+   "details": "Monetary assets may no longer be considered in determining eligibility for charity care or discount payment. Bank statements are not accepted as proof of income.",
+   "evidence": {
+    "confidence": 0.9,
+    "page": 6,
+    "quote": "Monetary assets may no longer be considered in determining eligibility for charity care or discount payment.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.8,
+    "page": 10,
+    "quote": ">300% to 400% of the Federal Poverty Level 75% of Medicare Allowed Amount",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Self-pay patients (>200% to 300% FPL): patient liability is 50% of the Medicare Allowed Amount.",
+     "discount_type": "other",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 200.0,
+     "value": 50.0
+    },
+    {
+     "description": "Self-pay patients (>300% to 400% FPL): patient liability is 75% of the Medicare Allowed Amount, for emergency services and other medically necessary care only; not listed for non-emergency remaining services.",
+     "discount_type": "other",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 300.0,
+     "value": 75.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 5,
+    "quote": "An Eligible Patient is eligible for Charity Care if he/she/they is a Self-Pay Patient and have a Patient Family Income that is 200% or less of the Federal Poverty Level.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Chinese Hospital",
+  "hospital_state": "CA",
+  "how_to_apply": "Complete a Confidential Financial Statement (Application for Financial Assistance); hospital is at 845 Jackson Street, San Francisco, CA 94133. No phone or portal is given in the policy.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "Chinese Hospital uses a Presumptive Eligibility Determination process for patients who do not submit an application or income documentation, using other information such as other welfare-based program eligibility, homeless status, prior determinations, or public databases.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 11,
+   "retrieved_at": "2026-11-24",
+   "sha256": "6bde4c69e79851cf45a32c3d9ae066601342deb54af35c7964799aca2b31ddb8",
+   "url": "https://chinesehospital-sf.org/wp-content/uploads/2026/10/Financial_Assistance_Policy_EN_9-26-26-Tag.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "No application deadline: policy says no time limits, so days set to 0 and counted_from null.",
+   "Policy effective date not stated; only revision dates are listed (latest 09/26).",
+   "Discount tiers use discount_type other, with value giving the percent of the Medicare Allowed Amount the patient pays, because the discount is not a percent of charges.",
+   "The 75% tier (>300% to 400% FPL) applies only to emergency and other medically necessary care; the non-emergency table lists only the >200% to 300% tier.",
+   "Patients with high medical costs at or below 400% FPL (including insured patients) pay the Medicare allowed amount less insurer payment; this is not shown as a tier.",
+   "Free care applies to Self-Pay patients at or below 200% FPL; insured patients with high medical costs get discount payment instead.",
+   "Eligibility is limited to emergency and medically necessary services.",
+   "Residency requirement not mentioned in the policy."
+  ]
+ },
+ "seconds": 9.34,
+ "sha256": "6bde4c69e79851cf45a32c3d9ae066601342deb54af35c7964799aca2b31ddb8",
+ "source_url": "https://chinesehospital-sf.org/FINANCIAL-ASSISTANCE/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "050407",
+  "ein": "940382780",
+  "facility_indexes": "1",
+  "facility_name": "CHINESE HOSPITAL ASSOCIATION",
+  "object_id": "202543219349324224",
+  "org_name": "CHINESE HOSPITAL ASSOCIATION",
+  "rank": "12",
+  "raw_fap_url": "HTTPS://CHINESEHOSPITAL-SF.ORG/FINANCIAL-ASSISTANCE/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://chinesehospital-sf.org/FINANCIAL-ASSISTANCE/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

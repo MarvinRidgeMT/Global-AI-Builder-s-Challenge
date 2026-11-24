@@ -1,0 +1,140 @@
+{
+ "bytes": 133605,
+ "cms_ids": [
+  "340008"
+ ],
+ "cost_usd": 0.03184,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.scotlandhealth.org/patients-visitors/financial-assistance-and-standard-charges",
+ "final_url": "https://cdn.atriumhealth.org/-/media/scotlandhealth/financial-information-and-assistance/financial-assistance-policy-040125-revised.pdf?rev=013b63d506714cc295e4152b5ace3289&hash=26D72C816FBC6D5A85600F3BD183D71B",
+ "input_tokens": 10666,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202622249349300727"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1051,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:19+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "other",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.55,
+    "page": 4,
+    "quote": "Upon initial approval, the facility will also include uninsured accounts as eligible for financial assistance if the first post discharge statement was mailed 240 days or less from the eligibility date.",
+    "status": "unclear",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.8,
+    "page": 3,
+    "quote": "| 50% | Family income is 301% to 400% of FPG |",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "75% discount for family income 201% to 300% of FPG",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 201.0,
+     "value": 75.0
+    },
+    {
+     "description": "50% discount for family income 301% to 400% of FPG",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 301.0,
+     "value": 50.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 2,
+    "quote": "Full charity care shall be provided to patients to cover any outstanding balances, for which the patient is responsible, after all other forms of reimbursement have been received and who's household financial income is 200 percent or less of the Federal Poverty Guideline (FPG).",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Scotland Health Care System",
+  "hospital_state": "NC",
+  "how_to_apply": "Download from www.scotlandhealth.org; call 910-291-7943 or 910-291-7971; mail Scotland Memorial Hospital, PO Box 1847, Laurinburg, NC 28353; or pick up from Financial Navigators at 500 Lauchwood Dr., Laurinburg, NC.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": "01/2025",
+  "presumptive_eligibility": "Patients receiving benefits such as food stamps, Medicaid enrollment, or who are homeless, deceased with no estate, or mentally incapacitated may be presumed eligible for 100 percent assistance.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 7,
+   "retrieved_at": "2026-11-24",
+   "sha256": "350aa088e70f037fc688bc8f23c41e71f14e9fd7e35ab65d233decd6119e17f0",
+   "url": "https://cdn.atriumhealth.org/-/media/scotlandhealth/financial-information-and-assistance/financial-assistance-policy-040125-revised.pdf?rev=013b63d506714cc295e4152b5ace3289&hash=26D72C816FBC6D5A85600F3BD183D71B"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Discount text on page 2 says discounts apply between 0 and 300 percent of FPG, but the table extends to 400% FPG; the table was used.",
+   "The 240-day figure refers to the first post-discharge statement mailed relative to the eligibility date, not a clear application deadline; counted_from is uncertain.",
+   "Payment plans are available for those within 200%-400% FPL.",
+   "Insured patient eligibility is unclear; policy references balances after other reimbursement and an uninsured accounts provision.",
+   "Policy text mentions Scotland Memorial Hospital and Scotland Physician Network Sliding Fee program, which mirrors hospital guidelines."
+  ]
+ },
+ "seconds": 6.93,
+ "sha256": "350aa088e70f037fc688bc8f23c41e71f14e9fd7e35ab65d233decd6119e17f0",
+ "source_url": "https://www.scotlandhealth.org/patients-visitors/financial-assistance-and-standard-charges",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "340008",
+  "ein": "560583151",
+  "facility_indexes": "1",
+  "facility_name": "SCOTLAND MEMORIAL HOSPITAL INC",
+  "object_id": "202622249349300727",
+  "org_name": "SCOTLAND MEMORIAL HOSPITAL INC",
+  "rank": "128",
+  "raw_fap_url": "https://www.scotlandhealth.org/patients-visitors/financial-assistance-and-standard-charges",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2024",
+  "url": "https://www.scotlandhealth.org/patients-visitors/financial-assistance-and-standard-charges"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

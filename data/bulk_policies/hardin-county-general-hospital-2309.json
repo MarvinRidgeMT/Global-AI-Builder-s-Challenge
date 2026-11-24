@@ -1,0 +1,148 @@
+{
+ "bytes": 118045,
+ "cms_ids": [
+  "141328"
+ ],
+ "cost_usd": 0.03577,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://ilhcgh.org/financial-assistance",
+ "final_url": "https://img1.wsimg.com/blobby/go/236f7919-963e-4efb-96f3-f57d384f3683/FAP%20Policy%20Revised%20May%202025-5e846a5.pdf",
+ "input_tokens": 12053,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202630379349301228"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1166,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:48+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "date_of_service",
+   "days": 120,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 5,
+    "quote": "The applicant has up to 120 days from the date of service to complete the application and submit it to the hospital.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.6,
+    "page": 6,
+    "quote": "Over 301% X\u2019s FPL- 10% reduction in charges.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": null,
+   "tiers": [
+    {
+     "description": "50% reduction in charges",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 200.0,
+     "fpl_min_percent": 126.0,
+     "value": 50.0
+    },
+    {
+     "description": "30% reduction in charges. Maximum that can be collected is 20% of income.",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 201.0,
+     "value": 30.0
+    },
+    {
+     "description": "10% reduction in charges for income over 301% FPL, with no upper limit stated",
+     "discount_type": "percent_off",
+     "fpl_max_percent": null,
+     "fpl_min_percent": 301.0,
+     "value": 10.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 6,
+    "quote": "All patients whose income is less than or equal to 125% of the FPL and have been approved for assistance will receive 100% reduction (free care).",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 125.0
+  },
+  "hospital_name": "Hardin County General Hospital",
+  "hospital_state": "IL",
+  "how_to_apply": "Download from www.ilhcgh.org (Financial assistance tab), pick up at the front lobby desk, call (618) 285-6634 ext. 301 or 302, mail to 6 Ferrell Road, Rosiclare, IL 62982, email Kathy.jackson@ilhcgh.org, or fax (618) 285-3564.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": "Revised: June 5, 2025",
+  "presumptive_eligibility": "Patients may automatically qualify for free care if they are, for example, homeless, in shelters, on Medicaid-related situations, or enrolled in TANF, WIC or SNAP.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "discount"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 8,
+   "retrieved_at": "2026-11-24",
+   "sha256": "3bc2d6ca288f6bb86a895cd14268156524b859c19f1c390f37ae26e5ab92e423",
+   "url": "https://img1.wsimg.com/blobby/go/236f7919-963e-4efb-96f3-f57d384f3683/FAP%20Policy%20Revised%20May%202025-5e846a5.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "The discount band 'Over 301%' leaves 300-301% ambiguous and has no stated upper limit, so no overall maximum FPL for any discount is given (discount.fpl_max_percent set to null).",
+   "Policy says financial assistance is for uninsured persons; insured eligibility is not clearly stated (presumptive criteria mention some insured patients with Medicaid secondary coverage).",
+   "The Hospital Uninsured Patient Discount Act definition refers to uninsured Illinois residents at or below 300% FPL, which is a statutory definition, not a stated residency requirement in the FAP rules.",
+   "The policy also states a 10% automatic discount for uninsured patients plus an additional 10% for prompt payment, separate from the FPL tiers.",
+   "The policy requests bank statements as proof of need, but no asset test is stated.",
+   "The FAP does not cover independent physician bills such as radiology, pathology and cardio/pulmonary services from outside providers."
+  ]
+ },
+ "seconds": 8.02,
+ "sha256": "3bc2d6ca288f6bb86a895cd14268156524b859c19f1c390f37ae26e5ab92e423",
+ "source_url": "https://ilhcgh.org/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "141328",
+  "ein": "370702309",
+  "facility_indexes": "1",
+  "facility_name": "HARDIN COUNTY GENERAL HOSPITAL",
+  "object_id": "202630379349301228",
+  "org_name": "HARDIN COUNTY GENERAL HOSPITAL",
+  "rank": "89",
+  "raw_fap_url": "HTTPS://ILHCGH.ORG/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://ilhcgh.org/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

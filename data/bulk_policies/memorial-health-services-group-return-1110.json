@@ -1,0 +1,141 @@
+{
+ "bytes": 350241,
+ "cms_ids": [],
+ "cost_usd": 0.04115,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.memorialcare.org/GUIDES-TOOLS/FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.memorialcare.org/sites/default/files/_images/content/Patient-Financial-Services/MHS_Financial_Assistance_Policy_Effective_Apr_6_2026.pdf",
+ "input_tokens": 15529,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621339349307477"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202621339349307477"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202621339349307477"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202621339349307477"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1009,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:27+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 5,
+    "quote": "There is no time limit for submitting an application for LIFA or Full Financial Assistance and no denial of eligibility based on the date of submission of the application.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": false,
+   "details": "Monetary assets are not considered in determining eligibility for Full or Partial Financial Assistance.",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 3,
+    "quote": "The patient\u2019s monetary assets will not be considered in determining eligibility for Full Financial Assistance.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.93,
+    "page": 4,
+    "quote": "(2) The patient\u2019s household income is less than or equal to 400% of the current FPL guidelines; and",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Patients above the free-care limit and at or below 400% FPL are not charged more than amounts generally billed (Medicare expected payment, or 20% of billed charges if not covered by Medicare).",
+     "discount_type": "amount_generally_billed",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": null,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 3,
+    "quote": "(2) The patient\u2019s household income is less than or equal to 250% of the current FPL guidelines.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 250.0
+  },
+  "hospital_name": "MemorialCare Health System",
+  "hospital_state": "CA",
+  "how_to_apply": "Submit a completed Financial Assistance Program application to an MHS hospital; copies available at www.memorialcare.org/guides-tools/financial-assistance, the Admitting Department of any MHS hospital, or Patient Financial Services at 877.323.0043.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "4/6/2026",
+  "presumptive_eligibility": "Without an application, MHS assigns full assistance if estimated household income is at or below 250% FPL (via APST) or if the patient is Medi-Cal/Medicaid eligible, homeless, deceased with no estate, etc.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 9,
+   "retrieved_at": "2026-11-24",
+   "sha256": "653b0e095531bf2691c0b99b47eb21af6ddd0785d381608fbaeb751353d078db",
+   "url": "https://www.memorialcare.org/sites/default/files/_images/content/Patient-Financial-Services/MHS_Financial_Assistance_Policy_Effective_Apr_6_2026.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy covers multiple hospitals (Long Beach Medical Center, Miller Children's & Women's Hospital Long Beach, Orange Coast Medical Center, Saddleback Medical Center); rules appear the same for all.",
+   "Eligibility requires the patient to be a Self-Pay Patient or a patient with High Medical Costs.",
+   "Application has no time limit, so days set to 0 with status stated (no deadline).",
+   "Residency requirement not mentioned in the policy.",
+   "Professional fees of independent physicians are not covered except listed third-party providers in Attachment A."
+  ]
+ },
+ "seconds": 7.8,
+ "sha256": "653b0e095531bf2691c0b99b47eb21af6ddd0785d381608fbaeb751353d078db",
+ "source_url": "https://www.memorialcare.org/GUIDES-TOOLS/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "352391110",
+  "facility_indexes": "1 2 3 4",
+  "facility_name": "LONG BEACH MEMORIAL MEDICAL CENTER",
+  "object_id": "202621339349307477",
+  "org_name": "MEMORIAL HEALTH SERVICES GROUP RETURN",
+  "rank": "7",
+  "raw_fap_url": "HTTPS://WWW.MEMORIALCARE.ORG/GUIDES-TOOLS/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.memorialcare.org/GUIDES-TOOLS/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

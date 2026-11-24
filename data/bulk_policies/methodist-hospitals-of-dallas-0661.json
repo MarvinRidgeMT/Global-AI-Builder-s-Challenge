@@ -1,0 +1,179 @@
+{
+ "bytes": 320694,
+ "cms_ids": [
+  "450051",
+  "450537",
+  "450723",
+  "670023",
+  "670069",
+  "670073",
+  "670132",
+  "670300",
+  "670340"
+ ],
+ "cost_usd": 0.03932,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.methodisthealthsystem.org/patients-visitors/patient-tools-support/financial-assistance/",
+ "final_url": "https://www.methodisthealthsystem.org/sites/default/files/financial_services/Financial%20Assistance%20FIN%20006%20_English_Update_Facilities_%20FY26.v2.pdf",
+ "input_tokens": 13129,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202642269349301424"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202642269349301424"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202642269349301424"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202642269349301424"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202642269349301424"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202642269349301424"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202642269349301424"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202642269349301424"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202642269349301424"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202642269349301424"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1306,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:43+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 1,
+    "quote": "Patients may apply for financial assistance from the date a patient is scheduled for service through the 240th day after the first, post discharge, billing statement is provided.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Policy says each patient's situation is evaluated considering resources available to the patient or family; in extraordinary cases earning status and potential may also be considered. Assets/resources are not defined further.",
+   "evidence": {
+    "confidence": 0.65,
+    "page": 2,
+    "quote": "Each patient\u2019s situation will be evaluated according to relevant circumstances, such as income level, family size, resources available to the patient or patient\u2019s family when determining the ability to pay the patient account balance.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 4,
+    "quote": "income is greater than 200% but less than or equal to 500% of the federal poverty guidelines (Exhibit C). These patients will owe the lesser of the patient\u2019s account balance or 10% of the patients\u2019 gross charges not to exceed the calculated AGB amount as described in item 4.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 500.0,
+   "tiers": [
+    {
+     "description": "Medically Indigent: if medical bills are at least 5% of yearly household income, patient owes the lesser of the account balance or 10% of gross charges, not to exceed AGB. Income greater than 200% up to and including 500% FPL.",
+     "discount_type": "other",
+     "fpl_max_percent": 500.0,
+     "fpl_min_percent": 200.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 9,
+    "quote": "Patient's Yearly Income must be equal to or less than the following: Number in Household 200%",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Methodist Health System (MHS)",
+  "hospital_state": "TX",
+  "how_to_apply": "Complete a financial assistance application available at patient registration sites, emergency rooms, or www.methodisthealthsystem.org/patients-visitors/patient-tools-support/financial-assistance; free printed copies at 4040 N Central Expressway, Suite 300, Dallas, TX 75204 or by calling 214-947-6300 or toll free 866-364-9344.",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "4/20/2026",
+  "presumptive_eligibility": "MHS may grant presumptive eligibility without a completed application, using outside agencies to estimate income; the only discount granted is a 100% write-off.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "asset_test"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 10,
+   "retrieved_at": "2026-11-24",
+   "sha256": "b17d1e1da48cbeee3c5dc08712a25969aedc88ef32fd8304c96c06a6e24df45a",
+   "url": "https://www.methodisthealthsystem.org/sites/default/files/financial_services/Financial%20Assistance%20FIN%20006%20_English_Update_Facilities_%20FY26.v2.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "Policy covers multiple Methodist hospitals (Dallas, Charlton, Celina, Mansfield, Midlothian, Richardson, Southlake) with the same rules.",
+   "Medically Indigent discount tier is conditional on bills being at least 5% of yearly household income; the discount is not a fixed percent off, so it is marked 'other'.",
+   "Free care (Financially Indigent) requires patient to be uninsured or underinsured; Medically Indigent is after payment by all third parties, so insured patients may qualify.",
+   "Asset consideration is vague: only 'resources available' is mentioned in the eligibility section, and false information about assets leads to denial; asset test details are not explicit.",
+   "Exhibit C tables give dollar thresholds but state they are based on 200% and 500% of federal poverty guidelines.",
+   "Page header says Page X of 9 on page 1 but other pages say of 10; minor inconsistency.",
+   "Policy text says 'greater than 200% but less than or equal to 500%'; the settlement or other-coverage requirements may lead to denial."
+  ]
+ },
+ "seconds": 9.37,
+ "sha256": "b17d1e1da48cbeee3c5dc08712a25969aedc88ef32fd8304c96c06a6e24df45a",
+ "source_url": "https://www.methodisthealthsystem.org/patients-visitors/patient-tools-support/financial-assistance/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "450051 450537 450723 670023 670069 670073 670132 670300 670340",
+  "ein": "750800661",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10",
+  "facility_name": "METHODIST MANSFIELD MEDICAL CENTER",
+  "object_id": "202642269349301424",
+  "org_name": "METHODIST HOSPITALS OF DALLAS",
+  "rank": "159",
+  "raw_fap_url": "https://www.methodisthealthsystem.org/patients-visitors/patient-tools-support/financial-assistance/",
+  "reason": "b: system with 9 linked CMS hospitals",
+  "state": "TX",
+  "tax_year": "2024",
+  "url": "https://www.methodisthealthsystem.org/patients-visitors/patient-tools-support/financial-assistance/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

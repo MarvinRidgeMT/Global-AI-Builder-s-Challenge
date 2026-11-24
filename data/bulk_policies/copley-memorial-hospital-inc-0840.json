@@ -1,0 +1,139 @@
+{
+ "bytes": 315008,
+ "cms_ids": [
+  "140029"
+ ],
+ "cost_usd": 0.04514,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.rush.edu/patients-visitors/financial-assistance",
+ "final_url": "https://www.rush.edu/sites/default/files/media-documents/RUMC_ROPH_RCMC_FINANCIAL_ASSISTANCE_POLICY_20250701_CLEAN.PDF",
+ "input_tokens": 15549,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621349349311382"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1404,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:20+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.97,
+    "page": 3,
+    "quote": "Patients may submit an application up to 240 days from the date on which Rush issues its first, post-discharge billing statement.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 2,
+    "quote": "Hospital bill and professional bill is reduced by 80%, on an episodic basis, for patients who are uninsured and whose family income is equal to or below 600% of the Federal Poverty Guidelines.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "Underinsured Discount Program: 80% reduction for underinsured patients with family income greater than 300% and equal to or below 400% FPG.",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 300.0,
+     "value": 80.0
+    },
+    {
+     "description": "Uninsured Patient Discount: 80% reduction for uninsured patients with family income equal to or below 600% FPG (uninsured only; overlaps with the free-care band up to 300%).",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": null,
+     "value": 80.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 2,
+    "quote": "Hospital bill and professional bill is reduced by 100%, on an episodic basis, subject to submission of all required documentation (as described below) for patients who are uninsured or insured and whose family income is equal to or below 300% of the Federal Poverty Guidelines.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0
+  },
+  "hospital_name": "Rush University Medical Center",
+  "hospital_state": "IL",
+  "how_to_apply": "Complete the application at www.rush.edu/financial-assistance; return to Rush University Medical Center, 1653 W. Congress Pkwy, 415 Atrium Building - Financial Counselors, Chicago, IL 60612, (312) 942-5967, or financial_counselor@rush.edu. Rush Copley: 2000 Ogden Avenue, Aurora, IL 60504, (630) 978-4990.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "07/01/2025",
+  "presumptive_eligibility": "Uninsured patients with family income 0-200% FPG, or who are Medicaid/low-income program eligible, homeless, deceased with no estate, or incarcerated, qualify for 100% reduction without an application.",
+  "residency": {
+   "area": "Illinois residents, including the 3 Indiana collar counties of Lake, LaPorte and Porter; exceptions: Self-Pay Discount, non-covered discount, and ultra-rare disease clinical trial patients do not need to show Illinois residency",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 2,
+    "quote": "Except as noted below, proof of Illinois residency (including 3 Indiana collar counties of Lake, LaPorte and Porter) is required for qualification for any of the programs described in this policy.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 10,
+   "retrieved_at": "2026-11-24",
+   "sha256": "9bd479d1f22c6e2ca6ab66439ff42b77d492906d40362decd3c90db3f9facae5",
+   "url": "https://www.rush.edu/sites/default/files/media-documents/RUMC_ROPH_RCMC_FINANCIAL_ASSISTANCE_POLICY_20250701_CLEAN.PDF"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Free care at 300% FPG requires an application; presumptive free care without application is only for uninsured patients up to 200% FPG.",
+   "Uninsured patients get an 80% discount up to 600% FPG; underinsured patients get 80% only from above 300% to 400% FPG. Tier boundaries overlap by insurance status.",
+   "Catastrophic Balance Program caps the bill at 20% of household income and has no FPL threshold; the Self-Pay Discount gives 50% to uninsured patients not otherwise qualifying.",
+   "Copayments are not eligible; out-of-network non-emergent care and excluded physician groups (Addendum 2) are not covered.",
+   "Residency is waived for the Self-Pay Discount, the non-covered discount, and ultra-rare disease clinical trial patients.",
+   "Policy does not say whether assets are considered."
+  ]
+ },
+ "seconds": 9.76,
+ "sha256": "9bd479d1f22c6e2ca6ab66439ff42b77d492906d40362decd3c90db3f9facae5",
+ "source_url": "https://www.rush.edu/patients-visitors/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "140029",
+  "ein": "362170840",
+  "facility_indexes": "1",
+  "facility_name": "COPLEY MEMORIAL HOSPITAL INC",
+  "object_id": "202621349349311382",
+  "org_name": "Copley Memorial Hospital Inc",
+  "rank": "61",
+  "raw_fap_url": "https://www.rush.edu/patients-visitors/financial-assistance",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.rush.edu/patients-visitors/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

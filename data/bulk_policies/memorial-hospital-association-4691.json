@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202602519349301445"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:47+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.mhtlc.org/patients-visitors/financial-assistance/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "370684691",
+  "facility_indexes": "1",
+  "facility_name": "Memorial Hospital Association",
+  "object_id": "202602519349301445",
+  "org_name": "Memorial Hospital Association",
+  "rank": "88",
+  "raw_fap_url": "https://www.mhtlc.org/patients-visitors/financial-assistance/",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2025",
+  "url": "https://www.mhtlc.org/patients-visitors/financial-assistance/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

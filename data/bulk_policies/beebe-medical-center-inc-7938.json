@@ -1,0 +1,138 @@
+{
+ "cms_ids": [
+  "080007"
+ ],
+ "cost_usd": 0.02092,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "https://www.beebehealthcare.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.beebehealthcare.org/patients-visitors/financial-assistance",
+ "input_tokens": 6307,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631349349312823"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202631349349312823"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 831,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:58+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 1,
+    "quote": "Submit a completed application within 240 days of your first post-discharge bill.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 1,
+    "quote": "59% discount for eligible patients with income between 201%\u2013400% of FPL.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "59% discount for eligible patients with income between 201%\u2013400% of FPL.",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 201.0,
+     "value": 59.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 1,
+    "quote": "100% coverage for patients with income at or below 200% of FPL or those qualifying under presumptive or catastrophic criteria.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Beebe Healthcare",
+  "hospital_state": "DE",
+  "how_to_apply": "Submit a completed application with proof of income (e.g., pay stubs, tax returns); email or call 302-645-3546.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "Patients meeting presumptive criteria (e.g., homelessness, Medicaid eligibility, SNAP/WIC enrollment) qualify for 100% coverage.",
+  "residency": {
+   "area": "Beebe's primary service area",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 1,
+    "quote": "Residents of Beebe\u2019s primary service area.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "3d73b1c8f54ac66b47b73f15ac17b9e5132e114318d7b6b9e12dc503a86464ea",
+   "url": "https://www.beebehealthcare.org/patients-visitors/financial-assistance"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "This is a web summary page, not the full policy; the full policy may contain additional rules.",
+   "Underinsured patients are eligible, but the summary does not say whether all insured patients are.",
+   "A 15% self-pay discount at time of service is also mentioned for uninsured or underinsured patients (some exclusions apply).",
+   "Policy effective date not stated.",
+   "Summary mentions Amounts Generally Billed protection for qualifying patients but gives no tier-specific details.",
+   "Hospital state (DE) inferred from the hospital's location; not stated in text."
+  ]
+ },
+ "seconds": 5.74,
+ "sha256": "3d73b1c8f54ac66b47b73f15ac17b9e5132e114318d7b6b9e12dc503a86464ea",
+ "source_url": "https://www.beebehealthcare.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "080007",
+  "ein": "510067938",
+  "facility_indexes": "1 2",
+  "facility_name": "BEEBE MEDICAL CENTER INC",
+  "object_id": "202631349349312823",
+  "org_name": "BEEBE MEDICAL CENTER INC",
+  "rank": "46",
+  "raw_fap_url": "HTTPS://WWW.BEEBEHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state DE",
+  "state": "DE",
+  "tax_year": "2024",
+  "url": "https://www.beebehealthcare.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

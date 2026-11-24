@@ -1,0 +1,184 @@
+{
+ "bytes": 137227,
+ "cms_ids": [
+  "050158",
+  "050526",
+  "050580",
+  "050755",
+  "050758",
+  "110165",
+  "360109",
+  "390070",
+  "390116",
+  "390304",
+  "410011",
+  "451398"
+ ],
+ "cost_usd": 0.05414,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://shermanoakshospital.org/HELP-PAYING-YOUR-BILL/",
+ "final_url": "https://shermanoakshospital.org/wp-content/uploads/2026/07/Prime-CA_NFP-SOH-Patient-FAP-Updated-2025_3-1-25v2_ENGLISH.pdf",
+ "input_tokens": 21623,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202543199349301014"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202543199349301014"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202543199349301014"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202543199349301014"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202543199349301014"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202543199349301014"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202543199349301014"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202543199349301014"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202543199349301014"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202543199349301014"
+  },
+  {
+   "facility_index": 11,
+   "object_id": "202543199349301014"
+  },
+  {
+   "facility_index": 12,
+   "object_id": "202543199349301014"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1089,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:05:46+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 7,
+    "quote": "The Hospital will not impose time limits for applying for charity care or discounted payments, nor will it deny eligibility based on the timing of a patient\u2019s application.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": false,
+   "details": "Monetary assets are not used in determining eligibility. Health Savings Accounts may be considered only when negotiating payment plans.",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 5,
+    "quote": "Monetary assets will not be used in the determination of eligibility for the financial assistance program.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 13,
+    "quote": "A self-pay patient qualifies for the Discount Payment Program if: (i) the patient\u2019s Family income does not exceed 450% of the Federal Poverty Level;",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 450.0,
+   "tiers": [
+    {
+     "description": "Discount Payment Program: payment obligation determined case-by-case, not to exceed the greater of AGB and the amount the Hospital would expect to receive from Medicare or Medicaid. Insured patients also need high medical costs.",
+     "discount_type": "amount_generally_billed",
+     "fpl_max_percent": 450.0,
+     "fpl_min_percent": 401.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 12,
+    "quote": "(3) the patient\u2019s Family income does not exceed 400% of the Federal Poverty Level.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0
+  },
+  "hospital_name": "Sherman Oaks Hospital (Prime Healthcare Foundation, Inc.)",
+  "hospital_state": "CA",
+  "how_to_apply": "Complete the financial assistance application; deliver to Sherman Oaks Hospital, Attn: Patient Financial Services, 4929 Van Nuys Blvd, Sherman Oaks, CA 91403; phone 818-501-0434; https://shermanoakshospital.org/help-paying-your-bill/",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "2/16/25",
+  "presumptive_eligibility": "The Hospital may extend Charity Care or the Discount Payment Program presumptively, e.g., for limited-scope Medicaid, county indigent program eligibility, unlocatable patients, or enrollment in programs like WIC or SNAP.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 17,
+   "retrieved_at": "2026-11-24",
+   "sha256": "4f19f4746425afafff56f78dcfa24e3f6823b9361f74cf1a995fa0671d46ca5a",
+   "url": "https://shermanoakshospital.org/wp-content/uploads/2026/07/Prime-CA_NFP-SOH-Patient-FAP-Updated-2025_3-1-25v2_ENGLISH.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Charity Care (free) requires no third-party coverage and no compensable injury; insured patients do not qualify for free care but may qualify for the Discount Payment Program if income is at or below 450% FPL and they have high medical costs (exceeding the lesser of 10% of family income or annual out-of-pocket costs at the Hospital).",
+   "The Discount Payment Program does not state a fixed percent discount; payment is case-by-case up to the Discounted Payment Maximum.",
+   "No application deadline is imposed, so days=0 reflects no time limit rather than missing data."
+  ]
+ },
+ "seconds": 8.29,
+ "sha256": "4f19f4746425afafff56f78dcfa24e3f6823b9361f74cf1a995fa0671d46ca5a",
+ "source_url": "https://shermanoakshospital.org/HELP-PAYING-YOUR-BILL/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "050158 050526 050580 050755 050758 110165 360109 390070 390116 390304 410011 451398",
+  "ein": "208065139",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10 11 12",
+  "facility_name": "SHERMAN OAKS HOSPITAL",
+  "object_id": "202543199349301014",
+  "org_name": "PRIME HEALTHCARE FOUNDATION INC",
+  "rank": "2",
+  "raw_fap_url": "HTTPS://SHERMANOAKSHOSPITAL.ORG/HELP-PAYING-YOUR-BILL/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://shermanoakshospital.org/HELP-PAYING-YOUR-BILL/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

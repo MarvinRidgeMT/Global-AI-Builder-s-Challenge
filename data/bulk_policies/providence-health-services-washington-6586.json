@@ -1,0 +1,178 @@
+{
+ "bytes": 227062,
+ "cms_ids": [
+  "020001",
+  "500002",
+  "500019",
+  "500024",
+  "500077",
+  "501309"
+ ],
+ "cost_usd": 0.03946,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.providence.org/OBP/AK/FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.providence.org/-/media/project/psjh/shared/files/financial-assistance/policy/covenant/tx/fa-policy-english.pdf?rev=47cb071f6cf4468091f26f4c1cd92501",
+ "input_tokens": 13894,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 11,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 12,
+   "object_id": "202513119349302411"
+  },
+  {
+   "facility_index": 13,
+   "object_id": "202513119349302411"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1167,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:51+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 5,
+    "quote": "The FAP-Eligible Time Period for (i) hospital services is the 240-day period of time; and (ii) clinic services is the 90-day period, in each case that a patient has to submit a Financial Assistance Application to SJH.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Income, certain assets and expenses are used to assess financial situation; asset info is collected for Medicare patients without Medicaid per CMS. Excluded: first $100,000 of monetary assets and 50% of the amount above that, primary residence equity, retirement plans, one or two vehicles, burial contract or plot, life insurance with face value of $10,000 or less. Catastrophic review also considers assets.",
+   "evidence": {
+    "confidence": 0.7,
+    "page": 3,
+    "quote": "A patient\u2019s income, certain assets, and expenses will be used in assessing the patient\u2019s individual financial situation.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.7,
+    "page": 8,
+    "quote": "Annual family income, adjusted for family size, is at or below 200% of the current FPL guidelines,",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 8,
+    "quote": "Annual family income, adjusted for family size, is at or below 200% of the current FPL guidelines,",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "St. Joseph Health (SJH) Texas hospitals (Covenant Health, Lubbock)",
+  "hospital_state": "TX",
+  "how_to_apply": "Free application available at the SJH facility, by telling patient financial services staff at or before discharge, by mail, or at www.providence.org/financialhelp; appeals to PH&S Regional Business Office, P.O. Box 31001-3422 Pasadena CA 91110-3422; AGB info line 1-866-747-2455.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "12/01/2025",
+  "presumptive_eligibility": "Patients on state Medicaid are eligible for presumptive assistance, and an industry-recognized screening tool estimating household income at or below 200% FPL gives a 100% write-off.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "discount",
+   "asset_test"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 8,
+   "retrieved_at": "2026-11-24",
+   "sha256": "adf76c9e4621e4d7038b9947fa2c9c332b66384fbc5bd777bd7377e41a42cce9",
+   "url": "https://www.providence.org/-/media/project/psjh/shared/files/financial-assistance/policy/covenant/tx/fa-policy-english.pdf?rev=47cb071f6cf4468091f26f4c1cd92501"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "The policy lists no discount tiers above 200% FPL, but the 'Limitation on Charges' section says all patients who qualify for financial assistance are charged no more than AGB, and the catastrophic event rule (liability over $75,000) limits responsibility to AGB without an FPL threshold. The discount maximum FPL is therefore 200% only as stated in the table, and the discount evidence is marked unclear.",
+   "Asset consideration is described mainly in terms of Medicare cost reporting patients, and the catastrophic expense rule considers assets; the policy does not clearly say whether assets affect the standard 200% FPL free-care determination.",
+   "Residency is not addressed in the policy; the policy applies to SJH hospitals in Texas.",
+   "Clinic services have a 90-day application window; the 240-day window applies to hospital services. The policy also says SJH may accept applications at any time."
+  ]
+ },
+ "seconds": 8.48,
+ "sha256": "adf76c9e4621e4d7038b9947fa2c9c332b66384fbc5bd777bd7377e41a42cce9",
+ "source_url": "https://www.providence.org/OBP/AK/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "020001 500002 500019 500024 500077 501309",
+  "ein": "510216586",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10 11 12 13",
+  "facility_name": "PROVIDENCE ALASKA MEDICAL CENTER",
+  "object_id": "202513119349302411",
+  "org_name": "PROVIDENCE HEALTH & SERVICES - WASHINGTON",
+  "rank": "166",
+  "raw_fap_url": "HTTPS://WWW.PROVIDENCE.ORG/OBP/AK/FINANCIAL-ASSISTANCE",
+  "reason": "b: system with 6 linked CMS hospitals",
+  "state": "AK",
+  "tax_year": "2024",
+  "url": "https://www.providence.org/OBP/AK/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

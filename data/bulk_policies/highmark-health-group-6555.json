@@ -1,0 +1,85 @@
+{
+ "bytes": 607683,
+ "cms_ids": [
+  "330801",
+  "390009",
+  "390160",
+  "390266",
+  "390267",
+  "390333",
+  "390334"
+ ],
+ "detail": "that document doesn't look like a financial assistance policy",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "not_policy",
+ "fetched_url": "https://www.ahn.org/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.ahn.org/content/dam/ahn/en/dmxahn/documents/patients-visitors/patients/financial-services/uninsured-financial-assistance/westfield-folders/westfield-memorial-financial-assistance-policy-appendix-a/WMH-appendix-A-FAP-Arabic.pdf",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202533189349300833"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202533189349300833"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202533189349300833"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202533189349300833"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202533189349300833"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202533189349300833"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202533189349300833"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202533189349300833"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202533189349300833"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202533189349300833"
+  },
+  {
+   "facility_index": 11,
+   "object_id": "202533189349300833"
+  }
+ ],
+ "kind": "pdf",
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:46+00:00",
+ "robots": "robots.txt allows",
+ "sha256": "2fde24ba32bf9f7944d4bb998ce70de893cb4a31708ae49a9067f8440219cb31",
+ "source_url": "https://www.ahn.org/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+ "status": "failed",
+ "target": {
+  "cms_ids": "330801 390009 390160 390266 390267 390333 390334",
+  "ein": "821406555",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10 11",
+  "facility_name": "AHN WESTFIELD MEMORIAL HOSPITAL",
+  "object_id": "202533189349300833",
+  "org_name": "Highmark Health Group",
+  "rank": "162",
+  "raw_fap_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+  "reason": "b: system with 7 linked CMS hospitals",
+  "state": "NY",
+  "tax_year": "2024",
+  "url": "https://www.ahn.org/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

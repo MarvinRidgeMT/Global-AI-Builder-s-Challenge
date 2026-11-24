@@ -1,0 +1,156 @@
+{
+ "bytes": 1204368,
+ "cms_ids": [
+  "440137",
+  "440144",
+  "440193"
+ ],
+ "cost_usd": 0.05309,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+ "final_url": "https://files.vanderbilthealth.com/sites/default/files/2026-10/financial-assistance-policy-english.pdf",
+ "input_tokens": 20774,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621279349301822"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202621279349301822"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202621279349301822"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202621279349301822"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202621279349301822"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202621279349301822"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1154,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:16+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.85,
+    "page": 3,
+    "quote": "The period that begins the date of delivery of Eligible Health Services and extends 240 days after the date VUMC (or its agent) provides the first post-discharge billing statement to the patient, or their appropriate representative, for Eligible Health Care Services",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 8,
+    "quote": "For patients with adjusted gross income above 3.0 times but less than or equal to 3.5 times FPG for the most recent year, an 85% discount is applied to Estimated Patient Liability in percentage increments based upon income and family size.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 350.0,
+   "tiers": [
+    {
+     "description": "85% discount applied to Estimated Patient Liability (VUMC except Vanderbilt Clarksville Hospital)",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 350.0,
+     "fpl_min_percent": 301.0,
+     "value": 85.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 8,
+    "quote": "For patients with adjusted gross income of less than or equal to 3.0 times the FPG, a 100% Financial Assistance Discount is applied to Estimated Patient Liability.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0
+  },
+  "hospital_name": "Vanderbilt University Medical Center",
+  "hospital_state": "TN",
+  "how_to_apply": "Apply at https://www.vanderbilthealth.com/information/financial-assistance or call customer service at (615) 936-0910; mail completed applications to the address at the bottom of the application; email financial.assistance@vumc.org or call (615) 936-3938.",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "7/1/2026",
+  "presumptive_eligibility": "Patients enrolled in TennCare/state Medicaid, or qualifying under the Alternate Charity Process or External Screening Process, receive discounts without a standard application.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 24,
+   "retrieved_at": "2026-11-24",
+   "sha256": "139ab651917caf78d6f83887105685e4c8090bcc1a9796d9d409e2e54c7b820b",
+   "url": "https://files.vanderbilthealth.com/sites/default/files/2026-10/financial-assistance-policy-english.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "Vanderbilt Clarksville Hospital has different rules: 100% discount up to 350% FPL, with no 85% tier (Appendix C).",
+   "Policy is for uninsured and underinsured patients; insured patients are eligible only for non-covered or limited-benefit services (underinsured).",
+   "Patients are only 'encouraged' to apply within 120 days; the 240-day period is the formal application period, and at least another 120 days is given if an application is started but not completed.",
+   "Catastrophic Financial Assistance is available above 350% FPG if unreimbursed medical expenses exceed annual household income.",
+   "Uninsured patients also receive an Uninsured Patient Discount regardless of financial status.",
+   "Application evaluation considers medical conditions, employment status, and potential future earnings, but no asset test is stated.",
+   "Policy approval dates are listed as September 2026, but the guidelines are effective 7/1/2026.",
+   "Discount tiers use FPL percent in the Appendix B table headings, with dollar income amounts also given."
+  ]
+ },
+ "seconds": 7.73,
+ "sha256": "139ab651917caf78d6f83887105685e4c8090bcc1a9796d9d409e2e54c7b820b",
+ "source_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "440137 440144 440193",
+  "ein": "352528741",
+  "facility_indexes": "1 2 3 4 5 6",
+  "facility_name": "Vanderbilt University Medical Center Hospitals",
+  "object_id": "202621279349301822",
+  "org_name": "Vanderbilt University Medical Center",
+  "rank": "183",
+  "raw_fap_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+  "reason": "b: system with 3 linked CMS hospitals",
+  "state": "TN",
+  "tax_year": "2024",
+  "url": "https://www.vanderbilthealth.com/information/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

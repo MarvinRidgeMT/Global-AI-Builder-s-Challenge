@@ -1,0 +1,123 @@
+{
+ "bytes": 88631,
+ "cms_ids": [],
+ "cost_usd": 0.01884,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.hazeldenbettyford.org/LOCATIONS/RANCHO-MIRAGE",
+ "final_url": "https://www.hazeldenbettyford.org/content/dam/hbff/images/sitecore/files/locations/ranchomiragerequired/financialaidpolicy.pdf",
+ "input_tokens": 5963,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202532769349300513"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 691,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:27+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Eligibility is based on assets, debts, and household income for the patient and/or applicable guarantor(s).",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 1,
+    "quote": "Eligibility for patient aid is based on assets, debts, and household income for the patient and/or applicable guarantor(s).",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 1,
+    "quote": "A person who qualifies for patient aid will receive a discount of between 0% and 50%.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "The Betty Ford Center",
+  "hospital_state": "CA",
+  "how_to_apply": "Complete a patient aid application with supporting documentation and return it to the Business Office at P.O. Box 1560, Rancho Mirage, CA 92270-1375; office at 39000 Bob Hope Drive, Rancho Mirage, CA 92270-1375, phone 760-837-8969; free copies by calling 651-213-4286 or 760-837-8969.",
+  "income_basis": "unclear",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": "Adopted Date: December 31, 2015",
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "87855c0223eb648ffa8ee0a633d5a95ac35e5765cb4b0c987c29075602915f1f",
+   "url": "https://www.hazeldenbettyford.org/content/dam/hbff/images/sitecore/files/locations/ranchomiragerequired/financialaidpolicy.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "This is only a plain language summary; no FPL thresholds are given.",
+   "Discount is stated only as between 0% and 50%, with no income bands, so no tiers extracted.",
+   "The effective date text is garbled in the source (Adopted Date: December 31, 2015)."
+  ]
+ },
+ "seconds": 5.29,
+ "sha256": "87855c0223eb648ffa8ee0a633d5a95ac35e5765cb4b0c987c29075602915f1f",
+ "source_url": "https://www.hazeldenbettyford.org/LOCATIONS/RANCHO-MIRAGE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "410682405",
+  "facility_indexes": "1",
+  "facility_name": "BETTY FORD CENTER",
+  "object_id": "202532769349300513",
+  "org_name": "HAZELDEN BETTY FORD FOUNDATION",
+  "rank": "9",
+  "raw_fap_url": "WWW.HAZELDENBETTYFORD.ORG/LOCATIONS/RANCHO-MIRAGE",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.hazeldenbettyford.org/LOCATIONS/RANCHO-MIRAGE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

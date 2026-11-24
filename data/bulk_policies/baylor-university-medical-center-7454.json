@@ -1,0 +1,205 @@
+{
+ "bytes": 87150,
+ "cms_ids": [
+  "450021",
+  "450422",
+  "450853",
+  "450874",
+  "450883"
+ ],
+ "cost_usd": 0.05339,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://bswhealth.com/financialassistance",
+ "final_url": "https://edge.sitecorecloud.io/baylorscott7127-bswhealth416c-prodb8d1-6471/media/Project/BSW/Sites/BSWHealth/Documents/Patient-Tools/patient-registration-and-billing/financial-assistance-policy-non-hospital.pdf",
+ "input_tokens": 20452,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 11,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 12,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 13,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 14,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 15,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 16,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 17,
+   "object_id": "202631349349310703"
+  },
+  {
+   "facility_index": 18,
+   "object_id": "202631349349310703"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1249,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:01+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 365,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 1,
+    "quote": "Patients may apply for financial assistance after the service is rendered through the 365th day after the first billing statement is provided.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 3,
+    "quote": "These Medically Indigent patients will owe the lesser of the patient\u2019s account balance or 10% of the patient\u2019s gross charges.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 500.0,
+   "tiers": [
+    {
+     "description": "Medically Indigent: patient owes the lesser of the account balance or 10% of gross charges; requires balance due to be at least 5% of Yearly Household Income. Policy says income greater than 200% but at or below 500% FPG.",
+     "discount_type": "pays_percent_of_charges",
+     "fpl_max_percent": 500.0,
+     "fpl_min_percent": 200.0,
+     "value": 10.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 2,
+    "quote": "\"Financially Indigent\" means a patient whose Yearly Household Income (as defined below in section 5.2.i) is less than or equal to 200% of the Federal Poverty Guidelines (\"FPG\").",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Baylor Scott & White Health (Non-Hospital Facilities)",
+  "hospital_state": "TX",
+  "how_to_apply": "Phone 1-800-994-0371, in person, by mail to Baylor Scott & White Health 301 N. Washington Ave Dallas, TX 75246, ATTN: Financial Assistance Department, or via https://www.bswhealth.com/financialassistance",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "01/01/2025",
+  "presumptive_eligibility": "BSWH may use credit reports and public information to estimate household size and income when no application is provided; participation in means-tested programs is deemed Financially Indigent.",
+  "residency": {
+   "area": "Service area in Attachment C (listed Texas counties) for non-emergency medically necessary care; Financial Assistance Committee may determine otherwise. No residency requirement for emergency care or non-emergency care after accepted transfer.",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 1,
+    "quote": "Financial assistance eligibility for non-emergency, medically necessary care is limited to patients residing in the service area defined in Attachment C or otherwise as determined by the Financial Assistance Committee.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 8,
+   "retrieved_at": "2026-11-24",
+   "sha256": "f373fe0b09e04a5262fe64e5956ae179cabb01b7e81525bb10c78df41317f737",
+   "url": "https://edge.sitecorecloud.io/baylorscott7127-bswhealth416c-prodb8d1-6471/media/Project/BSW/Sites/BSWHealth/Documents/Patient-Tools/patient-registration-and-billing/financial-assistance-policy-non-hospital.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "Policy covers non-hospital facilities (surgery centers, clinics) listed in Attachment A; hospital rules may differ.",
+   "Medically Indigent discount also requires balance due after third-party payments to be at least 5% of Yearly Household Income.",
+   "Policy does not state an asset test as eligibility criterion, though it mentions 'income or other resources available' and that estate assets documentation may be required for expired patients, and falsification of assets can cause denial; treated as not stated.",
+   "Patients must exhaust other payor sources, and financial assistance is denied if patient recovers from a tortfeasor.",
+   "Reasonable copayment up to $25 may be charged at certain locations.",
+   "Attachment B shows $ tables effective 02/01/2026 and states percentages; the policy effective date is 01/01/2025 while attachments have later review dates.",
+   "Exceptions for unusual mitigating factors are reviewed by Financial Assistance Committee."
+  ]
+ },
+ "seconds": 8.9,
+ "sha256": "f373fe0b09e04a5262fe64e5956ae179cabb01b7e81525bb10c78df41317f737",
+ "source_url": "https://bswhealth.com/financialassistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "450021 450422 450853 450874 450883",
+  "ein": "751837454",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18",
+  "facility_name": "Baylor University Medical Center",
+  "object_id": "202631349349310703",
+  "org_name": "Baylor University Medical Center",
+  "rank": "174",
+  "raw_fap_url": "https://bswhealth.com/financialassistance",
+  "reason": "b: system with 5 linked CMS hospitals",
+  "state": "TX",
+  "tax_year": "2024",
+  "url": "https://bswhealth.com/financialassistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

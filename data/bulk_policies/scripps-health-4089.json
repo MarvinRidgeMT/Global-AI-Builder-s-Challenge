@@ -1,0 +1,154 @@
+{
+ "bytes": 137637,
+ "cms_ids": [
+  "050077",
+  "050324",
+  "050424"
+ ],
+ "cost_usd": 0.02197,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.scripps.org/patients-and-visitors/help-paying-your-bill",
+ "final_url": "https://www.scripps.org/sparkle-assets/documents/financial-assistance-policy-summary-english.pdf",
+ "input_tokens": 6738,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202642229349300344"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202642229349300344"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202642229349300344"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202642229349300344"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202642229349300344"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 849,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:48+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 1,
+    "quote": "Discounted Payment: For patients who earn between 201% and 400% of the FPL, Scripps will forgive a portion of your bill.",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Scripps will forgive a portion of the bill; the portion is not specified in this summary.",
+     "discount_type": "other",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 201.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 1,
+    "quote": "Charity Care: For low-income, uninsured patients who earn less than 200% of the federal poverty level (FPL), Scripps will forgive the entire bill.",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Scripps Health",
+  "hospital_state": "CA",
+  "how_to_apply": "Complete online on MyScripps portal, print an application from Scripps.org, call 1-877-SCRIPPS (727-4777), visit any Scripps admitting department, or Scripps Corporate Business Services, 10790 Rancho Bernardo Rd., San Diego, CA 92127.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": "June 2024",
+  "presumptive_eligibility": "The Medi-Cal Hospital Presumptive Eligibility program gives qualified individuals immediate temporary no-cost Medi-Cal.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "8c59c79ad815a5edbfb2c0a3d1486f8eda4d3a9f9e2830c20bc4f5bc824d437c",
+   "url": "https://www.scripps.org/sparkle-assets/documents/financial-assistance-policy-summary-english.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "This is only a plain language summary; the full policy was not provided, so asset, residency, and application window rules are not stated.",
+   "Charity care is described as for low-income, uninsured patients; the summary says 'less than 200%' while the discount band starts at 201%, leaving exactly 200% ambiguous.",
+   "The discount band does not give a specific percentage forgiven.",
+   "Insured patient eligibility is not clearly stated; the summary describes charity care for uninsured patients and a self-pay program for uninsured patients.",
+   "free_care: quote could not be found in the policy text",
+   "discount: quote could not be found in the policy text"
+  ]
+ },
+ "seconds": 6.29,
+ "sha256": "8c59c79ad815a5edbfb2c0a3d1486f8eda4d3a9f9e2830c20bc4f5bc824d437c",
+ "source_url": "https://www.scripps.org/patients-and-visitors/help-paying-your-bill",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "050077 050324 050424",
+  "ein": "951684089",
+  "facility_indexes": "1 2 3 4 5",
+  "facility_name": "SCRIPPS MERCY HOSPITAL",
+  "object_id": "202642229349300344",
+  "org_name": "SCRIPPS HEALTH",
+  "rank": "35",
+  "raw_fap_url": "https://www.scripps.org/patients-and-visitors/help-paying-your-bill",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.scripps.org/patients-and-visitors/help-paying-your-bill"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

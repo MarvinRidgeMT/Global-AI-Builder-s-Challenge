@@ -1,0 +1,133 @@
+{
+ "bytes": 121038,
+ "cms_ids": [
+  "390036",
+  "390037"
+ ],
+ "cost_usd": 0.02881,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.heritagevalley.org/FINANCIAL-ASSISTANCE-POLICY/",
+ "final_url": "https://www.heritagevalley.org/wp-content/uploads/2025/12/HVHS-Financial-Assistance-Policy-NM.pdf",
+ "input_tokens": 9010,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601359349310045"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202601359349310045"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202601359349310045"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1079,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:39+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 3,
+    "quote": "Applications must be received within 240 days from the date that HVHS first sent a post- discharge billing statement to the patient (the \u201capplication period\u201d).",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Liquid assets above a calculated threshold must first be used to satisfy the balance owed; primary residence, one vehicle, and basic retirement funds are excluded. Proof of liquid assets required for Medical Hardship requests.",
+   "evidence": {
+    "confidence": 0.9,
+    "page": 3,
+    "quote": "If liquid assets exceed the calculated threshold, all liquid assets above the threshold must first be used to satisfy any outstanding balance owed to HVHS by a patient.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 3,
+    "quote": "No Financial Assistance is available for a patient or a guarantor whose Annual Income is greater than 200% of the FPL unless they qualify under Medical Hardship as described below.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 3,
+    "quote": "If the patient and/or guarantor\u2019s household income is at or below 200% of the Federal Poverty Level (FPL) Guidelines, then 100% of the balance for which the patient is still responsible will be forgiven by HVHS.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Heritage Valley Health System",
+  "hospital_state": "PA",
+  "how_to_apply": "Get the application at www.hvhs.org or call 412-749-4200 or 724-773-5681 to have it mailed; send completed applications to Patient Accounting Department, Heritage Valley Health System, 200 Ohio River Blvd., Baden, PA 15005.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": null,
+  "needs_human_review": false,
+  "policy_effective_date": "January 1, 2026",
+  "presumptive_eligibility": "At HVHS's sole discretion, non-responsive patients may be deemed eligible using scoring software indicating low propensity to pay plus other supporting factors.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 5,
+   "retrieved_at": "2026-11-24",
+   "sha256": "4ccc2b77d33c599937e291f6badc2ba5f1b0cea46444900aedadb058e2eddd7a",
+   "url": "https://www.heritagevalley.org/wp-content/uploads/2025/12/HVHS-Financial-Assistance-Policy-NM.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Patients with income above 200% FPL may still qualify for the same 100% forgiveness via Medical Hardship (balances at or exceeding 25% of Annual Income after exhausting liquid assets, insurance and third-party benefits).",
+   "Liquid asset threshold amount is not specified in the policy.",
+   "Eligibility lasts 6 months before re-qualification (12 months for those approved before January 1, 2026).",
+   "Applies only to hospital technical charges and Emergency Room physicians, not radiologists or other professional services.",
+   "Policy does not explicitly state whether insured patients are eligible; Medical Hardship refers to balances after insurance, suggesting possible eligibility.",
+   "Collections (ECA) period of 120 days differs from the 240-day application deadline."
+  ]
+ },
+ "seconds": 7.61,
+ "sha256": "4ccc2b77d33c599937e291f6badc2ba5f1b0cea46444900aedadb058e2eddd7a",
+ "source_url": "https://www.heritagevalley.org/FINANCIAL-ASSISTANCE-POLICY/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "390036 390037",
+  "ein": "251801532",
+  "facility_indexes": "1 2 3",
+  "facility_name": "HERITAGE VALLEY BEAVER",
+  "object_id": "202601359349310045",
+  "org_name": "VALLEY MEDICAL FACILITIES INC",
+  "rank": "197",
+  "raw_fap_url": "WWW.HERITAGEVALLEY.ORG/FINANCIAL-ASSISTANCE-POLICY/",
+  "reason": "b: system with 2 linked CMS hospitals",
+  "state": "PA",
+  "tax_year": "2024",
+  "url": "https://www.heritagevalley.org/FINANCIAL-ASSISTANCE-POLICY/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,179 @@
+{
+ "cms_ids": [
+  "450165",
+  "450604",
+  "670055"
+ ],
+ "cost_usd": 0.02465,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "https://www.sahealth.com/patient-resources/patient-financial-resources/financial-assistance",
+ "final_url": "https://www.sahealth.com/patient-resources/patient-financial-resources/financial-assistance",
+ "input_tokens": 7230,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202503149349306330"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202503149349306330"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202503149349306330"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202503149349306330"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202503149349306330"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202503149349306330"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202503149349306330"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202503149349306330"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202503149349306330"
+  },
+  {
+   "facility_index": 10,
+   "object_id": "202503149349306330"
+  },
+  {
+   "facility_index": 11,
+   "object_id": "202503149349306330"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1019,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:23+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Methodist Healthcare may consider other financial assets and liabilities of the patient when determining ability to pay (stated in the medically indigent definition).",
+   "evidence": {
+    "confidence": 0.7,
+    "page": 1,
+    "quote": "Methodist Healthcare may consider other financial assets and liabilities of the patient when determining ability to pay.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.8,
+    "page": 1,
+    "quote": "In certain cases, other discounts ranging from 40 to 90 percent apply if the patient's total household income is over 200 percent and not more than 500 percent of the federal poverty guidelines.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 500.0,
+   "tiers": [
+    {
+     "description": "In certain cases, other discounts ranging from 40 to 90 percent apply for household income over 200 percent and not more than 500 percent of FPL; amounts charged will not exceed amounts generally billed to insured patients.",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 500.0,
+     "fpl_min_percent": 200.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.8,
+    "page": 1,
+    "quote": "In most cases, patients that fall below 200 percent of the federal poverty guidelines based on total household income may receive 100 percent of their bill forgiven (subject to income verification/documentation requirements).",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Methodist Healthcare (San Antonio hospitals)",
+  "hospital_state": "TX",
+  "how_to_apply": "Complete the Charity Care Application and submit to Texas Shared Services Center, Patient Accounting Services, PO Box 292369, Nashville, TN 37229-2369, ATTN: MailroomCharity; or call the hospital location, e.g. Methodist Hospital (210) 575-4000.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "asset_test",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "eaa818bf85ea1b6cd39249b9ea54f3d647fa1d38f51f80b9bb13f07cfad77735",
+   "url": "https://www.sahealth.com/patient-resources/patient-financial-resources/financial-assistance"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "This is a web summary, not the full policy; effective date not stated.",
+   "Discount of 40 to 90 percent is described as applying 'in certain cases', so the value per band is not fixed; tier value left null.",
+   "Free care described as 'in most cases' for income below 200 percent; the boundary at exactly 200 percent is not specified.",
+   "Policy covers multiple Methodist hospitals in San Antonio area; rules appear shared.",
+   "Insured eligibility: the definition includes underinsured persons; medically indigent defined as bills after third-party payment exceeding 10 percent of annual gross income.",
+   "Asset consideration is stated as 'may consider', so it is discretionary."
+  ]
+ },
+ "seconds": 6.98,
+ "sha256": "eaa818bf85ea1b6cd39249b9ea54f3d647fa1d38f51f80b9bb13f07cfad77735",
+ "source_url": "https://www.sahealth.com/patient-resources/patient-financial-resources/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "450165 450604 670055",
+  "ein": "741287016",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9 10 11",
+  "facility_name": "METHODIST HOSPITAL",
+  "object_id": "202503149349306330",
+  "org_name": "Methodist Healthcare Ministries of South Texas Inc",
+  "rank": "187",
+  "raw_fap_url": "https://www.sahealth.com/patient-resources/patient-financial-resources/financial-assistance",
+  "reason": "b: system with 3 linked CMS hospitals",
+  "state": "TX",
+  "tax_year": "2024",
+  "url": "https://www.sahealth.com/patient-resources/patient-financial-resources/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

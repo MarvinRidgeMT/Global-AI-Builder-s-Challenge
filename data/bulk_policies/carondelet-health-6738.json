@@ -1,0 +1,129 @@
+{
+ "bytes": 68493,
+ "cms_ids": [],
+ "cost_usd": 0.02193,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://healthbridgecc.com/locations/orange/",
+ "final_url": "https://healthbridgekids.com/wp-content/uploads/2026/09/Financial-Assistance-Policy-ENGLISH.pdf",
+ "input_tokens": 6931,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631359349307808"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 807,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:27+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 2,
+    "quote": "No deadline will be imposed to apply; eligibility may be determined at any time.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": false,
+   "details": "Monetary assets are not considered in determining eligibility.",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 2,
+    "quote": "Monetary assets will not be considered in determining eligibility.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 1,
+    "quote": "Patients with family income <= 400% FPL are eligible for Discount Payment Assistance.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Discount Payment Assistance: eligible patients will not be charged more than the amount the hospital would expect to receive from Medicare or Medi-Cal, whichever is greater.",
+     "discount_type": "amount_generally_billed",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 200.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 1,
+    "quote": "Patients with family income <= 200% FPL are eligible for Charity Care.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "HealthBridge Children's Hospital - Orange",
+  "hospital_state": "CA",
+  "how_to_apply": "Patients may apply at admission, during the stay, after discharge, or at any point in the billing process; no address, phone or portal is given.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 3,
+   "retrieved_at": "2026-11-24",
+   "sha256": "4216eef5f602cc33564274f6138d1a6a2337fa86909cff8d0f408aef2c74259d",
+   "url": "https://healthbridgekids.com/wp-content/uploads/2026/09/Financial-Assistance-Policy-ENGLISH.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy effective date not stated.",
+   "Discount tier is for uninsured patients or insured patients with high medical costs (out-of-pocket costs over 10% of family income in prior 12 months); the tier is described as a cap at the greater of Medicare or Medi-Cal payment rather than a fixed percent.",
+   "No application deadline is imposed, so days is 0 (no deadline), not a missing value.",
+   "Residency not addressed.",
+   "Patients at or below 200% FPL may also apply for Discount Payment Assistance."
+  ]
+ },
+ "seconds": 6.52,
+ "sha256": "4216eef5f602cc33564274f6138d1a6a2337fa86909cff8d0f408aef2c74259d",
+ "source_url": "https://healthbridgecc.com/locations/orange/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "431276738",
+  "facility_indexes": "1",
+  "facility_name": "VSC HBO LLC DBA HEALTHBRIDGE CHILDREN'S HOSPITAL",
+  "object_id": "202631359349307808",
+  "org_name": "CARONDELET HEALTH",
+  "rank": "10",
+  "raw_fap_url": "https://healthbridgecc.com/locations/orange/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://healthbridgecc.com/locations/orange/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

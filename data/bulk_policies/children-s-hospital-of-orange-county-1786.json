@@ -1,0 +1,141 @@
+{
+ "bytes": 197887,
+ "cms_ids": [
+  "053304"
+ ],
+ "cost_usd": 0.0524,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.choc.org/PATIENTS-FAMILY/FINANCIAL-RESOURCES/",
+ "final_url": "https://choc.org/files/FAP/patient_financial_assistance_and_discount_payment_program_l3003.pdf",
+ "input_tokens": 20649,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601349349301215"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1110,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:56+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.93,
+    "page": 7,
+    "quote": "For uninsured patients with household incomes between 451% and 550% of the Federal Poverty Level, CHOC shall provide a discounted Private Pay Fee Schedule, whereby the allowable medical expense would be equivalent to a 50% discount off billed charges.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 550.0,
+   "tiers": [
+    {
+     "description": "Discounted Private Pay Fee Schedule equivalent to 75% off billed charges; not charged more than AGB.",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 450.0,
+     "fpl_min_percent": 401.0,
+     "value": 75.0
+    },
+    {
+     "description": "Uninsured patients: discounted Private Pay Fee Schedule equivalent to 50% off billed charges; not charged more than AGB.",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 550.0,
+     "fpl_min_percent": 451.0,
+     "value": 50.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 6,
+    "quote": "Uninsured or underinsured patients whose household income, as determined in accordance with the Assistance Application, is less than or equal to 400% of the poverty guidelines, will receive care, free of charge.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0
+  },
+  "hospital_name": "CHOC (Children's Hospital of Orange County)",
+  "hospital_state": "CA",
+  "how_to_apply": "Submit a Financial Assistance Application to the CHOC Family Financial Resource Center; available at www.CHOC.org/patients-family/pay-bill, by phone at 714 509-8600, or at CHOC Financial Counseling Department, 1201 W. La Veta Avenue, Orange, California 92868.",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "09/28/2026",
+  "presumptive_eligibility": "Patients may be presumed eligible if homeless or refugee with no demographic information, via a third-party screening tool, or through prior eligibility within six months.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 16,
+   "retrieved_at": "2026-11-24",
+   "sha256": "ff46653d913f312942ceccc00de26f4beb1d170cd4c39ee7331ce65dc61e408f",
+   "url": "https://choc.org/files/FAP/patient_financial_assistance_and_discount_payment_program_l3003.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "Free care is for uninsured or underinsured patients; the 401%-450% tier does not specify uninsured only, while the 451%-550% tier applies to uninsured patients only.",
+   "Policy states determination of ineligibility will not be made until at least 150 days from initial billing, but no application deadline is stated.",
+   "Financial Assistance may be considered on a partial basis for incomes above 400% and below 550%; extenuating-circumstance exceptions exist.",
+   "Schedule B community clinic sliding fee schedule uses different fee amounts for CHOC Community Clinic patients below 550% FPL.",
+   "Effective date 09/28/2026 is as written in the policy.",
+   "Policy covers several CHOC entities; some listed physician specialties are not covered under the hospital FAP."
+  ]
+ },
+ "seconds": 7.34,
+ "sha256": "ff46653d913f312942ceccc00de26f4beb1d170cd4c39ee7331ce65dc61e408f",
+ "source_url": "https://www.choc.org/PATIENTS-FAMILY/FINANCIAL-RESOURCES/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "053304",
+  "ein": "952321786",
+  "facility_indexes": "1",
+  "facility_name": "CHILDREN'S HOSPITAL OF ORANGE COUNTY",
+  "object_id": "202601349349301215",
+  "org_name": "CHILDREN'S HOSPITAL OF ORANGE COUNTY",
+  "rank": "43",
+  "raw_fap_url": "HTTPS://WWW.CHOC.ORG/PATIENTS-FAMILY/FINANCIAL-RESOURCES/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.choc.org/PATIENTS-FAMILY/FINANCIAL-RESOURCES/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

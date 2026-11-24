@@ -1,0 +1,172 @@
+{
+ "bytes": 234247,
+ "cms_ids": [
+  "240020",
+  "240057",
+  "240069",
+  "240076",
+  "240115",
+  "241378"
+ ],
+ "cost_usd": 0.02595,
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "extraction_warnings": [],
+ "fetched_url": "https://www.allinahealth.org/FINANCIALASSISTANCE",
+ "final_url": "https://www.allinahealth.org/customer-service/-/media/allina-health/files/customer-service/financial-assistance1/uninsured-discount-program-53.pdf",
+ "input_tokens": 8251,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202503159349305270"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202503159349305270"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202503159349305270"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202503159349305270"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202503159349305270"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202503159349305270"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202503159349305270"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202503159349305270"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202503159349305270"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 945,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:50+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.7,
+    "page": 3,
+    "quote": "All patients with an annual income of $125,000 or less are eligible for a discount.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": null,
+   "tiers": [
+    {
+     "description": "Patients with annual household income below $125,000 who do not qualify for free care get a discount on charges; level set annually by the VP of Payor Contracting based on average reimbursement rate from the most favored insurer, differing for Metro hospitals, Regional hospitals and hospital-based clinics. Threshold is in dollars, not % FPL.",
+     "discount_type": "other",
+     "fpl_max_percent": null,
+     "fpl_min_percent": null,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 3,
+    "quote": "If the patient indicates that their income is 275% of the Federal Poverty Level (FPL) or less, Allina Health staff will inform the patient that he/she may qualify for free care and will urge the patient to complete a Financial Assistance Application.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Allina Health",
+  "hospital_state": "MN",
+  "how_to_apply": "Complete a Financial Assistance Application (Allina Health Partners Care Policy, Financial Procedure 401-02), available at AllinaHealth.org; a toll-free contact number is mentioned but not listed.",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "June 2026",
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 4,
+   "retrieved_at": "2026-11-24",
+   "sha256": "bd19e724af7d1764860a775874c72b9a27515275822cf4699cd229bb5abd1a51",
+   "url": "https://www.allinahealth.org/customer-service/-/media/allina-health/files/customer-service/financial-assistance1/uninsured-discount-program-53.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Free care threshold of 275% FPL is only stated as the level at which staff inform patients they may qualify for free care, not as a definitive 100% free care limit; free care is governed by the separate Partners Care Policy, so fpl_max_percent left null.",
+   "Discount eligibility is expressed as annual income of $125,000 or less (also 'below $125,000'), not % FPL; a business unit may extend the discount above $125,000.",
+   "Discount percentages are not stated; they are set annually and differ for Metro hospitals, Regional hospitals and hospital-based clinics.",
+   "Policy applies to Allina Health system hospitals; this is an Uninsured Discount Program policy, not the full Partners Care policy.",
+   "Application window, asset test and residency are not addressed in this policy."
+  ]
+ },
+ "seconds": 6.97,
+ "sha256": "bd19e724af7d1764860a775874c72b9a27515275822cf4699cd229bb5abd1a51",
+ "source_url": "https://www.allinahealth.org/FINANCIALASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "240020 240057 240069 240076 240115 241378",
+  "ein": "363261413",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9",
+  "facility_name": "ABBOTT NORTHWESTERN HOSPITAL",
+  "object_id": "202503159349305270",
+  "org_name": "ALLINA HEALTH SYSTEM",
+  "rank": "165",
+  "raw_fap_url": "WWW.ALLINAHEALTH.ORG/FINANCIALASSISTANCE",
+  "reason": "b: system with 6 linked CMS hospitals",
+  "state": "MN",
+  "tax_year": "2024",
+  "url": "https://www.allinahealth.org/FINANCIALASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}
