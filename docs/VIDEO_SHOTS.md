@@ -45,3 +45,11 @@ rubric UI PR) *and* the voice-over does. Never imply a saved result was read liv
 | Screen | Title, the bug in one line, who found it, then **1. Code before the fix ✗ FAIL** ("the scorer says the two addresses match") and **2. Code after the fix ✓ PASS**. Runs in under 2 seconds. |
 | Voice-over | "Our eval scorer was written with AI. A separate review agent caught that it counted a wrong street number as right. Here's the test failing on the old code, and passing on the fix. It's one of 14 checked entries in our AI dev log." |
 | Backup | `scripts/a4_demo.sh ocr-money` (entry 12: the OCR baseline crashing on money split across lines) |
+
+## Engineering shots (from the engineering session; C picks what fits the cut)
+
+| Shot | Setup / clicks | Screen shows | Live or saved | Boxes |
+|---|---|---|---|---|
+| Green CI on a PR (3 s) | Open any engineering PR (e.g. #15) → scroll to the checks box | `backend`, `frontend` (incl. Playwright + axe), `evals`, `security`, CodeQL ×2, all green | Live CI run | A3, A4 (tested infrastructure) |
+| Property tests (5 s) | Terminal: `python eval/engine_properties.py` | "2236 cases across 7 properties, 1 failing (0 unexpected)"; the known failure is the one reported to B | Live, plain code (no AI, no network) | A2, A3 |
+| Batch table filling (8 s) | Navigator mode ("I'm helping someone else") → Check my bill → **Check several bills at once** → **Try a batch (8 sample bills)** | Rows go Waiting → Reading… → Read two at a time; hospital, deadline, fields to confirm, insured-patients flag fill in; then **Review** one row → result → back to the table → **Download everything** (one ZIP) | Bills are **saved** readings in demo mode (say so); matching, deadlines and the rules engine run live | Community Impact (caseworkers), V2, D2 |
