@@ -91,6 +91,33 @@ E2E-10 is a Texas household at Fort HealthCare (Wisconsin), whose policy limits 
 | Risk | A wrong "not eligible" tells a patient not to apply (the worse error). | None for patients; the households score becomes 10/10 by changing the key, so RESULTS must say the expectation was changed and why. |
 | Recommendation (for B to accept or not) | — | Option 2 is the safer product answer, but only if B agrees the hand answer was wrong. |
 
+**What the code does today (checked Nov 24):** the household's state is already passed as its residency state
+(`backend/eligibility.py::build_household_facts`, `residency_state or state`). Fort's residency rule is stated and
+verified (confidence 0.85), so the adapter builds a residency condition with the hospital's state (WI). For a TX
+household, B's engine returns `NEEDS_MORE_INFORMATION` (shown as "we can't tell"); for a WI household the same call is
+`likely_free`. So option 1 is a change in `billback/eligibility.py` (how a *failed* required condition is reported),
+not in the adapter.
+
+Test for option 1 (B adds it next to the engine tests if B picks this):
+
+```python
+def test_out_of_state_household_with_stated_residency_is_probably_not_eligible():
+    resp = client.post("/api/eligibility", json={"hospital_slug": "fort-healthcare-inc", "household_size": 2,
+                                                 "annual_income": 30000, "state": "TX"})
+    assert resp.json()["data"]["status"] == "probably_not_eligible"
+```
+
+Test for option 2 (the expectation changes; the engine stays):
+
+```python
+def test_e2e10_out_of_state_is_cannot_determine():
+    hh = {h["id"]: h for h in json.loads((REPO / "eval/data/households.json").read_text())["households"]}
+    assert hh["E2E-10"]["expected_status"] == "cannot_determine"  # changed by B, with the reason in "worked"
+    resp = client.post("/api/eligibility", json={"hospital_slug": "fort-healthcare-inc", "household_size": 2,
+                                                 "annual_income": 30000, "state": "TX"})
+    assert resp.json()["data"]["status"] == "cannot_determine"
+```
+
 ## Requests to week-2 session
 
 - When you merge PR #1 and PR #2, please keep PR #2's `frontend/playwright.config.ts` and `@axe-core/playwright`; the
