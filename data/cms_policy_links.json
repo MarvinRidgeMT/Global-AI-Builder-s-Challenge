@@ -1,0 +1,999 @@
+{
+  "rule": "two rules, and every link records which one fired:\n\n  named_in_policy  the facility's name (normalized: MED CTR -> medical center, ST -> saint, punctuation dropped) appears\n                   word for word in that policy's PDF text, the facility is in one of the policy's states, and the name\n                   has at least one distinctive word (so \"University Medical Center\" in Las Vegas can't match inside\n                   \"Banner University Medical Center\").\n  system_brand     the facility's CMS name starts with the system's brand (BRANDS below, written by hand) and it is in\n                   one of the policy's states.\n\nNo fuzzy matching: on Nov 24 a fuzzy rule linked \"Salem Regional Medical Center\" to Adena and \"Rogers Memorial\" to\nFort HealthCare. Joint ventures whose coverage we couldn't check (e.g. Ochsner LSU Health) are left out of BRANDS.",
+  "links": {
+    "010087": {
+      "slug": "usa-health",
+      "evidence": "named_in_policy",
+      "cms_name": "USA HEALTH UNIVERSITY HOSPITAL",
+      "city": "MOBILE",
+      "state": "AL"
+    },
+    "010090": {
+      "slug": "usa-health",
+      "evidence": "system_brand",
+      "cms_name": "USA HEALTH HCA PROVIDENCE HOSPITAL, LLC",
+      "city": "MOBILE",
+      "state": "AL"
+    },
+    "013301": {
+      "slug": "usa-health",
+      "evidence": "named_in_policy",
+      "cms_name": "USA HEALTH CHILDREN'S & WOMEN'S HOSPITAL",
+      "city": "MOBILE",
+      "state": "AL"
+    },
+    "030002": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER - UNIVERSITY MEDICAL CENTER PHOENIX",
+      "city": "PHOENIX",
+      "state": "AZ"
+    },
+    "030016": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER CASA GRANDE MEDICAL CENTER",
+      "city": "CASA GRANDE",
+      "state": "AZ"
+    },
+    "030061": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER BOSWELL MEDICAL CENTER",
+      "city": "SUN CITY",
+      "state": "AZ"
+    },
+    "030064": {
+      "slug": "banner-health",
+      "evidence": "system_brand",
+      "cms_name": "BANNER - UNIVERSITY MEDICAL CENTER TUCSON CAMPUS",
+      "city": "TUCSON",
+      "state": "AZ"
+    },
+    "030065": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER DESERT MEDICAL CENTER",
+      "city": "MESA",
+      "state": "AZ"
+    },
+    "030088": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER BAYWOOD MEDICAL CENTER",
+      "city": "MESA",
+      "state": "AZ"
+    },
+    "030089": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER THUNDERBIRD MEDICAL CENTER",
+      "city": "GLENDALE",
+      "state": "AZ"
+    },
+    "030093": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER DEL E. WEBB MEDICAL CENTER",
+      "city": "SUN CITY WEST",
+      "state": "AZ"
+    },
+    "030105": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER HEART HOSPITAL",
+      "city": "MESA",
+      "state": "AZ"
+    },
+    "030111": {
+      "slug": "banner-health",
+      "evidence": "system_brand",
+      "cms_name": "BANNER-UNIVERSITY MEDICAL CENTER SOUTH CAMPUS",
+      "city": "TUCSON",
+      "state": "AZ"
+    },
+    "030115": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER ESTRELLA MEDICAL CENTER",
+      "city": "PHOENIX",
+      "state": "AZ"
+    },
+    "030122": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER GATEWAY MEDICAL CENTER",
+      "city": "GILBERT",
+      "state": "AZ"
+    },
+    "030130": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER IRONWOOD MEDICAL CENTER",
+      "city": "QUEEN CREEK",
+      "state": "AZ"
+    },
+    "030134": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER GOLDFIELD MEDICAL CENTER",
+      "city": "APACHE JUNCTION",
+      "state": "AZ"
+    },
+    "030147": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER OCOTILLO MEDICAL CENTER",
+      "city": "CHANDLER",
+      "state": "AZ"
+    },
+    "031304": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "PAGE HOSPITAL",
+      "city": "PAGE",
+      "state": "AZ"
+    },
+    "031318": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER PAYSON MEDICAL CENTER",
+      "city": "PAYSON",
+      "state": "AZ"
+    },
+    "034004": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER BEHAVIORAL HEALTH HOSPITAL",
+      "city": "SCOTTSDALE",
+      "state": "AZ"
+    },
+    "040118": {
+      "slug": "baptist-memorial-health-care-corporation",
+      "evidence": "system_brand",
+      "cms_name": "BAPTIST MEMORIAL HOSPITAL JONESBORO, INC.",
+      "city": "JONESBORO",
+      "state": "AR"
+    },
+    "040156": {
+      "slug": "baptist-memorial-health-care-corporation",
+      "evidence": "system_brand",
+      "cms_name": "BAPTIST MEMORIAL HOSPITAL-CRITTENDEN, INC",
+      "city": "WEST MEMPHIS",
+      "state": "AR"
+    },
+    "050040": {
+      "slug": "los-angeles-county-department-of-health-services",
+      "evidence": "system_brand",
+      "cms_name": "LAC/OLIVE VIEW-UCLA MEDICAL CENTER",
+      "city": "SYLMAR",
+      "state": "CA"
+    },
+    "050195": {
+      "slug": "washington-hospital-healthcare-system",
+      "evidence": "named_in_policy",
+      "cms_name": "WASHINGTON HOSPITAL",
+      "city": "FREMONT",
+      "state": "CA"
+    },
+    "050376": {
+      "slug": "los-angeles-county-department-of-health-services",
+      "evidence": "system_brand",
+      "cms_name": "LAC/HARBOR-UCLA MED CENTER",
+      "city": "TORRANCE",
+      "state": "CA"
+    },
+    "050717": {
+      "slug": "los-angeles-county-department-of-health-services",
+      "evidence": "system_brand",
+      "cms_name": "LAC/RANCHO LOS AMIGOS NATIONAL REHABILITATION  CTR",
+      "city": "DOWNEY",
+      "state": "CA"
+    },
+    "051320": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER LASSEN MEDICAL CENTER",
+      "city": "SUSANVILLE",
+      "state": "CA"
+    },
+    "060001": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER NORTH COLORADO MEDICAL CENTER",
+      "city": "GREELEY",
+      "state": "CO"
+    },
+    "060010": {
+      "slug": "uchealth",
+      "evidence": "named_in_policy",
+      "cms_name": "POUDRE VALLEY HOSPITAL",
+      "city": "FORT COLLINS",
+      "state": "CO"
+    },
+    "060020": {
+      "slug": "uchealth",
+      "evidence": "named_in_policy",
+      "cms_name": "PARKVIEW MEDICAL CENTER, INC",
+      "city": "PUEBLO",
+      "state": "CO"
+    },
+    "060030": {
+      "slug": "banner-health",
+      "evidence": "system_brand",
+      "cms_name": "BANNER NORTH CO MEDICAL CENTER - LOVELAND CAMPUS",
+      "city": "LOVELAND",
+      "state": "CO"
+    },
+    "060049": {
+      "slug": "uchealth",
+      "evidence": "system_brand",
+      "cms_name": "UCHEALTH YAMPA VALLEY MEDICAL CENTER",
+      "city": "STEAMBOAT SPRINGS",
+      "state": "CO"
+    },
+    "060119": {
+      "slug": "uchealth",
+      "evidence": "named_in_policy",
+      "cms_name": "MEDICAL CENTER OF THE ROCKIES",
+      "city": "LOVELAND",
+      "state": "CO"
+    },
+    "060126": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER FORT COLLINS MEDICAL CENTER",
+      "city": "FORT COLLINS",
+      "state": "CO"
+    },
+    "060128": {
+      "slug": "uchealth",
+      "evidence": "named_in_policy",
+      "cms_name": "LONGS PEAK HOSPITAL",
+      "city": "LONGMONT",
+      "state": "CO"
+    },
+    "060129": {
+      "slug": "uchealth",
+      "evidence": "system_brand",
+      "cms_name": "UCHEALTH BROOMFIELD HOSPITAL",
+      "city": "BROOMFIELD",
+      "state": "CO"
+    },
+    "060130": {
+      "slug": "uchealth",
+      "evidence": "system_brand",
+      "cms_name": "UCHEALTH GRANDVIEW HOSPITAL",
+      "city": "COLORADO SPRINGS",
+      "state": "CO"
+    },
+    "060131": {
+      "slug": "uchealth",
+      "evidence": "system_brand",
+      "cms_name": "UCHEALTH GREELEY HOSPITAL",
+      "city": "GREELEY",
+      "state": "CO"
+    },
+    "060132": {
+      "slug": "uchealth",
+      "evidence": "system_brand",
+      "cms_name": "UCHEALTH HIGHLANDS RANCH HOSPITAL",
+      "city": "HIGHLANDS RANCH",
+      "state": "CO"
+    },
+    "061303": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "EAST MORGAN COUNTY HOSPITAL",
+      "city": "BRUSH",
+      "state": "CO"
+    },
+    "061326": {
+      "slug": "uchealth",
+      "evidence": "system_brand",
+      "cms_name": "UCHEALTH PIKES PEAK REGIONAL HOSPITAL",
+      "city": "WOODLAND PARK",
+      "state": "CO"
+    },
+    "063301": {
+      "slug": "children-s-hospital-colorado",
+      "evidence": "system_brand",
+      "cms_name": "CHILDREN'S HOSPITAL COLORADO",
+      "city": "AURORA",
+      "state": "CO"
+    },
+    "063303": {
+      "slug": "children-s-hospital-colorado",
+      "evidence": "system_brand",
+      "cms_name": "CHILDREN'S HOSPITAL COLORADO - COLORADO SPRINGS",
+      "city": "COLORADO SPRINGS",
+      "state": "CO"
+    },
+    "100002": {
+      "slug": "baptist-health-south-florida",
+      "evidence": "named_in_policy",
+      "cms_name": "BETHESDA HOSPITAL EAST",
+      "city": "BOYNTON BEACH",
+      "state": "FL"
+    },
+    "100125": {
+      "slug": "baptist-health-south-florida",
+      "evidence": "named_in_policy",
+      "cms_name": "HOMESTEAD HOSPITAL",
+      "city": "HOMESTEAD",
+      "state": "FL"
+    },
+    "100154": {
+      "slug": "baptist-health-south-florida",
+      "evidence": "named_in_policy",
+      "cms_name": "SOUTH MIAMI HOSPITAL",
+      "city": "MIAMI",
+      "state": "FL"
+    },
+    "100314": {
+      "slug": "baptist-health-south-florida",
+      "evidence": "named_in_policy",
+      "cms_name": "WEST KENDALL BAPTIST HOSPITAL",
+      "city": "MIAMI",
+      "state": "FL"
+    },
+    "100362": {
+      "slug": "baycare-health-system",
+      "evidence": "system_brand",
+      "cms_name": "BAYCARE HOSPITAL WESLEY CHAPEL",
+      "city": "WESLEY CHAPEL",
+      "state": "FL"
+    },
+    "101313": {
+      "slug": "baptist-health-south-florida",
+      "evidence": "named_in_policy",
+      "cms_name": "MARINERS HOSPITAL",
+      "city": "TAVERNIER",
+      "state": "FL"
+    },
+    "110010": {
+      "slug": "emory-healthcare",
+      "evidence": "named_in_policy",
+      "cms_name": "EMORY UNIVERSITY HOSPITAL",
+      "city": "ATLANTA",
+      "state": "GA"
+    },
+    "110069": {
+      "slug": "emory-healthcare",
+      "evidence": "system_brand",
+      "cms_name": "EMORY HOUSTON HOSPITAL WARNER ROBINS",
+      "city": "WARNER ROBINS",
+      "state": "GA"
+    },
+    "110076": {
+      "slug": "emory-healthcare",
+      "evidence": "named_in_policy",
+      "cms_name": "EMORY DECATUR HOSPITAL",
+      "city": "DECATUR",
+      "state": "GA"
+    },
+    "110078": {
+      "slug": "emory-healthcare",
+      "evidence": "named_in_policy",
+      "cms_name": "EMORY UNIVERSITY HOSPITAL MIDTOWN",
+      "city": "ATLANTA",
+      "state": "GA"
+    },
+    "110226": {
+      "slug": "emory-healthcare",
+      "evidence": "named_in_policy",
+      "cms_name": "EMORY HILLANDALE HOSPITAL",
+      "city": "LITHONIA",
+      "state": "GA"
+    },
+    "110230": {
+      "slug": "emory-healthcare",
+      "evidence": "named_in_policy",
+      "cms_name": "EMORY JOHNS CREEK HOSPITAL",
+      "city": "JOHNS CREEK",
+      "state": "GA"
+    },
+    "140184": {
+      "slug": "deaconess-regional-healthcare-services-illinois-inc-heartlan",
+      "evidence": "named_in_policy",
+      "cms_name": "HEARTLAND REGIONAL MEDICAL CENTER",
+      "city": "MARION",
+      "state": "IL"
+    },
+    "140294": {
+      "slug": "deaconess-regional-healthcare-services-illinois-inc-heartlan",
+      "evidence": "named_in_policy",
+      "cms_name": "DEACONESS ILLINOIS CROSSROADS",
+      "city": "MOUNT VERNON",
+      "state": "IL"
+    },
+    "141342": {
+      "slug": "deaconess-regional-healthcare-services-illinois-inc-heartlan",
+      "evidence": "named_in_policy",
+      "cms_name": "DEACONESS ILLINOIS UNION COUNTY",
+      "city": "ANNA",
+      "state": "IL"
+    },
+    "141348": {
+      "slug": "deaconess-regional-healthcare-services-illinois-inc-heartlan",
+      "evidence": "named_in_policy",
+      "cms_name": "RED BUD REGIONAL HOSPITAL",
+      "city": "RED BUD",
+      "state": "IL"
+    },
+    "190002": {
+      "slug": "ochsner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "OCHSNER LAFAYETTE GENERAL MEDICAL CENTER",
+      "city": "LAFAYETTE",
+      "state": "LA"
+    },
+    "190006": {
+      "slug": "ochsner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "OCHSNER UNIVERSITY HOSPITAL AND CLINICS",
+      "city": "LAFAYETTE",
+      "state": "LA"
+    },
+    "190014": {
+      "slug": "ochsner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "OCHSNER ST MARY",
+      "city": "MORGAN CITY",
+      "state": "LA"
+    },
+    "190036": {
+      "slug": "ochsner-health",
+      "evidence": "system_brand",
+      "cms_name": "OCHSNER MEDICAL CENTER ACUTE",
+      "city": "NEW ORLEANS",
+      "state": "LA"
+    },
+    "190044": {
+      "slug": "ochsner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "ACADIA GENERAL HOSPITAL",
+      "city": "CROWLEY",
+      "state": "LA"
+    },
+    "190053": {
+      "slug": "ochsner-health",
+      "evidence": "system_brand",
+      "cms_name": "OCHSNER AMERICAN LEGION HOSPITAL",
+      "city": "JENNINGS",
+      "state": "LA"
+    },
+    "190202": {
+      "slug": "ochsner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "OCHSNER MEDICAL CENTER - BATON ROUGE",
+      "city": "BATON ROUGE",
+      "state": "LA"
+    },
+    "190274": {
+      "slug": "ochsner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "OCHSNER MEDICAL CENTER-KENNER",
+      "city": "KENNER",
+      "state": "LA"
+    },
+    "191302": {
+      "slug": "ochsner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "OCHSNER ST MARTIN HOSPITAL",
+      "city": "BREAUX BRIDGE",
+      "state": "LA"
+    },
+    "191322": {
+      "slug": "ochsner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "ABROM KAPLAN MEMORIAL HOSPITAL",
+      "city": "KAPLAN",
+      "state": "LA"
+    },
+    "191324": {
+      "slug": "ochsner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "OCHSNER ST ANNE GENERAL HOSPITAL",
+      "city": "RACELAND",
+      "state": "LA"
+    },
+    "194073": {
+      "slug": "ochsner-health",
+      "evidence": "system_brand",
+      "cms_name": "OCHSNER BEHAVIORAL HEALTH ACADIANA-LAFAYETTE",
+      "city": "LAFAYETTE",
+      "state": "LA"
+    },
+    "231342": {
+      "slug": "marshfield-clinic-health-system",
+      "evidence": "named_in_policy",
+      "cms_name": "MARSHFIELD MEDICAL CENTER",
+      "city": "IRON MOUNTAIN",
+      "state": "MI"
+    },
+    "250006": {
+      "slug": "baptist-memorial-health-care-corporation",
+      "evidence": "system_brand",
+      "cms_name": "BAPTIST MEMORIAL HOSPITAL UNION COUNTY",
+      "city": "NEW ALBANY",
+      "state": "MS"
+    },
+    "250034": {
+      "slug": "baptist-memorial-health-care-corporation",
+      "evidence": "system_brand",
+      "cms_name": "BAPTIST MEMORIAL HOSPITAL NORTH MS",
+      "city": "OXFORD",
+      "state": "MS"
+    },
+    "250044": {
+      "slug": "baptist-memorial-health-care-corporation",
+      "evidence": "system_brand",
+      "cms_name": "BAPTIST MEMORIAL HOSPITAL BOONEVILLE",
+      "city": "BOONEVILLE",
+      "state": "MS"
+    },
+    "250050": {
+      "slug": "baptist-memorial-health-care-corporation",
+      "evidence": "system_brand",
+      "cms_name": "BAPTIST MEMORIAL HOSPITAL-OKTIBBEHA COUNTY",
+      "city": "STARKVILLE",
+      "state": "MS"
+    },
+    "250141": {
+      "slug": "baptist-memorial-health-care-corporation",
+      "evidence": "system_brand",
+      "cms_name": "BAPTIST MEMORIAL HOSPITAL DESOTO",
+      "city": "SOUTHAVEN",
+      "state": "MS"
+    },
+    "260001": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL JOPLIN",
+      "city": "JOPLIN",
+      "state": "MO"
+    },
+    "260020": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL ST LOUIS",
+      "city": "SAINT LOUIS",
+      "state": "MO"
+    },
+    "260023": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL JEFFERSON",
+      "city": "CRYSTAL CITY",
+      "state": "MO"
+    },
+    "260052": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL WASHINGTON",
+      "city": "WASHINGTON",
+      "state": "MO"
+    },
+    "260059": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL LEBANON",
+      "city": "LEBANON",
+      "state": "MO"
+    },
+    "260065": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL SPRINGFIELD",
+      "city": "SPRINGFIELD",
+      "state": "MO"
+    },
+    "260077": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL SOUTH",
+      "city": "SAINT LOUIS",
+      "state": "MO"
+    },
+    "260110": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "named_in_policy",
+      "cms_name": "MERCY HOSPITAL SOUTHEAST",
+      "city": "CAPE GIRARDEAU",
+      "state": "MO"
+    },
+    "260160": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "named_in_policy",
+      "cms_name": "MERCY HOSPITAL STODDARD",
+      "city": "DEXTER",
+      "state": "MO"
+    },
+    "261311": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL PERRY",
+      "city": "PERRYVILLE",
+      "state": "MO"
+    },
+    "261316": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL AURORA",
+      "city": "AURORA",
+      "state": "MO"
+    },
+    "261317": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL - CASSVILLE",
+      "city": "CASSVILLE",
+      "state": "MO"
+    },
+    "261319": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL LINCOLN",
+      "city": "TROY",
+      "state": "MO"
+    },
+    "261338": {
+      "slug": "mercy-mercy-revenue-cycle",
+      "evidence": "system_brand",
+      "cms_name": "MERCY HOSPITAL CARTHAGE",
+      "city": "CARTHAGE",
+      "state": "MO"
+    },
+    "281355": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "OGALLALA COMMUNITY HOSPITAL",
+      "city": "OGALLALA",
+      "state": "NE"
+    },
+    "283300": {
+      "slug": "boys-town-national-research-hospital",
+      "evidence": "named_in_policy",
+      "cms_name": "BOYS TOWN NATIONAL RESEARCH HOSPITAL",
+      "city": "BOYS TOWN",
+      "state": "NE"
+    },
+    "291313": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "BANNER CHURCHILL COMMUNITY HOSPITAL",
+      "city": "FALLON",
+      "state": "NV"
+    },
+    "340014": {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "evidence": "named_in_policy",
+      "cms_name": "NOVANT HEALTH FORSYTH MEDICAL CENTER",
+      "city": "WINSTON-SALEM",
+      "state": "NC"
+    },
+    "340015": {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "evidence": "named_in_policy",
+      "cms_name": "NOVANT HEALTH ROWAN MEDICAL CENTER",
+      "city": "SALISBURY",
+      "state": "NC"
+    },
+    "340030": {
+      "slug": "duke-university-health-system",
+      "evidence": "system_brand",
+      "cms_name": "DUKE UNIVERSITY HOSPITAL",
+      "city": "DURHAM",
+      "state": "NC"
+    },
+    "340053": {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "evidence": "named_in_policy",
+      "cms_name": "NOVANT HEALTH PRESBYTERIAN MEDICAL CENTER",
+      "city": "CHARLOTTE",
+      "state": "NC"
+    },
+    "340085": {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "evidence": "named_in_policy",
+      "cms_name": "NOVANT HEALTH THOMASVILLE MEDICAL CENTER",
+      "city": "THOMASVILLE",
+      "state": "NC"
+    },
+    "340129": {
+      "slug": "duke-university-health-system",
+      "evidence": "system_brand",
+      "cms_name": "DUKE HEALTH LAKE NORMAN HOSPITAL",
+      "city": "MOORESVILLE",
+      "state": "NC"
+    },
+    "340141": {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "evidence": "named_in_policy",
+      "cms_name": "NOVANT HEALTH NEW HANOVER REGIONAL MEDICAL CENTER",
+      "city": "WILMINGTON",
+      "state": "NC"
+    },
+    "340148": {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "evidence": "named_in_policy",
+      "cms_name": "NOVANT HEALTH MEDICAL PARK HOSPITAL",
+      "city": "WINSTON-SALEM",
+      "state": "NC"
+    },
+    "340155": {
+      "slug": "duke-university-health-system",
+      "evidence": "system_brand",
+      "cms_name": "DUKE REGIONAL HOSPITAL",
+      "city": "DURHAM",
+      "state": "NC"
+    },
+    "340158": {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "evidence": "named_in_policy",
+      "cms_name": "NOVANT HEALTH BRUNSWICK MEDICAL CENTER",
+      "city": "SUPPLY",
+      "state": "NC"
+    },
+    "340171": {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "evidence": "named_in_policy",
+      "cms_name": "NOVANT HEALTH MATTHEWS MEDICAL CENTER",
+      "city": "MATTHEWS",
+      "state": "NC"
+    },
+    "340183": {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "evidence": "named_in_policy",
+      "cms_name": "NOVANT HEALTH HUNTERSVILLE MEDICAL CENTER",
+      "city": "HUNTERSVILLE",
+      "state": "NC"
+    },
+    "340190": {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "evidence": "named_in_policy",
+      "cms_name": "NOVANT HEALTH MINT HILL MEDICAL CENTER",
+      "city": "CHARLOTTE",
+      "state": "NC"
+    },
+    "340195": {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "evidence": "named_in_policy",
+      "cms_name": "NOVANT HEALTH BALLANTYNE MEDICAL CENTER",
+      "city": "CHARLOTTE",
+      "state": "NC"
+    },
+    "360159": {
+      "slug": "adena-health-system",
+      "evidence": "named_in_policy",
+      "cms_name": "ADENA REGIONAL MEDICAL CENTER",
+      "city": "CHILLICOTHE",
+      "state": "OH"
+    },
+    "361331": {
+      "slug": "adena-health-system",
+      "evidence": "named_in_policy",
+      "cms_name": "ADENA FAYETTE MEDICAL CENTER",
+      "city": "WASHINGTON CH",
+      "state": "OH"
+    },
+    "361334": {
+      "slug": "adena-health-system",
+      "evidence": "named_in_policy",
+      "cms_name": "ADENA PIKE MEDICAL CENTER",
+      "city": "WAVERLY",
+      "state": "OH"
+    },
+    "440016": {
+      "slug": "baptist-memorial-health-care-corporation",
+      "evidence": "system_brand",
+      "cms_name": "BAPTIST MEMORIAL HOSPITAL - CARROLL COUNTY",
+      "city": "HUNTINGDON",
+      "state": "TN"
+    },
+    "440048": {
+      "slug": "baptist-memorial-health-care-corporation",
+      "evidence": "system_brand",
+      "cms_name": "BAPTIST MEMORIAL HOSPITAL",
+      "city": "MEMPHIS",
+      "state": "TN"
+    },
+    "440130": {
+      "slug": "baptist-memorial-health-care-corporation",
+      "evidence": "system_brand",
+      "cms_name": "BAPTIST MEMORIAL HOSPITAL UNION CITY",
+      "city": "UNION CITY",
+      "state": "TN"
+    },
+    "440131": {
+      "slug": "baptist-memorial-health-care-corporation",
+      "evidence": "system_brand",
+      "cms_name": "BAPTIST MEMORIAL HOSPITAL TIPTON",
+      "city": "COVINGTON",
+      "state": "TN"
+    },
+    "450064": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH ARLINGTON MEMORIAL HOSPITAL",
+      "city": "ARLINGTON",
+      "state": "TX"
+    },
+    "450148": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH HARRIS METHODIST HOSPITAL CLEBURNE",
+      "city": "CLEBURNE",
+      "state": "TX"
+    },
+    "450292": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH PRESBYTERIAN HOSPITAL KAUFMAN",
+      "city": "KAUFMAN",
+      "state": "TX"
+    },
+    "450419": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH HARRIS METHODIST HOSPITAL AZLE",
+      "city": "AZLE",
+      "state": "TX"
+    },
+    "450462": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH PRESBYTERIAN HOSPITAL  DALLAS",
+      "city": "DALLAS",
+      "state": "TX"
+    },
+    "450743": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH PRESBYTERIAN HOSPITAL DENTON",
+      "city": "DENTON",
+      "state": "TX"
+    },
+    "450771": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH PRESBYTERIAN HOSPITAL PLANO",
+      "city": "PLANO",
+      "state": "TX"
+    },
+    "450840": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH PRESBYTERIAN HOSPITAL ALLEN",
+      "city": "ALLEN",
+      "state": "TX"
+    },
+    "500064": {
+      "slug": "uw-medicine-harborview-medical-center-uw-medical-center-airl",
+      "evidence": "named_in_policy",
+      "cms_name": "HARBORVIEW MEDICAL CENTER",
+      "city": "SEATTLE",
+      "state": "WA"
+    },
+    "520011": {
+      "slug": "marshfield-clinic-health-system",
+      "evidence": "named_in_policy",
+      "cms_name": "MARSHFIELD MEDICAL CENTER - RICE LAKE",
+      "city": "RICE LAKE",
+      "state": "WI"
+    },
+    "520037": {
+      "slug": "marshfield-clinic-health-system",
+      "evidence": "named_in_policy",
+      "cms_name": "MARSHFIELD MEDICAL CENTER",
+      "city": "MARSHFIELD",
+      "state": "WI"
+    },
+    "520071": {
+      "slug": "fort-healthcare-inc",
+      "evidence": "named_in_policy",
+      "cms_name": "FORT MEMORIAL HOSPITAL",
+      "city": "FORT ATKINSON",
+      "state": "WI"
+    },
+    "520076": {
+      "slug": "marshfield-clinic-health-system",
+      "evidence": "system_brand",
+      "cms_name": "MARSHFIELD MEDICAL CENTER - BEAVER DAM (MMC-BD)",
+      "city": "BEAVER DAM",
+      "state": "WI"
+    },
+    "520202": {
+      "slug": "marshfield-clinic-health-system",
+      "evidence": "named_in_policy",
+      "cms_name": "MARSHFIELD MEDICAL CENTER - WESTON",
+      "city": "WESTON",
+      "state": "WI"
+    },
+    "520210": {
+      "slug": "marshfield-clinic-health-system",
+      "evidence": "named_in_policy",
+      "cms_name": "MARSHFIELD MEDICAL CENTER - EAU CLAIRE",
+      "city": "EAU CLAIRE",
+      "state": "WI"
+    },
+    "520212": {
+      "slug": "marshfield-clinic-health-system",
+      "evidence": "named_in_policy",
+      "cms_name": "MARSHFIELD MEDICAL CENTER - MINOCQUA",
+      "city": "MINOCQUA",
+      "state": "WI"
+    },
+    "521323": {
+      "slug": "marshfield-clinic-health-system",
+      "evidence": "named_in_policy",
+      "cms_name": "MARSHFIELD MEDICAL CENTER - NEILLSVILLE",
+      "city": "NEILLSVILLE",
+      "state": "WI"
+    },
+    "521328": {
+      "slug": "marshfield-clinic-health-system",
+      "evidence": "named_in_policy",
+      "cms_name": "MARSHFIELD MEDICAL CENTER - LADYSMITH",
+      "city": "LADYSMITH",
+      "state": "WI"
+    },
+    "530012": {
+      "slug": "banner-health",
+      "evidence": "system_brand",
+      "cms_name": "BANNER WYOMING MEDICAL CENTER",
+      "city": "CASPER",
+      "state": "WY"
+    },
+    "531305": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "PLATTE COUNTY HOSPITAL",
+      "city": "WHEATLAND",
+      "state": "WY"
+    },
+    "531306": {
+      "slug": "banner-health",
+      "evidence": "named_in_policy",
+      "cms_name": "WASHAKIE MEDICAL CENTER",
+      "city": "WORLAND",
+      "state": "WY"
+    },
+    "670044": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH PRESBYTERIAN HOSPITAL ROCKWALL",
+      "city": "ROCKWALL",
+      "state": "TX"
+    },
+    "670068": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH PRESBYTERIAN HOSPITAL FLOWER MOUND",
+      "city": "FLOWER MOUND",
+      "state": "TX"
+    },
+    "670071": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH HEART & VASCULAR HOSPITAL ARLINGTON",
+      "city": "ARLINGTON",
+      "state": "TX"
+    },
+    "670085": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH HARRIS METHODIST HOSPITAL ALLIANCE",
+      "city": "FORT WORTH",
+      "state": "TX"
+    },
+    "670260": {
+      "slug": "texas-health-resources-texas-health",
+      "evidence": "named_in_policy",
+      "cms_name": "TEXAS HEALTH HOSPITAL FRISCO",
+      "city": "FRISCO",
+      "state": "TX"
+    }
+  }
+}
