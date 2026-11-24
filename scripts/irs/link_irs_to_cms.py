@@ -150,10 +150,11 @@ def main() -> int:
         writer = csv.writer(handle)
         writer.writerow(["reason", "candidate_cms_ids", "ein", "object_id", "facility_index", "facility_name", "street",
                          "city", "state", "zip5"])
-        for u in sorted(unmatched, key=lambda x: (x["reason"], x["facility"]["state"] or "", x["facility"]["facility_name"] or "")):
+        for u in sorted(unmatched, key=lambda x: (x["reason"], x["facility"].get("state") or "",
+                                                  x["facility"].get("facility_name") or "")):
             f = u["facility"]
-            writer.writerow([u["reason"], " ".join(u["candidates"]), f["ein"], f["object_id"], f["facility_index"],
-                             f["facility_name"], f["street"], f["city"], f["state"], f["zip5"]])
+            writer.writerow([u["reason"], " ".join(u["candidates"]), f.get("ein"), f.get("object_id"), f.get("facility_index"),
+                             f.get("facility_name"), f.get("street"), f.get("city"), f.get("state"), f.get("zip5")])
     print(f"linked {len(links)} of {len(cms_rows)} CMS hospitals; unmatched IRS facilities {len(unmatched)} {dict(reasons)}")
     return 0
 

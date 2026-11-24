@@ -12,6 +12,7 @@ Rules that never change:
 
 from __future__ import annotations
 
+import math
 import re
 from typing import Any, Optional
 from xml.etree import ElementTree as ET
@@ -47,9 +48,12 @@ class UnsafeXMLError(ValueError):
 def safe_fromstring(xml: bytes) -> ET.Element:
     """stdlib ElementTree with DTDs refused up front (no entity expansion, no external entities, no new dependency)."""
     data = xml if isinstance(xml, bytes) else xml.encode("utf-8")
-    if b"<!DOCTYPE" in data[:4096].upper() or b"<!ENTITY" in data.upper():
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff") or b"\x00" in data[:200]:
+        raise UnsafeXMLError("only UTF-8 XML is accepted (IRS e-file XML is UTF-8)")  # UTF-16 would hide '<!DOCTYPE'
+    upper = data.upper()
+    if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper:
         raise UnsafeXMLError("XML with a DTD or entity declarations is not accepted")
-    return ET.fromstring(xml)
+    return ET.fromstring(data)
 
 
 def local(tag: str) -> str:
@@ -66,9 +70,10 @@ def number(value: str) -> Optional[int]:
         parsed = float(value.strip().replace("%", ""))
     except ValueError:
         return None
-    if parsed == 0 or parsed > 1000:
+    if not math.isfinite(parsed):
         return None
-    return int(round(parsed))
+    rounded = int(round(parsed))
+    return rounded if 0 < rounded <= 1000 else None
 
 
 def extract_thresholds(xml: bytes) -> dict:
@@ -84,7 +89,8 @@ def extract_thresholds(xml: bytes) -> dict:
         text = (node.text or "").strip()
         destination = free if "freecare" in compact else discounted if ("discount" in compact or "dscnt" in compact) else None
         if destination is not None and ("fpg" in compact or "poverty" in compact):
-            value = number(text)
+            # *Ind elements are checkboxes: "1"/"true" means ticked, never a 1% limit
+            value = None if compact.endswith("ind") else number(text)
             if value is None and truthy(text):
                 match = re.search(r"pct(100|150|200|250|300|350|400)", compact)
                 value = int(match.group(1)) if match else None
@@ -152,7 +158,7 @@ def _percent_field(group: ET.Element, name: str) -> dict[str, Any]:
     if value is not None:
         return {"percent": value, "raw": raw, "status": "ok"}
     try:
-        float(raw)
+        float(raw.strip().replace("%", ""))
         return {"percent": None, "raw": raw, "status": "implausible"}
     except ValueError:
         return {"percent": None, "raw": raw, "status": "text"}  # stored as text, never converted
@@ -199,7 +205,11 @@ def section_b(schedule: ET.Element) -> list[dict[str, Any]]:
     return out
 
 
-_GROUP_WORD = re.compile(r"\b(?:group|grp)\b\s*[-:#]?\s*([a-z])\b", re.I)
+_ANY_GROUP_WORD = re.compile(r"\b(?:group|grp)\b\s*[-:#]?\s*([a-z])\b", re.I)
+# "FACILITY REPORTING GROUP - A", "HOSPITAL FACILITIES GROUP D", "PHS - WASHINGTON (GROUP A - 3 & 7)", "GROUP A".
+# Not "Mercy Surgery Group A" (a brand): the word before GROUP must be reporting/report/facility/facilities or "(".
+_GROUP_WORD = re.compile(r"(?:\b(?:reporting|report|facility|facilities)\s+|\(\s*|^\s*)(?:group|grp)\b\s*[-:#]?\s*([a-z])\b",
+                         re.I)
 
 
 def group_letter(name: Optional[str]) -> Optional[str]:
@@ -207,8 +217,9 @@ def group_letter(name: Optional[str]) -> Optional[str]:
     text = (name or "").strip()
     if re.fullmatch(r"[a-z]", text, re.I):
         return text.upper()
+    every = {m.group(1).upper() for m in _ANY_GROUP_WORD.finditer(text)}
     found = {m.group(1).upper() for m in _GROUP_WORD.finditer(text)}
-    return found.pop() if len(found) == 1 else None
+    return found.pop() if len(found) == 1 and len(every) == 1 else None  # "GROUP A AND GROUP B" -> None
 
 
 def link_sections(facilities: list[dict[str, Any]], groups: list[dict[str, Any]]) -> dict[int, tuple[int, str]]:
@@ -238,11 +249,12 @@ def link_sections(facilities: list[dict[str, Any]], groups: list[dict[str, Any]]
         if len(exact) == 1:
             claim(exact[0], g, "exact_name")
             continue
-        if g["line_number"] and not codes:
+        if g["line_number"] and not codes and not group_letter(g["name"]):  # FacilityNum may be a group's count
             same_line = [f for f in facilities if f["line_number"] == g["line_number"]]
             if len(same_line) == 1:
                 claim(same_line[0], g, "line_number")
-    if len(groups) == 1 and len(codes) <= 1 and not claims:
+    lone_letter = group_letter(groups[0]["name"]) if len(groups) == 1 else None
+    if len(groups) == 1 and len(codes) <= 1 and not claims and (lone_letter is None or lone_letter in codes):
         for f in facilities:
             claim(f, groups[0], "single_section_b")
     links: dict[int, tuple[int, str]] = {}

@@ -82,3 +82,50 @@ def test_line_number_only_used_when_no_reporting_groups():
                   {"order": 2, "line_number": "2", "reporting_group": None, "name": "TWO"}]
     groups = [{"order": 1, "line_number": "2", "name": None}, {"order": 2, "line_number": "1", "name": None}]
     assert link_sections(facilities, groups) == {1: (2, "line_number"), 2: (1, "line_number")}
+
+
+# ---- regressions from the independent review (Nov 24) ----
+
+from scripts.irs.schedule_h_xml import extract_thresholds, number  # noqa: E402
+
+
+def test_lone_group_letter_that_matches_no_facility_links_nothing():
+    facilities = [{"order": 1, "line_number": "1", "reporting_group": "A", "name": "ONE"},
+                  {"order": 2, "line_number": "2", "reporting_group": "A", "name": "TWO"}]
+    groups = [{"order": 1, "line_number": None, "name": "FACILITY REPORTING GROUP B"}]
+    assert link_sections(facilities, groups) == {}
+
+
+def test_group_count_is_not_read_as_a_line_number_without_section_a_codes():
+    facilities = [{"order": i, "line_number": str(i), "reporting_group": None, "name": f"F{i}"} for i in range(1, 46)]
+    groups = [{"order": 1, "line_number": "44", "name": "FACILITY REPORTING GROUP A"},
+              {"order": 2, "line_number": "2", "name": "FACILITY REPORTING GROUP B"}]
+    assert link_sections(facilities, groups) == {}
+
+
+@pytest.mark.parametrize("raw", ["NaN", "-50", "0.4", "inf", "1500"])
+def test_number_drops_nonfinite_negative_and_rounds_to_zero(raw):
+    assert number(raw) is None
+
+
+def test_checkbox_value_1_is_not_a_one_percent_limit():
+    xml = b"<Return><IRS990ScheduleH><FPGReferenceFreeCareInd>1</FPGReferenceFreeCareInd></IRS990ScheduleH></Return>"
+    assert extract_thresholds(xml)["free_care"] == []
+
+
+def test_utf16_xml_is_refused():
+    evil = '<?xml version="1.0" encoding="utf-16"?><!DOCTYPE r [<!ENTITY a "a">]><r>&a;</r>'.encode("utf-16")
+    with pytest.raises(UnsafeXMLError):
+        parse_return(evil)
+
+
+def test_brand_name_with_group_word_is_not_a_reporting_group():
+    assert group_letter("Mercy Surgery Group A") is None
+    assert group_letter("GROUP A") == "A"
+
+
+@pytest.mark.parametrize("name,letter", [("FACILITY GROUP A", "A"), ("HOSPITAL FACILITIES GROUP D", "D"),
+                                         ("PHS - WASHINGTON (GROUP C - 2 6 & 13)", "C"), ("PHYCARE (GROUP B)", "B"),
+                                         ("PSE&G CSH (FACILITY REPORT GROUP A)", "A")])
+def test_real_reporting_group_spellings(name, letter):
+    assert group_letter(name) == letter

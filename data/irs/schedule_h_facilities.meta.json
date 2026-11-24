@@ -1,37 +1,37 @@
 {
-  "bytes_gzip": 471591,
-  "bytes_json": 4094491,
+  "bytes_gzip": 471515,
+  "bytes_json": 4093375,
   "counts": {
     "candidate_returns": 12669,
     "discounted_care_status": {
       "implausible": 264,
       "missing": 194,
-      "no_section_b_link": 164,
-      "ok": 3150
+      "no_section_b_link": 171,
+      "ok": 3143
     },
     "facilities": 3772,
-    "facilities_numeric_discounted_care": 3150,
-    "facilities_numeric_free_care": 3526,
-    "facilities_with_fap_url": 3539,
+    "facilities_numeric_discounted_care": 3143,
+    "facilities_numeric_free_care": 3519,
+    "facilities_with_fap_url": 3532,
     "facility_section_b_links": {
       "exact_name": 1931,
       "line_number": 210,
-      "none": 164,
+      "none": 171,
       "reporting_group_letter": 1311,
-      "single_section_b": 156
+      "single_section_b": 149
     },
     "free_care_status": {
       "implausible": 26,
       "missing": 56,
-      "no_section_b_link": 164,
-      "ok": 3526
+      "no_section_b_link": 171,
+      "ok": 3519
     },
     "no_schedule_h_element": 10385,
     "orgs": 2284,
     "schedule_h_returns": 2284,
-    "unlinked_section_b_groups": 42
+    "unlinked_section_b_groups": 44
   },
-  "generated_at": "2026-11-24T11:55:16+00:00",
+  "generated_at": "2026-11-24T12:16:39+00:00",
   "harvest": {
     "bytes_downloaded": 7833531357,
     "finished_at": "2026-11-24T05:32:53.104167+00:00",

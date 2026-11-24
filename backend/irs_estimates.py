@@ -65,7 +65,8 @@ def estimate_for_cms(cms_id: str) -> Optional[dict[str, Any]]:
         "free_care_fpl_percent": free,
         "discounted_care_fpl_percent": discount,
         "other_text": facility.get("other_text"),
-        "value_level": "organization" if levels == {"organization"} else "mixed" if len(levels) > 1 else "facility",
+        "value_level": ("none" if not levels else "organization" if levels == {"organization"}
+                        else "mixed" if len(levels) > 1 else "facility"),
         "tax_year": org.get("tax_year"),
         "ein": org.get("ein"),
         "org_name": org.get("org_name"),

@@ -38,7 +38,7 @@
   "title": "Hospital General Information"
  },
  "cms_source": "PR #17 (claude/nationwide @ 3733fcc): data/cms_hospitals.csv + backend/hospital_names.py, read unchanged",
- "generated_at": "2026-11-24T11:57:39+00:00",
+ "generated_at": "2026-11-24T12:16:39+00:00",
  "irs_facilities": 3772,
  "linked": 2105,
  "linked_by_ownership": {

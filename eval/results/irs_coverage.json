@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-11-24T11:59:14+00:00",
+  "generated_at": "2026-11-24T12:16:39+00:00",
   "model": "none (no AI: public IRS filings + plain code)",
-  "git_commit": "e462b94+uncommitted",
+  "git_commit": "52211d4+uncommitted",
   "sources": {
     "dataset": "data/irs/schedule_h_facilities.json.gz",
     "meta": "data/irs/schedule_h_facilities.meta.json",
     "links": "data/irs/irs_cms_links.json",
     "cms_source": "PR #17 (claude/nationwide @ 3733fcc): data/cms_hospitals.csv + backend/hospital_names.py, read unchanged"
   },
-  "irs_dataset_generated_at": "2026-11-24T11:55:16+00:00",
-  "links_generated_at": "2026-11-24T11:57:39+00:00",
+  "irs_dataset_generated_at": "2026-11-24T12:16:39+00:00",
+  "links_generated_at": "2026-11-24T12:16:39+00:00",
   "orgs_with_schedule_h": 2284,
   "facilities_parsed": 3772,
-  "facilities_numeric_free_care": 3526,
-  "facilities_numeric_discounted_care": 3150,
-  "facilities_with_fap_url": 3539,
+  "facilities_numeric_free_care": 3519,
+  "facilities_numeric_discounted_care": 3143,
+  "facilities_with_fap_url": 3532,
   "facility_section_b_links": {
     "exact_name": 1931,
     "line_number": 210,
-    "none": 164,
+    "none": 171,
     "reporting_group_letter": 1311,
-    "single_section_b": 156
+    "single_section_b": 149
   },
   "cms_hospitals": 5435,
   "cms_hospitals_linked": 2105,
