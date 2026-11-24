@@ -228,6 +228,16 @@
   "err.not_policy": "Eso no parece una política de asistencia financiera.",
   "err.ai_unavailable": "Nuestro lector está ocupado en este momento. Intenta de nuevo en un minuto.",
   "err.ai_invalid": "No pudimos entender ese documento.",
+  "err.ai_paused": "La lectura con IA está en pausa en este momento. Todavía puedes escribir los datos o probar la factura de ejemplo.",
+  "err.rate_limited": "Hay muchas solicitudes desde aquí en este momento. Espera un minuto y vuelve a intentarlo.",
+  "err.rate_limited_wait": "Hay muchas solicitudes desde aquí en este momento. Vuelve a intentarlo en {seconds} segundos.",
+  "err.rate_limited_wait_min": "Hay muchas solicitudes desde aquí en este momento. Vuelve a intentarlo en {minutes} minutos.",
+  "status.ai_paused_title": "La lectura con IA está en pausa por ahora",
+  "status.ai_paused_upload": "Esta demostración gratuita tiene un límite diario de lectura con IA, y se alcanzó o la lectura está apagada. La factura de ejemplo sigue funcionando, y puedes escribir los datos de tu factura.",
+  "status.ai_paused_sample": "Probar la factura de ejemplo",
+  "status.rate_limited_title": "Espera un momento",
+  "states.ai_paused": "Lectura con IA en pausa (límite diario o apagada)",
+  "states.rate_limited": "Demasiadas solicitudes desde un mismo lugar",
   "err.server_error": "Algo falló de nuestro lado. Intenta de nuevo en un minuto.",
   "err.network": "No podemos conectar con BillBack en este momento. Revisa tu conexión e intenta de nuevo.",
   "injection.policy_title": "Este documento tiene texto que parece instrucciones para una IA.",
@@ -642,6 +652,5 @@
   "upload.messy.collections": "Carta de cobranza",
   "upload.messy.page2": "Solo la página 2 de 2",
   "upload.messy.accounts": "Varias cuentas",
-  "states.messy": "Documentos difíciles: esto es lo que encontramos",
-  "err.rate_limited": "Demasiados intentos desde aquí en poco tiempo. Espere unos minutos o escriba los datos."
+  "states.messy": "Documentos difíciles: esto es lo que encontramos"
 }

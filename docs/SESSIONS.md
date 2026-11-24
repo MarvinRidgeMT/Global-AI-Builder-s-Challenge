@@ -112,11 +112,78 @@ Video shot: Run 1 "Likely free" → scroll to "How this was decided" → open th
 
 #### S3 security headers (`sec/s3-headers`)
 
-Status: in progress.
+Status: PR #22 open. **Engineering (CI, MCP/API) and anyone adding a page or a third-party script: read this.**
+
+- **CI: yes, fail on CSP violations.** `frontend/tests/security-headers.spec.ts` already fails on any CSP report
+  (console message or `securitypolicyviolation` event) through the main flow and `/states`; run it in the Playwright
+  step (`npm run test:security`, needs the backend with `BILL_CACHE_ONLY=1 DEMO_CACHE_ONLY=1`). For a production
+  build add `PW_PRODUCTION=1` so it also asserts no `'unsafe-eval'`. Build with `BACKEND_URL` set: `next.config.ts`
+  rewrites bake it in at build time (without it `/api` goes to `localhost:8000`).
+- Pages: `frontend/proxy.ts` sets a per-request nonce CSP (`frontend/lib/securityHeaders.ts`):
+  `default-src 'self'; script-src 'self' 'nonce-<per request>' 'strict-dynamic'; style-src 'self' 'unsafe-inline';
+  img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:;
+  frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`
+  (`'unsafe-eval'` added in `next dev` only). `next.config.ts` adds nosniff, `Referrer-Policy: no-referrer`,
+  `Permissions-Policy: camera=(self), microphone=(), geolocation=()`, COOP `same-origin`, `X-Frame-Options: DENY`, and
+  HSTS when `VERCEL_ENV=production`.
+- Consequences: pages render per request (`app/layout.tsx`: `await connection()` + `instant = false`), because a
+  prerendered shell has no nonce. No third-party script, font, image host or `fetch` to another origin works unless
+  its host is added to the CSP. Inline `<script>` needs `nonce` from `(await headers()).get("x-nonce")`.
+- API: `backend/security/headers.py` (outermost middleware, so it also covers the 413 from `body_limit.py`):
+  `default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`, nosniff, no-referrer, COOP, CORP
+  `same-origin`, DENY, HSTS when `VERCEL_ENV=production` or `BILLBACK_ENV=production`. New MCP/API routes on the
+  FastAPI app get these headers automatically, **including unhandled 500s** (the middleware answers them itself with
+  the standard `server_error` body; the log line has the exception type and path only, never its text).
+- **`/docs`, `/redoc`, `/openapi.json` are off on the production deployment** (`VERCEL_ENV=production`); on locally
+  and on previews (no CSP there). Engineering, for E5.1's public `/api/docs`: serve it with its own CSP that allows
+  its CDN scripts, or ship a static page; please don't re-enable FastAPI's docs in production without one.
+- Production pages also get `upgrade-insecure-requests`. No web manifest exists; add `manifest-src 'self'` with one.
+  `frontend/public` holds only sample images/PDFs (no HTML), so files there needing no CSP is fine.
+- PDFs (application, appeal, letters, navigator ZIP) are fetched, then saved from a `blob:` link: nothing is shown
+  in an iframe/object/embed, so `frame-src`/`object-src 'none'` and the API's `default-src 'none'` don't affect them.
+- Tests: `backend/tests/test_security_headers.py`, `frontend/tests/security-headers.spec.ts`,
+  `frontend/lib/securityHeaders.test.mjs`.
+- `TODO(team, A)`: after deploying, run securityheaders.com or Mozilla Observatory on the live URL; paste the grade in
+  `SECURITY.md`.
 
 #### S4 rate limits + spend cap (`sec/s4-abuse`)
 
-Status: in progress.
+Status: PR open. **Engineering (MCP server / API, U7 batch): reuse these on any route that calls a model.**
+
+- Rate limit (`backend/rate_limit.py`): per-IP token bucket, in memory, per instance.
+  ```python
+  from fastapi import Depends
+  from backend import rate_limit
+  rate_limit.LIMITS["mcp_read"] = (10, 600.0)          # burst capacity, seconds to refill it completely
+  @app.post("/api/mcp/read", dependencies=[Depends(rate_limit.rate_limited("mcp_read"))])
+  ```
+  Refused → 429, code `rate_limited`, `Retry-After: <seconds>` header and `retry_after` in the body. Built-in:
+  `bill_read`, `eob_read`, `policy_read` (10 per 10 min each), `policy_manual` (30 per 10 min). At most 10,000
+  buckets (least recently seen dropped first, O(1)); keys are parsed with `ipaddress` (junk → the peer address),
+  IPv6 per /64. The dependency runs after FastAPI has read the body; `body_limit.py` caps that.
+- Client IP behind a proxy (`RATE_LIMIT_CLIENT_IP_HEADER`): **on Vercel use `x-vercel-forwarded-for`** (Vercel sets
+  it; it overwrites `x-forwarded-for` too, per vercel.com/docs/headers/request-headers). Behind another proxy,
+  `x-forwarded-for` uses the **right-most** entry. Empty (default) = forwarded headers ignored.
+- Spend cap (`backend/spend.py`): do the cheap file checks first (`backend/upload_precheck.py::precheck`: empty,
+  size, type from the bytes), then `spend.reserve("<kind>")` (raises `spend.AiPaused` → 503 `ai_paused` via
+  `app.py::_reserve_ai`), then after the call `spend.settle(reservation, model, in_tokens, out_tokens)`. If the file
+  is refused before any model call, `spend.release(reservation)`. Holds are worst case: per-call upper cost
+  (`spend.PER_CALL_UPPER_USD`) × 2 calls (answer + one schema retry); a model error keeps the whole hold.
+  `spend.status()` → `{day, spent_usd, budget_usd, paused, reason}` (no patient data). After PR #18 (S5) merges,
+  `upload_precheck` can give way to `security/uploads.py::check_patient_upload`.
+- `/api/eob/read` now refuses with `demo_only` under `BILL_CACHE_ONLY=1` (no model calls in demo mode; the insurance
+  sample uses saved data), and its model calls use `llm_retry.generate_with_retry` (30 s budget, `ai_unavailable`).
+- `GET /api/config` now also returns `ai_paused: bool`; the UI shows a notice on the upload step.
+- Env: `DAILY_AI_BUDGET_USD` (default 5.00; 0 = AI off), `AI_KILL_SWITCH=1`, `RATE_LIMIT_CLIENT_IP_HEADER`.
+  In `.env.example` with the safe values.
+- New error codes: `ai_paused` (503), `rate_limited` now has `Retry-After`. EN/ES text in `err.*` / `status.*`.
+- Tests: `backend/tests/test_rate_limit.py`, `backend/tests/test_spend_cap.py`, `frontend/tests/security-abuse.spec.ts`,
+  `frontend/lib/errors.test.mjs`. `backend/tests/conftest.py` resets both in-memory limits before every test.
+- Video shot: `/states` → "AI reading paused" and "Too many requests from one place" sections.
+- `TODO(team, A)`: check how the deployed backend sees client IPs. If the API is reached through the Next.js rewrite
+  (frontend project → backend URL), every visitor shares one bucket unless the proxy forwards the client IP and
+  `RATE_LIMIT_CLIENT_IP_HEADER=x-vercel-forwarded-for` (or the proxy's header) names it. Also set a monthly spend limit
+  in the Anthropic console.
 
 #### S5 uploads + privacy logs (`sec/s5-uploads`)
 

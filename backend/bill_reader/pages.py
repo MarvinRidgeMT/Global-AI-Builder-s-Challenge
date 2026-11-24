@@ -215,6 +215,11 @@ def needs_pages(files: Sequence[tuple[bytes, str]]) -> bool:
         return False  # can't open it: let the reader report the problem itself
 
 
+def page_count(files: Sequence[tuple[bytes, str]]) -> int:
+    """How many pages read_pages will read (= model calls), for the AI spend budget."""
+    return len(_jobs(files)[0])
+
+
 def read_pages(files: Sequence[tuple[bytes, str]], *, client: Optional[ModelClient] = None) -> MergedBill:
     """Read 1-4 uploaded files as one document. Raises BillReadError for a bad upload (message safe to show)."""
     if not files:
