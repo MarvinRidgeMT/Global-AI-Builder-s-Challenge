@@ -19,7 +19,19 @@ export interface PolicyPoint {
   lon: number;
   lat: number;
   source: string;
+  source_url: string | null;
   hospital?: string;
+}
+
+/** Only http(s) links are ever put in an href. */
+export function safeUrl(url: unknown): string | null {
+  if (typeof url !== "string") return null;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
+  } catch {
+    return null;
+  }
 }
 
 export interface StateLaw {

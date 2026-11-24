@@ -12,7 +12,7 @@ What it writes:
           `law` (the state has an entry in data/state_laws.json).
   laws    the entries of data/state_laws.json, keyed by state (summary in English and Spanish, citation, link, the
           day it was checked), so the panel can show them without another request.
-  points  one per read policy, at its main hospital: `slug`, `name`, `city`, `state`, `lon`, `lat`, `source`.
+  points  one per read policy, at its main hospital: `slug`, `name`, `source_url`, `city`, `state`, `lon`, `lat`, `source`.
   meta    sources, totals and `generated_on`.
 
 Where a point comes from, in this order (`source` says which one was used):
@@ -201,7 +201,8 @@ def build_points(census_dir: Path) -> list[dict[str, Any]]:
     points = []
     for h in policies.load_index():
         slug, state = h["slug"], h["state"]
-        point: dict[str, Any] = {"slug": slug, "name": h["hospital_name"], "state": state}
+        point: dict[str, Any] = {"slug": slug, "name": h["hospital_name"], "state": state,
+                                 "source_url": h.get("source_url")}
         hit = places.get((state, _norm(h["city"]))) if h.get("city") else None
         if hit:
             point |= {"city": h["city"], "lon": hit[0], "lat": hit[1], "source": "place"}

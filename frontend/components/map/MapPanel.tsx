@@ -16,6 +16,7 @@ import {
   fmtCount,
   fmtDay,
   listText,
+  safeUrl,
   searchableText,
   stateName,
 } from "./mapModel";
@@ -25,6 +26,8 @@ interface MapPanelProps {
   view: MapView;
   limits: Limits;
   reduce: boolean;
+  /** The shapes have loaded, so zooming in has something to show. */
+  mapReady: boolean;
   titleId: string;
   headingRef: RefObject<HTMLHeadingElement | null>;
   onBack: () => void;
@@ -33,7 +36,7 @@ interface MapPanelProps {
 }
 
 /** The side panel (a bottom sheet on phones): one state, or one policy's dot. */
-export function MapPanel({ view, limits, reduce, titleId, headingRef, onBack, onZoom, onCheckBill }: MapPanelProps) {
+export function MapPanel({ view, limits, reduce, mapReady, titleId, headingRef, onBack, onZoom, onCheckBill }: MapPanelProps) {
   const { t } = useI18n();
   if (!view.state) return null;
   const name = stateName(view.state, t);
@@ -49,6 +52,7 @@ export function MapPanel({ view, limits, reduce, titleId, headingRef, onBack, on
         <StateBody
           code={view.state}
           zoomed={view.zoomed}
+          mapReady={mapReady}
           limits={limits}
           titleId={titleId}
           headingRef={headingRef}
@@ -83,21 +87,25 @@ function LimitsNotice({ limits }: { limits: Limits }) {
   return null;
 }
 
+/** The policy's limits (when they loaded) and the link to the policy itself (always). */
 function PolicyLimitsLines({ slug, limits }: { slug: string; limits: Limits }) {
   const { t } = useI18n();
-  if (limits.status !== "ready") return null;
-  const row = limits.bySlug.get(slug);
-  if (!row) return null;
+  const row = limits.status === "ready" ? limits.bySlug.get(slug) : undefined;
+  const url = row?.url ?? safeUrl(POINT_BY_SLUG.get(slug)?.source_url);
   return (
     <>
-      <p className="map-limit">
-        {row.free === null ? t("map.free_none") : t("map.tip_free", { pct: `${Math.round(row.free)}%` })}
-      </p>
-      <p className="map-limit">
-        {row.discount === null ? t("map.discount_none") : t("map.tip_discount", { pct: `${Math.round(row.discount)}%` })}
-      </p>
-      {row.url && (
-        <a className="text-link policy-link" href={row.url} target="_blank" rel="noopener noreferrer">
+      {row && (
+        <>
+          <p className="map-limit">
+            {row.free === null ? t("map.free_none") : t("map.tip_free", { pct: `${Math.round(row.free)}%` })}
+          </p>
+          <p className="map-limit">
+            {row.discount === null ? t("map.discount_none") : t("map.tip_discount", { pct: `${Math.round(row.discount)}%` })}
+          </p>
+        </>
+      )}
+      {url && (
+        <a className="text-link policy-link" href={url} target="_blank" rel="noopener noreferrer">
           {t("result.read_policy")}
           <span className="sr-only"> {t("result.new_tab")}</span>
         </a>
@@ -109,13 +117,14 @@ function PolicyLimitsLines({ slug, limits }: { slug: string; limits: Limits }) {
 interface StateBodyProps {
   code: string;
   zoomed: boolean;
+  mapReady: boolean;
   limits: Limits;
   titleId: string;
   headingRef: RefObject<HTMLHeadingElement | null>;
   onZoom: () => void;
 }
 
-function StateBody({ code, zoomed, limits, titleId, headingRef, onZoom }: StateBodyProps) {
+function StateBody({ code, zoomed, mapReady, limits, titleId, headingRef, onZoom }: StateBodyProps) {
   const { t, lang } = useI18n();
   const info = STATES[code];
   const law = LAWS[code];
@@ -169,7 +178,7 @@ function StateBody({ code, zoomed, limits, titleId, headingRef, onZoom }: StateB
         </section>
       )}
 
-      {hasDots && !zoomed && (
+      {hasDots && mapReady && !zoomed && (
         <div className="map-panel-actions">
           <Button variant="ghost" onClick={onZoom}>
             <MapPin aria-hidden="true" />

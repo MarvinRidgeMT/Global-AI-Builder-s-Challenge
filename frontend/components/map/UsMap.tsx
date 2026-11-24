@@ -131,7 +131,7 @@ export function UsMap({ atlas, view, limits, reduce, onState, onDot }: UsMapProp
             onClick={() => onDot(p.slug)}
             initial={reduce ? false : { opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={reduce ? { duration: 0 } : { ...SOFT, delay: 0.35 + i * 0.06 }}
+            transition={reduce ? { duration: 0 } : { ...SOFT, delay: 0.15 + i * 0.05 }}
           >
             <span className="map-dot-city" aria-hidden="true">
               {p.city}

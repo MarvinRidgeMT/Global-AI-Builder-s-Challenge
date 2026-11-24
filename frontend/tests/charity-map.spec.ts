@@ -269,6 +269,7 @@ test("when /api/hospitals fails the map still draws and the panel says the limit
   const panel = map.locator(".map-panel");
   await expect(panel.getByText("The limits couldn't load")).toBeVisible();
   await expect(panel.getByText("Banner Health", { exact: true })).toBeVisible();
+  await expect(panel.getByRole("link", { name: /Read the full policy/ })).toHaveCount(3); // links come from map_data.json
   await audit(page, `map limits failed ${info.project.name}`);
 });
 

@@ -14,6 +14,7 @@ import {
   fmtCount,
   fmtDay,
   loadAtlas,
+  safeUrl,
   stateName,
   type Atlas,
 } from "@/components/map/mapModel";
@@ -22,16 +23,6 @@ import { StatusBanner } from "@/components/ui/StatusBanner";
 import coverage from "@/lib/coverage.json";
 import { useI18n } from "@/lib/i18n";
 import { SOFT, useReducedMotionPref } from "@/lib/motion";
-
-function safeUrl(url: unknown): string | null {
-  if (typeof url !== "string") return null;
-  try {
-    const u = new URL(url);
-    return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
-  } catch {
-    return null;
-  }
-}
 
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
@@ -318,6 +309,7 @@ export function CharityMap({ onCheckBill }: CharityMapProps) {
                 view={view}
                 limits={limits}
                 reduce={reduce}
+                mapReady={atlas !== null}
                 titleId={`${id}-panel`}
                 headingRef={headingRef}
                 onBack={back}
