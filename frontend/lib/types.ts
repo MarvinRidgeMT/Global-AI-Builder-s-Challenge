@@ -221,6 +221,8 @@ export interface EobReadData {
   fields_to_confirm: string[];
   seconds: number;
   model: string;
+  /** S1: flagged -> every field is in fields_to_confirm. */
+  injection?: InjectionScan | null;
 }
 
 export interface Discrepancy {

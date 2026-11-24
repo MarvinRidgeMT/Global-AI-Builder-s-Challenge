@@ -234,6 +234,8 @@
   "injection.policy_body": "Lo ignoramos. Revisa cada uno de estos datos con la política antes de confiar en ellos.",
   "injection.bill_title": "Esta factura tiene texto que parece instrucciones para una IA.",
   "injection.bill_body": "Lo ignoramos. Revisa cada dato de abajo con tu factura.",
+  "injection.insurance_title": "Este estado de cuenta del seguro tiene texto que parece instrucciones para una IA.",
+  "injection.insurance_body": "Lo ignoramos. Revisa cada cantidad de abajo con tu estado de cuenta.",
   "problem.quote_not_found": "No encontramos esta frase palabra por palabra en la política.",
   "problem.policy_unclear": "La política no es clara sobre esto.",
   "problem.low_confidence": "Nuestro lector no estaba seguro de esto.",
