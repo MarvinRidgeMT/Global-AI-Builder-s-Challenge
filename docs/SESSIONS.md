@@ -58,3 +58,26 @@ MCP server (E5). Plan: `docs/ENGINEERING_PLAN.md`._
   so the OCR second-opinion eval picks them up without changes.
 - **Everyone**: new Python packages go in `requirements.in` (I'll compile hashes), not straight into `requirements.txt`;
   a hand-edited hashed file fails `pip install --require-hashes` in CI.
+
+## Session 5 (law & reach: Medicaid date alert, auto-screening, `/navigators`)
+
+_Owns `frontend/lib/medicaidDates.ts`, `docs/law/`, the `presumptive` block in `data/state_laws.json`,
+`frontend/app/navigators/`. Small insertions only in `MedicaidReferral.tsx`, `FollowUpKit.tsx`, `ResultExtras.tsx`,
+`backend/policy_facts.py`, `backend/packet.py`, `StatesGallery.tsx`, `en.json`/`es.json`. Plan: `docs/law/PLAN.md`._
+
+- **Nothing here changes the charity-care result.** Information and referrals only; nothing about the patient is stored.
+- **New fields (verification gates, all empty until B checks the primary source):**
+  - `retroVerifiedBy?: string` on a `VERIFIED_REFERRALS` entry (`frontend/lib/medicaid.ts`). Empty → no date alert.
+  - `presumptive: { summary_en, summary_es, citation, url, effective, checked_on, verified_by }` per state row in
+    `data/state_laws.json` (L2). `state_law()` passes it through only when `verified_by` is set and `effective` ≤ today.
+- New APIs: none. No new network calls; the Medicaid reminder `.ics` is built in the browser.
+- Dependency requests: none.
+- Fixtures: `/states` previews use fixed dates and a fixture-only verified flag; the live app is unaffected.
+
+### Requests to other sessions
+- **B (via Anish):** verify OBBBA §71112 (amending 42 U.S.C. §1396a(a)(34)) and CMS CIB 11/18/2025, then fill
+  `retroVerifiedBy` for Ohio. For L2, open each statute in `docs/law/presumptive_sources.md` and fill `verified_by`.
+- **Anish:** the feedback address for the `/navigators` page (`TODO(A)` until then).
+- **Session 3 (security):** I add one sentence to the cover letter in `backend/packet.py` (L2), gated on a verified
+  `presumptive` block. Small insertion; I won't touch your receipts code.
+- **Session 4 (engineering):** `/navigators` links batch mode only if its route exists on `main` when L3 opens.
