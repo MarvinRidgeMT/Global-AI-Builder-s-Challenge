@@ -1,0 +1,149 @@
+{
+ "bytes": 405493,
+ "cms_ids": [],
+ "cost_usd": 0.03239,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:49+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.capefearvalley.com/sites/default/files/2025-04/Financial%20Assistance%20Update%20032725.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.capefearvalley.com/FINANCIAL-ASSISTANCE-AND-FINANCING",
+ "final_url": "https://www.capefearvalley.com/sites/default/files/2025-04/Financial%20Assistance%20Update%20032725.pdf",
+ "input_tokens": 10456,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202542679349300234"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202542679349300234"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1148,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:20+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "For patients/guarantors qualifying for assistance whose hospital liability is greater than $15,000, there may be an asset determination. Applicants may also be asked for savings and checking account statements.",
+   "evidence": {
+    "confidence": 0.7,
+    "page": 4,
+    "quote": "For patients/guarantors qualifying for assistance and whose hospital liability is greater than 15,000.00, there may be an asset determination.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 2,
+    "quote": "Discount means a sliding scale reduction in patient balances when household income is between 201% and 400% of the federal poverty guidelines. The discount will be between 25% and 75%.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Sliding scale discount between 25% and 75% per the definition on page 2. The Appendix B table shows 75% adjustment at 201-300% FPG, 50% at 301-400% FPG, and 25% at 401-500% FPG, which conflicts with the definition.",
+     "discount_type": "other",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 201.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.8,
+    "page": 2,
+    "quote": "Charity (Indigent) means household income that is equal to or less than 200% of the Federal Poverty Guidelines.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Cape Fear Valley Health System",
+  "hospital_state": "NC",
+  "how_to_apply": "Apply via MyChart (www.mychart.capefearvalley.com), online at www.capefearvalley.com, or call 910-615-7070; mail to Cape Fear Valley Medical Center, Attn: Financial Assistance Specialist, PO Box 788, Fayetteville NC, 28302.",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "01/01/2025",
+  "presumptive_eligibility": "Self-pay guarantors under 250% of the Federal Poverty Level are deemed Presumptive Charity and the account is reclassed.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "discount",
+   "asset_test",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 9,
+   "retrieved_at": "2026-11-24",
+   "sha256": "dcd1ac5a6c7aa5c120a9937fed5ad7f794ff53a2a957a586a65a281af4c04175",
+   "url": "https://www.capefearvalley.com/sites/default/files/2025-04/Financial%20Assistance%20Update%20032725.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "Page 2 defines the discount as 25%-75% for 201%-400% FPG, but the Appendix B table gives 75% for 201-300%, 50% for 301-400%, and 25% for 401-500% FPG. The table suggests discounts up to 500% FPG, so the maximum discount threshold may be 500%, not 400%.",
+   "Presumptive charity applies under 250% FPL, which is higher than the 200% free care limit.",
+   "All self-pay patients get a 40% discount off the fee schedule in addition to any sliding scale.",
+   "Policy says patients with only an insurance balance who do not qualify for charity or limited means are not eligible for a discount.",
+   "Asset determination only 'may' occur for liabilities over $15,000; the application window and residency are not stated.",
+   "Appendix B dollar table is based on 2025 Federal Poverty Guidelines.",
+   "Facility lists in Appendix A were not included in the text."
+  ]
+ },
+ "seconds": 8.24,
+ "sha256": "dcd1ac5a6c7aa5c120a9937fed5ad7f794ff53a2a957a586a65a281af4c04175",
+ "source_url": "https://www.capefearvalley.com/FINANCIAL-ASSISTANCE-AND-FINANCING",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "560603898",
+  "facility_indexes": "1 2",
+  "facility_name": "BETSY JOHNSON REGIONAL HOSPITAL",
+  "object_id": "202542679349300234",
+  "org_name": "HARNETT HEALTH SYSTEM INC",
+  "rank": "130",
+  "raw_fap_url": "WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2024",
+  "url": "https://www.capefearvalley.com/FINANCIAL-ASSISTANCE-AND-FINANCING"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

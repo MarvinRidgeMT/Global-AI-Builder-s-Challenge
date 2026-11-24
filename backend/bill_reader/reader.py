@@ -17,7 +17,7 @@ from pydantic import ValidationError
 from backend.policy_reader.llm_clients import ModelClient, PolicyReaderError, PromptInput, default_client
 
 from backend.llm_retry import BILL_TOTAL_TIMEOUT_S, generate_with_retry
-from backend.security import injection
+from backend.security import injection, uploads
 
 from . import image_prep, orientation, quality, triage, validate
 from .schema import FIELD_NAMES, BillField, BillModelOutput, DocumentInfo, bill_strict_schema
@@ -27,14 +27,17 @@ log = logging.getLogger(__name__)
 PROMPT_PATH = Path(__file__).resolve().parents[1] / "prompts" / "bill_reader.md"
 MAX_BILL_BYTES = 15 * 1024 * 1024
 TEXT_PDF_MIN_CHARS = 50
-PDF_TEXT_PAGES = 5
-IMAGE_TYPES = {"image/jpeg", "image/jpg", "image/png", "image/heic", "image/heif", "image/webp"}
+TEXT_PDF_PAGES = 5  # a bill's five fields are on its first pages; uploads.MAX_PDF_PAGES caps the file itself
 WEAK_FIELD_CONFIDENCE = 0.5
 MAX_WEAK_FIELDS = 2  # more than this missing or under 0.5 -> "we couldn't read this photo clearly"
 
 
 class BillReadError(ValueError):
-    """The upload can't be read as a bill. Message is safe to show users."""
+    """The upload can't be read as a bill. Message is safe to show users; `code` is a backend/errors.py code."""
+
+    def __init__(self, message: str, code: str = "bad_file"):
+        super().__init__(message)
+        self.code = code
 
 
 @dataclass(frozen=True)
@@ -86,19 +89,30 @@ class BillResult:
         }
 
 
-def pdf_pages(data: bytes) -> tuple[list[str], int, injection.InjectionScan]:
-    """Visible text of the first PDF_TEXT_PAGES pages (hidden characters dropped, "" without a text layer), the total
-    page count, and the S1 scan of the whole document (hidden text, instruction text, PDF structure)."""
+def _visible_pages(data: bytes) -> tuple[list[str], int, tuple[injection.Span, ...]]:
+    """Visible text of the first TEXT_PDF_PAGES pages (hidden characters dropped), total pages, and the hidden spans."""
     try:
         with pdfplumber.open(io.BytesIO(data)) as pdf:
             texts, hidden = [], []
-            for page in pdf.pages[:PDF_TEXT_PAGES]:
+            for page in pdf.pages[:TEXT_PDF_PAGES]:
                 shown, spans = injection.visible_page(page)
                 texts.append(shown.extract_text() or "")
                 hidden.extend(spans)
-            total = len(pdf.pages)
+            return texts, len(pdf.pages), tuple(hidden)
     except Exception as exc:  # pdfplumber raises many types on corrupt files
         raise BillReadError("could not open that PDF") from exc
+
+
+def _pdf_text(data: bytes) -> tuple[str, tuple[injection.Span, ...]]:
+    """Visible text of the first pages (hidden characters dropped), and the hidden spans."""
+    texts, _total, hidden = _visible_pages(data)
+    return "\n".join(texts), hidden
+
+
+def pdf_pages(data: bytes) -> tuple[list[str], int, injection.InjectionScan]:
+    """Visible text per page ("" without a text layer), the total page count, and the S1 scan of the whole document
+    (hidden text, instruction text, PDF structure)."""
+    texts, total, hidden = _visible_pages(data)
     scan = injection.scan_document(data, {i + 1: t for i, t in enumerate(texts)}, hidden)
     return texts, total, scan
 
@@ -112,19 +126,18 @@ def _base_prompt() -> PromptInput:
                        loose_schema=bill_strict_schema())
 
 
-def _build_prompt(data: bytes, content_type: str) -> tuple[PromptInput, Optional[str], injection.InjectionScan,
+def _build_prompt(data: bytes, kind: uploads.Kind) -> tuple[PromptInput, Optional[str], injection.InjectionScan,
                                                              orientation.Rotation]:
     """Return the prompt, for text PDFs the text used for value checks, what the S1 scan found before the call, and
-    the rotation applied to a photo."""
+    the rotation applied to a photo. `kind` comes from the file's bytes (S5)."""
     base = _base_prompt()
-    if data.startswith(b"%PDF"):
+    if kind == "pdf":
         texts, _total, scan = pdf_pages(data)
         text = "\n".join(texts)
         if len(text.strip()) >= TEXT_PDF_MIN_CHARS:
             return dataclasses.replace(base, policy_text=f"=== BILL TEXT ===\n{text}"), text, scan, orientation.NOT_CHECKED
-        return dataclasses.replace(base, pdf_bytes=data), None, scan, orientation.NOT_CHECKED
-    if content_type.lower() not in IMAGE_TYPES:
-        raise BillReadError("upload a photo (JPG/PNG/HEIC) or a PDF of the bill")
+        return (dataclasses.replace(base, pdf_bytes=uploads.strip_pdf_metadata(data)), None, scan,
+                orientation.NOT_CHECKED)
     try:
         part, rotation = image_prep.prepare_upright(data)
     except image_prep.ImageError as exc:
@@ -156,14 +169,20 @@ def _scan_model_output(raw: BillModelOutput) -> injection.InjectionScan:
     return found
 
 
-def read_bill(data: bytes, content_type: str, *, client: Optional[ModelClient] = None) -> BillResult:
+def read_bill(data: bytes, content_type: str = "", *, client: Optional[ModelClient] = None) -> BillResult:
+    """`content_type` is the browser's claim and is ignored: the type comes from the bytes (uploads.sniff).
+    Raises BillReadError (with an error code) for files we refuse or can't read."""
     if not data:
         raise BillReadError("the file is empty")
     if len(data) > MAX_BILL_BYTES:
         raise BillReadError("file is larger than 15 MB")
     start = time.perf_counter()
-    prompt, pdf_text, scan, rotation = _build_prompt(data, content_type)
-    photo_quality = quality.NOT_CHECKED if data.startswith(b"%PDF") else quality.check_image(data)
+    try:
+        kind = uploads.check_bill_upload(data)
+        prompt, pdf_text, scan, rotation = _build_prompt(data, kind)
+    except uploads.UploadRejected as exc:
+        raise BillReadError(str(exc), exc.code) from exc
+    photo_quality = quality.NOT_CHECKED if kind == "pdf" else quality.check_image(data)
     return _read(prompt, pdf_text, photo_quality, rotation, client, start, scan)
 
 

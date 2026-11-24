@@ -1,0 +1,163 @@
+{
+ "bytes": 337426,
+ "cms_ids": [
+  "050099"
+ ],
+ "cost_usd": 0.0413,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:27+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.sarh.org/docs/default-source/patients-and-visitors-docs/billingdocs/financial-assistance-policy_-2-2026.pdf?sfvrsn=f7e0d388_1"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.sarh.org/patients-and-visitors/help-paying-your-bill",
+ "final_url": "https://www.sarh.org/docs/default-source/patients-and-visitors-docs/billingdocs/financial-assistance-policy_-2-2026.pdf?sfvrsn=f7e0d388_1",
+ "input_tokens": 15621,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202503199349300005"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1006,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:43+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.93,
+    "page": 4,
+    "quote": "Patients with income between 301% and 400% of FPG qualify for discounted care based on a sliding scale.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "75% discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 325.0,
+     "fpl_min_percent": 301.0,
+     "value": 75.0
+    },
+    {
+     "description": "50% discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 350.0,
+     "fpl_min_percent": 326.0,
+     "value": 50.0
+    },
+    {
+     "description": "25% discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 375.0,
+     "fpl_min_percent": 351.0,
+     "value": 25.0
+    },
+    {
+     "description": "10% discount; expected payment not to exceed greater of Medicare or Medi-Cal amount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 376.0,
+     "value": 10.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 4,
+    "quote": "Families with income up to 300% of the Federal Poverty Guideline (FPG) receive hospital services at no cost to the patient.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0
+  },
+  "hospital_name": "San Antonio Regional Hospital",
+  "hospital_state": "CA",
+  "how_to_apply": "Mail completed application to San Antonio Regional Hospital, Attn: Patient Financial Services Department, 999 San Bernardino Road, Upland, CA 91786; Financial Assistance Coordinator (909) 980-9511; application at https://www.sarh.org/patients-and-visitors/help-paying-your-bill",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "10/01 (revised 08/25; Finance Committee approvals through 1/26)",
+  "presumptive_eligibility": "SARH may use a third-party electronic review of public records to assess financial need for non-responsive patients, and some groups (e.g., homeless, Medi-Cal without share of cost) need no application.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 14,
+   "retrieved_at": "2026-11-24",
+   "sha256": "65136b7034d7ba5fc5124c11ccb1895fdbb021e583334f515aed0926c5b462c6",
+   "url": "https://www.sarh.org/docs/default-source/patients-and-visitors-docs/billingdocs/financial-assistance-policy_-2-2026.pdf?sfvrsn=f7e0d388_1"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy says patients may be required to re-apply at least every 180 days.",
+   "Discount tiers on page 5 table: a 'sliding scale' is described on page 4 but the table gives fixed percentages, which were used.",
+   "Emergency physicians bill separately and are not covered by this policy; they must discount for income at or below 400% FPL.",
+   "No application deadline, asset test, or residency requirement is stated."
+  ]
+ },
+ "seconds": 6.84,
+ "sha256": "65136b7034d7ba5fc5124c11ccb1895fdbb021e583334f515aed0926c5b462c6",
+ "source_url": "https://www.sarh.org/patients-and-visitors/help-paying-your-bill",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "050099",
+  "ein": "951183919",
+  "facility_indexes": "1",
+  "facility_name": "SAN ANTONIO REGIONAL HOSPITAL",
+  "object_id": "202503199349300005",
+  "org_name": "SAN ANTONIO REGIONAL HOSPITAL",
+  "rank": "27",
+  "raw_fap_url": "https://www.sarh.org/patients-and-visitors/help-paying-your-bill",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.sarh.org/patients-and-visitors/help-paying-your-bill"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

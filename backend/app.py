@@ -19,7 +19,9 @@ from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
 from backend.bill_reader import pages as bill_pages
+from backend.bill_reader import quality as bill_quality
 from backend.bill_reader import reader as bill_reader
+from backend.bill_reader.schema import FIELD_NAMES as BILL_FIELD_NAMES
 from backend.eob_reader import reader as eob_reader
 from backend.eob_reader.compare import BillSnapshot, reconcile
 from backend.eob_reader.letters import build_insurance_letter
@@ -30,8 +32,10 @@ from backend.security import injection
 from backend.policy_reader.extract_text import DocumentError
 from backend.policy_reader.fetch import MAX_BYTES, FetchError, fetch_policy
 from backend.policy_reader.reader import PolicyReaderError, read_policy, read_policy_text
+from backend.security import log_policy, uploads
 
 log = logging.getLogger("billback")
+log_policy.apply()  # PDF parsers echo document text at DEBUG; keep them at WARNING
 MAX_REQUEST_BYTES = MAX_BYTES + 1024 * 1024  # 25 MB file + form overhead; enforced while the body streams in
 # Uploads stay in memory: Starlette spools multipart parts over 1 MB to a temp file on disk by default. The spool
 # threshold is above the request cap, and BodyLimitMiddleware stops reading at the cap (even for chunked uploads).
@@ -127,6 +131,14 @@ class _PolicyInput:
     curated_slug: Optional[str] = None  # a link to a policy we already read: no download, no model call
 
 
+def _check_policy_pdf(data: bytes) -> None:
+    """Magic bytes, page cap, password, JavaScript (backend/security/uploads.py)."""
+    try:
+        uploads.check_policy_pdf(data)
+    except uploads.UploadRejected as exc:
+        raise AppError(exc.code, str(exc)) from exc
+
+
 async def _policy_input(request: Request) -> _PolicyInput:
     ctype = request.headers.get("content-type", "")
     if ctype.startswith("multipart/form-data"):
@@ -137,7 +149,7 @@ async def _policy_input(request: Request) -> _PolicyInput:
         data = await upload.read(MAX_BYTES + 1)
         if len(data) > MAX_BYTES:
             raise AppError("too_large", "file is larger than 25 MB")
-        if not data.startswith(b"%PDF"):
+        if uploads.sniff(data) != "pdf":  # the bytes decide, not the file name or Content-Type
             raise AppError("bad_file", "file is not a PDF")
         return _PolicyInput(pdf_bytes=data)
     if ctype.startswith("application/json"):
@@ -214,6 +226,8 @@ async def policy_read(request: Request) -> dict[str, Any]:
         return _envelope(_curated(curated, time.perf_counter() - started, beta), cached=["saved_policy"])
     if demo_mode.demo_cache_only() and outage is None:
         raise AppError("demo_only", "demo mode: this policy isn't cached, so it can't be read right now")
+    if got.pdf_bytes:  # uploaded or downloaded: checked before anything parses it (curated files are known-good)
+        _check_policy_pdf(got.pdf_bytes)  # S5; before the reservation, so refused files never touch the budget
     reservation = None if outage else _reserve_ai("policy_read")  # a simulated outage calls no real model
     try:
         if got.pdf_bytes:
@@ -234,6 +248,8 @@ async def policy_read(request: Request) -> dict[str, Any]:
     _settle_ai(reservation, result)
     key = (sha or policy_cache.sha256_bytes(got.text.encode("utf-8")))[: live_session.SLUG_HEX]
     slug = live_session.put(f"{live_session.PREFIX}{key}", result.rules, meta={"reader_model": result.model or None})
+    if got.pdf_bytes:  # memory only, same TTL: lets the review screen box the quotes on the real page
+        live_session.put_pdf(slug, got.pdf_bytes)
     return _envelope(_policy_payload(result.rules, slug, source="live", cached=False, seconds=result.seconds, beta=beta,
                                      scan=result.injection), cached=[])
 
@@ -256,22 +272,40 @@ def policy_manual(req: ManualPolicyRequest) -> dict[str, Any]:
     return _envelope(_policy_payload(rules, slug, source="manual", cached=False, seconds=0.0, beta=False), cached=[])
 
 
+def _photo_check_only(data: bytes) -> Optional[dict[str, Any]]:
+    """Demo mode (BILL_CACHE_ONLY) has no AI for a photo it hasn't saved. If the plain-code photo check fails, answer
+    with that check and nothing read, the same shape as a live unreadable read; otherwise None (still demo_only)."""
+    if data.startswith(b"%PDF"):
+        return None
+    q = bill_quality.check_image(data)
+    if q.ok:
+        return None
+    names = list(BILL_FIELD_NAMES)
+    return {"fields": {n: {"value": None, "confidence": 0.0, "note": "", "normalized": None} for n in names},
+            "fields_to_confirm": names, "seconds": 0.0, "model": "none (demo mode: photo check only)",
+            "quality": q.to_dict(), "unreadable": True, "weak_fields": names, "timings": {"bill_read_s": 0.0}}
+
+
 @app.post("/api/bill/read", dependencies=[Depends(rate_limit.rate_limited("bill_read"))])
 async def bill_read(file: Optional[UploadFile] = File(None), files: Optional[list[UploadFile]] = File(None),
                     simulate: Optional[str] = None) -> dict[str, Any]:
     """Multipart 'file' (one photo or PDF) or 'files' (1-4 pages of one document). In memory only; never saved.
     `simulate=ai_down` only works with DEMO_TRIGGERS=1 (backend/demo_triggers.py): the real retry path, then ai_unavailable."""
-    uploads = ([file] if file else []) + list(files or [])
-    if not uploads:
+    parts = ([file] if file else []) + list(files or [])
+    if not parts:
         raise AppError("bad_file", "add a photo or PDF of the bill")
-    if len(uploads) > bill_pages.MAX_FILES:
+    if len(parts) > bill_pages.MAX_FILES:
         raise AppError("bad_file", f"add up to {bill_pages.MAX_FILES} pages at a time")
-    datas = [(await u.read(bill_reader.MAX_BILL_BYTES + 1), u.content_type or "") for u in uploads]
+    datas = [(await u.read(bill_reader.MAX_BILL_BYTES + 1), u.content_type or "") for u in parts]
     key = demo_mode.upload_key([d for d, _ in datas])
     outage = demo_triggers.client_for(simulate)
     if demo_mode.bill_cache_only() and outage is None:
         hit = demo_mode.cached_bill(key)
         if hit is None:
+            # Plain code, no AI: a blurry photo still gets the real answer (single uploads only).
+            checked = _photo_check_only(datas[0][0]) if len(datas) == 1 else None
+            if checked is not None:
+                return _envelope(checked, cached=[])
             raise AppError("demo_only", "demo mode: only the sample bills can be read right now")
         return _envelope({**hit, "cached": True}, cached=["sample_bill"])
     for data, _ in datas:
@@ -291,7 +325,7 @@ async def bill_read(file: Optional[UploadFile] = File(None), files: Optional[lis
     except bill_reader.BillReadError as exc:
         for r in reservations:
             _release_ai(r)  # refused before any model call
-        raise AppError("bad_file", str(exc)) from exc
+        raise AppError(exc.code, str(exc)) from exc
     except ModelUnavailable as exc:
         log.warning("bill reader: model unavailable after retries: %s", exc)
         raise AppError("ai_unavailable", "the bill reader is busy right now; type the details in instead",
@@ -315,7 +349,7 @@ async def eob_read(file: UploadFile) -> dict[str, Any]:
         result = await run_in_threadpool(eob_reader.read_eob, data, file.content_type or "")
     except eob_reader.EobReadError as exc:
         _release_ai(reservation)  # refused before any model call
-        raise HTTPException(400, str(exc)) from exc
+        raise AppError(exc.code, str(exc)) from exc
     except ModelUnavailable as exc:
         log.warning("insurance statement reader: model unavailable after retries: %s", exc)
         raise AppError("ai_unavailable", "the insurance statement reader is busy right now; try again soon") from exc

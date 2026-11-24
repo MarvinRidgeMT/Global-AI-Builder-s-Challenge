@@ -1,0 +1,172 @@
+{
+ "bytes": 2972516,
+ "cms_ids": [
+  "390201",
+  "390338"
+ ],
+ "cost_usd": 0.09905,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:03+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.lvhn.org/sites/default/files/2026-05/LVH-FAP-Policy-5-2026.pdf"
+ },
+ "extraction_warnings": [
+  "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable"
+ ],
+ "fetched_url": "https://www.lvhn.org/GET-FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.lvhn.org/sites/default/files/2026-05/LVH-FAP-Policy-5-2026.pdf",
+ "input_tokens": 39275,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621329349303417"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202621329349303417"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 2050,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:38+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "other",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.5,
+    "page": 7,
+    "quote": "Financial Assistance application can be completed within the first 240 days of the collection process (the Eligibility Period) and will be considered for approval",
+    "status": "stated",
+    "verified": false
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Countable Assets (liquid assets, including publicly traded securities) are defined; non-liquid assets such as homes, vehicles, IRAs and 401(k)s are excluded. Countable Assets are requested and considered in extreme hardship cases above 400% FPL; the policy also notes that a change in Countable Assets during the eligibility period may change the determination.",
+   "evidence": {
+    "confidence": 0.5,
+    "page": 2,
+    "quote": "If an individual's Qualifying Income or Countable Assets changes during the eligibility period, his/her Financial Assistance determination may change.",
+    "status": "unclear",
+    "verified": false
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 4,
+    "quote": "Uninsured individuals with annual Qualifying Income less than 400% of the Federal Poverty Level will qualify for Financial Assistance and will be expected to pay an amount less than AGB.",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Uninsured patients (and insured for non-covered services): patient pays 10% of AGB. For insured patient-responsibility amounts (deductibles, co-pays, coinsurance), 200% to 400% FPL pays 50% of balance.",
+     "discount_type": "other",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 200.0,
+     "value": 10.0
+    },
+    {
+     "description": "Uninsured patients (and insured for non-covered services): patient pays 20% of AGB. For insured patient-responsibility amounts, patient pays 50% of balance (200% to 400% FPL).",
+     "discount_type": "other",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 300.0,
+     "value": 20.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 5,
+    "quote": "Less than 200% of FPL 200% to 300% of FPL 300% to 400% of FPL Patient Payment is: no payment 10% of AGB 20% of AGB",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Lehigh Valley Health Network (Jefferson Health)",
+  "hospital_state": "PA",
+  "how_to_apply": "Complete the Financial Assistance Program application and upload to MyLVHN, fax 484-884-8527, or mail to Lehigh Valley Health Network, ATTN: Patient Access, Financial Counselor, 2100 Mack Blvd, 3rd Floor, PO Box 1866, Allentown PA 18105-1866; phone 484-884-0840; email patient.billing@lvhn.org; lvhn.org/financial-services/get-financial-assistance",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "3/6/24 (approved); Reviewed/Revised February, 2024; Interim Presumptive Eligibility addendum effective 05/21/2026",
+  "presumptive_eligibility": "Patients may be presumed eligible based on account review (credit reports, public information), homelessness or homeless clinic care, or eligibility for out-of-state Medicaid programs.",
+  "residency": {
+   "area": "Permanent residents of the LVHN Service Area (Pennsylvania counties: Lehigh, Northampton, Bucks, Montgomery, Berks, Schuylkill, Dauphin, Lackawanna, Lebanon, Northumberland, Luzerne, Carbon, Columbia, Pike, Monroe, Susquehanna, Montour, Sullivan, Wayne and Wyoming), or trauma patients transported to LVH",
+   "evidence": {
+    "confidence": 0.5,
+    "page": 4,
+    "quote": "Financial Assistance is only available to individuals residing permanently in the LVHN Service Area, or trauma patients transported to LVH.",
+    "status": "stated",
+    "verified": false
+   },
+   "required": true
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "asset_test",
+   "residency",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 20,
+   "retrieved_at": "2026-11-24",
+   "sha256": "cb9bfb4a398120fb2f35c1c79b5a974c88737dd8f1e9defc0b1beff61abcbb5c",
+   "url": "https://www.lvhn.org/sites/default/files/2026-05/LVH-FAP-Policy-5-2026.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable",
+   "Page 1 states all self-pay references are void and refers to an Interim Uninsured/Self-Pay Discount Policy not included; the 50% of gross charges self-pay discount for uninsured not qualifying may be superseded.",
+   "The payment table for uninsured patients uses 'less than 200%' for free care while Attachment E-1 says 'Income 200% of Poverty Guideline or less' gets 0%; boundary at exactly 200% is inconsistent. Tier boundaries given as in the main policy table.",
+   "Discount tiers for uninsured/non-covered services are 10% and 20% of AGB (patient pays), which is not representable exactly; 'other' type used with value as percent of AGB. Insured patients' deductible/co-pay/coinsurance balances: 200% to 400% FPL pays 50% of balance.",
+   "Attachments E-1 and E-2 describe 10%/20% as a discount percentage taken off outstanding balance (E-1 note B), and Example 1 shows patient pays 10% of AGB; this conflicts with E-1 wording.",
+   "Application deadline of 240 days is described as counted from the start of the collection process, not a standard start date; the Eligibility Period is also defined as six months once approved.",
+   "Asset treatment is limited: assets are considered only in extreme hardship cases above 400% FPL; the main income tiers appear income-based. Eligibility status is unclear.",
+   "Free care threshold is based on 'less than 200%' FPL; policy also states 400% FPL cutoff with extreme hardship exceptions above 400% with VP approval.",
+   "Lehigh Valley Physician Group (LVPG) is also covered with different self-pay reduction (60% of gross charges) and AGB values vary by hospital (18%, 16%, 20%, 22% of gross charges).",
+   "Dental procedures: approved individuals pay 20% of gross charges for eligible dental procedures.",
+   "Policy covers multiple hospitals: Lehigh Valley Hospital, Hazleton, Pocono, Schuylkill.",
+   "free_care: quote could not be found in the policy text",
+   "discount: quote could not be found in the policy text",
+   "asset_test: quote could not be found in the policy text",
+   "residency: quote could not be found in the policy text",
+   "application_window: quote could not be found in the policy text"
+  ]
+ },
+ "seconds": 17.2,
+ "sha256": "cb9bfb4a398120fb2f35c1c79b5a974c88737dd8f1e9defc0b1beff61abcbb5c",
+ "source_url": "https://www.lvhn.org/GET-FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "390201 390338",
+  "ein": "240795623",
+  "facility_indexes": "1 2",
+  "facility_name": "LEHIGH VALLEY HOSPITAL - POCONO",
+  "object_id": "202621329349303417",
+  "org_name": "LEHIGH VALLEY HOSPITAL - POCONO",
+  "rank": "196",
+  "raw_fap_url": "WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+  "reason": "b: system with 2 linked CMS hospitals",
+  "state": "PA",
+  "tax_year": "2024",
+  "url": "https://www.lvhn.org/GET-FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

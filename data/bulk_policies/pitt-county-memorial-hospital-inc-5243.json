@@ -1,0 +1,146 @@
+{
+ "bytes": 192142,
+ "cms_ids": [],
+ "cost_usd": 0.02866,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:16+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.ecuhealth.org/wp-content/uploads/2025/10/MEDICAL-FINANCIAL-ASSISTANCE-POLICY-PROCEDURES8-18.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.ecuhealth.org/PATIENTS-AND-FAMILIES/YOUR-BILL/FINANCIAL-ASSISTANCE/",
+ "final_url": "https://www.ecuhealth.org/wp-content/uploads/2025/10/MEDICAL-FINANCIAL-ASSISTANCE-POLICY-PROCEDURES8-18.pdf",
+ "input_tokens": 9300,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202632229349300748"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202632229349300748"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1006,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:20+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.6,
+    "page": 4,
+    "quote": "Applicants can apply at any time during the year.",
+    "status": "unclear",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Combined savings and checking account total cannot exceed $1,500. Owned property counts excluding the main residence. Policy also states vehicles are considered assets. Income, assets and medical indigence are used to determine eligibility.",
+   "evidence": {
+    "confidence": 0.9,
+    "page": 4,
+    "quote": "Combined savings and checking account total cannot exceed $1,500.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 1,
+    "quote": "Applicants with income over 200% of the poverty guidelines may be eligible for a discount if their income is at or below the maximum level of 250%.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 250.0,
+   "tiers": [
+    {
+     "description": "Income over 200% of poverty guidelines up to maximum 250% may be eligible for a discount using the Poverty Sliding Scale Table (Table II); specific percentages not given in the policy text.",
+     "discount_type": "sliding_scale",
+     "fpl_max_percent": 250.0,
+     "fpl_min_percent": 200.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 1,
+    "quote": "Applicants who are approved and their income are at or below 200% of the federal poverty guidelines, will be granted a 100% adjustment of the balance of the bill from the date of application.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Halifax Regional Medical Center d.b.a. Vidant North Hospital",
+  "hospital_state": "NC",
+  "how_to_apply": "Call Business Office at 252-535-8148 (Mon-Fri 8:30am-5:00pm); mail or drop off at Vidant North, 250 Smith Church Road, Roanoke Rapids, NC 27870; download from www.vidantnorthhospital.com.",
+  "income_basis": "both",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": "June 28,2007",
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 7,
+   "retrieved_at": "2026-11-24",
+   "sha256": "3eaf59899ab90d85691df208568cfa617436a45886432c12a42eba8166601a94",
+   "url": "https://www.ecuhealth.org/wp-content/uploads/2025/10/MEDICAL-FINANCIAL-ASSISTANCE-POLICY-PROCEDURES8-18.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "Sliding scale discount percentages are in Table II, which is not included in the text.",
+   "Application window: policy says applications can be made at any time during the year, and an application stays active 6 months; no day limit stated, so days set to 0.",
+   "Medical hardship pathway requires $40,000 in medical expenses and reduces by medical expenses minus 50%.",
+   "Policy says applicants must exhaust other payment sources including Medicaid; insured eligibility not explicitly stated.",
+   "Tier lower bound of 200 reflects 'over 200%'; the policy does not give an exact minimum number.",
+   "Policy states a 12 month income basis for the 200% threshold."
+  ]
+ },
+ "seconds": 7.1,
+ "sha256": "3eaf59899ab90d85691df208568cfa617436a45886432c12a42eba8166601a94",
+ "source_url": "https://www.ecuhealth.org/PATIENTS-AND-FAMILIES/YOUR-BILL/FINANCIAL-ASSISTANCE/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "560585243",
+  "facility_indexes": "1 2",
+  "facility_name": "PITT COUNTY MEMORIAL HOSPITAL INC",
+  "object_id": "202632229349300748",
+  "org_name": "PITT COUNTY MEMORIAL HOSPITAL INC",
+  "rank": "129",
+  "raw_fap_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOUR-BILL/FINANCIAL-ASSISTANCE/",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2024",
+  "url": "https://www.ecuhealth.org/PATIENTS-AND-FAMILIES/YOUR-BILL/FINANCIAL-ASSISTANCE/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

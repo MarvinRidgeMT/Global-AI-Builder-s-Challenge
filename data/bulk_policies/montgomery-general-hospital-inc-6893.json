@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631319349300943"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:11+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "http://www.medstarmontgomery.org/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "520646893",
+  "facility_indexes": "1",
+  "facility_name": "MONTGOMERY GENERAL HOSPITAL",
+  "object_id": "202631319349300943",
+  "org_name": "MONTGOMERY GENERAL HOSPITAL INC",
+  "rank": "117",
+  "raw_fap_url": "HTTP://WWW.MEDSTARMONTGOMERY.ORG/",
+  "reason": "a: presumptive-eligibility state MD",
+  "state": "MD",
+  "tax_year": "2024",
+  "url": "http://www.medstarmontgomery.org/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

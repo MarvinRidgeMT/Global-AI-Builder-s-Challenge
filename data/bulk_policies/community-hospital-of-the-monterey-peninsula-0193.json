@@ -1,0 +1,38 @@
+{
+ "cms_ids": [
+  "050145"
+ ],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202513189349316421"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202513189349316421"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:36+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.montagehealth.org/PATIENT-FAMILY-RESOURCES/FINANCIAL/ASSISTANCE",
+ "status": "failed",
+ "target": {
+  "cms_ids": "050145",
+  "ein": "940760193",
+  "facility_indexes": "1 2",
+  "facility_name": "COMMUNITY HOSPITAL OF THE MONTEREY PENINSULA",
+  "object_id": "202513189349316421",
+  "org_name": "COMMUNITY HOSPITAL OF THE MONTEREY PENINSULA",
+  "rank": "14",
+  "raw_fap_url": "HTTPS://WWW.MONTAGEHEALTH.ORG/PATIENT-FAMILY-RESOURCES/FINANCIAL/ASSISTANCE",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.montagehealth.org/PATIENT-FAMILY-RESOURCES/FINANCIAL/ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

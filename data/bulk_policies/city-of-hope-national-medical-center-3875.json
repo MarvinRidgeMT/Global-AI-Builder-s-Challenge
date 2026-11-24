@@ -1,0 +1,128 @@
+{
+ "bytes": 231735,
+ "cms_ids": [],
+ "cost_usd": 0.04107,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "scanned_at": "2026-11-24T13:17:35+00:00",
+  "status": "not_scanned",
+  "url": "https://www.cityofhope.org/sites/www/files/2023-08/Financial Assistance Policy ENGLISH.pdf",
+  "why": "re-fetch failed: the website returned HTTP 403"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://cityofhope.org/LOCATIONS/LOS-ANGELES/INSURANCE-AND-FINANCIAL-OPTIONS/PRICING-BILLING-FINANCIAL",
+ "final_url": "https://www.cityofhope.org/sites/www/files/2023-08/Financial Assistance Policy ENGLISH.pdf",
+ "input_tokens": 15309,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202622259349300532"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1045,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:48+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": 2,
+    "quote": "A patient may apply for financial assistance at any time.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "All monetary assets of the patient or legal guardian may be considered, except qualified retirement/deferred compensation plans, primary residence, automobile needed for work transport, and savings accounts with less than two months of annual income.",
+   "evidence": {
+    "confidence": 0.9,
+    "page": 2,
+    "quote": "Patient Assets: Consistent with COH\u2019s mission and the proper stewardship of COH funds, all monetary assets of the patient or patient\u2019s legal guardian may be considered in reviewing a financial assistance application,",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 2,
+    "quote": "There is no sliding discount scale associated with the provision of financial assistance.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.8,
+    "page": 2,
+    "quote": "An individual will be considered for financial assistance if their Income (or family\u2019s Income) is less than 600% of FPL, as provided in the Financial Assistance Guidelines Table.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0
+  },
+  "hospital_name": "City of Hope",
+  "hospital_state": "CA",
+  "how_to_apply": "Complete the Financial Assistance Evaluation Form with Financial Clearance counselors; contact Financial Clearance Services at (844) 936-4673.",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "COH may use an automated predictive scoring tool to qualify patients for Financial Assistance when the application information is not provided.",
+  "residency": {
+   "area": "Must be a US Resident (lived in the US more than 6 months of the last 12) or have received care from COH within the past year regardless of residency; International Patients excluded. Exceptions may be approved by the Financial Assistance Committee.",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 1,
+    "quote": "The individual is a US Resident or has received care from COH within the past year regardless of residency; and the individual is not a participant of the COH International Medicine Program or have a patient status of \u201cInternational Patient.\u201d",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 10,
+   "retrieved_at": "2026-11-24",
+   "sha256": "e88f21a1814e4000e2abeca126e2a42a667d30c531385032651897526935052c",
+   "url": "https://www.cityofhope.org/sites/www/files/2023-08/Financial Assistance Policy ENGLISH.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "Policy is limited to patients with a primary diagnosis of cancer, diabetes, HIV/AIDS, hematologic disease or hematopoietic cell transplantation.",
+   "Free care is stated for income below 600% FPL, but the policy says assets may be considered and a Financial Assistance Committee may approve exceptions.",
+   "No sliding discount scale; the 600% FPL threshold is for full free care, so there are no discount tiers.",
+   "Application deadline: policy says a patient may apply at any time, so days is 0 with no clock start.",
+   "No policy effective date is stated; the Appendix A table uses 2023 FPL guidelines.",
+   "The policy says income is considered 'less than 600%', not 'at or below'."
+  ]
+ },
+ "seconds": 7.57,
+ "sha256": "e88f21a1814e4000e2abeca126e2a42a667d30c531385032651897526935052c",
+ "source_url": "https://cityofhope.org/LOCATIONS/LOS-ANGELES/INSURANCE-AND-FINANCIAL-OPTIONS/PRICING-BILLING-FINANCIAL",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "951683875",
+  "facility_indexes": "1",
+  "facility_name": "CITY OF HOPE NATIONAL MEDICAL CENTER",
+  "object_id": "202622259349300532",
+  "org_name": "CITY OF HOPE NATIONAL MEDICAL CENTER",
+  "rank": "34",
+  "raw_fap_url": "CITYOFHOPE.ORG/LOCATIONS/LOS-ANGELES/INSURANCE-AND-FINANCIAL-OPTIONS/PRICING-BILLING-FINANCIAL",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://cityofhope.org/LOCATIONS/LOS-ANGELES/INSURANCE-AND-FINANCIAL-OPTIONS/PRICING-BILLING-FINANCIAL"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

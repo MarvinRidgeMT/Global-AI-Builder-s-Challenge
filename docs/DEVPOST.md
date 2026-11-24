@@ -82,7 +82,7 @@ Results (from `docs/RESULTS.md`; bills and households are fictional):
 | Policy income limits, AI reader vs. regex baseline | agree on 24/38 fields (19 policies); which is right: pending (no person-verified key yet) |
 | Repeat runs identical (5× each, 3 bills + 3 policies; values the app uses) | 30/30 runs; eligibility 15/15. Unseen live-mode hospitals (3× each): 6/9 runs; eligibility 9/9 |
 | Households correct end to end | 9/10 |
-| Tests | 516 passed, 5 skipped in 22.01s |
+| Tests | 695 passed, 5 skipped, 1 xfailed in 37.59s |
 
 Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
 
@@ -160,10 +160,32 @@ What changed, by day (generated from `git log`; regenerate with `python scripts/
 
 **2026-11-24**
 
+- `a626385` feat(security): shared PDF structure check (JavaScript, attachments, annotations, encryption)
+- `81e64c4` fix: judge IP-literal policy links by code, not the OS resolver
 - `371fa5d` eval(R3, V2): failure table (detection rule, message, tests; checks the tests exist); cost vs the $0.05 target; person vs BillBack line
+- `b60315b` feat(S1): prompt-injection detector, visible-text-only reading, flagged docs go to the patient
+- `900ad3e` test: property-based tests on the rules engine (Hypothesis)
+- `c8ab3be` feat(S1): insurance statements scanned too; warning on bill, policy and insurance screens; proof
 - `86e25f2` test: R1 bill-read stub accepts the client argument from the R3 trigger
+- `3f18b13` fix(a4_demo): relative PYTHON path works (the shot list's own command failed with exit 127); RESULTS refreshed on main
+- `3173cf7` fix(S1): review findings — images, covered text, false positives, speed, cache, hook
+- `21adc7f` feat(E5.1): BillBack as an MCP server + OpenAPI docs at /api/docs
+- `ef73d04` fix(S1): the live-policy warning never reached the screen
+- `3d6dd97` feat(R3): demo-only blurry sample and ?simulate=ai_down passthrough
+- `d77b954` feat(R1): saved-results badge driven only by the API's source/cached
+- `24a06f6` feat(R2,V3): 'Try sample 2' (Marshfield) and the 'All you need' line
+- `777994f` test(R1,R3,V3): Playwright specs in EN and ES with real API shapes
+- `d37f7c1` test(R2): sample 2 end to end in Spanish, packet PDF checked via the real backend
+- `237d00f` fix: phone pages were ~1350px wide (sr-only table ignored its 1px width)
+- `b9b6bd9` feat(D2): one status pattern on the PR #2 screens; /states shows every state
+- `c5aee87` feat(R2): keep a live policy's PDF in session memory so its page can be shown
+- `6ee6e5a` feat(R2): hand_check.json from live_mode_check.csv (counts only checked rows)
+- `80b6005` feat(R2): split-screen review for a live policy read, with the hand-check chip
+- `9ddd21b` test: pick Spanish only after hydration (fixes a first-load flake)
+- `0811adf` fix(R2, R3): cap the live-PDF memory store by total bytes; blurry photo gets the real photo check in cache-only demo mode
+- `f8891f9` fix(states): close the prompt-injection section before the live-review one (rebase conflict)
 
-Plus 27 docs, results and chore commits. Full list: `git log --since=2026-11-23 --no-merges`.
+Plus 41 docs, results and chore commits. Full list: `git log --since=2026-11-23 --no-merges`.
 <!-- changes:end -->
 
 ## AI disclosure

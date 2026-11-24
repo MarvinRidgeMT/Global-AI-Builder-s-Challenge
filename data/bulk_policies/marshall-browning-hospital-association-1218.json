@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "141331"
+ ],
+ "detail": "the website returned HTTP 404",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_404",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631199349302218"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:44+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.marshallbrowninghospital.com/DOCS/FAPMARSHALL.PDF",
+ "status": "failed",
+ "target": {
+  "cms_ids": "141331",
+  "ein": "370661218",
+  "facility_indexes": "1",
+  "facility_name": "MARSHALL BROWNING HOSPITAL ASSOCIATION",
+  "object_id": "202631199349302218",
+  "org_name": "MARSHALL BROWNING HOSPITAL ASSOCIATION",
+  "rank": "82",
+  "raw_fap_url": "HTTPS://WWW.MARSHALLBROWNINGHOSPITAL.COM/DOCS/FAPMARSHALL.PDF",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.marshallbrowninghospital.com/DOCS/FAPMARSHALL.PDF"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

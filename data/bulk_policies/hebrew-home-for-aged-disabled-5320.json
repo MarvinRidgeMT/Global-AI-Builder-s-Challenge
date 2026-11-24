@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "054089"
+ ],
+ "detail": "the website returned HTTP 404",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_404",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621359349309912"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:35+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.sfcjl.org/CHARITY_CARE_PROGRAM.HTM",
+ "status": "failed",
+ "target": {
+  "cms_ids": "054089",
+  "ein": "940545320",
+  "facility_indexes": "1",
+  "facility_name": "JEWISH HOME & REHAB CENTER",
+  "object_id": "202621359349309912",
+  "org_name": "HEBREW HOME FOR AGED DISABLED",
+  "rank": "13",
+  "raw_fap_url": "HTTPS://WWW.SFCJL.ORG/CHARITY_CARE_PROGRAM.HTM",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.sfcjl.org/CHARITY_CARE_PROGRAM.HTM"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -63,6 +63,39 @@ def get_meta(slug: str) -> dict[str, Any]:
 def clear() -> None:
     with _lock:
         _store.clear()
+        _pdfs.clear()
+
+
+# The live policy's own PDF, so the review screen can box the reader's quotes on the real page (rubric R2).
+# Same rules as the policies above: memory only, same TTL, same cap, gone on restart.
+_pdfs: "OrderedDict[str, tuple[float, bytes]]" = OrderedDict()
+MAX_PDF_BYTES_TOTAL = 150 * 1024 * 1024  # all kept PDFs together; a policy can be 25 MB, so the count cap alone isn't enough
+
+
+def _expire_pdfs(now: float) -> None:
+    for slug in [s for s, (at, _) in _pdfs.items() if now - at > TTL_SECONDS]:
+        del _pdfs[slug]
+
+
+def put_pdf(slug: str, data: bytes) -> None:
+    if not is_live_slug(slug):
+        raise ValueError(f"live slugs start with {PREFIX!r}")
+    with _lock:
+        now = _clock()
+        _expire_pdfs(now)
+        _pdfs.pop(slug, None)
+        if len(data) > MAX_PDF_BYTES_TOTAL:
+            return  # too big to keep; the review screen falls back to the quote text
+        _pdfs[slug] = (now, data)
+        while len(_pdfs) > MAX_ENTRIES or sum(len(b) for _, b in _pdfs.values()) > MAX_PDF_BYTES_TOTAL:
+            _pdfs.popitem(last=False)
+
+
+def get_pdf(slug: str) -> Optional[bytes]:
+    with _lock:
+        _expire_pdfs(_clock())
+        hit = _pdfs.get(slug)
+        return hit[1] if hit else None
 
 
 def size() -> int:

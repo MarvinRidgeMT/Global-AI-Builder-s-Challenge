@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "140068"
+ ],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601339349306140"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:10+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.roselandhospitaltalks.org/PATIENTS",
+ "status": "failed",
+ "target": {
+  "cms_ids": "140068",
+  "ein": "361703630",
+  "facility_indexes": "1",
+  "facility_name": "ROSELAND COMMUNITY HOSPITAL ASSOCIATION",
+  "object_id": "202601339349306140",
+  "org_name": "ROSELAND COMMUNITY HOSPITAL ASSOCIATION",
+  "rank": "54",
+  "raw_fap_url": "HTTPS://WWW.ROSELANDHOSPITALTALKS.ORG/PATIENTS",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2025",
+  "url": "https://www.roselandhospitaltalks.org/PATIENTS"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

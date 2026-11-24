@@ -31,6 +31,8 @@ CODES: dict[str, int] = {
     "pdf_empty": 422,
     "too_short": 422,
     "not_policy": 422,
+    "too_many_pages": 413,
+    "pdf_active_content": 422,
     "ai_unavailable": 503,
     "ai_invalid": 502,
     "ai_paused": 503,

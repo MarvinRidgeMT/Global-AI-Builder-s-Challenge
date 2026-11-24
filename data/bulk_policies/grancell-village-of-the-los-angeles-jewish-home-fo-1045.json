@@ -1,0 +1,154 @@
+{
+ "bytes": 256300,
+ "cms_ids": [
+  "054147"
+ ],
+ "cost_usd": 0.0474,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [
+   {
+    "page": null,
+    "reason": "pdf_embedded_file",
+    "text": "accreport.html"
+   }
+  ],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:46+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://la-jh.files.svdcdn.com/production/documents/Joyce-Eisenberg-Keefer-Medical-Center-AGPU-Financial-Assistance-Policy-3.2026.pdf?dm=1776899102"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.lajhealth.org/NEWS-EVENTS/LAJHEALTH-PUBLICATIONS",
+ "final_url": "https://la-jh.files.svdcdn.com/production/documents/Joyce-Eisenberg-Keefer-Medical-Center-AGPU-Financial-Assistance-Policy-3.2026.pdf?dm=1776899102",
+ "input_tokens": 17969,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601949349301300"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1146,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:54+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": 4,
+    "quote": "Hospital does not impose time limits for financial assistance application nor deny eligibility based on timing of a patient\u2019s application.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 3,
+    "quote": "Greater than 300% but less than or equal to 400% | Patient is an Uninsured Patient or an insured patient with high medical costs with a Family Income greater than. 300% and less than 400% of the most recent FPL | A 50% write-off of all charges for Hospital Services",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "75% write-off of all charges for Hospital Services (greater than 200% but less than or equal to 300%)",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 200.0,
+     "value": 75.0
+    },
+    {
+     "description": "50% write-off of all charges for Hospital Services (greater than 300% but less than or equal to 400%)",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 300.0,
+     "value": 50.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 2,
+    "quote": "Less than or equal to 200% | Patient is an Uninsured Patient or an insured patient with high medical costs with a Family Income at or below 200% of the most recent FPL | Full write off of all charges for Hospital Services",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Joyce Eisenberg Medical Center/Auerbach Geriatric Psychiatry Unit (AGPU)",
+  "hospital_state": "CA",
+  "how_to_apply": "Use the Application for Financial Assistance (Exhibit B); mail to JEKMC, 7150 Tampa Ave. Reseda, CA 91335 Attn: Fiscal Department; call Program Director 818-758-5045 or Director of Social Services 818-758-5038; www.lajh.org",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": "01/01/2010 (Revision Date 1/2026)",
+  "presumptive_eligibility": "Patients are presumed eligible for one year after the Notification Form is issued; external presumptive eligibility services may be used to validate income.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 19,
+   "retrieved_at": "2026-11-24",
+   "sha256": "5b368783e1b77aad2c28fef1f93b8dbe28250fd69d6403af34fb11b2d367c3bf",
+   "url": "https://la-jh.files.svdcdn.com/production/documents/Joyce-Eisenberg-Keefer-Medical-Center-AGPU-Financial-Assistance-Policy-3.2026.pdf?dm=1776899102"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Insured patients are eligible only if they have high medical costs.",
+   "Boundary wording is inconsistent: the table says 'less than or equal to' 300% and 400% but the criteria text says 'less than 300%' and 'less than 400%'; also the 200% free-care row says 'at or below' while the 75% band says 'greater than 200%'.",
+   "No application deadline: the policy states no time limits are imposed, so days set to 0.",
+   "Policy covers only AGPU, a 10-bed geriatric psychiatry unit; the Hospital Services scope excludes physician bills.",
+   "Exhibit C worksheet and summaries state 400% FPL as the overall limit, consistent with the table."
+  ]
+ },
+ "seconds": 7.2,
+ "sha256": "5b368783e1b77aad2c28fef1f93b8dbe28250fd69d6403af34fb11b2d367c3bf",
+ "source_url": "https://www.lajhealth.org/NEWS-EVENTS/LAJHEALTH-PUBLICATIONS",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "054147",
+  "ein": "951831045",
+  "facility_indexes": "1",
+  "facility_name": "JOYCE EISENBERG KEEFER MEDICAL CENTER",
+  "object_id": "202601949349301300",
+  "org_name": "GRANCELL VILLAGE OF THE LOS ANGELES JEWISH HOME FOR THE AGING",
+  "rank": "40",
+  "raw_fap_url": "HTTPS://WWW.LAJHEALTH.ORG/NEWS-EVENTS/LAJHEALTH-PUBLICATIONS",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.lajhealth.org/NEWS-EVENTS/LAJHEALTH-PUBLICATIONS"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

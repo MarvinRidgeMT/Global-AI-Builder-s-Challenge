@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "140034"
+ ],
+ "detail": "robots.txt disallows this path for our user agent",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "blocked_robots",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202503219349322430"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:46+00:00",
+ "robots": "robots.txt disallows this path for our user agent",
+ "source_url": "https://www.ssmhealth.com/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIA",
+ "status": "failed",
+ "target": {
+  "cms_ids": "140034",
+  "ein": "370662580",
+  "facility_indexes": "1",
+  "facility_name": "SSM HEALTH ST MARY'S HOSPITAL - CENTRALIA",
+  "object_id": "202503219349322430",
+  "org_name": "ST MARY'S HOSPITAL CENTRALIA ILLINOIS",
+  "rank": "85",
+  "raw_fap_url": "HTTPS://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIA",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.ssmhealth.com/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIA"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

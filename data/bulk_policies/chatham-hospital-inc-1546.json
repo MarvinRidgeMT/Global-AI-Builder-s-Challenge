@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "341311"
+ ],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202611209349301591"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:20+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.chathamhospital.org/ch/patients-visitors/billing",
+ "status": "failed",
+ "target": {
+  "cms_ids": "341311",
+  "ein": "560611546",
+  "facility_indexes": "1",
+  "facility_name": "CHATHAM HOSPITAL INC",
+  "object_id": "202611209349301591",
+  "org_name": "CHATHAM HOSPITAL INC",
+  "rank": "132",
+  "raw_fap_url": "https://www.chathamhospital.org/ch/patients-visitors/billing",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2024",
+  "url": "https://www.chathamhospital.org/ch/patients-visitors/billing"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}
