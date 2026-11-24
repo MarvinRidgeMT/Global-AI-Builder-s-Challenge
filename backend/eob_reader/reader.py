@@ -18,6 +18,7 @@ from backend.bill_reader import image_prep
 from backend.llm_retry import BILL_TOTAL_TIMEOUT_S, generate_with_retry
 from backend.bill_reader.validate import parse_cents, parse_service_date
 from backend.policy_reader.llm_clients import ModelClient, ModelResult, PolicyReaderError, PromptInput, default_client
+from backend.security import injection
 
 from .schema import CONFIRM_THRESHOLD, EobDocument, EobField, eob_strict_schema
 
@@ -51,6 +52,7 @@ class EobResult:
     model: str
     input_tokens: int = 0
     output_tokens: int = 0
+    injection: injection.InjectionScan = injection.CLEAN  # S1: flagged -> the patient confirms every field
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -58,22 +60,29 @@ class EobResult:
             "fields_to_confirm": self.fields_to_confirm,
             "seconds": round(self.seconds, 2),
             "model": self.model,
+            "injection": self.injection.to_dict(),
         }
 
 
-def _pdf_text(data: bytes) -> str:
+def _pdf_text(data: bytes) -> tuple[str, tuple[injection.Span, ...]]:
+    """Visible text only (S1: white, tiny, off-page or invisible characters are dropped) and the hidden spans."""
     try:
         with pdfplumber.open(io.BytesIO(data)) as pdf:
             if len(pdf.pages) > MAX_TEXT_PDF_PAGES:
                 raise EobReadError(f"insurance statement has more than {MAX_TEXT_PDF_PAGES} pages; split it into smaller files")
-            return "\n".join((page.extract_text() or "") for page in pdf.pages)
+            texts, hidden = [], []
+            for page in pdf.pages:
+                shown, spans = injection.visible_page(page)
+                texts.append(shown.extract_text() or "")
+                hidden.extend(spans)
+            return "\n".join(texts), tuple(hidden)
     except EobReadError:
         raise
     except Exception as exc:
         raise EobReadError("could not open that insurance statement PDF") from exc
 
 
-def _build_prompt(data: bytes, content_type: str) -> tuple[PromptInput, str | None]:
+def _build_prompt(data: bytes, content_type: str) -> tuple[PromptInput, str | None, injection.InjectionScan]:
     schema = eob_strict_schema()
     base = PromptInput(
         instructions=PROMPT_PATH.read_text(),
@@ -82,17 +91,39 @@ def _build_prompt(data: bytes, content_type: str) -> tuple[PromptInput, str | No
         loose_schema=schema,
     )
     if data.startswith(b"%PDF"):
-        text = _pdf_text(data)
+        text, hidden = _pdf_text(data)
+        scan = injection.scan_document(data, {1: text}, hidden)
         if len(text.strip()) >= TEXT_PDF_MIN_CHARS:
-            return dataclasses.replace(base, policy_text=f"=== INSURANCE STATEMENT TEXT ===\n{text}"), text
-        return dataclasses.replace(base, pdf_bytes=data), None
+            return dataclasses.replace(base, policy_text=f"=== INSURANCE STATEMENT TEXT ===\n{text}"), text, scan
+        return dataclasses.replace(base, pdf_bytes=data), None, scan
     if content_type.lower() not in IMAGE_TYPES:
         raise EobReadError("upload a photo or PDF of the insurance statement")
     try:
         image = image_prep.prepare_image(data)
     except image_prep.ImageError as exc:
         raise EobReadError(str(exc)) from exc
-    return dataclasses.replace(base, images=(image,)), None
+    return dataclasses.replace(base, images=(image,)), None, injection.CLEAN
+
+
+def all_field_paths(document: EobDocument) -> list[str]:
+    """Every field the patient can confirm, named as validate_document names them."""
+    paths = ["plan_name"]
+    for index, claim in enumerate(document.claims):
+        paths += [f"claims.{index}.{name}" for name in sorted(MONEY_FIELDS | {"service_date", "provider"})]
+        paths.append(f"claims.{index}.status")
+        paths += [f"claims.{index}.remark_codes.{i}" for i in range(len(claim.remark_codes))]
+    return paths
+
+
+def _scan_values(document: EobDocument) -> injection.InjectionScan:
+    """For photos code can't see hidden text; check what the model returned for instructions aimed at an AI."""
+    parts = [document.plan_name.value, document.plan_name.note]
+    for claim in document.claims:
+        for name in MONEY_FIELDS | {"service_date", "provider"}:
+            field = getattr(claim, name)
+            parts += [field.value, field.note]
+        parts += [f"{r.code} {r.text}" for r in claim.remark_codes]
+    return injection.scan_text("\n".join(p for p in parts if p))
 
 
 def _describe_invalid(exc: ValidationError | json.JSONDecodeError) -> str:
@@ -165,7 +196,7 @@ def read_eob(data: bytes, content_type: str, *, client: ModelClient | None = Non
     if len(data) > MAX_EOB_BYTES:
         raise EobReadError("file is larger than 15 MB")
     start = time.perf_counter()
-    prompt, pdf_text = _build_prompt(data, content_type)
+    prompt, pdf_text, scan = _build_prompt(data, content_type)
     client = client or default_client()
     # Same retry policy as the bill reader: backoff on transient errors inside one total budget for the read
     # and its schema retry; out of tries/time -> ModelUnavailable (the API answers ai_unavailable).
@@ -188,9 +219,14 @@ def read_eob(data: bytes, content_type: str, *, client: ModelClient | None = Non
         except (ValidationError, json.JSONDecodeError) as exc2:
             raise PolicyReaderError(f"model output for the insurance statement was invalid after retry: {_describe_invalid(exc2)}") from None
     document, confirm = validate_document(raw, pdf_text)
+    scan = scan.merge(_scan_values(document))
+    if scan.flagged:
+        log.warning("EOB reader: document flagged for possible prompt injection: %s", ",".join(scan.reasons))
+        confirm = all_field_paths(document)
     return EobResult(
         document=document,
         fields_to_confirm=confirm,
+        injection=scan,
         seconds=time.perf_counter() - start,
         model=result.model,
         input_tokens=input_tokens,

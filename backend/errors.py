@@ -6,6 +6,7 @@ Body: {"success": false, "data": null, "error": <English message>, "code": <code
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 from fastapi import FastAPI, Request
@@ -51,6 +52,9 @@ class AppError(Exception):
         self.headers = headers or {}  # e.g. Retry-After on rate_limited
 
 
+SERVER_ERROR_MESSAGE = "something went wrong on our side; please try again"
+
+
 def error_body(code: str, message: str, **extra: Any) -> dict[str, Any]:
     return {"success": False, "data": None, "error": message, "code": code, "detail": message, **extra}
 
@@ -67,6 +71,13 @@ def install(app: FastAPI) -> None:
         body = error_body("invalid_input", "Some answers are missing or out of range: " + ", ".join(fields), fields=fields)
         body["detail"] = exc.errors()  # FastAPI's default list, unchanged for old clients
         return JSONResponse(body, status_code=422)
+
+    @app.exception_handler(Exception)
+    async def _unhandled(request: Request, exc: Exception) -> JSONResponse:
+        # Standard body, no exception text (it can hold bill values). In backend/app.py the security-headers
+        # middleware answers first so the 500 also carries the headers; this covers any app without it.
+        logging.getLogger("billback").error("unhandled %s on %s", type(exc).__name__, request.url.path)
+        return JSONResponse(error_body("server_error", SERVER_ERROR_MESSAGE), status_code=500)
 
     @app.exception_handler(StarletteHTTPException)
     async def _http(_: Request, exc: StarletteHTTPException) -> JSONResponse:

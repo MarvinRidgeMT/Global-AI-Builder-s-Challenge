@@ -9,7 +9,7 @@ from __future__ import annotations
 import threading
 import time
 from collections import OrderedDict
-from typing import Callable, Optional
+from typing import Any, Callable, Optional
 
 from backend.policy_reader.schema import PolicyRules
 
@@ -19,7 +19,7 @@ PREFIX = "live-"
 SLUG_HEX = 16  # 64 bits of the document's sha256: crafting a colliding document is impractical
 
 _lock = threading.Lock()
-_store: "OrderedDict[str, tuple[float, PolicyRules]]" = OrderedDict()
+_store: "OrderedDict[str, tuple[float, PolicyRules, dict[str, Any]]]" = OrderedDict()
 _clock: Callable[[], float] = time.monotonic
 
 
@@ -28,17 +28,18 @@ def is_live_slug(slug: str) -> bool:
 
 
 def _expire(now: float) -> None:
-    for slug in [s for s, (at, _) in _store.items() if now - at > TTL_SECONDS]:
+    for slug in [s for s, (at, _, _m) in _store.items() if now - at > TTL_SECONDS]:
         del _store[slug]
 
 
-def put(slug: str, rules: PolicyRules) -> str:
+def put(slug: str, rules: PolicyRules, meta: Optional[dict[str, Any]] = None) -> str:
+    """meta: facts about how the rules were made (e.g. {"reader_model": ...}) for the decision record."""
     if not is_live_slug(slug):
         raise ValueError(f"live slugs start with {PREFIX!r}")
     with _lock:
         now = _clock()
         _expire(now)
-        _store[slug] = (now, rules)
+        _store[slug] = (now, rules, dict(meta or {}))
         _store.move_to_end(slug)
         while len(_store) > MAX_ENTRIES:
             _store.popitem(last=False)
@@ -50,6 +51,13 @@ def get(slug: str) -> Optional[PolicyRules]:
         _expire(_clock())
         hit = _store.get(slug)
         return hit[1] if hit else None
+
+
+def get_meta(slug: str) -> dict[str, Any]:
+    with _lock:
+        _expire(_clock())
+        hit = _store.get(slug)
+        return dict(hit[2]) if hit else {}
 
 
 def clear() -> None:
