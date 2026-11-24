@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { confidencePercent } from "@/lib/format";
+import { parseCalendarDate } from "@/lib/date";
 import { useT, type MessageKey } from "@/lib/i18n";
 import {
   CONFIRM_THRESHOLD,
@@ -73,8 +74,7 @@ export function InsuranceStep({ entrance, reduce, reading, sample, onConfirm, on
 
 function normalized(name: EobFieldName, value: string): number | string | null {
   if (name === "service_date") {
-    const parsed = new Date(value);
-    return Number.isNaN(parsed.valueOf()) ? null : parsed.toISOString().slice(0, 10);
+    return parseCalendarDate(value);
   }
   if (name === "provider") return null;
   const amount = Number(value.replace(/[^0-9.-]/g, ""));
@@ -110,6 +110,24 @@ function ConfirmInsurance({ data, onConfirm, onSkip }: Pick<InsuranceStepProps, 
           ? {
               ...claim,
               [name]: { ...claim[name], value, normalized: normalized(name, value), confidence: 1, note: "confirmed by patient" },
+            }
+          : claim,
+      ),
+    }));
+    resolve(path);
+  }
+
+  function editRemark(index: number, remarkIndex: number, name: "code" | "text", value: string) {
+    const path = `claims.${index}.remark_codes.${remarkIndex}`;
+    setDocument((current) => ({
+      ...current,
+      claims: current.claims.map((claim, claimIndex) =>
+        claimIndex === index
+          ? {
+              ...claim,
+              remark_codes: claim.remark_codes.map((remark, currentRemarkIndex) =>
+                currentRemarkIndex === remarkIndex ? { ...remark, [name]: value, confidence: 1 } : remark,
+              ),
             }
           : claim,
       ),
@@ -164,6 +182,36 @@ function ConfirmInsurance({ data, onConfirm, onSkip }: Pick<InsuranceStepProps, 
               <span className="row-actions"><button type="button" className="mini-btn primary" onClick={() => resolve(`claims.${index}.status`)}>{t("reading.its_right")}</button></span>
             )}
           </div>
+          {claim.remark_codes.map((remark, remarkIndex) => {
+            const path = `claims.${index}.remark_codes.${remarkIndex}`;
+            const check = needs(path, remark.confidence) && !resolved.has(path);
+            return (
+              <div className={check ? "field-row check" : "field-row"} key={`${remark.code}-${remarkIndex}`}>
+                <span className="k">{t("insurance.remark", { n: remarkIndex + 1 })}</span>
+                <label className="sr-only" htmlFor={`eob-${index}-remark-${remarkIndex}-code`}>{t("insurance.remark_code")}</label>
+                <input
+                  id={`eob-${index}-remark-${remarkIndex}-code`}
+                  className="field-input v"
+                  value={remark.code}
+                  placeholder={t("insurance.remark_code")}
+                  onChange={(event) => editRemark(index, remarkIndex, "code", event.target.value)}
+                />
+                <label className="sr-only" htmlFor={`eob-${index}-remark-${remarkIndex}-text`}>{t("insurance.remark_text")}</label>
+                <input
+                  id={`eob-${index}-remark-${remarkIndex}-text`}
+                  className="field-input v"
+                  value={remark.text}
+                  placeholder={t("insurance.remark_text")}
+                  onChange={(event) => editRemark(index, remarkIndex, "text", event.target.value)}
+                />
+                <span className="chip">{t("reading.sure", { pct: confidencePercent(remark.confidence) })}</span>
+                <span className="note">{t("insurance.source", { source: remark.location || t("insurance.source_missing") })}</span>
+                {check && (
+                  <span className="row-actions"><button type="button" className="mini-btn primary" onClick={() => resolve(path)}>{t("reading.its_right")}</button></span>
+                )}
+              </div>
+            );
+          })}
         </section>
       ))}
 

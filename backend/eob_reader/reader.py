@@ -25,6 +25,7 @@ log = logging.getLogger(__name__)
 PROMPT_PATH = Path(__file__).resolve().parents[1] / "prompts" / "eob_reader.md"
 MAX_EOB_BYTES = 15 * 1024 * 1024
 TEXT_PDF_MIN_CHARS = 50
+MAX_TEXT_PDF_PAGES = 30
 IMAGE_TYPES = {"image/jpeg", "image/jpg", "image/png", "image/heic", "image/heif", "image/webp"}
 MONEY_FIELDS = {
     "billed_amount",
@@ -62,7 +63,11 @@ class EobResult:
 def _pdf_text(data: bytes) -> str:
     try:
         with pdfplumber.open(io.BytesIO(data)) as pdf:
-            return "\n".join((page.extract_text() or "") for page in pdf.pages[:8])
+            if len(pdf.pages) > MAX_TEXT_PDF_PAGES:
+                raise EobReadError(f"insurance statement has more than {MAX_TEXT_PDF_PAGES} pages; split it into smaller files")
+            return "\n".join((page.extract_text() or "") for page in pdf.pages)
+    except EobReadError:
+        raise
     except Exception as exc:
         raise EobReadError("could not open that insurance statement PDF") from exc
 

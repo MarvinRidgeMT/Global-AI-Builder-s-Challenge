@@ -15,6 +15,7 @@ const eligibility = {
 
 test("navigator cases stay in memory and download one ZIP", async ({ page }) => {
   await page.route("**/api/hospitals", (route) => route.fulfill({ json: { success: true, data: [{ slug: "adena-health-system", name: "Adena Health System", state: "OH" }], error: null } }));
+  await page.route("**/api/config", (route) => route.fulfill({ json: { success: true, data: { live_mode: false }, error: null } }));
   await page.route("**/api/hospitals/match", (route) => route.fulfill({ json: { success: true, data: { slug: "adena-health-system", matched: true }, error: null } }));
   await page.route("**/api/eligibility", (route) => route.fulfill({ json: { success: true, data: eligibility, error: null } }));
   await page.route("**/api/eob/compare", (route) => route.fulfill({ json: { success: true, data: { matched_claim_index: 0, match_score: 100, discrepancies: [] }, error: null } }));

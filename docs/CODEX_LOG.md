@@ -71,11 +71,20 @@
 ## 2026-11-23 — final integration
 
 - Rebasing check against `origin/main` completed; the branch was already current with no conflicts.
-- Final backend: **294 passed, 2 skipped**.
-- Final frontend: **4 localization tests**, **1 complete navigator/follow-up/Medicaid browser journey**, TypeScript, ESLint, and the production Next.js build all pass.
+- Final backend: **295 passed, 2 skipped**.
+- Final frontend: **4 localization tests**, **1 complete navigator/follow-up/Medicaid browser journey**, **1 insurance-review regression journey**, TypeScript, ESLint, and the production Next.js build all pass.
 - Final accessibility: **4 Playwright tests** covering **26 state/locale/viewport scans** pass with **0 axe violations at any severity**, including English/Spanish, desktop/390px, keyboard focus, reduced motion, and 200% easy-read zoom.
 - Dependency review: `fflate` 0.8.3 is MIT; Playwright is Apache-2.0; axe-core Playwright is MPL-2.0. No GPL dependency was added.
 - No real patient data, secrets, analytics, accounts, or user-data persistence were added. Generated PDFs and ZIPs remain in request/browser memory.
+
+## 2026-11-23 — post-review hardening
+
+- Rebased onto the renamed challenge repository history at `origin/main` with no conflicts.
+- Fixed both confirmed Graphify findings: uncertain EOB remark/denial codes now have an editable confirmation row, and a no-match reconciliation no longer substitutes claim 1 into the call script or request letters.
+- Added a browser regression test that fails on both former bugs. It also runs in `Pacific/Auckland` to prove a confirmed March 14 calendar date remains March 14 rather than shifting across UTC.
+- Removed the silent eight-page text-PDF truncation. All pages are now read up to a clear 30-page safety limit; longer files fail with instructions to split them instead of silently omitting claims.
+- Follow-up requests now send selected document categories only for the document-checklist letter.
+- Final review pass: **295 passed, 2 skipped**, both browser regression journeys pass, and TypeScript, ESLint, localization tests, and the production build pass.
 
 ## 2026-11-23 — F2 accessibility pack complete
 

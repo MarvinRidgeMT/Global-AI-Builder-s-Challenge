@@ -1,4 +1,5 @@
 import { sentence } from "./format";
+import { normalizeCalendarDate } from "./date";
 import { recordBillRead, recordTiming } from "./timings";
 import {
   FIELD_NAMES,
@@ -172,11 +173,6 @@ function cents(value: string): number | null {
   return Number.isFinite(parsed) && parsed >= 0 ? Math.round(parsed * 100) : null;
 }
 
-function isoDate(value: string): string {
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.valueOf()) ? value : parsed.toISOString().slice(0, 10);
-}
-
 export async function compareEob(bill: ConfirmedBill, eob: EobDocument): Promise<ReconciliationData> {
   return request<ReconciliationData>(
     "/api/eob/compare",
@@ -186,7 +182,7 @@ export async function compareEob(bill: ConfirmedBill, eob: EobDocument): Promise
       body: JSON.stringify({
         bill: {
           provider: bill.fields.hospital_name,
-          service_date: isoDate(bill.fields.service_date),
+          service_date: normalizeCalendarDate(bill.fields.service_date),
           amount_due_cents: cents(bill.fields.amount_due),
           itemized: false,
           line_items: [],

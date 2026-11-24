@@ -29,9 +29,9 @@ export function InsuranceReview({ bill, eob }: InsuranceReviewProps) {
     };
   }, [bill, eob]);
 
-  const claim = state.phase === "ready"
-    ? eob.claims[state.data.matched_claim_index ?? 0] ?? eob.claims[0]
-    : eob.claims[0];
+  const claim = state.phase === "ready" && state.data.matched_claim_index !== null
+    ? eob.claims[state.data.matched_claim_index] ?? null
+    : null;
 
   async function getLetter(kind: "itemized_bill" | "billing_hold") {
     setLetter("working");

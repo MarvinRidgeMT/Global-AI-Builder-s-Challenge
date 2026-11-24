@@ -86,3 +86,25 @@ def test_invalid_schema_twice_fails_cleanly_without_values():
 def test_wrong_file_type_is_rejected():
     with pytest.raises(reader.EobReadError):
         reader.read_eob(b"hello", "text/plain", client=FakeClient(payload()))
+
+
+def test_text_pdf_does_not_silently_drop_pages_after_eight(monkeypatch):
+    class Page:
+        def __init__(self, number):
+            self.number = number
+
+        def extract_text(self):
+            return f"page {self.number} claim"
+
+    class Pdf:
+        pages = [Page(number) for number in range(1, 10)]
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+    monkeypatch.setattr(reader.pdfplumber, "open", lambda *_args, **_kwargs: Pdf())
+    value = reader._pdf_text(b"%PDF fake")
+    assert "page 9 claim" in value

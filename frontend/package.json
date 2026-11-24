@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test:a11y": "playwright test tests/accessibility.spec.ts",
     "test:navigator": "playwright test tests/navigator.spec.ts --project=desktop",
+    "test:insurance": "playwright test tests/insurance-review.spec.ts --project=desktop",
     "test:i18n": "node --test lib/i18n.test.mjs"
   },
   "dependencies": {

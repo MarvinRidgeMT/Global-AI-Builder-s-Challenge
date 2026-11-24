@@ -41,7 +41,7 @@ export function FollowUpKit({ bill, onAppeal }: { bill: ConfirmedBill; onAppeal:
         account_number: bill.fields.account_number,
         service_date: bill.fields.service_date,
         application_date: applicationDate,
-        documents: [...documents],
+        documents: kind === "more_documents" ? [...documents] : [],
       });
     } catch {
       setFailed(true);
