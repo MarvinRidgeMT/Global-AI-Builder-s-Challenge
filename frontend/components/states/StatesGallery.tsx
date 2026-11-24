@@ -495,6 +495,8 @@ function Column() {
           onManual={noop}
           onSample={noop}
         />
+      </Section>
+
       <Section title="states.live_review">
         <Card>
           <LiveReview
