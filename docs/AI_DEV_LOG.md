@@ -3,6 +3,14 @@
 How we used AI coding tools while building BillBack, and how a person or a test checked what they produced.
 One entry per piece of AI-written work that was checked. Entries are honest: if a check passed the first time, it says so.
 
+Commit hashes are this repository's (`MarvinRidgeMT/Global-AI-Builder-s-Challenge`). The same commits first landed in
+the EvoHacks repo (`MarvinRidgeMT/BillBack`, frozen) under different hashes; run metadata in `eval/results/*.json` from
+before Nov 24 still names those original hashes.
+
+**15-second proof for the video:** `scripts/a4_demo.sh` checks out the code from before entry 9's fix in a temporary
+worktree, runs the regression test from the fix (it fails: the scorer says "123 Main St" and "125 Main St" match), then
+runs it on the fix (it passes). `scripts/a4_demo.sh ocr-money` does the same for entry 12.
+
 ## Template
 
 ```
@@ -35,7 +43,7 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
   which is the real safety property (never used silently). (2) Added a plain-code sanity check for "free limit above a
   tier's upper limit" (`backend/policy_reader/validate.py`) so this is flagged by code, not only by the model's own
   warning; re-ran code validation on Novant's saved output (no model call), which capped its confidence 0.7 → 0.6.
-- Commits: `79bbf02` (test), `2c2aa87` (sanity check + Novant re-check)
+- Commits: `fc709a3` (test), `0dd2c62` (sanity check + Novant re-check)
 
 ### 2. Re-running validation silently changed every policy's download date
 - Date: 2026-11-23
@@ -48,7 +56,7 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
   downloaded Nov 22). Wrong provenance, a quiet bug that tests didn't cover.
 - Decision: **changed**. Reverted the cache files, made revalidation keep the original download date, re-ran: only
   Novant changed.
-- Commit: `2c2aa87`
+- Commit: `0dd2c62`
 
 ### 3. Hospital search matched the wrong hospital on a shared word
 - Date: 2026-11-23
@@ -60,7 +68,7 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
 - Decision: **changed**. Every word of the query must now fuzzily match a word in the hospital's names, city or state
   before it can score above the cut-off. "Mayo Clinic" now returns nothing; typos ("marshfeld") and cities ("Mobile")
   still work. Both cases are now tests (`test_search_does_not_match_a_different_hospital_on_a_shared_word`).
-- Commit: `a2c4d0d`
+- Commit: `07e6e2d`
 
 ### 4. A test failure that was the code being right (kept as a test)
 - Date: 2026-11-23
@@ -72,7 +80,7 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
   refused to treat them as a pass. That is exactly the intended behavior; the **test** was wrong.
 - Decision: **kept the code, changed the test** to build the fake policy from the quoted sentences, and **added** the
   original situation as its own test (`test_quote_missing_from_the_pdf_needs_checking_and_is_never_a_pass`).
-- Commit: `a2c4d0d`
+- Commit: `07e6e2d`
 
 ### 5. End-to-end households: one real mismatch, reported instead of fixed to pass
 - Date: 2026-11-23
@@ -85,7 +93,7 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
   conservative (it never says free), but it isn't the hand answer.
 - Decision: **kept as a reported mismatch**. B owns the engine, so it wasn't edited to make the number 10/10;
   `TODO(team, B)` in `docs/UPGRADE_PLAN.md`. Expectations still need a person to re-check them (`checked_by` is a TODO).
-- Commit: `79bbf02`
+- Commit: `fc709a3`
 
 ### 6. Two of my own tests were wrong (the code was right)
 - Date: 2026-11-23
@@ -94,7 +102,7 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
   above the fixture's 300% tier, so it could never trigger.
 - How it was checked: it failed on the first run; reading the fixture showed the test's numbers were wrong.
 - Decision: **changed the test** to 350% (above one tier's top, under the overall 400% limit).
-- Commit: `2c2aa87`
+- Commit: `0dd2c62`
 
 ### 7. Repeat runs gave a patient two different answers; fixed in the prompt
 - Date: 2026-11-23
@@ -110,7 +118,7 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
   an asset section are not an asset test; merge bands only when type and value match). After: eligibility identical in
   15 of 15 runs; one informational field (`income_basis`) still varies on Marshfield and is reported, not hidden. The 22
   cached policies were read with the earlier prompt and were not re-read.
-- Commit: `bb0e0a0`
+- Commit: `b00d172`
 
 ### 8. The new retry code could still fail on one slow call
 - Date: 2026-11-23
@@ -122,7 +130,7 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
   tests didn't catch it because the fake client never hung.
 - Decision: **changed**: each try is capped (12 s for bills, 60 s for policies), and a regression test checks the cap.
   The benchmark was re-run after the fix.
-- Commit: `960fd30`
+- Commit: `d7522f6`
 
 ### 9. An independent review of this week's backend found security and eval problems the tests didn't
 - Date: 2026-11-23
@@ -137,7 +145,7 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
   limit, uploads kept in memory and oversized requests refused before parsing, 16-character slugs plus a per-client
   rate limit, a guard for empty searches, and addresses must match on every number. Re-scoring the saved bill reads
   with the stricter address rule left the result at 57/60 (no hidden inflation).
-- Commit: `368bbb8`
+- Commit: `e07d318`
 
 ### 10. Clicking through the real app caught wording the unit tests passed
 - Date: 2026-11-23
@@ -151,7 +159,7 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
   *no* deadline and the code treated "no number of days" as "not stated".
 - Decision: **changed**: a stated deadline without a number now says to read the policy's own words, with a test from
   this exact case. Also fixed a misleading "retrying in 4.0s" log line on the last try, seen in the outage test.
-- Commit: `537cd5d`
+- Commit: `761e8ac`
 
 ### 11. Keeping the OCR baseline fair instead of easy to beat
 - Date: 2026-11-23
@@ -166,7 +174,7 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
 - Decision: **changed the baseline** (label priority, row-keeping OCR mode first, money/dash cleanup), with unit tests
   from the real OCR strings; re-ran: 37/60. Tuning on the same bills favors the baseline, so RESULTS.md says the gap is,
   if anything, understated. Also added "wrong values returned" to the report: baseline 15, AI 0.
-- Commit: `01fc4b1`
+- Commit: `988c4be`
 
 ### 12. Graphify's automated PR review found five more bugs
 - Date: 2026-11-23
@@ -181,7 +189,33 @@ One entry per piece of AI-written work that was checked. Entries are honest: if 
 - Decision: **changed**, each with a regression test: a streaming body-size cap (counts bytes as they arrive), the
   timeout passed to the Gemini SDK, OCR money matched within one line, eval modules imported per step, and a fresh
   not-listed draft whenever the bill's hospital changes. Re-ran the baseline: still 37/60.
-- Commit: `d72382e`
+- Commit: `5daf9f5`
+
+### 13. The A4 demo script printed "FAIL" for the wrong reason
+- Date: 2026-11-23
+- Tool: Claude Code (Claude Opus 5.5)
+- What the AI produced: `scripts/a4_demo.sh`, which shows a regression test failing on the code before a fix and
+  passing on the fix.
+- How it was checked: ran it in a fresh shell, the way a teammate would before recording.
+- What the check found: with the system Python (no project packages), the "before" run failed with
+  `ModuleNotFoundError: rapidfuzz`, and the script still printed ✗ FAIL. The "after" run failed the same way. On camera
+  that would have been a fake proof: a failure that had nothing to do with the bug.
+- Decision: **changed**: the script checks the Python can import the requirements before starting, and counts the
+  "before" run only if pytest reports a failing test (exit code 1); a collection or import error stops the script.
+- Commit: `532ca62`
+
+### 14. A repeat-run "disagreement" that couldn't change any answer
+- Date: 2026-11-23
+- Tool: Claude Code (Claude Opus 5.5)
+- What the AI produced: the repeat-run report (entry 7), which counted Marshfield as matching in only 3 of 5 runs
+  because `income_basis` came back as `fpl_percent` or `both`.
+- How it was checked: traced every place `income_basis` is read, then wrote a test instead of trusting the trace.
+- What the check found: nothing reads it to decide: the mapping function that used it (`_map_threshold_type` in
+  `backend/eligibility.py`) is never called, and every tier is built as a percent of the poverty line. The test sets
+  `income_basis` to each of its 4 values on all 22 cached policies × 5 households: the answer never changes.
+- Decision: **changed the report, not the prompt**: RESULTS now counts the values the engine uses (5/5 on all three
+  policies, 30/30 runs) next to the old column (3/5 kept), and future runs save per-run values so the count is exact.
+- Commit: `c8d1144` (PR #4)
 
 ---
 
