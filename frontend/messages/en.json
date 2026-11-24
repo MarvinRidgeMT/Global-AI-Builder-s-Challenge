@@ -744,5 +744,12 @@
   "upload.messy.collections": "Collections letter",
   "upload.messy.page2": "Page 2 of 2 only",
   "upload.messy.accounts": "Several accounts",
-  "states.messy": "Messy documents: here's what we found"
+  "states.messy": "Messy documents: here's what we found",
+  "hospital.status_policy": "Policy read",
+  "hospital.status_none": "No policy yet",
+  "hospital.no_policy_hint": "We haven't read {hospital}'s policy yet. Next we'll show you how to get it, with the hospital's phone number.",
+  "notlisted.call_hospital": "Call {hospital} ({city}) at {phone}. Ask for the “financial assistance policy” and the “plain language summary”.",
+  "map.coverage": "Policies read: {policies} (covering {covered} hospitals) · Hospitals you can search: {searchable}",
+  "map.coverage_estimates": "Estimates from IRS tax filings: {estimates}",
+  "map.coverage_source": "Hospital list: CMS Hospital General Information, released {date}."
 }

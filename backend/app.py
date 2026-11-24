@@ -12,7 +12,7 @@ from starlette.formparsers import MultiPartParser
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
-from backend import decision, demo_mode, demo_triggers, errors, follow_up, hospital_form, packet, policies, schedule_h
+from backend import cms_hospitals, decision, demo_mode, demo_triggers, errors, follow_up, hospital_form, packet, policies, schedule_h
 from backend.body_limit import BodyLimitMiddleware, BodyLimitState
 from backend.security.headers import SecurityHeadersMiddleware
 from backend.errors import AppError
@@ -626,18 +626,46 @@ class MatchRequest(BaseModel):
     hospital_address: str | None = Field(None, max_length=500)
 
 
+SEARCH_TOTAL = 10
+
+
 @app.get("/api/hospitals/search")
 def hospitals_search(q: str = "") -> dict[str, Any]:
-    """Fuzzy search over curated hospitals (name, other names, city, state). [] -> show "My hospital isn't listed"."""
+    """Hospitals with a policy we read first (curated list), then every other US hospital from CMS.
+
+    CMS rows carry `ccn`, `phone`, `status` ("policy" when a cached policy covers the facility, its `slug` set;
+    "none" otherwise). [] -> show "My hospital isn't listed"."""
     if len(q) > 100:
         raise AppError("invalid_input", "search is too long")
-    return _envelope(policies.search_hospitals(q))
+    curated = policies.search_hospitals(q)
+    rest = cms_hospitals.search(q, limit=SEARCH_TOTAL)
+    return _envelope((curated + rest)[:max(SEARCH_TOTAL, len(curated))])
 
 
 @app.post("/api/hospitals/match")
 def hospitals_match(req: MatchRequest) -> dict[str, Any]:
-    """Best cached policy for a bill's hospital. matched=false (score < 80) -> UI asks the patient to pick."""
-    return _envelope(policies.match_hospital(req.hospital_name, req.hospital_address))
+    """Best cached policy for a bill's hospital. matched=false (score < 80) -> UI asks the patient to pick.
+
+    Also returns `cms`: the one CMS facility the bill points to (or null). When the curated match fails but that
+    facility is covered by a cached policy (data/cms_policy_links.json), the policy is matched through it."""
+    out = policies.match_hospital(req.hospital_name, req.hospital_address)
+    facility = cms_hospitals.match(req.hospital_name, req.hospital_address)
+    if not out["matched"] and facility and facility["slug"]:
+        out = {**out, "matched": True, "slug": facility["slug"], "hospital_name": policies.name_for(facility["slug"]),
+               "score": facility["score"], "reason": None, "via": "cms_link"}
+    return _envelope({**out, "cms": facility})
+
+
+class CmsLookupRequest(BaseModel):
+    hospital_name: str = Field(..., max_length=300)
+    state: str = Field("", max_length=2)
+
+
+@app.post("/api/hospitals/cms")
+def hospitals_cms(req: CmsLookupRequest) -> dict[str, Any]:
+    """The CMS facility for a hospital name (+ state), for the "not listed" screen's phone number. null if unclear.
+    POST, not GET: the name comes from the patient's bill and never goes in a URL."""
+    return _envelope(cms_hospitals.match(req.hospital_name, None, state=req.state or None))
 
 
 # --- Result-screen extras: public policy facts only, plain code, no AI (backend/policy_page.py, policy_facts.py) ---
