@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { downloadFollowUpLetter, type FollowUpLetterRequest } from "@/lib/api";
 import { useI18n, type MessageKey } from "@/lib/i18n";
-import type { ConfirmedBill } from "@/lib/types";
+import type { ConfirmedBill, Decision } from "@/lib/types";
 
 type Step = "applied" | "documents" | "decision" | "appeal";
 type DocumentKind = FollowUpLetterRequest["documents"][number];
@@ -14,7 +14,16 @@ type DownloadKind = FollowUpLetterRequest["kind"] | "appeal";
 const STEPS: Step[] = ["applied", "documents", "decision", "appeal"];
 const DOCUMENTS: DocumentKind[] = ["income", "residency", "tax", "bank", "insurance", "benefits"];
 
-export function FollowUpKit({ bill, onAppeal }: { bill: ConfirmedBill; onAppeal: () => Promise<void> }) {
+export function FollowUpKit({
+  bill,
+  onAppeal,
+  decision,
+}: {
+  bill: ConfirmedBill;
+  onAppeal: () => Promise<void>;
+  /** The result's decision: the letters then carry the same "How this was decided" block as the application. */
+  decision?: Decision;
+}) {
   const { t, lang } = useI18n();
   const [step, setStep] = useState<Step>("applied");
   const [applicationDate, setApplicationDate] = useState("");
@@ -43,6 +52,10 @@ export function FollowUpKit({ bill, onAppeal }: { bill: ConfirmedBill; onAppeal:
         service_date: bill.fields.service_date,
         application_date: applicationDate,
         documents: kind === "more_documents" ? [...documents] : [],
+        decision_inputs: decision
+          ? { hospital_slug: decision.policy.slug, household_size: decision.inputs.household_size,
+              annual_income: decision.inputs.annual_income, state: decision.inputs.state }
+          : undefined,
       });
     } catch {
       setFailed(true);

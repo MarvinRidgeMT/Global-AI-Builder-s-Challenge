@@ -18,6 +18,10 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from backend.packet_receipt import Receipt, receipt_flowables
+
+__all__ = ["Receipt", "build_appeal", "build_packet", "find_phone"]
+
 Lang = Literal["en", "es"]
 Kind = Literal["application", "appeal"]
 
@@ -202,6 +206,13 @@ def find_phone(how_to_apply: Optional[str]) -> Optional[str]:
     return found.group(0).strip() if found else None
 
 
+def _metadata(receipt: Optional[Receipt]) -> dict[str, str]:
+    """Full hashes in the PDF's document properties (the printed block shows the short form)."""
+    if receipt is None:
+        return {}
+    return {"subject": f"Policy SHA-256 {receipt.policy_sha256 or 'none'}", "keywords": receipt.keywords()}
+
+
 def _detail_table(rows: list[tuple[str, str]], styles: dict[str, ParagraphStyle]) -> Table:
     data = [[_p(k, styles["small"]), _p(v, styles["base"])] for k, v in rows]
     table = Table(data, colWidths=[2.3 * inch, 4.2 * inch])
@@ -230,6 +241,7 @@ def build_packet(
     today: Optional[date] = None,
     benefits: bool = False,
     own_form_hospital: Optional[str] = None,
+    receipt: Optional[Receipt] = None,
 ) -> bytes:
     """Return the packet as PDF bytes. Nothing touches the filesystem."""
     tx = {**TEXT[lang], **EXTRA_TEXT[lang]}
@@ -308,6 +320,8 @@ def build_packet(
         if how_to_apply:
             story.append(_p(how_to_apply, st["small"]))
     story += [Spacer(1, 10), _p(tx["dollarfor"], st["base"])]
+    if receipt is not None:
+        story += receipt_flowables(receipt, lang, st)
 
     def footer(canvas, doc) -> None:  # noqa: ANN001 - ReportLab callback signature
         canvas.saveState()
@@ -320,7 +334,7 @@ def build_packet(
     doc = SimpleDocTemplate(
         buf, pagesize=LETTER, leftMargin=0.9 * inch, rightMargin=0.9 * inch,
         topMargin=0.6 * inch, bottomMargin=0.85 * inch,
-        title=tx["title"], author="BillBack",
+        title=tx["title"], author="BillBack", **_metadata(receipt),
     )
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
     return buf.getvalue()
@@ -339,6 +353,7 @@ def build_appeal(
     source_url: Optional[str],
     lang: Lang = "en",
     today: Optional[date] = None,
+    receipt: Optional[Receipt] = None,
 ) -> bytes:
     """'If they say no': a request to reconsider, with the policy quote and page. In memory only."""
     tx = {**TEXT[lang], **EXTRA_TEXT[lang]}
@@ -399,6 +414,8 @@ def build_appeal(
     for key in ("fill_in", "copy", "appeal_send", "follow"):
         story.append(_p(f"{box}  {tx[key]}", st["check"]))
     story += [Spacer(1, 10), _p(tx["dollarfor"], st["base"])]
+    if receipt is not None:
+        story += receipt_flowables(receipt, lang, st)
 
     def footer(canvas, doc) -> None:  # noqa: ANN001 - ReportLab callback signature
         canvas.saveState()
@@ -411,7 +428,7 @@ def build_appeal(
     doc = SimpleDocTemplate(
         buf, pagesize=LETTER, leftMargin=0.9 * inch, rightMargin=0.9 * inch,
         topMargin=0.6 * inch, bottomMargin=0.85 * inch,
-        title=tx["appeal_title"], author="BillBack",
+        title=tx["appeal_title"], author="BillBack", **_metadata(receipt),
     )
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
     return buf.getvalue()

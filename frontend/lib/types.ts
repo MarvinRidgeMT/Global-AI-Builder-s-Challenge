@@ -96,6 +96,65 @@ export interface EligibilityData {
   /** Year of the HHS poverty guidelines the engine used. */
   fpl_year?: number | null;
   timings?: { rules_s?: number };
+  /** Which coded rule decided this, with versions and hashes (backend/decision.py). */
+  decision?: Decision;
+}
+
+/** The comparison that decided the result. Plain code, never the AI. */
+export interface DecisionRule {
+  kind: "income_limit" | "above_all_limits" | "income_table" | "unresolved";
+  tier_id: string | null;
+  tier_type: "free" | "discounted" | null;
+  op: "<=" | "<" | ">" | ">=" | null;
+  threshold_percent: number | null;
+  percent_of_fpl: number;
+  /** "146%", or "200.4%" near a limit. */
+  percent_text: string;
+  /** English sentence, e.g. "146% ≤ 200% → likely free". */
+  text: string;
+  missing?: string[];
+}
+
+export interface DecisionTierChecked {
+  tier_id: string;
+  type: "free" | "discounted";
+  threshold_percent: number;
+  op: "<=" | "<";
+  income_qualifies: boolean | null;
+  qualifies: boolean;
+  missing: string[];
+}
+
+/** /api/eligibility `decision`: everything scripts/verify_decision.py needs to replay the result. */
+export interface Decision {
+  schema: "billback.decision/1";
+  decided_at: string;
+  status: EligibilityStatus;
+  rule: DecisionRule;
+  tiers_checked: DecisionTierChecked[];
+  inputs: { household_size: number; annual_income: number; state: string };
+  policy: {
+    slug: string;
+    hospital_name: string;
+    source_url: string | null;
+    retrieved_at: string | null;
+    sha256: string | null;
+    sha256_short: string | null;
+    rules_sha256: string;
+    page_count: number | null;
+    /** The policy rules the engine used (the AI's reading after code checks). */
+    rules: Record<string, unknown>;
+  };
+  versions: {
+    engine_version: string;
+    engine_source_sha256: string;
+    rules_schema_version: string;
+    /** null for saved policies: the model that read them wasn't recorded, so we don't guess. */
+    reader_model: string | null;
+    fpl_year: number;
+    fpl_source_url: string | null;
+    fpl_table_sha256: string;
+  };
 }
 
 export interface EligibilityRequest {

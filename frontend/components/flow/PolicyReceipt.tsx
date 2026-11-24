@@ -85,7 +85,8 @@ interface PanelProps {
   onClose: () => void;
 }
 
-function ReceiptPanel({ data, quote, hospital, reduce, onClose }: PanelProps) {
+/** The page image with the quote boxed. Also used inside the evidence map's policy step (EvidenceMap.tsx). */
+export function ReceiptPanel({ data, quote, hospital, reduce, onClose }: PanelProps) {
   const t = useT();
   const frameRef = useRef<HTMLDivElement>(null);
   const [frameW, setFrameW] = useState(0);
