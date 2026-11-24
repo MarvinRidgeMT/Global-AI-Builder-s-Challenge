@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-24T05:12:49+00:00",
+  "generated_at": "2026-11-24T05:20:35+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "8624f73",
+  "git_commit": "8c70368",
   "check": "no patient value in any log record with the root logger at DEBUG (PDF parsers pinned to WARNING by backend/security/log_policy.py), whole flow on fictional data",
   "level": "DEBUG",
   "steps": [
@@ -24,6 +24,14 @@
     {
       "step": "bill read: refused file",
       "http_status": 400
+    },
+    {
+      "step": "insurance statement text-PDF read",
+      "http_status": 200
+    },
+    {
+      "step": "insurance statement: invalid output twice",
+      "http_status": 502
     },
     {
       "step": "eligibility",
@@ -54,10 +62,11 @@
       "http_status": 200
     }
   ],
-  "log_records": 27,
+  "log_records": 33,
   "loggers_seen": [
     "asyncio",
     "backend.bill_reader.reader",
+    "backend.eob_reader.reader",
     "backend.llm_retry",
     "billback",
     "httpx2"
