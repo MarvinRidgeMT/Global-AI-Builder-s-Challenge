@@ -90,8 +90,11 @@ def test_wrong_file_type_is_rejected():
 
 def test_text_pdf_does_not_silently_drop_pages_after_eight(monkeypatch):
     class Page:
+        chars, rects, images, bbox = [], [], [], (0, 0, 612, 792)  # what the S1 visible-text filter reads
+        layout = type("Layout", (), {"_objs": []})()
+
         def __init__(self, number):
-            self.number = number
+            self.number = self.page_number = number
 
         def extract_text(self):
             return f"page {self.number} claim"
@@ -106,5 +109,5 @@ def test_text_pdf_does_not_silently_drop_pages_after_eight(monkeypatch):
             return None
 
     monkeypatch.setattr(reader.pdfplumber, "open", lambda *_args, **_kwargs: Pdf())
-    value = reader._pdf_text(b"%PDF fake")
+    value, _hidden = reader._pdf_text(b"%PDF fake")  # S1: also returns the hidden spans
     assert "page 9 claim" in value
