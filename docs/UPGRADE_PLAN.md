@@ -84,6 +84,7 @@ The front end translates by `code`; the English message is a fallback only.
 | `POST /api/policy/read` | `{url}` JSON or multipart `file` → `{slug: "live-<sha8>", hospital_name, state, rules, grounded: {field: {value, source_quote, page, confidence, verified, needs_checking, problems}}, needs_checking: [field], cached, seconds}`. Error codes: `live_off`, `bad_url`, `fetch_failed`, `fetch_timeout`, `not_pdf`, `no_pdf_link`, `pdf_encrypted`, `pdf_empty`, `too_short`, `too_large`, `ai_unavailable`, `ai_invalid`. |
 | `POST /api/policy/manual` | `{hospital_name, state, free_max_percent, discount_max_percent?}` → same shape as above with `slug: "live-manual-<hash>"` |
 | `POST /api/eligibility`, `/api/packet`, `/api/policy/thresholds` | accept `live-*` slugs (memory only); `household_size` 1–20; eligibility adds `timings: {rules_s}` |
+| Every response built from AI output (`/api/bill/read`, `/api/policy/read`, `/api/policy/manual`, `/api/eligibility`) | Rubric R1 (honest demo): top-level `source: "live" \| "cache"` and `cached: []` / `["sample_bill"]` (demo mode, `BILL_CACHE_ONLY`) / `["saved_policy"]` (a curated hospital, read once and checked). `/api/packet` sends the same as the `X-BillBack-Source` header. The front end's "saved results" badge reads these; it never guesses from an env var. |
 
 ## Order of work and commits
 
