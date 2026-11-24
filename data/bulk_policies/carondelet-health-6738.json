@@ -2,7 +2,17 @@
  "bytes": 68493,
  "cms_ids": [],
  "cost_usd": 0.02193,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:32+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://healthbridgekids.com/wp-content/uploads/2026/09/Financial-Assistance-Policy-ENGLISH.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://healthbridgecc.com/locations/orange/",
  "final_url": "https://healthbridgekids.com/wp-content/uploads/2026/09/Financial-Assistance-Policy-ENGLISH.pdf",

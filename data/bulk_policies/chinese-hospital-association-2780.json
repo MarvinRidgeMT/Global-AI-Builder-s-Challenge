@@ -4,7 +4,17 @@
   "050407"
  ],
  "cost_usd": 0.04323,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:34+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://chinesehospital-sf.org/wp-content/uploads/2026/10/Financial_Assistance_Policy_EN_9-26-26-Tag.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://chinesehospital-sf.org/FINANCIAL-ASSISTANCE/",
  "final_url": "https://chinesehospital-sf.org/wp-content/uploads/2026/10/Financial_Assistance_Policy_EN_9-26-26-Tag.pdf",

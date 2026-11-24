@@ -12,7 +12,17 @@
   "670340"
  ],
  "cost_usd": 0.03932,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:10+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.methodisthealthsystem.org/sites/default/files/financial_services/Financial%20Assistance%20FIN%20006%20_English_Update_Facilities_%20FY26.v2.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.methodisthealthsystem.org/patients-visitors/patient-tools-support/financial-assistance/",
  "final_url": "https://www.methodisthealthsystem.org/sites/default/files/financial_services/Financial%20Assistance%20FIN%20006%20_English_Update_Facilities_%20FY26.v2.pdf",

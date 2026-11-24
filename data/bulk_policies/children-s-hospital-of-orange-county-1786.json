@@ -4,7 +4,17 @@
   "053304"
  ],
  "cost_usd": 0.0524,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:32+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://choc.org/files/FAP/patient_financial_assistance_and_discount_payment_program_l3003.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.choc.org/PATIENTS-FAMILY/FINANCIAL-RESOURCES/",
  "final_url": "https://choc.org/files/FAP/patient_financial_assistance_and_discount_payment_program_l3003.pdf",

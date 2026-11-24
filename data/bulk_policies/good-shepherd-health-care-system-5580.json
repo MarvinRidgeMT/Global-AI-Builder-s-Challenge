@@ -4,7 +4,17 @@
   "381325"
  ],
  "cost_usd": 0.03452,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:45+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.gshealth.org/wp-content/uploads/GSH_Patient_Financial_Assistance_Policy_2022.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.gshealth.org/PAYING-FOR-YOUR-CARE",
  "final_url": "https://www.gshealth.org/wp-content/uploads/GSH_Patient_Financial_Assistance_Policy_2022.pdf",

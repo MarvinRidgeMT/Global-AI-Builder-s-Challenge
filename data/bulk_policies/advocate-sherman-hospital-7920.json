@@ -4,7 +4,17 @@
   "140030"
  ],
  "cost_usd": 0.04974,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:21+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.advocatehealth.com/-/media/Project/Health-System-Enterprise/AdvocateHealthCom/advocatehealth/documents/about-us/financial-assistance-for-patients/advocate-enterprise-financial-assistance-policy-english.pdf?rev=e6199364f4944b92985f8efe9cc605fb&hash=E4C5AED124BE6168412944181B8AF9BB"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.advocatehealth.com/FINANCIALASSISTANCE",
  "final_url": "https://www.advocatehealth.com/-/media/Project/Health-System-Enterprise/AdvocateHealthCom/advocatehealth/documents/about-us/financial-assistance-for-patients/advocate-enterprise-financial-assistance-policy-english.pdf?rev=e6199364f4944b92985f8efe9cc605fb&hash=E4C5AED124BE6168412944181B8AF9BB",

@@ -7,7 +7,17 @@
   "500151"
  ],
  "cost_usd": 0.11461,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:35+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.vmfh.org/content/dam/vmfhorg/pdf/legacy-chi/website-files/billing-and-finances/financial-assistance/financial-assistance-policy-addendums/fap/ar_fap.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.vmfh.org/billing-insurance/financial-assistance-discounts",
  "final_url": "https://www.vmfh.org/content/dam/vmfhorg/pdf/legacy-chi/website-files/billing-and-finances/financial-assistance/financial-assistance-policy-addendums/fap/ar_fap.pdf",

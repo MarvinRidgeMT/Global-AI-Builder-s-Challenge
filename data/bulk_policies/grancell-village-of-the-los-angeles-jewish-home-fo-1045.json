@@ -4,7 +4,23 @@
   "054147"
  ],
  "cost_usd": 0.0474,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [
+   {
+    "page": null,
+    "reason": "pdf_embedded_file",
+    "text": "accreport.html"
+   }
+  ],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:46+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://la-jh.files.svdcdn.com/production/documents/Joyce-Eisenberg-Keefer-Medical-Center-AGPU-Financial-Assistance-Policy-3.2026.pdf?dm=1776899102"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.lajhealth.org/NEWS-EVENTS/LAJHEALTH-PUBLICATIONS",
  "final_url": "https://la-jh.files.svdcdn.com/production/documents/Joyce-Eisenberg-Keefer-Medical-Center-AGPU-Financial-Assistance-Policy-3.2026.pdf?dm=1776899102",

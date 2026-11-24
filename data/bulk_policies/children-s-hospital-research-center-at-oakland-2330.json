@@ -2,7 +2,17 @@
  "bytes": 220902,
  "cms_ids": [],
  "cost_usd": 0.02938,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:33+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.ucsfbenioffchildrens.org/-/media/project/ucsf/ucsf-bch/pdf/financial-pdfs/self_pay_discount_policy_30406.pdf?rev=94297002d5a14d7e81937ba9d78a6155"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://ucsfbenioffchildrens.org/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
  "final_url": "https://www.ucsfbenioffchildrens.org/-/media/project/ucsf/ucsf-bch/pdf/financial-pdfs/self_pay_discount_policy_30406.pdf?rev=94297002d5a14d7e81937ba9d78a6155",

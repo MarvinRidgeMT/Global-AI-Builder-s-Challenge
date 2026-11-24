@@ -2,7 +2,17 @@
  "bytes": 133149,
  "cms_ids": [],
  "cost_usd": 0.03471,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:51+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://strosehospital.org/wp-content/uploads/2026/04/English-Charity-Care-Policy.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://strosehospital.org/FINANCIAL-ASSISTANCE/",
  "final_url": "https://strosehospital.org/wp-content/uploads/2026/04/English-Charity-Care-Policy.pdf",

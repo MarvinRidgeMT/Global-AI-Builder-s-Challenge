@@ -5,7 +5,17 @@
   "444026"
  ],
  "cost_usd": 0.01866,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:41+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.erlanger.org/patient-and-family-resources/billing-and-insurance/financial-assistance-policy"
+ },
  "extraction_warnings": [
   "read from a web page, not a PDF"
  ],

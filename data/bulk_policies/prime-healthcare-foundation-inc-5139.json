@@ -15,7 +15,17 @@
   "451398"
  ],
  "cost_usd": 0.05414,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:20+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://shermanoakshospital.org/wp-content/uploads/2026/07/Prime-CA_NFP-SOH-Patient-FAP-Updated-2025_3-1-25v2_ENGLISH.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://shermanoakshospital.org/HELP-PAYING-YOUR-BILL/",
  "final_url": "https://shermanoakshospital.org/wp-content/uploads/2026/07/Prime-CA_NFP-SOH-Patient-FAP-Updated-2025_3-1-25v2_ENGLISH.pdf",

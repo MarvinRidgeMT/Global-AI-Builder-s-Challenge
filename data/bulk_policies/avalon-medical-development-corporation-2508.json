@@ -4,7 +4,17 @@
   "051307"
  ],
  "cost_usd": 0.02135,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:26+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://catalinaislandhealth.org/wp-content/uploads/2024/08/Financial-Assistance-Charity-Screening-Form-2024-English.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://catalinaislandhealth.org/NEED-HELP-PAYING-YOUR-BILL/",
  "final_url": "https://catalinaislandhealth.org/wp-content/uploads/2024/08/Financial-Assistance-Charity-Screening-Form-2024-English.pdf",

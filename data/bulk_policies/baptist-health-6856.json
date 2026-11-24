@@ -8,7 +8,17 @@
   "041321"
  ],
  "cost_usd": 0.04389,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:26+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://app-bhns01saas32d4fp001.cms.optimizely.com/globalassets/documents/financial-assistance/baptist-health-collection-policy-.pdf"
+ },
  "extraction_warnings": [
   "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable"
  ],

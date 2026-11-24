@@ -4,7 +4,17 @@
   "141328"
  ],
  "cost_usd": 0.03577,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:49+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://img1.wsimg.com/blobby/go/236f7919-963e-4efb-96f3-f57d384f3683/FAP%20Policy%20Revised%20May%202025-5e846a5.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://ilhcgh.org/financial-assistance",
  "final_url": "https://img1.wsimg.com/blobby/go/236f7919-963e-4efb-96f3-f57d384f3683/FAP%20Policy%20Revised%20May%202025-5e846a5.pdf",

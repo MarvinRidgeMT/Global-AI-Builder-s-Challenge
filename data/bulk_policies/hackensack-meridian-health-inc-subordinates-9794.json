@@ -9,7 +9,17 @@
   "310113"
  ],
  "cost_usd": 0.0612,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:48+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.hackensackmeridianhealth.org/-/media/project/hmh/hmh/shared/financial-assistance-policy-plain-language-102022_arabic-final-3-3-2023.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.hackensackmeridianhealth.org/en/pay-bill/financial-assistance",
  "final_url": "https://www.hackensackmeridianhealth.org/-/media/project/hmh/hmh/shared/financial-assistance-policy-plain-language-102022_arabic-final-3-3-2023.pdf",

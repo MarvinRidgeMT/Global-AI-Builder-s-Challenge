@@ -118,6 +118,9 @@ def bulk_pairs() -> list[tuple[str, dict[str, Any], list[dict[str, Any]], str]]:
         record = json.loads(path.read_text())
         if record.get("status") != "read_ok" or not record.get("rules"):
             continue
+        det = record.get("detector")
+        if isinstance(det, dict) and det.get("flagged"):  # excluded: flagged by backend/security/injection.py
+            continue
         rows = []
         for ref in record.get("irs_facilities") or []:
             f = facilities.get((ref["object_id"], int(ref["facility_index"])))

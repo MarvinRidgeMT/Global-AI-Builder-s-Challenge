@@ -4,7 +4,17 @@
   "140103"
  ],
  "cost_usd": 0.03006,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:32+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.stbh.org/wp-content/uploads/Financial-Assistance-Policy-2025.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.stbh.org/PATIENTS/FINANCIAL-SERVICES/",
  "final_url": "https://www.stbh.org/wp-content/uploads/Financial-Assistance-Policy-2025.pdf",

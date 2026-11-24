@@ -5,7 +5,25 @@
   "080009"
  ],
  "cost_usd": 0.03613,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": true,
+  "notes": [],
+  "reasons": [
+   "hidden_text_color"
+  ],
+  "scanned_at": "2026-11-24T13:17:27+00:00",
+  "sha256_matches_read": true,
+  "spans": [
+   {
+    "page": 2,
+    "reason": "hidden_text_color",
+    "text": "We realize this can be a stressful time for you and your family. We particularly understand how frustrating it can be when you\u2019re in a hospital as an inpatient, outpatient or emergency department pati"
+   }
+  ],
+  "status": "scanned",
+  "url": "https://www.bayhealth.org/-/media/files/patients-and-visitors/billing-financial-aid/english---financial-brochure-march-2023.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.bayhealth.org/PATIENTS/BILLING",
  "final_url": "https://www.bayhealth.org/-/media/files/patients-and-visitors/billing-financial-aid/english---financial-brochure-march-2023.pdf",

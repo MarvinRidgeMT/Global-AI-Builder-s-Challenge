@@ -5,7 +5,17 @@
   "361323"
  ],
  "cost_usd": 0.04247,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:25+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://aultman.org/assets/About/Patient-Financial-Services/Financial-Assistance-Policy-Aultman-Hospital-2022.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://aultmanorrville.org/PATIENT-INFORMATION/RESOURCES/BILLING",
  "final_url": "https://aultman.org/assets/About/Patient-Financial-Services/Financial-Assistance-Policy-Aultman-Hospital-2022.pdf",

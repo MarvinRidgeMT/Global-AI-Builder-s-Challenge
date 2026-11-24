@@ -28,8 +28,34 @@ SPOT_N = 20
 SEED = 20261125
 
 
+def flagged(record: dict[str, Any]) -> bool:
+    """The security session's detector (backend/security/injection.py) flagged this document: excluded, listed."""
+    det = record.get("detector")
+    return isinstance(det, dict) and bool(det.get("flagged"))
+
+
 def _records() -> list[dict[str, Any]]:
-    return [json.loads(p.read_text()) for p in sorted(DIR.glob("*.json"))]
+    out = []
+    for p in sorted(DIR.glob("*.json")):
+        r = json.loads(p.read_text())
+        if r.get("status") == "read_ok" and flagged(r):
+            det = r["detector"]
+            spans = "; ".join(f"p{x.get('page')}: {x.get('text', '')[:60]}" for x in det.get("spans", [])[:2])
+            r = {**r, "status": "failed", "failure": "injection_flagged",
+                 "detail": f"{', '.join(det.get('reasons', []))}: {spans}"}
+        out.append(r)
+    return out
+
+
+def _detector_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    dets = [r["detector"] for r in records if isinstance(r.get("detector"), dict)]
+    return {"source": sorted({d.get("detector") for d in dets}) or ["not run"],
+            "scanned": sum(d.get("status", "").startswith("scanned") for d in dets),
+            "scanned_exact_document": sum(d.get("status") == "scanned" for d in dets),
+            "scanned_changed_document": sum(d.get("status") == "scanned_changed_document" for d in dets),
+            "not_scanned": sum(d.get("status") == "not_scanned" for d in dets),
+            "flagged": sum(bool(d.get("flagged")) for d in dets),
+            "flagged_reasons": dict(collections.Counter(x for d in dets if d.get("flagged") for x in d.get("reasons", [])))}
 
 
 def _verified(rules: dict[str, Any], key: str) -> bool:
@@ -73,8 +99,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     records = _records()
     read_ok = [r for r in records if r.get("status") == "read_ok"]
     failed = [r for r in records if r.get("status") != "read_ok"]
-    costs = [r["cost_usd"] for r in read_ok if r.get("cost_usd") is not None]
-    secs = [r["seconds"] for r in read_ok if r.get("seconds") is not None]
+    # spend and time count every model call made, including reads later excluded by the detector
+    costs = [r["cost_usd"] for r in records if r.get("cost_usd") is not None]
+    secs = [r["seconds"] for r in records if r.get("seconds") is not None]
     cms_covered = sorted({c for r in read_ok for c in r.get("cms_ids") or []})
     irs_estimates._data.cache_clear()
     agreement_rows = [compare(slug, rules, rows, source) for slug, rules, rows, source in bulk_pairs()]
@@ -82,7 +109,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     payload = run_meta(
         reader=sorted({r.get("reader_version") for r in read_ok}),
         models=sorted({r.get("model") for r in read_ok if r.get("model")}),
-        detector=sorted({r.get("detector") for r in records if r.get("detector")}),
+        detector=_detector_summary(records),
         targets=len(list(csv.DictReader((DIR / "targets.csv").open(encoding="utf-8")))) if (DIR / "targets.csv").exists() else None,
         attempted=len(records),
         read_ok=len(read_ok),
@@ -116,7 +143,11 @@ def write_md(p: dict[str, Any]) -> None:
     lines = [
         "# Bulk policy read (G2)", "",
         f"Generated {p['generated_at']} · commit {p['git_commit']} · reader: {', '.join(p['reader'])} · model: "
-        f"{', '.join(p['models'])} · hidden-instruction detector: {', '.join(p['detector'])}", "",
+        f"{', '.join(p['models'])}", "",
+        f"- Hidden-instruction detector ({', '.join(p['detector']['source'])}): scanned {p['detector']['scanned']} of the "
+        f"policies read ({p['detector']['scanned_exact_document']} the exact document read, "
+        f"{p['detector']['scanned_changed_document']} changed since; {p['detector']['not_scanned']} could not be "
+        f"re-fetched) · flagged and excluded: **{p['detector']['flagged']}** {p['detector']['flagged_reasons'] or ''}",
         f"- Attempted **{p['attempted']}** of {p['targets']} targets · read OK **{p['read_ok']}** · failed {p['failed']}",
         f"- Free-care limit found: {p['with_free_care_number']} · free-care quote verified by code: "
         f"{p['free_care_quote_verified_by_code']} · discount quote verified by code: {p['discount_quote_verified_by_code']}",

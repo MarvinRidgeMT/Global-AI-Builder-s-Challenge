@@ -9,7 +9,25 @@
   "030146"
  ],
  "cost_usd": 0.03867,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": true,
+  "notes": [],
+  "reasons": [
+   "hidden_text_covered"
+  ],
+  "scanned_at": "2026-11-24T13:17:52+00:00",
+  "sha256_matches_read": true,
+  "spans": [
+   {
+    "page": 8,
+    "reason": "hidden_text_covered",
+    "text": "COPY"
+   }
+  ],
+  "status": "scanned",
+  "url": "https://www.honorhealth.com/sites/default/files/2026-06/financial-assistance-policy-english-26.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.honorhealth.com/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
  "final_url": "https://www.honorhealth.com/sites/default/files/2026-06/financial-assistance-policy-english-26.pdf",

@@ -2,7 +2,17 @@
  "bytes": 363972,
  "cms_ids": [],
  "cost_usd": 0.04392,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:56+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://hph.care/wp-content/uploads/2026/09/FB.300-Financial-Assistance-Policy-Updated-8.21.26-1.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://hph.care/patient-financial-services/",
  "final_url": "https://hph.care/wp-content/uploads/2026/09/FB.300-Financial-Assistance-Policy-Updated-8.21.26-1.pdf",

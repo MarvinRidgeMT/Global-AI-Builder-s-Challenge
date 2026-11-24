@@ -4,7 +4,17 @@
   "140029"
  ],
  "cost_usd": 0.04514,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:37+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.rush.edu/sites/default/files/media-documents/RUMC_ROPH_RCMC_FINANCIAL_ASSISTANCE_POLICY_20250701_CLEAN.PDF"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.rush.edu/patients-visitors/financial-assistance",
  "final_url": "https://www.rush.edu/sites/default/files/media-documents/RUMC_ROPH_RCMC_FINANCIAL_ASSISTANCE_POLICY_20250701_CLEAN.PDF",

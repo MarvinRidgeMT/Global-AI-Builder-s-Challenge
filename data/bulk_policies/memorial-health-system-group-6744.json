@@ -6,7 +6,40 @@
   "141352"
  ],
  "cost_usd": 0.04559,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": true,
+  "notes": [],
+  "reasons": [
+   "hidden_text_color"
+  ],
+  "scanned_at": "2026-11-24T13:18:07+00:00",
+  "sha256_matches_read": true,
+  "spans": [
+   {
+    "page": 1,
+    "reason": "hidden_text_color",
+    "text": "MISSION PURPOSE POLICY"
+   },
+   {
+    "page": 2,
+    "reason": "hidden_text_color",
+    "text": "DEFINITIONS"
+   },
+   {
+    "page": 3,
+    "reason": "hidden_text_color",
+    "text": "DEFINITIONS (cont\u2019d)"
+   },
+   {
+    "page": 4,
+    "reason": "hidden_text_color",
+    "text": "DEFINITIONS (cont\u2019d) PROCEDURES"
+   }
+  ],
+  "status": "scanned",
+  "url": "https://memorial.health/Resources/624611f7-62c7-450e-8387-282df0132daa/MH-Financial-Assistance-Policy- Accessible.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://memorial.health/FINANCIAL/ASSISTANCE",
  "final_url": "https://memorial.health/Resources/624611f7-62c7-450e-8387-282df0132daa/MH-Financial-Assistance-Policy- Accessible.pdf",

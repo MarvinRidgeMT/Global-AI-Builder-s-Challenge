@@ -4,7 +4,25 @@
   "141324"
  ],
  "cost_usd": 0.04751,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": true,
+  "notes": [],
+  "reasons": [
+   "hidden_text_color"
+  ],
+  "scanned_at": "2026-11-24T13:17:41+00:00",
+  "sha256_matches_read": true,
+  "spans": [
+   {
+    "page": 10,
+    "reason": "hidden_text_color",
+    "text": ". . ."
+   }
+  ],
+  "status": "scanned",
+  "url": "https://www.ferrellhospital.org/getmedia/39eaa446-0dc8-44b1-b645-0a3684a642ac/ferrell-financial-assistance-policy-rev-01012025.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.ferrellhospital.org/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
  "final_url": "https://www.ferrellhospital.org/getmedia/39eaa446-0dc8-44b1-b645-0a3684a642ac/ferrell-financial-assistance-policy-rev-01012025.pdf",

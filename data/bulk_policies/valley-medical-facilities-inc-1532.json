@@ -5,7 +5,17 @@
   "390037"
  ],
  "cost_usd": 0.02881,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:39+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.heritagevalley.org/wp-content/uploads/2025/12/HVHS-Financial-Assistance-Policy-NM.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.heritagevalley.org/FINANCIAL-ASSISTANCE-POLICY/",
  "final_url": "https://www.heritagevalley.org/wp-content/uploads/2025/12/HVHS-Financial-Assistance-Policy-NM.pdf",

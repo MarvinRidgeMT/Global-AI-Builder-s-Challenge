@@ -4,7 +4,17 @@
   "050770"
  ],
  "cost_usd": 0.06795,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:04+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://lluh.org/sites/lluh.org/files/2024-08/Financial-Assistance-Policy-MC-C-22-Spanish.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://lluh.org/PATIENTS-VISITORS/PATIENTS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
  "final_url": "https://lluh.org/sites/lluh.org/files/2024-08/Financial-Assistance-Policy-MC-C-22-Spanish.pdf",

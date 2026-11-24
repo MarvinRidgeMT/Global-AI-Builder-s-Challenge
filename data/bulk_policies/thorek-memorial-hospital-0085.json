@@ -4,7 +4,17 @@
   "140115"
  ],
  "cost_usd": 0.03228,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:36+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.thorek.org/hubfs/Financial%20Assistance%20Policy_Updated_08_30_2024%20_Website%20(1).pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.thorek.org/patients-and-visitors/patient-financial-services/financial-assistance",
  "final_url": "https://www.thorek.org/hubfs/Financial%20Assistance%20Policy_Updated_08_30_2024%20_Website%20(1).pdf",

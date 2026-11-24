@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-11-24T12:17:46+00:00",
+  "generated_at": "2026-11-24T13:18:53+00:00",
   "model": "none (plain code; the policy values were read earlier by the policy reader)",
-  "git_commit": "a6985d3+uncommitted",
+  "git_commit": "2976c45+uncommitted",
   "policy_links_source": "/tmp/billback_irs/pr17/cms_policy_links.json",
-  "policies": 119,
+  "policies": 111,
   "by_source": {
     "cache/policies (via #17 cms_policy_links)": 22,
-    "data/bulk_policies (G2)": 97
+    "data/bulk_policies (G2)": 89
   },
-  "policies_with_irs_match": 113,
+  "policies_with_irs_match": 105,
   "free_care": {
-    "agree": 67,
-    "comparable": 85,
-    "disagree": 18,
-    "not_comparable": 34
+    "agree": 62,
+    "comparable": 78,
+    "disagree": 16,
+    "not_comparable": 33
   },
   "discount": {
-    "agree": 59,
-    "comparable": 81,
-    "disagree": 22,
-    "not_comparable": 38
+    "agree": 53,
+    "comparable": 74,
+    "disagree": 21,
+    "not_comparable": 37
   },
   "disagreement_reasons": {
-    "different_year (filing older than the policy)": 8,
+    "different_year (filing older than the policy)": 7,
     "system_vs_facility": 10,
-    "possible_parse_issue (policy value under 0.8 confidence)": 11,
+    "possible_parse_issue (policy value under 0.8 confidence)": 9,
     "unexplained (needs a person)": 7,
     "other_criteria_or_org_level_answer": 4
   },
@@ -2194,57 +2194,6 @@
       }
     },
     {
-      "policy": "bayhealth-medical-center-inc-4318",
-      "source": "data/bulk_policies (G2)",
-      "policy_effective_date": "06/2019",
-      "irs_facilities": [
-        {
-          "cms_id": null,
-          "facility_name": "BAYHEALTH KENT CAMPUS",
-          "org_name": "BAYHEALTH MEDICAL CENTER INC",
-          "ein": "510064318",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 300,
-          "discounted_care_fpl_percent": 350,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202631349349307788/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "BAYHEALTH SUSSEX CAMPUS",
-          "org_name": "BAYHEALTH MEDICAL CENTER INC",
-          "ein": "510064318",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 300,
-          "discounted_care_fpl_percent": 350,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202631349349307788/IRS990ScheduleH"
-        }
-      ],
-      "free_care": {
-        "status": "disagree",
-        "policy_percent": 250,
-        "policy_quote": "FAP approved individuals receive a 100 percent discount on patient responsibility balances;",
-        "policy_page": 4,
-        "irs_percents": [
-          300
-        ],
-        "reason": "possible_parse_issue (policy value under 0.8 confidence)"
-      },
-      "discount": {
-        "status": "disagree",
-        "policy_percent": 250,
-        "policy_quote": "Financial Assistance applies to all emergent and medically necessary services provided at Bayhealth owned and operated entities for patients whose income is at or below 250 percent of the Federal Poverty Level.",
-        "policy_page": 4,
-        "irs_percents": [
-          350
-        ],
-        "reason": "possible_parse_issue (policy value under 0.8 confidence)"
-      }
-    },
-    {
       "policy": "baylor-university-medical-center-7454",
       "source": "data/bulk_policies (G2)",
       "policy_effective_date": "01/01/2025",
@@ -3648,45 +3597,6 @@
       }
     },
     {
-      "policy": "elmhurst-memorial-healthcare-group-9114",
-      "source": "data/bulk_policies (G2)",
-      "policy_effective_date": "6/2023",
-      "irs_facilities": [
-        {
-          "cms_id": null,
-          "facility_name": "Elmhurst Memorial Hospital",
-          "org_name": "Elmhurst Memorial Healthcare Group",
-          "ein": "352339114",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 600,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202543219349313114/IRS990ScheduleH"
-        }
-      ],
-      "free_care": {
-        "status": "agree",
-        "policy_percent": 200,
-        "policy_quote": "Expected Patient Payment | $0 PMT / 100% write-off |  |  | AGB Percentage (see Exhibit 2) |  |  |",
-        "policy_page": 5,
-        "irs_percents": [
-          200
-        ],
-        "reason": null
-      },
-      "discount": {
-        "status": "agree",
-        "policy_percent": 600,
-        "policy_quote": "Expected Patient Payment | $0 PMT / 100% write-off |  |  | AGB Percentage (see Exhibit 2) |  |  |",
-        "policy_page": 5,
-        "irs_percents": [
-          600
-        ],
-        "reason": null
-      }
-    },
-    {
       "policy": "erlanger-health-6696",
       "source": "data/bulk_policies (G2)",
       "policy_effective_date": null,
@@ -3804,84 +3714,6 @@
         "policy_quote": "",
         "policy_page": null,
         "irs_percents": [],
-        "reason": null
-      }
-    },
-    {
-      "policy": "ferrell-hospital-community-foundation-4058",
-      "source": "data/bulk_policies (G2)",
-      "policy_effective_date": "01012025",
-      "irs_facilities": [
-        {
-          "cms_id": null,
-          "facility_name": "FERRELL HOSPITAL COMMUNITY FOUNDATION",
-          "org_name": "FERRELL HOSPITAL COMMUNITY FOUNDATION",
-          "ein": "201244058",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 300,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202610449349301036/IRS990ScheduleH"
-        }
-      ],
-      "free_care": {
-        "status": "disagree",
-        "policy_percent": 125,
-        "policy_quote": "Uninsured patients with incomes below 125% of the Federal Poverty Guideline qualify for free care.",
-        "policy_page": 7,
-        "irs_percents": [
-          200
-        ],
-        "reason": "different_year (filing older than the policy)"
-      },
-      "discount": {
-        "status": "agree",
-        "policy_percent": 300,
-        "policy_quote": "Uninsured patients with incomes between 125% and 300% of the Federal Poverty Guideline may only be billed up to 20% of their gross annual income in a 12-month period.\u201d",
-        "policy_page": 7,
-        "irs_percents": [
-          300
-        ],
-        "reason": null
-      }
-    },
-    {
-      "policy": "frederick-health-hospital-inc-1612",
-      "source": "data/bulk_policies (G2)",
-      "policy_effective_date": "03/2026",
-      "irs_facilities": [
-        {
-          "cms_id": null,
-          "facility_name": "FREDERICK HEALTH HOSPITAL INC",
-          "org_name": "Frederick Health Hospital Inc",
-          "ein": "520591612",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 500,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202621349349308817/IRS990ScheduleH"
-        }
-      ],
-      "free_care": {
-        "status": "not_comparable",
-        "policy_percent": null,
-        "policy_quote": "",
-        "policy_page": null,
-        "irs_percents": [
-          200
-        ],
-        "reason": null
-      },
-      "discount": {
-        "status": "agree",
-        "policy_percent": 500,
-        "policy_quote": "FHH/FHMG's standard Financial Assistance program provides for a greater than 20% reduction in the cost of medically necessary care for patients with a family income at or below 500% of the federal poverty level as indicated on Appendix A of this Policy.",
-        "policy_page": 8,
-        "irs_percents": [
-          500
-        ],
         "reason": null
       }
     },
@@ -4566,165 +4398,6 @@
       }
     },
     {
-      "policy": "honorhealth-1654",
-      "source": "data/bulk_policies (G2)",
-      "policy_effective_date": "4/17/2026",
-      "irs_facilities": [
-        {
-          "cms_id": null,
-          "facility_name": "HONORHEALTH JOHN C LINCOLN MED CTR",
-          "org_name": "HONORHEALTH",
-          "ein": "860181654",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523189349309567/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "HONORHEALTH SCOTTSDALE SHEA MED CTR",
-          "org_name": "HONORHEALTH",
-          "ein": "860181654",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523189349309567/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "HONORHEALTH SCOTTSDALE OSBORN MED CTR",
-          "org_name": "HONORHEALTH",
-          "ein": "860181654",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523189349309567/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "HONORHEALTH DEER VALLEY MED CTR",
-          "org_name": "HONORHEALTH",
-          "ein": "860181654",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523189349309567/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "HONORHEALTH SCOTTSDALE THOMPSON PEAK",
-          "org_name": "HONORHEALTH",
-          "ein": "860181654",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523189349309567/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "HONORHEALTH SONORAN CROSSING MEDICAL CENTER",
-          "org_name": "HONORHEALTH",
-          "ein": "860181654",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523189349309567/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "HonorHealth Four Peaks Medical Ctr (FKA MOUNTAIN VISTA )",
-          "org_name": "HONORHEALTH",
-          "ein": "860181654",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523189349309567/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "HONORHEALTH REHABILITATION HOSPITAL",
-          "org_name": "HONORHEALTH",
-          "ein": "860181654",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523189349309567/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "HONORHEALTH TEMPE MEDICAL CENTER",
-          "org_name": "HONORHEALTH",
-          "ein": "860181654",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523189349309567/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "HONORHEALTH FLORENCE MEDICAL CENTER",
-          "org_name": "HONORHEALTH",
-          "ein": "860181654",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523189349309567/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "HONORHEALTH GREENBAUM SPECIALTY SURG",
-          "org_name": "HONORHEALTH",
-          "ein": "860181654",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523189349309567/IRS990ScheduleH"
-        }
-      ],
-      "free_care": {
-        "status": "agree",
-        "policy_percent": 200,
-        "policy_quote": "A patient will receive a full (100%) discount against Covered Services charges if he or she can demonstrate Family Income at or below 200% of FPG, or is qualified under the Federal Emergency Services Program (FESP) as specified under",
-        "policy_page": 4,
-        "irs_percents": [
-          200
-        ],
-        "reason": null
-      },
-      "discount": {
-        "status": "agree",
-        "policy_percent": 400,
-        "policy_quote": "A patient will receive an 87% discount against gross charges if he or she can demonstrate family income above 200% but less than 400% of FPG which can",
-        "policy_page": 4,
-        "irs_percents": [
-          400
-        ],
-        "reason": null
-      }
-    },
-    {
       "policy": "hospital-medical-foundation-of-paris-inc-0281",
       "source": "data/bulk_policies (G2)",
       "policy_effective_date": null,
@@ -4759,45 +4432,6 @@
         "policy_page": 3,
         "irs_percents": [
           250
-        ],
-        "reason": null
-      }
-    },
-    {
-      "policy": "hugh-chatham-memorial-hospital-inc-2846",
-      "source": "data/bulk_policies (G2)",
-      "policy_effective_date": "12/20/2024",
-      "irs_facilities": [
-        {
-          "cms_id": null,
-          "facility_name": "HUGH CHATHAM MEMORIAL HOSPITAL",
-          "org_name": "HUGH CHATHAM MEMORIAL HOSPITAL INC",
-          "ein": "560642846",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 300,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202642319349300224/IRS990ScheduleH"
-        }
-      ],
-      "free_care": {
-        "status": "agree",
-        "policy_percent": 200,
-        "policy_quote": "Discount of 100% for individuals with incomes below 200% FPL.",
-        "policy_page": 2,
-        "irs_percents": [
-          200
-        ],
-        "reason": null
-      },
-      "discount": {
-        "status": "agree",
-        "policy_percent": 300,
-        "policy_quote": "Discount of at least 60% for individuals with incomes between 250% - 300%",
-        "policy_page": 2,
-        "irs_percents": [
-          300
         ],
         "reason": null
       }
@@ -5443,93 +5077,6 @@
         "policy_page": 4,
         "irs_percents": [
           400
-        ],
-        "reason": null
-      }
-    },
-    {
-      "policy": "memorial-health-system-group-6744",
-      "source": "data/bulk_policies (G2)",
-      "policy_effective_date": "10/01/2016 (last reviewed/approved 08/23/24)",
-      "irs_facilities": [
-        {
-          "cms_id": null,
-          "facility_name": "SPRINGFIELD MEMORIAL HOSPITAL",
-          "org_name": "MEMORIAL HEALTH SYSTEM GROUP",
-          "ein": "900756744",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 300,
-          "discounted_care_fpl_percent": 301,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202622299349301912/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "LINCOLN MEMORIAL HOSPITAL",
-          "org_name": "MEMORIAL HEALTH SYSTEM GROUP",
-          "ein": "900756744",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 300,
-          "discounted_care_fpl_percent": 301,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202622299349301912/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "TAYLORVILLE MEMORIAL HOSPITAL",
-          "org_name": "MEMORIAL HEALTH SYSTEM GROUP",
-          "ein": "900756744",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 300,
-          "discounted_care_fpl_percent": 301,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202622299349301912/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "JACKSONVILLE MEMORIAL HOSPITAL",
-          "org_name": "MEMORIAL HEALTH SYSTEM GROUP",
-          "ein": "900756744",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 300,
-          "discounted_care_fpl_percent": 301,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202622299349301912/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "DECATUR MEMORIAL HOSPITAL",
-          "org_name": "MEMORIAL HEALTH SYSTEM GROUP",
-          "ein": "900756744",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 300,
-          "discounted_care_fpl_percent": 301,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202622299349301912/IRS990ScheduleH"
-        }
-      ],
-      "free_care": {
-        "status": "agree",
-        "policy_percent": 300,
-        "policy_quote": "An Uninsured patient is eligible for 100% financial assistance with Income up to 300% of federal poverty guidelines.",
-        "policy_page": 7,
-        "irs_percents": [
-          300
-        ],
-        "reason": null
-      },
-      "discount": {
-        "status": "not_comparable",
-        "policy_percent": null,
-        "policy_quote": "An Uninsured patient who has Income greater than 301% of federal poverty guidelines will be eligible for partial financial assistance if what is owed is more than the maximum patient out-of-pocket responsibility as identified in the Schedule of Income Guidelines.",
-        "policy_page": 7,
-        "irs_percents": [
-          301
         ],
         "reason": null
       }
@@ -8149,93 +7696,6 @@
         "policy_percent": 400,
         "policy_quote": "| 50% | Family income is 301% to 400% of FPG |",
         "policy_page": 3,
-        "irs_percents": [
-          400
-        ],
-        "reason": null
-      }
-    },
-    {
-      "policy": "scripps-health-4089",
-      "source": "data/bulk_policies (G2)",
-      "policy_effective_date": "June 2024",
-      "irs_facilities": [
-        {
-          "cms_id": null,
-          "facility_name": "SCRIPPS MERCY HOSPITAL",
-          "org_name": "SCRIPPS HEALTH",
-          "ein": "951684089",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202642229349300344/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "SCRIPPS MEMORIAL HOSPITAL LA JOLLA",
-          "org_name": "SCRIPPS HEALTH",
-          "ein": "951684089",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202642229349300344/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "SCRIPPS MEMORIAL HOSPITAL ENCINITAS",
-          "org_name": "SCRIPPS HEALTH",
-          "ein": "951684089",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202642229349300344/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "SCRIPPS GREEN HOSPITAL",
-          "org_name": "SCRIPPS HEALTH",
-          "ein": "951684089",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202642229349300344/IRS990ScheduleH"
-        },
-        {
-          "cms_id": null,
-          "facility_name": "VIBRA HOSPITAL OF SAN DIEGO (DBA SELECT HOSPITAL OF SAN DIEGO)",
-          "org_name": "SCRIPPS HEALTH",
-          "ein": "951684089",
-          "tax_year": "2024",
-          "free_care_fpl_percent": 200,
-          "discounted_care_fpl_percent": 400,
-          "other_text": null,
-          "value_level": "facility",
-          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202642229349300344/IRS990ScheduleH"
-        }
-      ],
-      "free_care": {
-        "status": "agree",
-        "policy_percent": 200,
-        "policy_quote": "Charity Care: For low-income, uninsured patients who earn less than 200% of the federal poverty level (FPL), Scripps will forgive the entire bill.",
-        "policy_page": 1,
-        "irs_percents": [
-          200
-        ],
-        "reason": null
-      },
-      "discount": {
-        "status": "agree",
-        "policy_percent": 400,
-        "policy_quote": "Discounted Payment: For patients who earn between 201% and 400% of the FPL, Scripps will forgive a portion of your bill.",
-        "policy_page": 1,
         "irs_percents": [
           400
         ],

@@ -2,7 +2,17 @@
  "bytes": 314742,
  "cms_ids": [],
  "cost_usd": 0.03835,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:00+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.kennedykrieger.org/sites/default/files/library/documents/about-us/Financial%20Docs/Financial%20Assistance%20Program%20Policy%202026.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "http://www.kennedykrieger.org/FINANCIAL-ASSISTANCE",
  "final_url": "https://www.kennedykrieger.org/sites/default/files/library/documents/about-us/Financial%20Docs/Financial%20Assistance%20Program%20Policy%202026.pdf",

@@ -1,28 +1,40 @@
 {
-  "generated_at": "2026-11-24T12:17:46+00:00",
+  "generated_at": "2026-11-24T13:19:00+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "a6985d3+uncommitted",
+  "git_commit": "2976c45+uncommitted",
   "reader": [
     "live-mode reader @ be6359c"
   ],
   "models": [
     "claude-sonnet-5-5"
   ],
-  "detector": [
-    "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)"
-  ],
+  "detector": {
+    "source": [
+      "backend/security/injection.py (S1) @ 3173cf7"
+    ],
+    "scanned": 93,
+    "scanned_exact_document": 93,
+    "scanned_changed_document": 0,
+    "not_scanned": 4,
+    "flagged": 8,
+    "flagged_reasons": {
+      "hidden_text_color": 5,
+      "hidden_text_covered": 3
+    }
+  },
   "targets": 200,
   "attempted": 200,
-  "read_ok": 97,
-  "with_free_care_number": 72,
-  "free_care_quote_verified_by_code": 67,
-  "discount_quote_verified_by_code": 78,
-  "failed": 103,
+  "read_ok": 89,
+  "with_free_care_number": 65,
+  "free_care_quote_verified_by_code": 62,
+  "discount_quote_verified_by_code": 72,
+  "failed": 111,
   "failed_by_reason": {
     "no_pdf_link": 45,
     "http_error": 29,
     "not_policy": 11,
     "http_404": 10,
+    "injection_flagged": 8,
     "fetch_failed": 5,
     "blocked_robots": 3
   },
@@ -30,21 +42,21 @@
   "cost_median_usd": 0.0395,
   "seconds_median": 8.0,
   "seconds_total": 815.6,
-  "policies_read": 97,
-  "cms_hospitals_covered": 239,
-  "irs_facilities_covered": 399,
+  "policies_read": 89,
+  "cms_hospitals_covered": 221,
+  "irs_facilities_covered": 372,
   "irs_agreement": {
     "free_care": {
-      "agree": 56,
-      "comparable": 72,
-      "disagree": 16,
-      "not_comparable": 25
+      "agree": 51,
+      "comparable": 65,
+      "disagree": 14,
+      "not_comparable": 24
     },
     "discount": {
-      "agree": 54,
-      "comparable": 73,
-      "disagree": 19,
-      "not_comparable": 24
+      "agree": 48,
+      "comparable": 66,
+      "disagree": 18,
+      "not_comparable": 23
     }
   },
   "irs_disagreements": [
@@ -63,24 +75,6 @@
       "policy_percent": 400,
       "irs_percents": [
         600
-      ],
-      "reason": "possible_parse_issue (policy value under 0.8 confidence)"
-    },
-    {
-      "policy": "bayhealth-medical-center-inc-4318",
-      "kind": "free care",
-      "policy_percent": 250,
-      "irs_percents": [
-        300
-      ],
-      "reason": "possible_parse_issue (policy value under 0.8 confidence)"
-    },
-    {
-      "policy": "bayhealth-medical-center-inc-4318",
-      "kind": "discounted care",
-      "policy_percent": 250,
-      "irs_percents": [
-        350
       ],
       "reason": "possible_parse_issue (policy value under 0.8 confidence)"
     },
@@ -129,15 +123,6 @@
         300
       ],
       "reason": "unexplained (needs a person)"
-    },
-    {
-      "policy": "ferrell-hospital-community-foundation-4058",
-      "kind": "free care",
-      "policy_percent": 125,
-      "irs_percents": [
-        200
-      ],
-      "reason": "different_year (filing older than the policy)"
     },
     {
       "policy": "grancell-village-of-the-los-angeles-jewish-home-fo-1045",
@@ -407,6 +392,11 @@
       "detail": "no financial assistance policy found on that page"
     },
     {
+      "url": "https://www.bayhealth.org/PATIENTS/BILLING",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_color: p2: We realize this can be a stressful time for you and your fam"
+    },
+    {
       "url": "https://www.beverly.org/PATIENTS/",
       "failure": "http_error",
       "detail": "the website returned HTTP 403"
@@ -512,6 +502,11 @@
       "detail": "the website returned HTTP 404"
     },
     {
+      "url": "https://endeavorhealth.org/patients-visitors/billing-insurance/financial-assistance",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_color: p10: . ."
+    },
+    {
       "url": "https://enloe.org/PATIENT-FAMILY/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
       "failure": "http_error",
       "detail": "the website returned HTTP 403"
@@ -522,6 +517,11 @@
       "detail": "the website returned HTTP 404"
     },
     {
+      "url": "https://www.ferrellhospital.org/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_color: p10: . . ."
+    },
+    {
       "url": "https://www.firsthealth.org/POLICIES-AND-TERMS/FINANCIAL-ASSISTANCE",
       "failure": "http_error",
       "detail": "the website returned HTTP 403"
@@ -530,6 +530,11 @@
       "url": "http://www.medstarfranklinsquare.org/",
       "failure": "no_pdf_link",
       "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.frederickhealth.org/ABOUT/BILLING-FINANCIAL-ASSISTANCE/",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_covered: p21: COP"
     },
     {
       "url": "https://www.fhn.org/",
@@ -587,9 +592,19 @@
       "detail": "that document doesn't look like a financial assistance policy"
     },
     {
+      "url": "https://www.honorhealth.com/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_covered: p8: COPY"
+    },
+    {
       "url": "https://www.hshs.org/patients/billing/financial-assistance",
       "failure": "not_policy",
       "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "https://hughchatham.org/patient-visitor-guide/financial-assistance/",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_covered: p4: COPY"
     },
     {
       "url": "https://www.umms.org/rehab/patients-visitors/for-patients/financial-assistance-and-billing",
@@ -640,6 +655,11 @@
       "url": "https://www.medstarhealth.org/MSMHC",
       "failure": "no_pdf_link",
       "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://memorial.health/FINANCIAL/ASSISTANCE",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_color: p1: MISSION PURPOSE POLICY; p2: DEFINITIONS"
     },
     {
       "url": "https://www.mhtlc.org/patients-visitors/financial-assistance/",
@@ -745,6 +765,11 @@
       "url": "https://www.cottagehealth.org/billing/financial-assistance/",
       "failure": "http_error",
       "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.scripps.org/patients-and-visitors/help-paying-your-bill",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_color: p1: Scripps Financial Assistance Notice and Policy Plain Languag"
     },
     {
       "url": "https://www.sentara.com/BILLING/FINANCIAL-ASSISTANCE",

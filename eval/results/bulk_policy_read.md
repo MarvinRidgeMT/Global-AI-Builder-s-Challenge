@@ -1,12 +1,13 @@
 # Bulk policy read (G2)
 
-Generated 2026-11-24T12:17:46+00:00 · commit a6985d3+uncommitted · reader: live-mode reader @ be6359c · model: claude-sonnet-5-5 · hidden-instruction detector: not run: the security session's hidden-instruction detector is not on main (PR #13/#18)
+Generated 2026-11-24T13:19:00+00:00 · commit 2976c45+uncommitted · reader: live-mode reader @ be6359c · model: claude-sonnet-5-5
 
-- Attempted **200** of 200 targets · read OK **97** · failed 103
-- Free-care limit found: 72 · free-care quote verified by code: 67 · discount quote verified by code: 78
-- Policies read: **97** · CMS hospitals covered through those policies' IRS links: **239** · IRS facilities covered: 399
+- Hidden-instruction detector (backend/security/injection.py (S1) @ 3173cf7): scanned 93 of the policies read (93 the exact document read, 0 changed since; 4 could not be re-fetched) · flagged and excluded: **8** {'hidden_text_color': 5, 'hidden_text_covered': 3}
+- Attempted **200** of 200 targets · read OK **89** · failed 111
+- Free-care limit found: 65 · free-care quote verified by code: 62 · discount quote verified by code: 72
+- Policies read: **89** · CMS hospitals covered through those policies' IRS links: **221** · IRS facilities covered: 372
 - Cost: $4.15 total, $0.0395 median per policy · median 8.0 s per read
-- Agreement with the IRS filing (two independent sources): 56/72 free care, 54/73 discounted care
+- Agreement with the IRS filing (two independent sources): 51/65 free care, 48/66 discounted care
 - Person spot-checked (20 random, B): TODO(team)
 
 ## Failures by reason
@@ -17,6 +18,7 @@ Generated 2026-11-24T12:17:46+00:00 · commit a6985d3+uncommitted · reader: liv
 | http_error | 29 |
 | not_policy | 11 |
 | http_404 | 10 |
+| injection_flagged | 8 |
 | fetch_failed | 5 |
 | blocked_robots | 3 |
 
@@ -30,6 +32,7 @@ Generated 2026-11-24T12:17:46+00:00 · commit a6985d3+uncommitted · reader: liv
 | https://www.ashememorial.org/DOCS/CHARITY_CARE_POLICY.2025.PDF | http_404 | the website returned HTTP 404 |
 | https://www.aurorahealthcare.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE | http_404 | the website returned HTTP 404 |
 | https://www.umms.org/bwmc/patients-visitors/for-patients/financial-assistance-and-billing | no_pdf_link | no financial assistance policy found on that page |
+| https://www.bayhealth.org/PATIENTS/BILLING | injection_flagged | hidden_text_color: p2: We realize this can be a stressful time for you and your fam |
 | https://www.beverly.org/PATIENTS/ | http_error | the website returned HTTP 403 |
 | https://www.blessinghealth.org/ | no_pdf_link | no financial assistance policy found on that page |
 | https://www.caldwellmemorial.org/patients-visitors/billing-financial-assistance/ | http_error | the website returned HTTP 403 |
@@ -51,10 +54,13 @@ Generated 2026-11-24T12:17:46+00:00 · commit a6985d3+uncommitted · reader: liv
 | https://www.umms.org/capital/patients-visitors/for-patients/financial-assistance-and-billing | no_pdf_link | no financial assistance policy found on that page |
 | http://www.fryemedctr.com/ | no_pdf_link | no financial assistance policy found on that page |
 | https://www.ecuhealth.org/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/ | http_404 | the website returned HTTP 404 |
+| https://endeavorhealth.org/patients-visitors/billing-insurance/financial-assistance | injection_flagged | hidden_text_color: p10: . . |
 | https://enloe.org/PATIENT-FAMILY/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE | http_error | the website returned HTTP 403 |
 | https://www.fairfieldmemorial.org/ASSISTANCE/FINANCIAL-ASSISTANCE/ | http_404 | the website returned HTTP 404 |
+| https://www.ferrellhospital.org/PAY-MY-BILL/FINANCIAL-ASSISTANCE | injection_flagged | hidden_text_color: p10: . . . |
 | https://www.firsthealth.org/POLICIES-AND-TERMS/FINANCIAL-ASSISTANCE | http_error | the website returned HTTP 403 |
 | http://www.medstarfranklinsquare.org/ | no_pdf_link | no financial assistance policy found on that page |
+| https://www.frederickhealth.org/ABOUT/BILLING-FINANCIAL-ASSISTANCE/ | injection_flagged | hidden_text_covered: p21: COP |
 | https://www.fhn.org/ | http_error | the website returned HTTP 403 |
 | https://www.gatewayshospital.org/WP-CONTENT/UPLOADS/2025/06/UMDAP-CHARITY-CARE-AND- | http_404 | the website returned HTTP 404 |
 | https://www.gibsonhospital.org/ | no_pdf_link | no financial assistance policy found on that page |
@@ -66,7 +72,9 @@ Generated 2026-11-24T12:17:46+00:00 · commit a6985d3+uncommitted · reader: liv
 | https://www.sfcjl.org/CHARITY_CARE_PROGRAM.HTM | http_404 | the website returned HTTP 404 |
 | https://www.henryford.com/VISITORS/BILLING/FINANCIAL-ASSISTANCE | not_policy | that document doesn't look like a financial assistance policy |
 | https://www.ahn.org/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE | not_policy | that document doesn't look like a financial assistance policy |
+| https://www.honorhealth.com/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY | injection_flagged | hidden_text_covered: p8: COPY |
 | https://www.hshs.org/patients/billing/financial-assistance | not_policy | that document doesn't look like a financial assistance policy |
+| https://hughchatham.org/patient-visitor-guide/financial-assistance/ | injection_flagged | hidden_text_covered: p4: COPY |
 | https://www.umms.org/rehab/patients-visitors/for-patients/financial-assistance-and-billing | no_pdf_link | no financial assistance policy found on that page |
 | https://larabida.org/Financial-Assistance | not_policy | that document doesn't look like a financial assistance policy |
 | https://www.unclenoir.org/patients-visitors/billing-financial-assistance/ | http_error | the website returned HTTP 403 |
@@ -77,6 +85,7 @@ Generated 2026-11-24T12:17:46+00:00 · commit a6985d3+uncommitted · reader: liv
 | https://www.mlkch.org/HOSPITAL-BILLS | not_policy | that document doesn't look like a financial assistance policy |
 | https://www.umms.org/midtown/patients-visitors/for-patients/financial-assistance-and-billing | no_pdf_link | no financial assistance policy found on that page |
 | https://www.medstarhealth.org/MSMHC | no_pdf_link | no financial assistance policy found on that page |
+| https://memorial.health/FINANCIAL/ASSISTANCE | injection_flagged | hidden_text_color: p1: MISSION PURPOSE POLICY; p2: DEFINITIONS |
 | https://www.mhtlc.org/patients-visitors/financial-assistance/ | http_error | the website returned HTTP 403 |
 | https://pineville.continuecare.org/FOR-FAMILIES/FINANCIAL-ASSISTANCE/ | http_error | the website returned HTTP 403 |
 | https://www.meritushealth.com/ABOUT/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/ | no_pdf_link | no financial assistance policy found on that page |
@@ -98,6 +107,7 @@ Generated 2026-11-24T12:17:46+00:00 · commit a6985d3+uncommitted · reader: liv
 | https://www.rrh.org/ | no_pdf_link | no financial assistance policy found on that page |
 | https://www.roselandhospitaltalks.org/PATIENTS | no_pdf_link | no financial assistance policy found on that page |
 | https://www.cottagehealth.org/billing/financial-assistance/ | http_error | the website returned HTTP 403 |
+| https://www.scripps.org/patients-and-visitors/help-paying-your-bill | injection_flagged | hidden_text_color: p1: Scripps Financial Assistance Notice and Policy Plain Languag |
 | https://www.sentara.com/BILLING/FINANCIAL-ASSISTANCE | no_pdf_link | no financial assistance policy found on that page |
 | https://www.sharp.com/patient/billing/financial-assistance.cfm | http_404 | the website returned HTTP 404 |
 | https://www.silvercross.org/Patient-Family/After-Visit/Financial-Assistance | http_error | the website returned HTTP 403 |
@@ -134,14 +144,11 @@ Generated 2026-11-24T12:17:46+00:00 · commit a6985d3+uncommitted · reader: liv
 |---|---|---|---|---|
 | advocate-condell-medical-center-5968 | discounted care | 400 | [600] | possible_parse_issue (policy value under 0.8 confidence) |
 | advocate-sherman-hospital-7920 | discounted care | 400 | [600] | possible_parse_issue (policy value under 0.8 confidence) |
-| bayhealth-medical-center-inc-4318 | free care | 250 | [300] | possible_parse_issue (policy value under 0.8 confidence) |
-| bayhealth-medical-center-inc-4318 | discounted care | 250 | [350] | possible_parse_issue (policy value under 0.8 confidence) |
 | bon-secours-mercy-health-inc-1088 | discounted care | 400 | [200, 400] | system_vs_facility |
 | carlinville-area-hospital-association-5239 | free care | 200 | [125] | unexplained (needs a person) |
 | carondelet-health-6738 | free care | 200 | [250] | unexplained (needs a person) |
 | christus-spohn-health-system-corporation-9836 | discounted care | 300 | [400] | possible_parse_issue (policy value under 0.8 confidence) |
 | commonspirit-washington-f-k-a-franciscan-health-sy-4491 | free care | 200 | [300] | unexplained (needs a person) |
-| ferrell-hospital-community-foundation-4058 | free care | 125 | [200] | different_year (filing older than the policy) |
 | grancell-village-of-the-los-angeles-jewish-home-fo-1045 | free care | 200 | [100] | unexplained (needs a person) |
 | grancell-village-of-the-los-angeles-jewish-home-fo-1045 | discounted care | 400 | [350] | unexplained (needs a person) |
 | grossmont-hospital-corporation-9527 | free care | 400 | [200] | different_year (filing older than the policy) |

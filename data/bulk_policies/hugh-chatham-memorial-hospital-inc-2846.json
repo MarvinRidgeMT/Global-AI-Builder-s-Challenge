@@ -4,7 +4,25 @@
   "340097"
  ],
  "cost_usd": 0.02897,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": true,
+  "notes": [],
+  "reasons": [
+   "hidden_text_covered"
+  ],
+  "scanned_at": "2026-11-24T13:17:56+00:00",
+  "sha256_matches_read": true,
+  "spans": [
+   {
+    "page": 4,
+    "reason": "hidden_text_covered",
+    "text": "COPY"
+   }
+  ],
+  "status": "scanned",
+  "url": "https://hughchatham.org/wp-content/uploads/2026/07/Financial-Assistance-Policy-FAP.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://hughchatham.org/patient-visitor-guide/financial-assistance/",
  "final_url": "https://hughchatham.org/wp-content/uploads/2026/07/Financial-Assistance-Policy-FAP.pdf",

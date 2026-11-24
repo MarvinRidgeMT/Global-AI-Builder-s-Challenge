@@ -2,7 +2,13 @@
  "bytes": 231735,
  "cms_ids": [],
  "cost_usd": 0.04107,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "scanned_at": "2026-11-24T13:17:35+00:00",
+  "status": "not_scanned",
+  "url": "https://www.cityofhope.org/sites/www/files/2023-08/Financial Assistance Policy ENGLISH.pdf",
+  "why": "re-fetch failed: the website returned HTTP 403"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://cityofhope.org/LOCATIONS/LOS-ANGELES/INSURANCE-AND-FINANCIAL-OPTIONS/PRICING-BILLING-FINANCIAL",
  "final_url": "https://www.cityofhope.org/sites/www/files/2023-08/Financial Assistance Policy ENGLISH.pdf",

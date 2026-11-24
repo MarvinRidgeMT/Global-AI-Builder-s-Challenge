@@ -2,7 +2,17 @@
  "bytes": 186456,
  "cms_ids": [],
  "cost_usd": 0.03734,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:19+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://healthcare.ascension.org/-/media/healthcare/financial-assistance/illinois/fap/runningfile_ilchi_english_financial-assistance-policy.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://healthcare.ascension.org/financial-assistance/illinois",
  "final_url": "https://healthcare.ascension.org/-/media/healthcare/financial-assistance/illinois/fap/runningfile_ilchi_english_financial-assistance-policy.pdf",

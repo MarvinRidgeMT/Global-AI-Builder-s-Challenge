@@ -4,7 +4,25 @@
   "140200"
  ],
  "cost_usd": 0.06786,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": true,
+  "notes": [],
+  "reasons": [
+   "hidden_text_color"
+  ],
+  "scanned_at": "2026-11-24T13:17:40+00:00",
+  "sha256_matches_read": true,
+  "spans": [
+   {
+    "page": 10,
+    "reason": "hidden_text_color",
+    "text": ". ."
+   }
+  ],
+  "status": "scanned",
+  "url": "https://www.endeavorhealth.org:443/sites/default/files/2025-07/financial-assistance-policy-english.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://endeavorhealth.org/patients-visitors/billing-insurance/financial-assistance",
  "final_url": "https://www.endeavorhealth.org:443/sites/default/files/2025-07/financial-assistance-policy-english.pdf",

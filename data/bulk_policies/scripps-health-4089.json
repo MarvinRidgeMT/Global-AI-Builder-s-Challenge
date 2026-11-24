@@ -6,7 +6,25 @@
   "050424"
  ],
  "cost_usd": 0.02197,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": true,
+  "notes": [],
+  "reasons": [
+   "hidden_text_color"
+  ],
+  "scanned_at": "2026-11-24T13:18:30+00:00",
+  "sha256_matches_read": true,
+  "spans": [
+   {
+    "page": 1,
+    "reason": "hidden_text_color",
+    "text": "Scripps Financial Assistance Notice and Policy Plain Language Summary"
+   }
+  ],
+  "status": "scanned",
+  "url": "https://www.scripps.org/sparkle-assets/documents/financial-assistance-policy-summary-english.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.scripps.org/patients-and-visitors/help-paying-your-bill",
  "final_url": "https://www.scripps.org/sparkle-assets/documents/financial-assistance-policy-summary-english.pdf",

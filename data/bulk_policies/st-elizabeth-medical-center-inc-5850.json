@@ -7,7 +7,17 @@
   "181311"
  ],
  "cost_usd": 0.03607,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:33+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.stelizabeth.com/docs/default-source/pay-my-bill/documents/2024/2024-financial-assistance-policy-for-website-2024-04-30.pdf?sfvrsn=fd5dee72_2"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://www.stelizabeth.com/care/pay-my-bill/",
  "final_url": "https://www.stelizabeth.com/docs/default-source/pay-my-bill/documents/2024/2024-financial-assistance-policy-for-website-2024-04-30.pdf?sfvrsn=fd5dee72_2",

@@ -3,7 +3,13 @@
   "053302"
  ],
  "cost_usd": 0.02082,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "scanned_at": "2026-11-24T13:17:32+00:00",
+  "status": "not_scanned",
+  "url": "https://www.chla.org/patients/help-paying-your-bill",
+  "why": "re-fetch failed: the website returned HTTP 403"
+ },
  "extraction_warnings": [
   "read from a web page, not a PDF"
  ],

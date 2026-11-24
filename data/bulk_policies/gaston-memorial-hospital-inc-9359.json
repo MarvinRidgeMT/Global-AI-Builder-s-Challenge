@@ -2,7 +2,17 @@
  "bytes": 165478,
  "cms_ids": [],
  "cost_usd": 0.01861,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:44+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://caromonthealth.org/media/mn0nr1j1/charity_financial-assistance-policy_plain-language_website.pdf"
+ },
  "extraction_warnings": [],
  "fetched_url": "https://caromonthealth.org/patients-visitors/financial-assistance/",
  "final_url": "https://caromonthealth.org/media/mn0nr1j1/charity_financial-assistance-policy_plain-language_website.pdf",

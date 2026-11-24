@@ -4,7 +4,17 @@
   "210008"
  ],
  "cost_usd": 0.06065,
- "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:08+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://mdmercy.com/-/media/files/about-mercy/policies-and-documents/mmc-policy-and-procedure-patient-finanical-services-financial-assistance-policy-revised-april-2026-f.pdf"
+ },
  "extraction_warnings": [
   "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable"
  ],
