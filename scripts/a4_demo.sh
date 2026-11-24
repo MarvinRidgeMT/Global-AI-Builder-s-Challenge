@@ -47,6 +47,11 @@ esac
 if [[ -n "${PYTHON:-}" ]]; then PY="$PYTHON"
 elif [[ -x "$REPO/.venv/bin/python" ]]; then PY="$REPO/.venv/bin/python"
 else PY="$(command -v python3)"; fi
+# The tests run from a temporary folder, so a relative path like .venv/bin/python must be made absolute first.
+if [[ "$PY" != /* ]]; then
+  PY="$(cd "$(dirname "$PY")" 2>/dev/null && pwd)/$(basename "$PY")" || PY=""
+fi
+[[ -x "$PY" ]] || { echo "can't find that Python: ${PYTHON:-}" >&2; exit 1; }
 
 if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
   B=$'\033[1m'; DIM=$'\033[2m'; RED=$'\033[31m'; GRN=$'\033[32m'; CYN=$'\033[36m'; R=$'\033[0m'

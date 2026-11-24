@@ -217,6 +217,18 @@ runs it on the fix (it passes). `scripts/a4_demo.sh ocr-money` does the same for
   policies, 30/30 runs) next to the old column (3/5 kept), and future runs save per-run values so the count is exact.
 - Commit: `c8d1144` (PR #4)
 
+### 15. The A4 demo failed when run exactly as the shot list says
+- Date: 2026-11-24
+- Tool: Claude Code (Claude Opus 5.5)
+- What the AI produced: `scripts/a4_demo.sh` (entry 13) and the shot list in `docs/VIDEO_SHOTS.md`, which says to run
+  `PYTHON=.venv/bin/python scripts/a4_demo.sh`.
+- How it was checked: after merging everything to `main`, ran the command word for word from the shot list.
+- What the check found: "could not run the test (pytest exit 127)". The script runs each test from a temporary folder,
+  so a relative Python path no longer pointed anywhere. Entry 13's check had used an absolute path, so it missed this.
+- Decision: **changed**: the script makes the path absolute before changing folders and refuses a path that doesn't
+  exist. Re-ran with a relative path, an absolute path, the default `.venv` and a bad path.
+- Commit: `3f18b13`
+
 ---
 
 ## The team's own story from the original build weekend
