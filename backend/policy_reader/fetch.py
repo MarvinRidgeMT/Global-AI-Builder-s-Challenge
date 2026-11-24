@@ -22,6 +22,8 @@ TIMEOUT_SECONDS = 20.0
 MAX_BYTES = 25 * 1024 * 1024
 MAX_REDIRECTS = 5
 PDF_LINK_WORDS = ("financial", "assistance", "charity", "fap")
+NOT_POLICY_LINK_RE = re.compile(r"applica|(?<![a-z])forms?(?![a-z])|(?<![a-z])apply(?![a-z])")  # not "information"
+SUMMARY_LINK_RE = re.compile(r"summary|plain[-_ ]?language|(?<![a-z])pls(?![a-z])")
 POLICY_WORDS = ("financial assistance", "charity care", "poverty", "fpl", "discount", "uninsured")
 MIN_HTML_POLICY_CHARS = 1500
 USER_AGENT = "BillBack-policy-reader/0.2 (charity-care prototype)"
@@ -120,11 +122,22 @@ def _get_capped(client: httpx.Client, url: str, deadline: float | None = None) -
     raise FetchError("too many redirects", "fetch_failed")
 
 
+def _link_score(href: str) -> int:
+    """Higher = more likely the policy itself. Pages often list the application form or a summary first."""
+    low = href.lower()
+    score = sum(word in low for word in PDF_LINK_WORDS)
+    score += 3 if "polic" in low else 0
+    score -= 3 if NOT_POLICY_LINK_RE.search(low) else 0
+    score -= 1 if SUMMARY_LINK_RE.search(low) else 0
+    return score
+
+
 def _find_policy_pdf_link(html: str, base_url: str) -> Optional[str]:
-    for href in _HREF_RE.findall(html):
-        if any(word in href.lower() for word in PDF_LINK_WORDS):
-            return urljoin(base_url, html_lib.unescape(href))
-    return None
+    candidates = [h for h in _HREF_RE.findall(html) if any(word in h.lower() for word in PDF_LINK_WORDS)]
+    if not candidates:
+        return None
+    best = max(candidates, key=_link_score)  # max() keeps the first of equal scores (page order)
+    return urljoin(base_url, html_lib.unescape(best))
 
 
 class _TextOnly(HTMLParser):
