@@ -226,6 +226,8 @@
   "err.pdf_empty": "That PDF has no text we can read.",
   "err.too_short": "That document is too short to be a full policy.",
   "err.not_policy": "That doesn't look like a financial assistance policy.",
+  "err.too_many_pages": "That PDF has more than 30 pages. Send only the pages you need, or take a photo of the bill.",
+  "err.pdf_active_content": "That PDF has scripts or other files inside it, so we won't open it. Try a photo or a plain PDF.",
   "err.ai_unavailable": "Our reader is busy right now. Try again in a minute.",
   "err.ai_invalid": "We couldn't make sense of that document.",
   "err.server_error": "Something went wrong on our side. Try again in a minute.",

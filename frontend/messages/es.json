@@ -226,6 +226,8 @@
   "err.pdf_empty": "Ese PDF no tiene texto que podamos leer.",
   "err.too_short": "Ese documento es demasiado corto para ser una política completa.",
   "err.not_policy": "Eso no parece una política de asistencia financiera.",
+  "err.too_many_pages": "Ese PDF tiene más de 30 páginas. Envíe solo las páginas que necesita, o tome una foto de la factura.",
+  "err.pdf_active_content": "Ese PDF tiene programas u otros archivos adentro, así que no lo abriremos. Pruebe con una foto o un PDF sencillo.",
   "err.ai_unavailable": "Nuestro lector está ocupado en este momento. Intenta de nuevo en un minuto.",
   "err.ai_invalid": "No pudimos entender ese documento.",
   "err.server_error": "Algo falló de nuestro lado. Intenta de nuevo en un minuto.",

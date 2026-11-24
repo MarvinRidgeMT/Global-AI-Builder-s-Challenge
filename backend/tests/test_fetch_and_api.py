@@ -5,6 +5,7 @@ from backend import app as app_module
 from backend.policy_reader import fetch
 from backend.policy_reader.reader import ReadResult
 from backend.policy_reader.schema import PolicyRules
+from backend.tests.pdf_factory import make_pdf
 from backend.tests.test_policy_reader import FIXTURE
 
 
@@ -35,7 +36,8 @@ def test_api_rejects_bad_content_type():
 def test_api_upload_returns_rules_envelope(monkeypatch):
     rules = PolicyRules.model_validate_json(FIXTURE.read_text())
     monkeypatch.setattr(app_module, "read_policy", lambda pdf, **kw: ReadResult(rules=rules, cached=True, seconds=0.0))
-    resp = client.post("/api/policy/read", files={"file": ("p.pdf", b"%PDF-1.4 fake", "application/pdf")})
+    pdf = make_pdf(["Financial assistance policy"])  # a real (tiny) PDF: uploads are checked before reading (S5)
+    resp = client.post("/api/policy/read", files={"file": ("p.pdf", pdf, "application/pdf")})
     body = resp.json()
     assert resp.status_code == 200 and body["success"] is True
     assert body["data"]["rules"]["free_care"]["fpl_max_percent"] == 200

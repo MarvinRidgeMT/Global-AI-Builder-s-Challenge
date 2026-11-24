@@ -73,7 +73,27 @@ Status: in progress.
 
 #### S5 uploads + privacy logs (`sec/s5-uploads`)
 
-Status: in progress.
+Status: PR open. `backend/security/uploads.py`:
+
+- `sniff(data) -> "jpeg" | "png" | "heif" | "webp" | "pdf" | None`: the type from the bytes; the file name and the
+  browser's Content-Type are ignored everywhere (bills and policy uploads).
+- `check_bill_upload(data)`, `check_policy_pdf(data)`, `check_pdf(data, allow_attachments=)` raise
+  `UploadRejected(message, code)`; `strip_pdf_metadata(data)` drops `/Info` + XMP before a bill PDF goes to the model.
+- Constants: `uploads.MAX_PDF_PAGES = 30` (bills, policy uploads, policy links; the longest curated policy is 19 pages),
+  `image_prep.MAX_IMAGE_PIXELS = 60_000_000` (checked from the header before decoding). Photos are re-encoded from
+  pixels only: no EXIF/GPS, XMP, ICC or JPEG comment reaches the model (main already dropped EXIF, but **kept the JPEG
+  comment**; fixed).
+- New error codes (EN + ES `err.*`): `too_many_pages` (413), `pdf_active_content` (422: JavaScript on any PDF, or an
+  attachment on a bill). Password-protected PDFs → existing `pdf_encrypted`; damaged policy PDFs keep `pdf_empty`.
+- `backend/security/log_policy.py`: pdfminer/pdfplumber/pypdf loggers pinned to WARNING. **Finding:** at DEBUG,
+  pdfminer wrote a text bill's patient name, address and account number into the log.
+- **Rubric session:** `eval/results/privacy_logs.json` (from `eval/privacy_logs.py`, also a step in `run_all.py`): the
+  whole flow on fictional data with the root logger at DEBUG, 12 steps, 0 leaks. For RESULTS and the Trust page (U3).
+- **Engineering session (MCP/API):** call `uploads.check_bill_upload` / `check_policy_pdf` on any new upload route.
+- After PR #2: the insurance-statement (EOB) reader should use `uploads.check_pdf(..., allow_attachments=False)` and
+  `MAX_PDF_PAGES` instead of its own 30-page constant.
+- Video: none (write-up line: "photos are stripped of GPS/camera data before the AI sees them; 0 patient values in
+  logs at DEBUG").
 
 #### S6 SECURITY.md + threat model (`sec/s6-docs`)
 

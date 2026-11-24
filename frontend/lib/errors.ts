@@ -17,6 +17,8 @@ export const ERROR_CODES = [
   "pdf_empty",
   "too_short",
   "not_policy",
+  "too_many_pages",
+  "pdf_active_content",
   "ai_unavailable",
   "ai_invalid",
   "server_error",
@@ -56,6 +58,8 @@ const UNREADABLE: readonly string[] = [
   "pdf_empty",
   "too_short",
   "not_policy",
+  "too_many_pages",
+  "pdf_active_content",
   "ai_invalid",
   "bad_file",
   "too_large",
@@ -76,6 +80,14 @@ export function liveActions(code: string | null): LiveAction[] {
 }
 
 /** Bill-read failures where sending the same file again can't help: pick another file instead. */
+const FILE_PROBLEMS: readonly string[] = [
+  "bad_file",
+  "too_large",
+  "demo_only",
+  "pdf_encrypted",
+  "too_many_pages",
+  "pdf_active_content",
+];
 export function isFileProblem(code: string | null): boolean {
-  return code === "bad_file" || code === "too_large" || code === "demo_only";
+  return code !== null && FILE_PROBLEMS.includes(code);
 }

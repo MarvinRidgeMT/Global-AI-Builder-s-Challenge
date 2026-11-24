@@ -49,3 +49,11 @@ test("file problems can't be fixed by sending the same file again", () => {
   assert.equal(isFileProblem("ai_unavailable"), false);
   assert.equal(isFileProblem(null), false);
 });
+
+test("refused PDFs (too many pages, scripts or attachments, locked) are file problems with a message", () => {
+  for (const code of ["too_many_pages", "pdf_active_content", "pdf_encrypted"]) {
+    assert.equal(isFileProblem(code), true, code);
+    assert.equal(errorKey({ code, kind: "rejected" }), `err.${code}`);
+    assert.equal(liveActions(code)[0], "manual", code);
+  }
+});

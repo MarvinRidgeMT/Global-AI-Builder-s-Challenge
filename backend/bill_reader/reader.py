@@ -18,6 +18,8 @@ from backend.policy_reader.llm_clients import ModelClient, PolicyReaderError, Pr
 
 from backend.llm_retry import BILL_TOTAL_TIMEOUT_S, generate_with_retry
 
+from backend.security import uploads
+
 from . import image_prep, quality, validate
 from .schema import BillField, BillModelOutput, bill_strict_schema
 
@@ -26,13 +28,17 @@ log = logging.getLogger(__name__)
 PROMPT_PATH = Path(__file__).resolve().parents[1] / "prompts" / "bill_reader.md"
 MAX_BILL_BYTES = 15 * 1024 * 1024
 TEXT_PDF_MIN_CHARS = 50
-IMAGE_TYPES = {"image/jpeg", "image/jpg", "image/png", "image/heic", "image/heif", "image/webp"}
+TEXT_PDF_PAGES = 5  # a bill's five fields are on its first pages; uploads.MAX_PDF_PAGES caps the file itself
 WEAK_FIELD_CONFIDENCE = 0.5
 MAX_WEAK_FIELDS = 2  # more than this missing or under 0.5 -> "we couldn't read this photo clearly"
 
 
 class BillReadError(ValueError):
-    """The upload can't be read as a bill. Message is safe to show users."""
+    """The upload can't be read as a bill. Message is safe to show users; `code` is a backend/errors.py code."""
+
+    def __init__(self, message: str, code: str = "bad_file"):
+        super().__init__(message)
+        self.code = code
 
 
 @dataclass(frozen=True)
@@ -71,22 +77,20 @@ class BillResult:
 def _pdf_text(data: bytes) -> str:
     try:
         with pdfplumber.open(io.BytesIO(data)) as pdf:
-            return "\n".join((page.extract_text() or "") for page in pdf.pages[:5])
+            return "\n".join((page.extract_text() or "") for page in pdf.pages[:TEXT_PDF_PAGES])
     except Exception as exc:  # pdfplumber raises many types on corrupt files
         raise BillReadError("could not open that PDF") from exc
 
 
-def _build_prompt(data: bytes, content_type: str) -> tuple[PromptInput, Optional[str]]:
-    """Return the prompt and, for text PDFs, the text used for value checks."""
+def _build_prompt(data: bytes, kind: uploads.Kind) -> tuple[PromptInput, Optional[str]]:
+    """Return the prompt and, for text PDFs, the text used for value checks. `kind` comes from the file's bytes."""
     base = PromptInput(instructions=PROMPT_PATH.read_text(), policy_text="", strict_schema=bill_strict_schema(),
                        loose_schema=bill_strict_schema())
-    if data.startswith(b"%PDF"):
+    if kind == "pdf":
         text = _pdf_text(data)
         if len(text.strip()) >= TEXT_PDF_MIN_CHARS:
             return dataclasses.replace(base, policy_text=f"=== BILL TEXT ===\n{text}"), text
-        return dataclasses.replace(base, pdf_bytes=data), None
-    if content_type.lower() not in IMAGE_TYPES:
-        raise BillReadError("upload a photo (JPG/PNG/HEIC) or a PDF of the bill")
+        return dataclasses.replace(base, pdf_bytes=uploads.strip_pdf_metadata(data)), None
     try:
         part = image_prep.prepare_image(data)
     except image_prep.ImageError as exc:
@@ -106,14 +110,20 @@ def _describe_invalid(exc: ValidationError | json.JSONDecodeError) -> str:
     return f"{len(parts)} schema error(s): " + "; ".join(parts)
 
 
-def read_bill(data: bytes, content_type: str, *, client: Optional[ModelClient] = None) -> BillResult:
+def read_bill(data: bytes, content_type: str = "", *, client: Optional[ModelClient] = None) -> BillResult:
+    """`content_type` is the browser's claim and is ignored: the type comes from the bytes (uploads.sniff).
+    Raises BillReadError (with an error code) for files we refuse or can't read."""
     if not data:
         raise BillReadError("the file is empty")
     if len(data) > MAX_BILL_BYTES:
         raise BillReadError("file is larger than 15 MB")
     start = time.perf_counter()
-    prompt, pdf_text = _build_prompt(data, content_type)
-    photo_quality = quality.NOT_CHECKED if data.startswith(b"%PDF") else quality.check_image(data)
+    try:
+        kind = uploads.check_bill_upload(data)
+        prompt, pdf_text = _build_prompt(data, kind)
+    except uploads.UploadRejected as exc:
+        raise BillReadError(str(exc), exc.code) from exc
+    photo_quality = quality.NOT_CHECKED if kind == "pdf" else quality.check_image(data)
     client = client or default_client()
 
     deadline = time.monotonic() + BILL_TOTAL_TIMEOUT_S  # one budget for the read and its schema retry

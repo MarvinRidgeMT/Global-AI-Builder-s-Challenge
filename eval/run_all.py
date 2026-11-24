@@ -73,6 +73,7 @@ def run_steps(offline: bool, runs: int) -> dict[str, Optional[str]]:
         errors["repeat"] = _step("repeat runs", _main_of("repeat_runs"), ["--runs", str(runs)])
     errors["grounding"] = _step("policy grounding + accuracy", _main_of("policy_grounding"), [])
     errors["households"] = _step("households end to end", _main_of("run_households"), [])
+    errors["privacy_logs"] = _step("privacy: no patient values in logs (S5)", _main_of("privacy_logs"), [])
     if load_result("live_mode_check") is None:
         errors["live_mode"] = _step("live mode check", _main_of("live_mode_check"), [])
     return errors
