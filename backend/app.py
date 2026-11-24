@@ -25,7 +25,7 @@ from backend.eob_reader.compare import BillSnapshot, reconcile
 from backend.eob_reader.letters import build_insurance_letter
 from backend.eob_reader.schema import EobDocument
 from backend.eligibility import eligibility_result_to_api_response, load_fpl_table_from_json, run_eligibility
-from backend import live_session, manual_policy, rate_limit
+from backend import live_session, manual_policy, rate_limit, schedule_h_policy
 from backend.policy_reader import grounding
 from backend.policy_reader.extract_text import DocumentError
 from backend.policy_reader.fetch import MAX_BYTES, FetchError, fetch_policy
@@ -186,6 +186,26 @@ def policy_manual(req: ManualPolicyRequest, request: Request) -> dict[str, Any]:
     rules = manual_policy.build(req.hospital_name, req.state, req.free_max_percent, req.discount_max_percent)
     slug = live_session.put(manual_policy.slug_for(rules), rules)
     return _envelope(_policy_payload(rules, slug, source="manual", cached=False, seconds=0.0, beta=False))
+
+
+class EstimateRequest(BaseModel):
+    ccn: str = Field(..., min_length=6, max_length=6, pattern=r"^[0-9A-Z]{6}$")
+    hospital_name: str = Field(..., min_length=2, max_length=200)
+    state: str = Field(..., min_length=2, max_length=2)
+
+
+@app.post("/api/policy/estimate")
+def policy_estimate(req: EstimateRequest, request: Request) -> dict[str, Any]:
+    """Rules from the hospital's own IRS Schedule H filing, for a hospital whose policy we haven't read (an estimate,
+    labeled as such). Memory only. Off unless IRS_ESTIMATES=1 (TODO(team, B): OK the adapter first)."""
+    rate_limit.check(request, "policy_manual")
+    record = schedule_h_policy.record_for(req.ccn) if schedule_h_policy.enabled() else None
+    if record is None:
+        raise AppError("not_found", "no IRS-filing estimate for this hospital")
+    rules = schedule_h_policy.build(record, req.hospital_name, req.state)
+    slug = live_session.put(schedule_h_policy.slug_for(rules), rules)
+    payload = _policy_payload(rules, slug, source="irs_filing", cached=False, seconds=0.0, beta=False)
+    return _envelope({**payload, "estimate": schedule_h_policy.estimate_payload(record)})
 
 
 @app.post("/api/bill/read")
