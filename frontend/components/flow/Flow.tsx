@@ -263,9 +263,8 @@ function FlowInner() {
       setBill({ fields: pendingFields ?? EMPTY_FIELDS, hospital });
       setBillFromPolicy(true);
       // S1: the policy we just read may carry text aimed at the AI; the evidence map warns about it on the result.
-      // (`injection` is on POST /api/policy/read once #23 merges; until then it's simply absent.)
       policyJob?.promise.then(
-        (data) => setPolicyInjection((data as { injection?: InjectionFlag | null }).injection ?? null),
+        (data) => setPolicyInjection(data.injection ?? null),
         () => setPolicyInjection(null),
       );
       go("questions");
