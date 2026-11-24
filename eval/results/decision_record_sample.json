@@ -1,0 +1,164 @@
+{
+  "schema": "billback.decision-record/1",
+  "created_at": "2026-11-24T05:16:53+00:00",
+  "note": "Built in your browser from your result. BillBack did not save it or send it anywhere.",
+  "inputs": {
+    "household_size": 3,
+    "annual_income": 45000,
+    "state": "WI",
+    "confirmed_by": "patient",
+    "bill": {
+      "hospital_name": "Lakeside Pretend Medical Center (fictional)",
+      "amount_due": "$4,812.00",
+      "service_date": "03/14/2026",
+      "account_number_last4": "8213"
+    }
+  },
+  "how_to_verify": "python scripts/verify_decision.py <this file>",
+  "decision": {
+    "schema": "billback.decision/1",
+    "decided_at": "2026-11-24T05:16:53+00:00",
+    "status": "likely_free",
+    "rule": {
+      "percent_of_fpl": 164.71,
+      "percent_text": "165%",
+      "kind": "income_limit",
+      "tier_id": "free",
+      "tier_type": "free",
+      "op": "<=",
+      "threshold_percent": 200.0,
+      "text": "165% ≤ 200% → likely free"
+    },
+    "tiers_checked": [
+      {
+        "tier_id": "free",
+        "type": "free",
+        "threshold_percent": 200.0,
+        "op": "<=",
+        "income_qualifies": true,
+        "qualifies": true,
+        "missing": []
+      }
+    ],
+    "inputs": {
+      "household_size": 3,
+      "annual_income": 45000.0,
+      "state": "WI"
+    },
+    "policy": {
+      "slug": "marshfield-clinic-health-system",
+      "hospital_name": "Marshfield Clinic Health System",
+      "source_url": "https://www.marshfieldclinic.org/-/media/marshfieldclinic/files/shared/financial-assistance-policy-english.pdf",
+      "retrieved_at": "2026-11-22",
+      "sha256": "e23ca69e61134c7a90942a92571e137f2c93adf42a4b51100e78488ed81af60e",
+      "sha256_short": "e23ca69e6113",
+      "rules_sha256": "3b2a13fdfbba21fd7e74c2b06f583169f3a333a8f25b7dac1085a6afbbb3e2c9",
+      "page_count": 17,
+      "rules": {
+        "schema_version": "1.0",
+        "hospital_name": "Marshfield Clinic Health System",
+        "hospital_state": "WI",
+        "source": {
+          "url": "https://www.marshfieldclinic.org/-/media/marshfieldclinic/files/shared/financial-assistance-policy-english.pdf",
+          "sha256": "e23ca69e61134c7a90942a92571e137f2c93adf42a4b51100e78488ed81af60e",
+          "retrieved_at": "2026-11-22",
+          "page_count": 17
+        },
+        "policy_effective_date": "7/2/2025",
+        "free_care": {
+          "fpl_max_percent": 200.0,
+          "evidence": {
+            "quote": "Free Care: The gross (undiscounted) charge amount for eligible services will be waived for applicants whose total Income is at or below 200% of the current federal poverty level, shown on Appendix A.",
+            "page": 6,
+            "confidence": 0.95,
+            "status": "stated",
+            "verified": true
+          }
+        },
+        "discount": {
+          "fpl_max_percent": 400.0,
+          "tiers": [
+            {
+              "fpl_min_percent": 201.0,
+              "fpl_max_percent": 300.0,
+              "discount_type": "percent_off",
+              "value": 75.0,
+              "description": "75% discount for income 201%-300% FPL per Appendix A table"
+            },
+            {
+              "fpl_min_percent": 301.0,
+              "fpl_max_percent": 400.0,
+              "discount_type": "percent_off",
+              "value": 65.0,
+              "description": "65% discount for income 301%-400% FPL per Appendix A table"
+            }
+          ],
+          "evidence": {
+            "quote": "Clinics (Marshfield Clinic- freestanding clinic locations | 100% | 75% | 65% |",
+            "page": 11,
+            "confidence": 0.85,
+            "status": "stated",
+            "verified": true
+          }
+        },
+        "asset_test": {
+          "applies": null,
+          "details": null,
+          "evidence": {
+            "quote": "",
+            "page": null,
+            "confidence": 0.8,
+            "status": "not_stated",
+            "verified": null
+          }
+        },
+        "residency": {
+          "required": true,
+          "area": "MCHS service area (State of Wisconsin and the Upper Peninsula of Michigan) for non-emergent medically necessary services; not required for emergency services",
+          "evidence": {
+            "quote": "Financial assistance is available for services required for an Emergency Medical Condition regardless of whether a patient resides within Marshfield Clinic Health System’s service area.",
+            "page": 5,
+            "confidence": 0.8,
+            "status": "stated",
+            "verified": true
+          }
+        },
+        "application_window": {
+          "days": 240,
+          "counted_from": "other",
+          "evidence": {
+            "quote": "MCHS will accept a financial assistance application for at least 240 days following the patient/guarantor’s first billing statement or as deemed reasonable.",
+            "page": 7,
+            "confidence": 0.85,
+            "status": "stated",
+            "verified": true
+          }
+        },
+        "income_basis": "fpl_percent",
+        "uses_income_table": false,
+        "insured_patients_eligible": true,
+        "presumptive_eligibility": "Presumptive eligibility grants 100% free care based on socio-economic factors such as means-tested program eligibility, homelessness, or low-income housing residency.",
+        "how_to_apply": "Mail or hand-deliver to Marshfield Clinic Health System Patient Financial Assistance Center, 3Q4 1000 North Oak Avenue, Marshfield, WI 54449; phone 1-800-782-8581, ext. 94475; application at https://marshfieldclinic.org/patient-resources/billing/financial-assistance",
+        "needs_human_review": false,
+        "review_fields": [],
+        "warnings": [
+          "Policy does not explicitly mention an asset test; only qualified health accounts (HSA/FSA) are expected to be used, and account statements may be requested as income documentation.",
+          "Counted from first billing statement (not specifically post-discharge); window is 'at least' 240 days.",
+          "Catastrophic cap: 100% discount on guarantor balances exceeding 10% of income when at or below 600% FPL.",
+          "Appendix A table header reads 'Less than or equal to 100-200%'; free care at or below 200% FPL taken from section 3.5.",
+          "Many outside provider groups are not covered by this policy (Appendix C).",
+          "Non-emergency residency rule depends on primary residence relative to service area and nature of care; not a flat requirement."
+        ]
+      }
+    },
+    "versions": {
+      "engine_version": "7ac44ee234cb",
+      "engine_source_sha256": "5b7cfb50cf62fb219019944cc0568f29c7b709171f7bd0a3ddb6b18468d07816",
+      "rules_schema_version": "1.0",
+      "reader_model": null,
+      "fpl_year": 2026,
+      "fpl_source_url": "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines",
+      "fpl_table_sha256": "b4fc7000acf2974ae02030f7a3415427121564063bd54b49825fe2114da22454"
+    }
+  }
+}

@@ -20,6 +20,7 @@ import {
   type EligibilityStatus,
 } from "@/lib/types";
 import type { Benefits } from "./BenefitsQuestion";
+import { DecisionRecordLink } from "./DecisionRecord";
 import { IncomeSlider } from "./IncomeSlider";
 import { InsuranceReview } from "./InsuranceReview";
 import { PolicyReceipt } from "./PolicyReceipt";
@@ -329,6 +330,7 @@ function Verdict({
           fpl_year: data.fpl_year ?? null,
         },
         lang: lang === "es" ? "es" : "en",
+        state: data.decision?.inputs.state ?? bill.hospital.state,
       });
       onPacketDownloaded?.();
       setPacket("done");
@@ -501,7 +503,7 @@ function Verdict({
 
       {!sample && <MedicaidReferral state={bill.hospital.state} percentOfFpl={data.percent_of_fpl} />}
 
-      {!sample && <FollowUpKit bill={bill} onAppeal={() => getPacket("appeal")} />}
+      {!sample && <FollowUpKit bill={bill} decision={data.decision} onAppeal={() => getPacket("appeal")} />}
 
       {navigator && onNavigatorDownloaded && (
         <NavigatorPanel cases={navigatorCases} onDownloaded={onNavigatorDownloaded} />
@@ -563,6 +565,10 @@ function Verdict({
         </p>
       )}
       <PacketStatus key={packet} state={packet} onRetry={() => getPacket(lastKind)} />
+
+      {data.decision && !sample && (
+        <DecisionRecordLink decision={data.decision} bill={bill} household={household} income={income} />
+      )}
 
       {helpLine}
     </>

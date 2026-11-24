@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { downloadFollowUpLetter, type FollowUpLetterRequest } from "@/lib/api";
 import { useI18n, type MessageKey } from "@/lib/i18n";
-import type { ConfirmedBill } from "@/lib/types";
+import type { ConfirmedBill, Decision } from "@/lib/types";
 
 type Step = "applied" | "documents" | "decision" | "appeal";
 type DocumentKind = FollowUpLetterRequest["documents"][number];
@@ -18,11 +18,14 @@ export function FollowUpKit({
   bill,
   onAppeal,
   initialFailed = false,
+  decision,
 }: {
   bill: ConfirmedBill;
   onAppeal: () => Promise<void>;
   /** Start with the letter error showing (the /states page). */
   initialFailed?: boolean;
+  /** The result's decision: the letters then carry the same "How this was decided" block as the application. */
+  decision?: Decision;
 }) {
   const { t, lang } = useI18n();
   const [step, setStep] = useState<Step>("applied");
@@ -52,6 +55,10 @@ export function FollowUpKit({
         service_date: bill.fields.service_date,
         application_date: applicationDate,
         documents: kind === "more_documents" ? [...documents] : [],
+        decision_inputs: decision
+          ? { hospital_slug: decision.policy.slug, household_size: decision.inputs.household_size,
+              annual_income: decision.inputs.annual_income, state: decision.inputs.state }
+          : undefined,
       });
     } catch {
       setFailed(true);
