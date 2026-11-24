@@ -1,4 +1,4 @@
-"""Decode a bill photo in memory, fix EXIF rotation, shrink to <= 1600 px, re-encode as JPEG."""
+"""Decode a bill photo in memory, fix EXIF rotation, turn it upright, shrink to <= 1600 px, re-encode as JPEG."""
 
 from __future__ import annotations
 
@@ -7,6 +7,8 @@ import io
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from backend.policy_reader.llm_clients import ImagePart
+
+from . import orientation
 
 MAX_LONG_EDGE = 1600
 JPEG_QUALITY = 85
@@ -26,13 +28,19 @@ class ImageError(ValueError):
 
 
 def prepare_image(data: bytes) -> ImagePart:
+    return prepare_upright(data)[0]
+
+
+def prepare_upright(data: bytes) -> tuple[ImagePart, orientation.Rotation]:
+    """Decode, fix EXIF rotation, turn a sideways/upside-down page upright (orientation.py), shrink, re-encode."""
     try:
         img = Image.open(io.BytesIO(data))
         img = ImageOps.exif_transpose(img)
         img = img.convert("RGB")
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as exc:
         raise ImageError("could not read that image; try a JPG or PNG photo") from exc
+    img, rotation = orientation.upright(img)
     img.thumbnail((MAX_LONG_EDGE, MAX_LONG_EDGE))
     out = io.BytesIO()
     img.save(out, format="JPEG", quality=JPEG_QUALITY)
-    return ImagePart(data=out.getvalue(), media_type="image/jpeg")
+    return ImagePart(data=out.getvalue(), media_type="image/jpeg"), rotation

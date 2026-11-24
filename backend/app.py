@@ -7,18 +7,17 @@ import time
 from dataclasses import dataclass
 from typing import Any, Literal, Optional
 
-from fastapi import FastAPI, HTTPException, Request, Response, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, Response, UploadFile
 from starlette.formparsers import MultiPartParser
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
-
-import hashlib
 
 from backend import demo_mode, errors, fpl, hospital_form, packet, policies
 from backend.body_limit import BodyLimitMiddleware, BodyLimitState
 from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
+from backend.bill_reader import pages as bill_pages
 from backend.bill_reader import reader as bill_reader
 from backend.eligibility import eligibility_result_to_api_response, load_fpl_table_from_json, run_eligibility
 from backend import live_session, manual_policy, rate_limit
@@ -174,18 +173,23 @@ def policy_manual(req: ManualPolicyRequest, request: Request) -> dict[str, Any]:
 
 
 @app.post("/api/bill/read")
-async def bill_read(file: UploadFile) -> dict[str, Any]:
-    """Multipart 'file' (photo or PDF). Read into memory only; never saved."""
-    data = await file.read(bill_reader.MAX_BILL_BYTES + 1)
+async def bill_read(file: Optional[UploadFile] = File(None), files: Optional[list[UploadFile]] = File(None)) -> dict[str, Any]:
+    """Multipart 'file' (one photo or PDF) or 'files' (1-4 pages of one document). In memory only; never saved."""
+    uploads = ([file] if file else []) + list(files or [])
+    if not uploads:
+        raise AppError("bad_file", "add a photo or PDF of the bill")
+    if len(uploads) > bill_pages.MAX_FILES:
+        raise AppError("bad_file", f"add up to {bill_pages.MAX_FILES} pages at a time")
+    datas = [(await u.read(bill_reader.MAX_BILL_BYTES + 1), u.content_type or "") for u in uploads]
     if demo_mode.bill_cache_only():
-        hit = demo_mode.cached_bill(hashlib.sha256(data).hexdigest())
+        hit = demo_mode.cached_bill(demo_mode.upload_key([d for d, _ in datas]))
         if hit is None:
             raise AppError("demo_only", "demo mode: only the sample bills can be read right now")
         return _envelope({**hit, "cached": True})
-    if len(data) > bill_reader.MAX_BILL_BYTES:
+    if any(len(d) > bill_reader.MAX_BILL_BYTES for d, _ in datas):
         raise AppError("too_large", "file is larger than 15 MB")
     try:
-        result = await run_in_threadpool(bill_reader.read_bill, data, file.content_type or "")
+        result = await run_in_threadpool(bill_pages.read_pages, datas)
     except bill_reader.BillReadError as exc:
         raise AppError("bad_file", str(exc)) from exc
     except ModelUnavailable as exc:
