@@ -2,7 +2,7 @@
   "fields": {
     "hospital_name": {
       "value": "UCHEALTH",
-      "confidence": 0.97,
+      "confidence": 0.95,
       "note": "",
       "normalized": null
     },
@@ -20,7 +20,7 @@
     },
     "service_date": {
       "value": "08/03/2026",
-      "confidence": 0.97,
+      "confidence": 0.95,
       "note": "",
       "normalized": "2026-08-03"
     },
@@ -32,7 +32,7 @@
     }
   },
   "fields_to_confirm": [],
-  "seconds": 4.65,
+  "seconds": 4.41,
   "model": "claude-sonnet-5-5",
   "quality": {
     "ok": true,
@@ -47,7 +47,7 @@
   "weak_fields": [],
   "document": {
     "doc_type": "hospital_bill",
-    "doc_type_confidence": 0.85,
+    "doc_type_confidence": 0.8,
     "doc_type_evidence": "PATIENT STATEMENT",
     "sender_name": "UCHEALTH",
     "page_label": "Page 2 of 2",
@@ -135,6 +135,6 @@
     ]
   },
   "timings": {
-    "bill_read_s": 4.65
+    "bill_read_s": 4.41
   }
 }

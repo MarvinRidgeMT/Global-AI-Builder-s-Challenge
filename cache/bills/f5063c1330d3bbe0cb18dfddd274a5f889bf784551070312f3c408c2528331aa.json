@@ -3,7 +3,7 @@
     "hospital_name": {
       "value": null,
       "confidence": 0.0,
-      "note": "No hospital name on this page 2; no header visible.",
+      "note": "No hospital name on this page (page 2 of 2, no header).",
       "normalized": null
     },
     "hospital_address": {
@@ -34,9 +34,11 @@
   "fields_to_confirm": [
     "hospital_name",
     "hospital_address",
-    "service_date"
+    "amount_due",
+    "service_date",
+    "account_number"
   ],
-  "seconds": 3.79,
+  "seconds": 4.15,
   "model": "claude-sonnet-5-5",
   "quality": {
     "ok": true,
@@ -55,7 +57,7 @@
   ],
   "document": {
     "doc_type": "itemized_statement",
-    "doc_type_confidence": 0.6,
+    "doc_type_confidence": 0.7,
     "doc_type_evidence": "Itemized charges (continued)",
     "sender_name": "",
     "page_label": "Page 2 of 2",
@@ -108,7 +110,13 @@
     "notes": [
       "itemized_line"
     ],
-    "confirm": [],
+    "confirm": [
+      "hospital_name",
+      "hospital_address",
+      "amount_due",
+      "service_date",
+      "account_number"
+    ],
     "reasons": [
       "page labels ['Page 2 of 2']"
     ]
@@ -120,7 +128,7 @@
     "updown": 0.17
   },
   "timings": {
-    "bill_read_s": 3.79
+    "bill_read_s": 4.15
   },
   "pages": {
     "count": 1,

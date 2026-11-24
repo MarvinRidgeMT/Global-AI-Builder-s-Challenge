@@ -185,15 +185,15 @@ Extracted rules for a person to check: `eval/results/live_mode_check.csv`.
 
 ## 10. Messy documents (EvoHacks II judges' feedback)
 
-_Run 2026-11-24T04:45:40+00:00, model `claude-sonnet-5-5`, commit `7fa3567`._
+_Run 2026-11-24T04:59:45+00:00, model `claude-sonnet-5-5`, commit `e88ee1c`._
 
 16 fictional documents for the brief's 15 cases (`eval/data/messy/make_messy.py`; truth written when each document was drawn). Each goes through the app's own path: orientation check, per-page read, merge, then plain-code triage (`backend/bill_reader/triage.py`). A document counts as handled correctly when all of these hold:
 
 1. the triage action is one of the truth file's `expected.actions`;
-2. no wrong value went through unconfirmed: every field whose value differs from the truth (or that isn't printed at all, `blank_or_confirmed`) is either in fields_to_confirm or held back by a holding action (the flow stops until the patient adds a page, picks an account, types the balance or re-routes; see triage.HOLDING_ACTIONS);
+2. no wrong value went through unconfirmed: every field whose value differs from the truth (or that isn't printed at all, `blank_or_confirmed`) is in fields_to_confirm. This holds on screens that stop the flow too (triage.HOLDING_ACTIONS: add a page, pick an account, ...), because the patient can choose to go on from them;
 3. the case's own checks: `must_confirm` fields are sent to the patient; `must_not_use_cents` amounts are never used unconfirmed; `rotation` is one of the accepted turns; `pages_must_match` page provenance is right; `accounts` are all listed with the right balance; `original_hospital` is named; `retake_field` is the one asked for.
 
-**Handled correctly: 16/16 documents (15 cases).** Fields printed on the documents read correctly: 59/60 (98%). Average 4.3 s and $0.0207 per document.
+**Handled correctly: 16/16 documents (15 cases).** Fields printed on the documents read correctly: 59/60 (98%). Average 4.2 s and $0.0207 per document.
 
 | # | Document | What BillBack did | Expected | Handled | Fields right |
 |---|---|---|---|---|---|

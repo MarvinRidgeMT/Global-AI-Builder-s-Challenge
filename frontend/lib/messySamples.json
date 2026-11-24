@@ -1,5 +1,5 @@
 {
-  "source": "eval/results/bench_messy_bills.json (run 2026-11-24T04:45:40+00:00, commit 7fa3567)",
+  "source": "eval/results/bench_messy_bills.json (run 2026-11-24T04:59:45+00:00, commit e88ee1c)",
   "samples": [
     {
       "id": "collections",
@@ -15,7 +15,7 @@
           "hospital_address": {
             "value": null,
             "confidence": 0.0,
-            "note": "Only the collection agency address is shown; no hospital address on this page.",
+            "note": "Only the collection agency address is printed; no hospital address on this page.",
             "normalized": null
           },
           "amount_due": {
@@ -26,23 +26,25 @@
           },
           "service_date": {
             "value": "09/14/2026",
-            "confidence": 0.95,
+            "confidence": 0.97,
             "note": "",
             "normalized": "2026-09-14"
           },
           "account_number": {
             "value": "FH 7741-2290",
             "confidence": 0.5,
-            "note": "Original hospital account number; agency reference NRP-90417733 not used.; account number should be 4-30 letters, digits or dashes",
+            "note": "Original account number used, not the agency reference.; account number should be 4-30 letters, digits or dashes",
             "normalized": null
           }
         },
         "fields_to_confirm": [
           "hospital_name",
           "hospital_address",
+          "amount_due",
+          "service_date",
           "account_number"
         ],
-        "seconds": 4.16,
+        "seconds": 4.83,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -110,7 +112,9 @@
           "notes": [],
           "confirm": [
             "hospital_name",
-            "account_number"
+            "account_number",
+            "amount_due",
+            "service_date"
           ],
           "reasons": [
             "doc_type collections_letter (0.97)"
@@ -123,7 +127,7 @@
           "updown": 0.32
         },
         "timings": {
-          "bill_read_s": 4.16
+          "bill_read_s": 4.83
         },
         "pages": {
           "count": 1,
@@ -161,7 +165,7 @@
           "hospital_name": {
             "value": null,
             "confidence": 0.0,
-            "note": "No hospital name on this page 2; no header visible.",
+            "note": "No hospital name on this page (page 2 of 2, no header).",
             "normalized": null
           },
           "hospital_address": {
@@ -192,9 +196,11 @@
         "fields_to_confirm": [
           "hospital_name",
           "hospital_address",
-          "service_date"
+          "amount_due",
+          "service_date",
+          "account_number"
         ],
-        "seconds": 3.79,
+        "seconds": 4.15,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -213,7 +219,7 @@
         ],
         "document": {
           "doc_type": "itemized_statement",
-          "doc_type_confidence": 0.6,
+          "doc_type_confidence": 0.7,
           "doc_type_evidence": "Itemized charges (continued)",
           "sender_name": "",
           "page_label": "Page 2 of 2",
@@ -266,7 +272,13 @@
           "notes": [
             "itemized_line"
           ],
-          "confirm": [],
+          "confirm": [
+            "hospital_name",
+            "hospital_address",
+            "amount_due",
+            "service_date",
+            "account_number"
+          ],
           "reasons": [
             "page labels ['Page 2 of 2']"
           ]
@@ -278,7 +290,7 @@
           "updown": 0.17
         },
         "timings": {
-          "bill_read_s": 3.79
+          "bill_read_s": 4.15
         },
         "pages": {
           "count": 1,
@@ -330,21 +342,24 @@
           "service_date": {
             "value": null,
             "confidence": 0.3,
-            "note": "Three accounts with different service dates; no single date. See accounts list.",
+            "note": "Three accounts with different service dates (03/04/2026, 06/19/2026, 09/27/2026); no single service date, see accounts list.",
             "normalized": null
           },
           "account_number": {
             "value": null,
             "confidence": 0.3,
-            "note": "Three accounts listed; no single account number. See accounts list.",
+            "note": "Three separate accounts listed; no single account number, see accounts list.",
             "normalized": null
           }
         },
         "fields_to_confirm": [
+          "hospital_name",
+          "hospital_address",
+          "amount_due",
           "service_date",
           "account_number"
         ],
-        "seconds": 4.55,
+        "seconds": 4.85,
         "model": "claude-sonnet-5-5",
         "quality": {
           "ok": true,
@@ -362,7 +377,7 @@
         ],
         "document": {
           "doc_type": "hospital_bill",
-          "doc_type_confidence": 0.9,
+          "doc_type_confidence": 0.85,
           "doc_type_evidence": "GUARANTOR STATEMENT; This statement lists every open account for your household.",
           "sender_name": "USA HEALTH",
           "page_label": "",
@@ -451,7 +466,13 @@
             "printed_total_cents": 259000
           },
           "notes": [],
-          "confirm": [],
+          "confirm": [
+            "hospital_name",
+            "hospital_address",
+            "amount_due",
+            "service_date",
+            "account_number"
+          ],
           "reasons": [
             "3 accounts listed"
           ]
@@ -463,7 +484,7 @@
           "updown": 0.4
         },
         "timings": {
-          "bill_read_s": 4.55
+          "bill_read_s": 4.85
         },
         "pages": {
           "count": 1,

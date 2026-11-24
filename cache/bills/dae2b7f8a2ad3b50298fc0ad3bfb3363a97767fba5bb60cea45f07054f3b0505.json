@@ -21,21 +21,24 @@
     "service_date": {
       "value": null,
       "confidence": 0.3,
-      "note": "Three accounts with different service dates; no single date. See accounts list.",
+      "note": "Three accounts with different service dates (03/04/2026, 06/19/2026, 09/27/2026); no single service date, see accounts list.",
       "normalized": null
     },
     "account_number": {
       "value": null,
       "confidence": 0.3,
-      "note": "Three accounts listed; no single account number. See accounts list.",
+      "note": "Three separate accounts listed; no single account number, see accounts list.",
       "normalized": null
     }
   },
   "fields_to_confirm": [
+    "hospital_name",
+    "hospital_address",
+    "amount_due",
     "service_date",
     "account_number"
   ],
-  "seconds": 4.55,
+  "seconds": 4.85,
   "model": "claude-sonnet-5-5",
   "quality": {
     "ok": true,
@@ -53,7 +56,7 @@
   ],
   "document": {
     "doc_type": "hospital_bill",
-    "doc_type_confidence": 0.9,
+    "doc_type_confidence": 0.85,
     "doc_type_evidence": "GUARANTOR STATEMENT; This statement lists every open account for your household.",
     "sender_name": "USA HEALTH",
     "page_label": "",
@@ -142,7 +145,13 @@
       "printed_total_cents": 259000
     },
     "notes": [],
-    "confirm": [],
+    "confirm": [
+      "hospital_name",
+      "hospital_address",
+      "amount_due",
+      "service_date",
+      "account_number"
+    ],
     "reasons": [
       "3 accounts listed"
     ]
@@ -154,7 +163,7 @@
     "updown": 0.4
   },
   "timings": {
-    "bill_read_s": 4.55
+    "bill_read_s": 4.85
   },
   "pages": {
     "count": 1,
