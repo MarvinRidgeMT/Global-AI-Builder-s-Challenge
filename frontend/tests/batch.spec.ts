@@ -33,7 +33,7 @@ async function serveCachedReads(page: Page, first429For?: string) {
     const name = /filename="([^"]+)"/.exec(route.request().postDataBuffer()?.toString("latin1") ?? "")?.[1];
     if (first429For && name === first429For && !sent429) {
       sent429 = true;
-      return route.fulfill({ status: 429, headers: { "Retry-After": "1" },
+      return route.fulfill({ status: 429, headers: { "Retry-After": "4" },
         json: { detail: "too many requests", success: false, data: null, error: "too many requests", code: "rate_limited" } });
     }
     return route.fulfill({ json: cachedRead(fileBytes(route)) });
@@ -48,9 +48,15 @@ async function auditZero(page: Page, label: string) {
   expect(results.violations, `${label}: ${ids}`).toEqual([]);
 }
 
+/** Keyboard only: focus the control, make sure it really has focus (each step moves focus to its heading as it
+ * appears, and async content can re-render a control), then press Enter. */
 async function press(page: Page, name: string | RegExp) {
   const control = page.getByRole("button", { name });
-  await control.focus();
+  await expect(control).toBeEnabled();
+  await expect(async () => {
+    await control.focus();
+    await expect(control).toBeFocused({ timeout: 500 });
+  }).toPass({ timeout: 10_000 });
   await page.keyboard.press("Enter");
 }
 
@@ -84,6 +90,7 @@ test("batch mode: 8 sample bills -> triage table -> review one -> result in the 
 
   // Review opens the normal confirm flow for that bill.
   await press(page, "Review bill_01_clean.jpg");
+  await expect(page.getByText(/We think this is/)).toBeVisible(); // the hospital match has resolved
   await press(page, "Looks right");
   await expect(page.getByRole("heading", { name: "About the person you're helping" })).toBeVisible();
   await page.getByLabel("Yearly household income, before taxes").fill("20,000");
@@ -115,7 +122,7 @@ test("a 429 with Retry-After makes that row wait, then read; the rest of the bat
   await press(page, "Check several bills at once");
   await press(page, "Try a batch (8 sample bills)");
   const row = page.locator("tbody tr.batch-row").filter({ hasText: "bill_03_angled.jpg" });
-  await expect(row).toContainText("Busy, trying again in 1 s");
+  await expect(row).toContainText("Busy, trying again in 4 s", { timeout: 10_000 });
   await expect(page.getByText("All 8 bills read. Open each one to confirm it and see the result.")).toBeVisible({ timeout: 30_000 });
   await expect(row).toContainText("Fort HealthCare");
 });
