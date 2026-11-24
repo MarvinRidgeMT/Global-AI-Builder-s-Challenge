@@ -82,7 +82,7 @@ Results (from `docs/RESULTS.md`; bills and households are fictional):
 | Policy income limits, AI reader vs. regex baseline | agree on 24/38 fields (19 policies); which is right: pending (no person-verified key yet) |
 | Repeat runs identical (5× each, 3 bills + 3 policies; values the app uses) | 30/30 runs; eligibility 15/15. Unseen live-mode hospitals (3× each): 6/9 runs; eligibility 9/9 |
 | Households correct end to end | 9/10 |
-| Tests | 695 passed, 5 skipped, 1 xfailed in 37.59s |
+| Tests | 904 passed, 5 skipped, 1 xfailed in 51.00s |
 
 Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
 
@@ -161,16 +161,29 @@ What changed, by day (generated from `git log`; regenerate with `python scripts/
 **2026-11-24**
 
 - `a626385` feat(security): shared PDF structure check (JavaScript, attachments, annotations, encryption)
+- `e9d459f` feat(security): shared PDF structure check (JavaScript, attachments, annotations, encryption)
 - `81e64c4` fix: judge IP-literal policy links by code, not the OS resolver
 - `371fa5d` eval(R3, V2): failure table (detection rule, message, tests; checks the tests exist); cost vs the $0.05 target; person vs BillBack line
+- `8624f73` feat(S5): upload hardening, metadata stripped before the model, no patient values in logs
+- `ce3f163` eval(S5): privacy_logs.json at 8624f73 (12 steps, 0 patient values in logs at DEBUG)
 - `b60315b` feat(S1): prompt-injection detector, visible-text-only reading, flagged docs go to the patient
 - `900ad3e` test: property-based tests on the rules engine (Hypothesis)
+- `04d6c2c` feat(S3): security headers on every page and API response; per-request CSP nonce
+- `8c70368` feat(S5): insurance-statement (EOB) uploads get the same checks as bills
+- `63690b6` eval(S5): privacy_logs.json at 8c70368 (14 steps incl. EOB reader, 0 leaks)
 - `c8ab3be` feat(S1): insurance statements scanned too; warning on bill, policy and insurance screens; proof
+- `e1c54d0` feat(S2): verifiable receipts + decision record anyone can replay
 - `86e25f2` test: R1 bill-read stub accepts the client argument from the R3 trigger
 - `3f18b13` fix(a4_demo): relative PYTHON path works (the shot list's own command failed with exit 127); RESULTS refreshed on main
+- `fba28ba` feat(S4): per-IP token buckets with Retry-After, daily AI spend cap and kill switch
 - `3173cf7` fix(S1): review findings — images, covered text, false positives, speed, cache, hook
 - `21adc7f` feat(E5.1): BillBack as an MCP server + OpenAPI docs at /api/docs
+- `1adfc99` feat(U1): evidence map on the result screen (bill → policy quote → coded rule → result)
+- `f4c3f09` fix(S3): review findings: 500s keep the headers, no API docs in production, upgrade-insecure-requests
+- `e8eeefc` fix(S4): review findings: junk uploads can't spend, worst-case holds, bounded IP table
+- `f7156d6` feat(U1): carry a live policy's injection flag to the result's evidence map
 - `ef73d04` fix(S1): the live-policy warning never reached the screen
+- `c9a8e9d` refactor(U1): PolicyReadData carries injection now that S1 is merged in
 - `3d6dd97` feat(R3): demo-only blurry sample and ?simulate=ai_down passthrough
 - `d77b954` feat(R1): saved-results badge driven only by the API's source/cached
 - `24a06f6` feat(R2,V3): 'Try sample 2' (Marshfield) and the 'All you need' line
@@ -184,8 +197,20 @@ What changed, by day (generated from `git log`; regenerate with `python scripts/
 - `9ddd21b` test: pick Spanish only after hydration (fixes a first-load flake)
 - `0811adf` fix(R2, R3): cap the live-PDF memory store by total bytes; blurry photo gets the real photo check in cache-only demo mode
 - `f8891f9` fix(states): close the prompt-injection section before the live-review one (rebase conflict)
+- `ad56a19` feat(irs): harvest latest Form 990 with Schedule H per EIN from IRS bulk XML (resumable, CRC-checked)
+- `03467e7` feat(irs): nationwide Schedule H facility dataset (2,284 orgs, 3,772 facilities) + shared parser
+- `442e421` fix(irs): link Section B by reporting-group letter first (FacilityNum is often a count); explicit Part I reader; fixture tests
+- `1bb6d00` feat(irs): conservative IRS->CMS link (2,105 CMS hospitals), estimate_for_cms lookup, coverage + link-check evals
+- `114e9a4` fix(irs): review findings: no lone-letter or count-as-line links, finite/positive percents only, checkboxes never a 1% limit, UTF-16 refused, stricter group-letter rule
+- `416f46b` eval(G1b): IRS filing vs the hospital's own read policy: 11/13 free, 5/8 discount; every disagreement listed
+- `da7f37b` eval(G1b): re-run on the reviewed IRS data
+- `2976c45` feat(G2): bulk-read 200 targeted policies with the live reader: 97 read, 103 failures listed, $4.15; IRS agreement 67/85 free, 59/81 discount
+- `eefcad1` feat(G2): run the S1 hidden-instruction detector on every bulk read; 8 flagged (all hidden text) excluded and listed: 89 read, 221 CMS hospitals
+- `b0acdfc` eval(G4): second independent check with the Citations API (plain-text call; code compares numbers and pages)
+- `2e7e775` eval(G4): Citations API second check on 82 policies: agrees 67/70 free, 55/68 discount, same page 127/138; $4.92
+- `8e2f233` eval(G4): exclude the 8 detector-flagged policies: agrees 61/64 free, 50/62 discount, same page 114/125 (spend still counted)
 
-Plus 41 docs, results and chore commits. Full list: `git log --since=2026-11-23 --no-merges`.
+Plus 51 docs, results and chore commits. Full list: `git log --since=2026-11-23 --no-merges`.
 <!-- changes:end -->
 
 ## AI disclosure
