@@ -294,6 +294,10 @@ async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[st
     `simulate=ai_down` only works with DEMO_TRIGGERS=1 (backend/demo_triggers.py): the real retry path, then ai_unavailable."""
     data = await file.read(bill_reader.MAX_BILL_BYTES + 1)
     outage = demo_triggers.client_for(simulate)
+    sample = demo_mode.ui_sample_bill(hashlib.sha256(data).hexdigest()) if outage is None else None
+    if sample is not None:  # the site's own sample bill: its saved reading, disclosed (R1), no model, no budget
+        paused = {"ai_paused": True} if spend.paused_reason() else {}  # S4: the UI still says AI is paused
+        return _envelope({**sample, "cached": True, **paused}, cached=["sample_bill"])
     if demo_mode.bill_cache_only() and outage is None:
         hit = demo_mode.cached_bill(hashlib.sha256(data).hexdigest())
         if hit is None:
