@@ -173,8 +173,10 @@ def policy_manual(req: ManualPolicyRequest, request: Request) -> dict[str, Any]:
 
 
 @app.post("/api/bill/read")
-async def bill_read(file: Optional[UploadFile] = File(None), files: Optional[list[UploadFile]] = File(None)) -> dict[str, Any]:
+async def bill_read(request: Request, file: Optional[UploadFile] = File(None),
+                    files: Optional[list[UploadFile]] = File(None)) -> dict[str, Any]:
     """Multipart 'file' (one photo or PDF) or 'files' (1-4 pages of one document). In memory only; never saved."""
+    rate_limit.check(request, "bill_read")
     uploads = ([file] if file else []) + list(files or [])
     if not uploads:
         raise AppError("bad_file", "add a photo or PDF of the bill")

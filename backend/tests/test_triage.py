@@ -58,6 +58,16 @@ def test_not_medical_stops_before_any_value_is_used():
     assert t.action == "not_medical" and t.holds_values
 
 
+@pytest.mark.parametrize("action_doc", [
+    {"doc_type": "not_medical"}, {"doc_type": "insurance_eob"}, {"doc_type": "payment_plan_notice"},
+    {"page_label": "Page 2 of 2", "has_hospital_header": False},
+])
+def test_overriding_a_holding_screen_makes_the_patient_check_every_field(action_doc):
+    """'It's my hospital bill, continue' on a utility bill must not pass a 0.92 'amount' through unchecked."""
+    t = triage(doc(**action_doc), fields(), page_labels=[action_doc.get("page_label", "")])
+    assert t.holds_values and set(t.confirm) == set(FIELD_NAMES)
+
+
 def test_insurance_eob_routes_to_insurance_mode():
     t = triage(doc(doc_type="insurance_eob"), fields(amount_due="$620.00"))
     assert t.action == "insurance_eob" and t.holds_values
@@ -68,6 +78,7 @@ def test_low_confidence_document_type_never_routes_away(doc_type):
     t = triage(doc(doc_type=doc_type, doc_type_confidence=ROUTE_MIN_CONFIDENCE - 0.01), fields())
     assert t.action == CONTINUE
     assert "doc_type_unsure" in t.notes
+    assert "hospital_name" in t.confirm  # maybe a letter from someone else: check who sent it
 
 
 def test_collections_letter_names_the_original_hospital_and_asks_to_confirm_it():
@@ -78,7 +89,8 @@ def test_collections_letter_names_the_original_hospital_and_asks_to_confirm_it()
     assert t.params["agency"] == "Northgate Recovery Partners, LLC"
     assert t.params["original_hospital"] == "Fort HealthCare"
     assert t.params["original_account"] == "FH 7741-2290"
-    assert {"hospital_name", "account_number"} <= set(t.confirm)
+    # The amount and date are the agency's numbers (may include fees), so they are checked too.
+    assert {"hospital_name", "account_number", "amount_due", "service_date"} <= set(t.confirm)
 
 
 def test_collections_letter_without_original_creditor_still_routes_and_says_so():

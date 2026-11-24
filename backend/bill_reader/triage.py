@@ -28,7 +28,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Optional, Sequence
 
-from .schema import CONFIRM_THRESHOLD, BillField, DocumentInfo, QuotedAmount
+from .schema import CONFIRM_THRESHOLD, FIELD_NAMES, BillField, DocumentInfo, QuotedAmount
 from .validate import parse_cents
 
 ROUTE_MIN_CONFIDENCE = 0.6
@@ -167,9 +167,11 @@ def triage(doc: DocumentInfo, fields: dict[str, BillField], *, unreadable: bool 
     base_params: dict[str, Any] = {"amount_quote": doc.amounts.amount_due.quote} if "itemized_line" in notes else {}
 
     def result(action: str, reason: str, params: Optional[dict[str, Any]] = None, confirm: Sequence[str] = ()) -> Triage:
+        # A holding screen can be overridden ("it's my hospital bill, continue"): then every value is checked.
+        extra = [*confirm, *(FIELD_NAMES if action in HOLDING_ACTIONS else ()), *(("hospital_name",) if unsure_type else ())]
         return Triage(action=action, holds_values=action in HOLDING_ACTIONS, doc_type=doc.doc_type,
-                      params={**base_params, **(params or {})}, notes=notes, confirm=tuple(confirm),
-                      reasons=(reason,))
+                      params={**base_params, **(params or {})}, notes=notes,
+                      confirm=tuple(dict.fromkeys(extra)), reasons=(reason,))
 
     if _sure(doc, "not_medical"):
         return result(NOT_MEDICAL, f"doc_type not_medical ({doc.doc_type_confidence:.2f})",
@@ -189,7 +191,8 @@ def triage(doc: DocumentInfo, fields: dict[str, BillField], *, unreadable: bool 
         return result(COLLECTIONS, f"doc_type collections_letter ({doc.doc_type_confidence:.2f})",
                       {"agency": doc.sender_name or None, "original_hospital": creditor.hospital_name,
                        "original_account": creditor.account_number},
-                      confirm=("hospital_name", "account_number"))
+                      # The agency's amount and date may include fees or differ from the hospital's: check them all.
+                      confirm=("hospital_name", "account_number", "amount_due", "service_date"))
     plan = _payment_plan(doc, fields)
     if plan:
         return result(ASK_FULL_BALANCE, "payment-plan notice or monthly payment read as the amount due", plan)

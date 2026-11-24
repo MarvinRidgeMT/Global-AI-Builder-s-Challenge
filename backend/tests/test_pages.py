@@ -127,6 +127,34 @@ def test_no_files_is_refused():
         pages.read_pages([], client=PagedClient({}))
 
 
+def test_text_pdf_with_a_page_too_short_to_split_is_sent_whole(tmp_path):
+    """A scanned page inside a text PDF would be dropped by a page-by-page text read; send the whole PDF instead."""
+    from reportlab.lib.pagesizes import letter
+    from reportlab.pdfgen import canvas
+
+    path = tmp_path / "mixed.pdf"
+    c = canvas.Canvas(str(path), pagesize=letter)
+    c.drawString(72, 700, "SAMPLE GENERAL HOSPITAL (FICTIONAL)  100 Example Way, Springfield, OH 45501  Page 1 of 3")
+    c.showPage()
+    c.drawString(72, 700, "Account ZZ-TEST-0001   Page 2 of 3   charges continued on the next page")
+    c.showPage()
+    c.drawString(72, 700, "p3")  # a scan in real life: almost no text layer
+    c.save()
+
+    class WholeClient:
+        def __init__(self):
+            self.prompts = []
+
+        def generate(self, prompt):
+            self.prompts.append(prompt)
+            return ModelResult(text=page_json(), input_tokens=10, output_tokens=10, seconds=0.0, model="fake-model")
+
+    client = WholeClient()
+    merged = pages.read_pages([(path.read_bytes(), "application/pdf")], client=client)
+    assert len(client.prompts) == 1
+    assert merged.to_dict()["pages"]["count"] == 1
+
+
 def test_multi_page_text_pdf_is_read_page_by_page(tmp_path):
     from reportlab.lib.pagesizes import letter
     from reportlab.pdfgen import canvas

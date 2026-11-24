@@ -433,5 +433,6 @@
   "upload.messy.collections": "Carta de cobranza",
   "upload.messy.page2": "Solo la página 2 de 2",
   "upload.messy.accounts": "Varias cuentas",
-  "states.messy": "Documentos difíciles: esto es lo que encontramos"
+  "states.messy": "Documentos difíciles: esto es lo que encontramos",
+  "err.rate_limited": "Demasiados intentos desde aquí en poco tiempo. Espere unos minutos o escriba los datos."
 }

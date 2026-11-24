@@ -17,6 +17,7 @@ from backend.errors import AppError
 LIMITS: dict[str, tuple[int, float]] = {  # name -> (requests, per seconds)
     "policy_read": (10, 600.0),
     "policy_manual": (30, 600.0),
+    "bill_read": (60, 600.0),  # each read can be up to 4 model calls (one per page)
 }
 _lock = threading.Lock()
 _hits: dict[tuple[str, str], deque] = defaultdict(deque)
@@ -31,7 +32,7 @@ def check(request: Request, name: str) -> None:
         while hits and now - hits[0] > window:
             hits.popleft()
         if len(hits) >= limit:
-            raise AppError("rate_limited", "too many policy reads from here; please wait a few minutes")
+            raise AppError("rate_limited", "too many requests from here; please wait a few minutes")
         hits.append(now)
 
 

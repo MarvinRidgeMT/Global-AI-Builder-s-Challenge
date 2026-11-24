@@ -31,7 +31,7 @@ from .reader import (
     WEAK_FIELD_CONFIDENCE,
     BillReadError,
     BillResult,
-    pdf_page_texts,
+    pdf_pages,
     read_bill,
     read_bill_text,
 )
@@ -183,8 +183,10 @@ def _jobs(files: Sequence[tuple[bytes, str]]) -> tuple[list[tuple[str, Any]], in
     jobs: list[tuple[str, Any]] = []
     for data, ctype in files:
         if data.startswith(b"%PDF"):
-            texts = [t for t in pdf_page_texts(data) if len(t.strip()) >= TEXT_PDF_MIN_CHARS]
-            if len(texts) >= 2:
+            texts, total = pdf_pages(data)
+            # Split only when every page has a text layer: a scanned page (or one past the first few) would
+            # otherwise be dropped without a word. Anything else goes to the model as the whole PDF.
+            if 2 <= total == len(texts) and all(len(t.strip()) >= TEXT_PDF_MIN_CHARS for t in texts):
                 jobs += [("text", t) for t in texts]
                 continue
         jobs.append(("file", (data, ctype)))

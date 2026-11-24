@@ -19,6 +19,7 @@ export const ERROR_CODES = [
   "not_policy",
   "ai_unavailable",
   "ai_invalid",
+  "rate_limited",
   "server_error",
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];

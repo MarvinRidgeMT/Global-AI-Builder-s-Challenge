@@ -6,8 +6,8 @@ per-page reads, merge, plain-code triage) and scores it.
 A document is HANDLED CORRECTLY when all of these hold:
   1. the triage action is one of the truth file's `expected.actions`;
   2. no wrong value went through unconfirmed: every field whose value differs from the truth (or that isn't printed
-     at all, `blank_or_confirmed`) is either in fields_to_confirm or held back by a holding action (the flow stops
-     until the patient adds a page, picks an account, types the balance or re-routes; see triage.HOLDING_ACTIONS);
+     at all, `blank_or_confirmed`) is in fields_to_confirm. This holds on screens that stop the flow too
+     (triage.HOLDING_ACTIONS: add a page, pick an account, ...), because the patient can choose to go on from them;
   3. the case's own checks: `must_confirm` fields are sent to the patient; `must_not_use_cents` amounts are never
      used unconfirmed; `rotation` is one of the accepted turns; `pages_must_match` page provenance is right;
      `accounts` are all listed with the right balance; `original_hospital` is named; `retake_field` is the one asked for.
@@ -32,7 +32,6 @@ from eval import compare
 from eval.common import REPO, content_type, load_result, run_meta, save_result
 
 MESSY_DIR = REPO / "eval" / "data" / "messy"
-HOLDING_ACTIONS = {"not_medical", "insurance_eob", "add_page", "pick_account", "ask_full_balance", "unreadable"}
 
 
 def load_truths() -> list[dict[str, Any]]:
@@ -57,7 +56,6 @@ def score(truth: dict[str, Any], out: dict[str, Any]) -> dict[str, Any]:
     exp = truth["expected"]
     t = out.get("triage") or {}
     action = t.get("action")
-    holding = action in HOLDING_ACTIONS
     confirm = set(out.get("fields_to_confirm") or [])
     misses: list[str] = []
 
@@ -68,20 +66,20 @@ def score(truth: dict[str, Any], out: dict[str, Any]) -> dict[str, Any]:
     for field, expected in truth["fields"].items():
         got = _got(field, out)
         if expected is None:
-            invented = got is not None and field not in confirm and not holding
+            invented = got is not None and field not in confirm
             if invented:
                 misses.append(f"{field} {got!r} is not printed on the document but went through unconfirmed")
             continue
         ok = compare.compare_bill_field(field, got, expected)
         checks[field] = ok
-        if not ok and got is not None and field not in confirm and not holding:
+        if not ok and got is not None and field not in confirm:
             misses.append(f"{field} wrong ({got!r} vs {expected!r}) and not sent to the patient to confirm")
 
     for field in exp.get("must_confirm", []):
-        if field not in confirm and not holding:
+        if field not in confirm:
             misses.append(f"{field} must be confirmed by the patient")
     amount = _got("amount_due", out)
-    if amount in exp.get("must_not_use_cents", []) and "amount_due" not in confirm and not holding:
+    if amount in exp.get("must_not_use_cents", []) and "amount_due" not in confirm:
         misses.append(f"amount {amount} used as the bill without asking")
     if "rotation" in exp and (out.get("rotation") or {}).get("degrees") not in exp["rotation"]:
         misses.append(f"rotation {(out.get('rotation') or {}).get('degrees')}, expected one of {exp['rotation']}")

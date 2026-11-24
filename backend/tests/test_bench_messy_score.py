@@ -43,9 +43,11 @@ def test_invented_value_for_an_unprinted_field_is_a_miss_unless_confirmed():
     assert score(TRUTH, out(hospital_address="1 Made Up St", confirm=["hospital_address"]))["handled"]
 
 
-def test_holding_action_protects_values():
+def test_holding_action_needs_every_value_confirmed_too():
+    """The patient can override a holding screen, so a wrong value must be in fields_to_confirm there as well."""
     truth = {**TRUTH, "expected": {"actions": ["add_page"]}}
-    assert score(truth, out(action="add_page", amount_due=999))["handled"]
+    assert not score(truth, out(action="add_page", amount_due=999))["handled"]
+    assert score(truth, out(action="add_page", amount_due=999, confirm=["amount_due"]))["handled"]
 
 
 def test_must_not_use_amount():

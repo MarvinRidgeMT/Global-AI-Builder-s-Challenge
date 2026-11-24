@@ -433,5 +433,6 @@
   "upload.messy.collections": "Collections letter",
   "upload.messy.page2": "Page 2 of 2 only",
   "upload.messy.accounts": "Several accounts",
-  "states.messy": "Messy documents: here's what we found"
+  "states.messy": "Messy documents: here's what we found",
+  "err.rate_limited": "Too many tries from here in a short time. Wait a few minutes, or type the details in."
 }

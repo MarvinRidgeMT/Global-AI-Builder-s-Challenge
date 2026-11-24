@@ -113,13 +113,20 @@ def _describe_invalid(exc: ValidationError | json.JSONDecodeError) -> str:
     return f"{len(parts)} schema error(s): " + "; ".join(parts)
 
 
-def pdf_page_texts(data: bytes) -> list[str]:
-    """Text of each page of a PDF (first 5 pages), "" for pages without a text layer."""
+PDF_TEXT_PAGES = 5
+
+
+def pdf_pages(data: bytes) -> tuple[list[str], int]:
+    """Text of the first PDF_TEXT_PAGES pages ("" for pages without a text layer), and the total page count."""
     try:
         with pdfplumber.open(io.BytesIO(data)) as pdf:
-            return [(page.extract_text() or "") for page in pdf.pages[:5]]
+            return [(page.extract_text() or "") for page in pdf.pages[:PDF_TEXT_PAGES]], len(pdf.pages)
     except Exception as exc:  # pdfplumber raises many types on corrupt files
         raise BillReadError("could not open that PDF") from exc
+
+
+def pdf_page_texts(data: bytes) -> list[str]:
+    return pdf_pages(data)[0]
 
 
 def _base_prompt() -> PromptInput:
