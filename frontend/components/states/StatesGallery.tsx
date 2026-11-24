@@ -55,6 +55,12 @@ const UNREADABLE: BillReadData = {
 };
 const UNREADABLE_READ = Promise.resolve(UNREADABLE);
 const AI_DOWN_READ = quiet<BillReadData>(Promise.reject(new ApiError("unavailable", 503, "", "ai_unavailable")));
+const AI_PAUSED_READ = quiet<BillReadData>(
+  Promise.reject(new ApiError("unavailable", 503, "", "ai_paused")),
+);
+const RATE_LIMITED_READ = quiet<BillReadData>(
+  Promise.reject(new ApiError("rejected", 429, "", "rate_limited", 45)),
+);
 const INSURANCE_READ: Promise<EobReadData> = Promise.resolve({
   ...MOCK_EOB_READ,
   fields_to_confirm: ["claims.0.patient_responsibility"],
@@ -206,6 +212,8 @@ const LIVE_ERRORS: { code: string; kind: PolicyInput["kind"] }[] = [
   { code: "pdf_empty", kind: "file" },
   { code: "too_short", kind: "file" },
   { code: "not_policy", kind: "file" },
+  { code: "too_many_pages", kind: "file" },
+  { code: "pdf_active_content", kind: "file" },
   { code: "bad_file", kind: "file" },
   { code: "too_large", kind: "file" },
   { code: "ai_unavailable", kind: "file" },
@@ -343,6 +351,37 @@ function Column() {
           entrance="step"
           reduce
           reading={AI_DOWN_READ}
+          sample={false}
+          onConfirm={noop}
+          onNotListed={noop}
+          onRetry={noop}
+          onRetake={noop}
+          onManual={noop}
+          onSample={noop}
+        />
+      </Section>
+
+      <Section title="states.ai_paused">
+        <UploadStep entrance="step" reduce onFile={noop} onManual={noop} forceAiPaused />
+        <ReadingStep
+          entrance="step"
+          reduce
+          reading={AI_PAUSED_READ}
+          sample={false}
+          onConfirm={noop}
+          onNotListed={noop}
+          onRetry={noop}
+          onRetake={noop}
+          onManual={noop}
+          onSample={noop}
+        />
+      </Section>
+
+      <Section title="states.rate_limited">
+        <ReadingStep
+          entrance="step"
+          reduce
+          reading={RATE_LIMITED_READ}
           sample={false}
           onConfirm={noop}
           onNotListed={noop}

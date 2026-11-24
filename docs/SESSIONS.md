@@ -148,11 +148,69 @@ Status: PR #22 open. **Engineering (CI, MCP/API) and anyone adding a page or a t
 
 #### S4 rate limits + spend cap (`sec/s4-abuse`)
 
-Status: in progress.
+Status: PR open. **Engineering (MCP server / API, U7 batch): reuse these on any route that calls a model.**
+
+- Rate limit (`backend/rate_limit.py`): per-IP token bucket, in memory, per instance.
+  ```python
+  from fastapi import Depends
+  from backend import rate_limit
+  rate_limit.LIMITS["mcp_read"] = (10, 600.0)          # burst capacity, seconds to refill it completely
+  @app.post("/api/mcp/read", dependencies=[Depends(rate_limit.rate_limited("mcp_read"))])
+  ```
+  Refused → 429, code `rate_limited`, `Retry-After: <seconds>` header and `retry_after` in the body. Built-in:
+  `bill_read`, `eob_read`, `policy_read` (10 per 10 min each), `policy_manual` (30 per 10 min). At most 10,000
+  buckets (least recently seen dropped first, O(1)); keys are parsed with `ipaddress` (junk → the peer address),
+  IPv6 per /64. The dependency runs after FastAPI has read the body; `body_limit.py` caps that.
+- Client IP behind a proxy (`RATE_LIMIT_CLIENT_IP_HEADER`): **on Vercel use `x-vercel-forwarded-for`** (Vercel sets
+  it; it overwrites `x-forwarded-for` too, per vercel.com/docs/headers/request-headers). Behind another proxy,
+  `x-forwarded-for` uses the **right-most** entry. Empty (default) = forwarded headers ignored.
+- Spend cap (`backend/spend.py`): do the cheap file checks first (`backend/upload_precheck.py::precheck`: empty,
+  size, type from the bytes), then `spend.reserve("<kind>")` (raises `spend.AiPaused` → 503 `ai_paused` via
+  `app.py::_reserve_ai`), then after the call `spend.settle(reservation, model, in_tokens, out_tokens)`. If the file
+  is refused before any model call, `spend.release(reservation)`. Holds are worst case: per-call upper cost
+  (`spend.PER_CALL_UPPER_USD`) × 2 calls (answer + one schema retry); a model error keeps the whole hold.
+  `spend.status()` → `{day, spent_usd, budget_usd, paused, reason}` (no patient data). After PR #18 (S5) merges,
+  `upload_precheck` can give way to `security/uploads.py::check_patient_upload`.
+- `/api/eob/read` now refuses with `demo_only` under `BILL_CACHE_ONLY=1` (no model calls in demo mode; the insurance
+  sample uses saved data), and its model calls use `llm_retry.generate_with_retry` (30 s budget, `ai_unavailable`).
+- `GET /api/config` now also returns `ai_paused: bool`; the UI shows a notice on the upload step.
+- Env: `DAILY_AI_BUDGET_USD` (default 5.00; 0 = AI off), `AI_KILL_SWITCH=1`, `RATE_LIMIT_CLIENT_IP_HEADER`.
+  In `.env.example` with the safe values.
+- New error codes: `ai_paused` (503), `rate_limited` now has `Retry-After`. EN/ES text in `err.*` / `status.*`.
+- Tests: `backend/tests/test_rate_limit.py`, `backend/tests/test_spend_cap.py`, `frontend/tests/security-abuse.spec.ts`,
+  `frontend/lib/errors.test.mjs`. `backend/tests/conftest.py` resets both in-memory limits before every test.
+- Video shot: `/states` → "AI reading paused" and "Too many requests from one place" sections.
+- `TODO(team, A)`: check how the deployed backend sees client IPs. If the API is reached through the Next.js rewrite
+  (frontend project → backend URL), every visitor shares one bucket unless the proxy forwards the client IP and
+  `RATE_LIMIT_CLIENT_IP_HEADER=x-vercel-forwarded-for` (or the proxy's header) names it. Also set a monthly spend limit
+  in the Anthropic console.
 
 #### S5 uploads + privacy logs (`sec/s5-uploads`)
 
-Status: in progress.
+Status: PR open. `backend/security/uploads.py`:
+
+- `sniff(data) -> "jpeg" | "png" | "heif" | "webp" | "pdf" | None`: the type from the bytes; the file name and the
+  browser's Content-Type are ignored everywhere (bills, insurance statements, policy uploads).
+- `check_patient_upload(data, what=)` (bills, EOBs; `check_bill_upload` is the bill shortcut), `check_policy_pdf(data)`,
+  `check_pdf(data, allow_attachments=)` raise `UploadRejected(message, code)`; `strip_pdf_metadata(data)` drops
+  `/Info` + XMP before a bill or EOB PDF goes to the model.
+- Constants: `uploads.MAX_PDF_PAGES = 30` (bills, EOBs, policy uploads, policy links; the longest curated policy is 19),
+  `image_prep.MAX_IMAGE_PIXELS = 60_000_000` (checked from the header before decoding). Photos are re-encoded from
+  pixels only: no EXIF/GPS, XMP, ICC or JPEG comment reaches the model (main already dropped EXIF, but **kept the JPEG
+  comment**; fixed).
+- New error codes (EN + ES `err.*`): `too_many_pages` (413), `pdf_active_content` (422: JavaScript on any PDF, or an
+  attachment on a bill or EOB). Password-protected PDFs → existing `pdf_encrypted`; damaged policy PDFs keep
+  `pdf_empty`. `/api/eob/read` now answers with these codes (it used to send a plain 400 for every refusal).
+- `backend/security/log_policy.py`: pdfminer/pdfplumber/pypdf loggers pinned to WARNING. **Finding:** at DEBUG,
+  pdfminer wrote a text bill's patient name, address and account number into the log.
+- **Rubric session:** `eval/results/privacy_logs.json` (from `eval/privacy_logs.py`, also a step in `run_all.py`): the
+  whole flow on fictional data (incl. the EOB reader) with the root logger at DEBUG, 14 steps, 0 leaks. For RESULTS
+  and the Trust page (U3).
+- **Engineering session (MCP/API):** call `uploads.check_patient_upload` / `check_policy_pdf` on any new upload route.
+- Done after PR #2: the EOB reader (`backend/eob_reader/reader.py`) uses `check_patient_upload`, sniffing, metadata
+  stripping and `MAX_TEXT_PDF_PAGES = uploads.MAX_PDF_PAGES`.
+- Video: none (write-up line: "photos are stripped of GPS/camera data before the AI sees them; 0 patient values in
+  logs at DEBUG").
 
 #### S6 SECURITY.md + threat model (`sec/s6-docs`)
 
@@ -196,3 +254,31 @@ MCP server (E5). Plan: `docs/ENGINEERING_PLAN.md`._
   so the OCR second-opinion eval picks them up without changes.
 - **Everyone**: new Python packages go in `requirements.in` (I'll compile hashes), not straight into `requirements.txt`;
   a hand-edited hashed file fails `pip install --require-hashes` in CI.
+
+## Session 6 (coverage & proof: IRS nationwide estimates, bulk policy reads, chatbot head-to-head, citations, outreach, pitch)
+
+_Owns (new files only): `scripts/irs/`, `data/irs/`, `backend/irs_estimates.py` (+ tests), `eval/irs_*.py`,
+`eval/bulk_policy_read.py`, `eval/chatbot_vs_billback.py`, `eval/chatbot_rubric.md`, `eval/citations_check.py` and their
+`eval/results/*`, `data/bulk_policies/`, `scripts/bulk/`, `docs/outreach/`, `docs/pitch/`. Plan: `docs/COVERAGE_PROOF_PLAN.md`.
+Adds one registration line per eval to `eval/run_all.py`; never edits `billback/eligibility.py`, CMS files,
+`scripts/link_cms_to_policies.py`, `scripts/coverage_counts.py`, RESULTS/README/DEVPOST/trust._
+
+- **New API (`cov/irs-bulk`)**: `backend.irs_estimates.estimate_for_cms(cms_id) -> dict | None` (CMS CCN in; read-only,
+  cached, no network). Returns `free_care_fpl_percent | None`, `discounted_care_fpl_percent | None`, `other_text | None`,
+  `value_level` (`facility` / `organization` = Part I fallback / `mixed`), `tax_year`, `ein`, `org_name`,
+  `facility_name`, `object_id`, `filing_url` (IRS zip) + `filing_member`, `filing_view_url`, `fap_url`, `match_type`,
+  `label: "estimate"`. Data: `data/irs/schedule_h_facilities.json.gz` (+ `.meta.json`) and `data/irs/irs_cms_links.json`.
+- **3b wiring contract for week-2** (you own the UI/status): show it only when no policy has been read for that hospital
+  (**a read policy always wins**); label "Estimate from {org_name}'s {tax_year} IRS filing" with a link to
+  `filing_view_url`; `other_text` and no number → "see the filing", never a number; `value_level == "organization"` →
+  say it is the organization-wide answer. `fap_url` is the policy link the hospital gave the IRS (useful for "read it
+  live"). The CMS links were computed with #17's `data/cms_hospitals.csv` + `hospital_names.covers_distinctive` at
+  `3733fcc`; after #17 merges, re-run `python scripts/irs/link_irs_to_cms.py` (no args) to refresh.
+- Dependency requests: none (stdlib + the system `unzip` for the IRS Deflate64 zips; `rapidfuzz` is already pinned via #17).
+- Fixtures: synthetic Schedule H XML snippets in `backend/tests/fixtures/irs/` (no real people, public-filing shapes only).
+- Requests to other sessions:
+  - **Week-2**: you own the "estimate from the IRS filing" status (3b) and its UI; session 6 produces the data + lookup API
+    only. Your planned `scripts/schedule_h_batch.py` (ProPublica, 6–8 states) is covered nationwide by `scripts/irs/`; please
+    say here if you still want it so we don't both build it.
+  - **Rubric-gaps**: RESULTS/trust rows for `irs_coverage`, `irs_link_check`, `irs_vs_policy`, `chatbot_vs_billback`,
+    `bulk_policy_read`, `citations_check` as each lands (or say here that I may add them).
