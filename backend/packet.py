@@ -51,6 +51,8 @@ TEXT: dict[str, dict[str, str]] = {
         "people_one": "person",
         "people_many": "people",
         "body_quote": "Your policy says{page}:",
+        "body_quote_irs": ("I have not seen your current Financial Assistance Policy. Your latest IRS tax filing "
+                           "(Form 990, Schedule H) reports:"),
         "page": " (page {page})",
         "source": "Source: {url}",
         "body2": ("Please review my application for financial assistance. While it is being reviewed, please "
@@ -96,6 +98,8 @@ TEXT: dict[str, dict[str, str]] = {
         "people_one": "persona",
         "people_many": "personas",
         "body_quote": "Su política dice{page} (texto original en inglés):",
+        "body_quote_irs": ("No he visto su Política de Asistencia Financiera actual. Su declaración de impuestos más "
+                           "reciente al IRS (Formulario 990, Anexo H) indica (texto original en inglés):"),
         "page": " (página {page})",
         "source": "Fuente: {url}",
         "body2": ("Les pido que revisen mi solicitud de asistencia financiera. Mientras la revisan, por favor "
@@ -242,8 +246,10 @@ def build_packet(
     benefits: bool = False,
     own_form_hospital: Optional[str] = None,
     receipt: Optional[Receipt] = None,
+    estimate: bool = False,
 ) -> bytes:
-    """Return the packet as PDF bytes. Nothing touches the filesystem."""
+    """Return the packet as PDF bytes. Nothing touches the filesystem. `estimate`: the limits come from the
+    hospital's IRS filing, not a policy we read (backend/irs_estimate_policy.py), and the letter says so."""
     tx = {**TEXT[lang], **EXTRA_TEXT[lang]}
     st = _styles()
     today = today or date.today()
@@ -289,7 +295,8 @@ def build_packet(
     ]
     if quote:
         story += [
-            _p(tx["body_quote"].format(page=tx["page"].format(page=page) if page else ""), st["base"]),
+            _p(tx["body_quote_irs"] if estimate else tx["body_quote"].format(page=tx["page"].format(page=page) if page else ""),
+               st["base"]),
             _p(f"“{quote}”", st["quote"]),
         ]
         if source_url:

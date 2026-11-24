@@ -89,17 +89,23 @@ interface AppConfig {
   liveMode: boolean;
   /** AI reads are paused (daily budget used up or AI_KILL_SWITCH=1, backend/spend.py). */
   aiPaused: boolean;
+  /** IRS_ESTIMATES=1: a hospital with no policy read can use its IRS-filing estimate (backend/irs_estimate_policy.py). */
+  irsEstimates: boolean;
 }
 
-const CONFIG_OFF: AppConfig = { liveMode: false, aiPaused: false };
+const CONFIG_OFF: AppConfig = { liveMode: false, aiPaused: false, irsEstimates: false };
 let configCache: AppConfig | null = null;
 let configRequest: Promise<AppConfig> | null = null;
 
 function loadConfig(): Promise<AppConfig> {
   configRequest ??= fetch("/api/config", { signal: AbortSignal.timeout(5000) })
     .then((r) => r.json())
-    .then((body: { data?: { live_mode?: unknown; ai_paused?: unknown } }) => {
-      configCache = { liveMode: body?.data?.live_mode === true, aiPaused: body?.data?.ai_paused === true };
+    .then((body: { data?: { live_mode?: unknown; ai_paused?: unknown; irs_estimates?: unknown } }) => {
+      configCache = {
+        liveMode: body?.data?.live_mode === true,
+        aiPaused: body?.data?.ai_paused === true,
+        irsEstimates: body?.data?.irs_estimates === true,
+      };
       return configCache;
     })
     .catch(() => {
@@ -125,6 +131,11 @@ function useConfig(): AppConfig {
 /** Whether the backend allows reading a policy from a pasted link (LIVE_MODE=1). Off unless it says so. */
 export function useLiveMode(): boolean {
   return useConfig().liveMode;
+}
+
+/** Whether IRS-filing estimates may be used for a hospital with no policy read. Off unless the backend says so. */
+export function useIrsEstimates(): boolean {
+  return useConfig().irsEstimates;
 }
 
 /** Whether AI reads are paused right now. Off unless the backend says so. */

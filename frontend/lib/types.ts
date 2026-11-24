@@ -3,6 +3,7 @@ import type { Provenance } from "./provenance";
 // Shapes of the backend contract (backend/app.py, bill_reader/schema.py,
 // eligibility_stub.py, policy_reader/schema.py). The front end only reads these.
 
+import type { IrsEstimate } from "./cmsPick";
 import type { BillTriage } from "./triage";
 
 export const FIELD_NAMES = [
@@ -209,7 +210,9 @@ export interface PolicyReadData {
   provenance?: Provenance | null;
   /** "live-xxxxxxxx" for a policy read now, or a curated slug when we had already read it. */
   slug: string;
-  source: "curated" | "live" | "manual";
+  source: "curated" | "live" | "manual" | "irs_filing";
+  /** Set when source is "irs_filing": what the hospital reported to the IRS (an estimate, labeled as one). */
+  estimate?: IrsEstimate | null;
   hospital_name: string;
   state: string | null;
   grounded: Grounded;

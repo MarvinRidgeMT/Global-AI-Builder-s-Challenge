@@ -322,7 +322,7 @@ def test_search_does_not_match_a_different_hospital_on_a_shared_word():
     # Week 2: every US hospital is searchable (CMS), so St Jude itself is found, with no policy yet; no other
     # hospital comes back on the shared word "Childrens".
     assert rows and all(r.get("source") == "cms" and "JUDE" in r["cms_name"] for r in rows)
-    assert rows[0]["status"] == "none"
+    assert rows[0]["status"] in ("none", "estimate")  # no policy read; it may have reported its limits to the IRS
 
 
 def test_unknown_hospital_is_not_matched():

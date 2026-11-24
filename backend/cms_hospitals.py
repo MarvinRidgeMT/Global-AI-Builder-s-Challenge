@@ -6,8 +6,9 @@ data/cms_hospitals.meta.json). data/cms_policy_links.json says which facilities 
 
 Each facility gets one honest status:
   policy  a cached policy we read covers it (slug set)
+  estimate  no policy read, but the hospital reported its limits to the IRS (Schedule H; backend/irs_estimates.py)
   none    no policy read yet: the "not listed" path (CMS phone, what to ask for, live mode, Dollar For)
-The Schedule H "estimate" status is added on top once the IRS-filing data is in.
+A read policy always wins over an estimate.
 """
 
 from __future__ import annotations
@@ -78,20 +79,38 @@ class CmsHospital:
     words: tuple[str, ...]  # normalized name words, for search and matching
 
     @property
+    def estimate(self) -> Optional[dict[str, Any]]:
+        """What the hospital reported to the IRS, only when no policy has been read for it."""
+        if self.slug:
+            return None
+        from backend import irs_estimates
+
+        try:
+            return irs_estimates.estimate_for_cms(self.ccn)
+        except (OSError, ValueError, KeyError):  # data files missing or unreadable: no estimate, never a crash
+            return None
+
+    @property
     def status(self) -> str:
-        return "policy" if self.slug else "none"
+        if self.slug:
+            return "policy"
+        return "estimate" if self.estimate else "none"
 
     @property
     def nonprofit(self) -> bool:
         return self.ownership.startswith("Voluntary non-profit")
 
     def to_dict(self, score: float = 0.0) -> dict[str, Any]:
+        from backend import irs_estimate_policy
+
+        est = self.estimate
+        status = "policy" if self.slug else ("estimate" if est else "none")
         return {"ccn": self.ccn, "name": display_name(self.name), "cms_name": self.name,
                 "city": display_name(self.city), "state": self.state, "zip": self.zip, "phone": self.phone,
                 "hospital_type": self.hospital_type, "ownership": self.ownership, "nonprofit": self.nonprofit,
-                "slug": self.slug, "status": self.status, "link_evidence": self.link_evidence,
+                "slug": self.slug, "status": status, "link_evidence": self.link_evidence,
+                "estimate": irs_estimate_policy.summary(est) if est else None,
                 "score": round(score, 1), "source": "cms"}
-
 
 @lru_cache(maxsize=1)
 def load() -> tuple[CmsHospital, ...]:

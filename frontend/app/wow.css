@@ -775,3 +775,7 @@
   font-size: 14px;
   color: var(--ink-2);
 }
+.hit-status.estimate {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-fg);
+}

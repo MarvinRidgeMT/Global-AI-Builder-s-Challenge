@@ -27,7 +27,7 @@ from backend.eob_reader import reader as eob_reader
 from backend.eob_reader.compare import BillSnapshot, reconcile
 from backend.eob_reader.letters import build_insurance_letter
 from backend.eob_reader.schema import EobDocument
-from backend import live_session, manual_policy, rate_limit, spend, upload_precheck
+from backend import irs_estimate_policy, live_session, manual_policy, rate_limit, spend, upload_precheck
 from backend.policy_reader import grounding
 from backend.security import injection
 from backend.policy_reader.extract_text import DocumentError
@@ -271,6 +271,27 @@ def policy_manual(req: ManualPolicyRequest) -> dict[str, Any]:
     rules = manual_policy.build(req.hospital_name, req.state, req.free_max_percent, req.discount_max_percent)
     slug = live_session.put(manual_policy.slug_for(rules), rules)
     return _envelope(_policy_payload(rules, slug, source="manual", cached=False, seconds=0.0, beta=False), cached=[])
+
+
+class EstimateRequest(BaseModel):
+    ccn: str = Field(..., min_length=6, max_length=6, pattern=r"^[0-9A-Z]{6}$")
+    hospital_name: str = Field(..., min_length=2, max_length=200)
+    state: str = Field(..., min_length=2, max_length=2)
+
+
+@app.post("/api/policy/estimate", dependencies=[Depends(rate_limit.rate_limited("policy_manual"))])
+def policy_estimate(req: EstimateRequest) -> dict[str, Any]:
+    """Rules from what a hospital reported to the IRS (Schedule H, backend/irs_estimates.py), for a hospital whose
+    policy we haven't read: an estimate, labeled as one everywhere. Memory only, no AI, no network.
+    A read policy always wins. Off unless IRS_ESTIMATES=1 (TODO(team, B): OK the adapter first)."""
+    facility = cms_hospitals.by_ccn(req.ccn) if irs_estimate_policy.enabled() else None
+    estimate = facility.estimate if facility else None
+    if facility is None or facility.slug or not irs_estimate_policy.usable(estimate):
+        raise AppError("not_found", "no IRS-filing estimate for this hospital")
+    rules = irs_estimate_policy.build(estimate, req.ccn, req.hospital_name, req.state)
+    slug = live_session.put(irs_estimate_policy.slug_for(rules), rules)
+    payload = _policy_payload(rules, slug, source="irs_filing", cached=False, seconds=0.0, beta=False)
+    return _envelope({**payload, "estimate": irs_estimate_policy.summary(estimate)}, cached=[])
 
 
 def _photo_check_only(data: bytes) -> Optional[dict[str, Any]]:
@@ -590,6 +611,7 @@ def packet_pdf(req: PacketRequest) -> Response:
         quote=req.eligibility.quote,
         page=req.eligibility.page or None,
         source_url=policies.source_url_for(rules),
+            estimate=irs_estimate_policy.is_estimate(rules),
         how_to_apply=rules.how_to_apply,
         lang=req.lang,
         benefits=req.benefits,
@@ -612,7 +634,8 @@ def packet_pdf(req: PacketRequest) -> Response:
 def config() -> dict[str, Any]:
     """What the UI may offer. live_mode=False hides "paste a link to the policy"; ai_paused=True (backend/spend.py)
     means AI reads are off: the UI says so up front and leads with the sample bill and typing it in."""
-    return _envelope({"live_mode": demo_mode.live_mode(), "ai_paused": spend.paused_reason() is not None})
+    return _envelope({"live_mode": demo_mode.live_mode(), "ai_paused": spend.paused_reason() is not None,
+                      "irs_estimates": irs_estimate_policy.enabled()})
 
 
 @app.get("/api/hospitals")

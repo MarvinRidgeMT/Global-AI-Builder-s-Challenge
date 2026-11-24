@@ -97,7 +97,8 @@ export function HospitalSearch({ value, onChange, matched, matchFailed = false, 
 
   function pick(next: HospitalPick) {
     const hit = next && next !== NOT_LISTED ? (next as HospitalHit) : null;
-    const cmsOnly = hit?.status === "none" && hit.cms ? hit.cms : null;
+    // No policy read (with or without an IRS-filing estimate): the "not listed" path, which offers the estimate.
+    const cmsOnly = (hit?.status === "none" || hit?.status === "estimate") && hit.cms ? hit.cms : null;
     setNoPolicy(cmsOnly);
     setCmsPick(cmsOnly);
     // No policy yet: this is the "not listed" path (how to get the policy, the hospital's phone, live mode).
@@ -218,8 +219,9 @@ export function HospitalSearch({ value, onChange, matched, matchFailed = false, 
                     <span>
                       {h.name}
                       {h.cms && (
-                        <span className={h.status === "none" ? "hit-status none" : "hit-status"}>
-                          {t(h.status === "none" ? "hospital.status_none" : "hospital.status_policy")}
+                        <span className={h.status === "policy" ? "hit-status" : `hit-status ${h.status}`}>
+                          {t(h.status === "none" ? "hospital.status_none"
+                            : h.status === "estimate" ? "hospital.status_estimate" : "hospital.status_policy")}
                         </span>
                       )}
                     </span>

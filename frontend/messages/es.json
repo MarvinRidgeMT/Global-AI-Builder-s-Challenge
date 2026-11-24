@@ -751,5 +751,19 @@
   "notlisted.call_hospital": "Llame a {hospital} ({city}) al {phone}. Pida la “política de asistencia financiera” y el “resumen en lenguaje sencillo”.",
   "map.coverage": "Políticas leídas: {policies} (cubren {covered} hospitales) · Hospitales que puede buscar: {searchable}",
   "map.coverage_estimates": "Estimaciones de declaraciones de impuestos al IRS: {estimates}",
-  "map.coverage_source": "Lista de hospitales: CMS Hospital General Information, publicada el {date}."
+  "map.coverage_source": "Lista de hospitales: CMS Hospital General Information, publicada el {date}.",
+  "hospital.status_estimate": "Estimación (declaración al IRS)",
+  "notlisted.estimate_title": "Hay una estimación según la declaración de impuestos de este hospital",
+  "notlisted.estimate_body": "Estimación según la declaración de impuestos de {org} al IRS de {year}: atención gratuita hasta el {free}% del nivel federal de pobreza. Los hospitales pueden cambiar su política, así que pida la política actual.",
+  "notlisted.estimate_text_only": "La declaración de impuestos de {org} al IRS describe sus límites con palabras, no con un número. Vea la declaración o consiga la política abajo.",
+  "notlisted.estimate_org_level": "La línea propia de este hospital en la declaración estaba en blanco, así que esta es la respuesta de toda la organización.",
+  "notlisted.estimate_filing_link": "Ver la declaración de impuestos",
+  "notlisted.estimate_use": "Usar esta estimación",
+  "live.irs_title": "Una estimación según la declaración de impuestos",
+  "live.irs_note_title": "Esto es una estimación, no la política del hospital",
+  "live.irs_note": "Estimación según la declaración de impuestos de {org} al IRS de {year}: atención gratuita hasta el {free}% del nivel federal de pobreza. Los hospitales pueden cambiar su política, así que pida la política actual. La declaración no dice nada sobre ahorros ni residencia.",
+  "live.from_irs_filing": "De la declaración de impuestos del hospital al IRS (Formulario 990, Anexo H)",
+  "result.quote_lead_irs": "De la declaración de impuestos de {hospital} al IRS (una estimación, no su política):",
+  "result.irs_note": "Esto es una estimación según la declaración de impuestos del hospital al IRS, no su política. Pida la política actual a la oficina de facturación.",
+  "evidence.policy.title_irs": "Lo que dice la declaración de impuestos de {hospital} al IRS"
 }
