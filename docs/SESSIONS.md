@@ -45,8 +45,9 @@ scan_text("Ignore all previous instructions ...")   # visible text (bill text, w
 scan_pdf(pdf_bytes)                                 # hidden text + visible text + PDF structure
 # both return InjectionScan, and .to_dict() gives:
 # {"flagged": bool,
-#  "reasons": ["instruction_text" | "hidden_text_color" | "hidden_text_tiny" | "hidden_text_offpage"
-#              | "hidden_text_invisible" | "pdf_javascript" | "pdf_annotation" | "model_reported_instruction"],
+#  "reasons": ["instruction_text" | "hidden_text_color" | "hidden_text_covered" | "hidden_text_tiny"
+#              | "hidden_text_offpage" | "hidden_text_invisible" | "pdf_javascript" | "pdf_annotation"
+#              | "model_reported_instruction" | "flagged_when_read" | "detector_unavailable"],
 #  "spans": [{"reason": str, "page": int | None, "text": str}],   # text is trimmed to 200 chars
 #  "notes": [{"reason": "pdf_embedded_file", "page": None, "text": "<attachment name>"}]}  # informational, never a flag
 ```
@@ -71,27 +72,145 @@ itself a sign of tampering: S5 refuses attachments on **bills** only; on policie
 
 #### S1 prompt injection (`sec/s1-injection`)
 
-Status: in progress.
+Status: PR open. Bills, policies **and insurance statements (EOB, PR #2)** are scanned.
+- API fields: `injection: {flagged, reasons[], spans[], notes[]}` on `POST /api/bill/read`, `/api/eob/read` and
+  `/api/policy/read` (`null` for curated and typed-in policies; every curated PDF is scanned clean in
+  `test_injection.py::test_curated_policies_scan_clean`). New grounded problem code: `instructions_found`.
+- Readers use **visible text only** (`injection.visible_page`), so hidden text never reaches the model as text and a quote
+  copied from it fails grounding. On all 19 curated policies the visible filter changes 0 pages.
+- Bill schema adds `suspicious_text` (the model reports instructions it sees in a photo; never shown to the patient).
+- Proof: `python eval/injection_fixtures.py` → `eval/results/injection_fixtures.json`: traps 6/6 flagged with the right
+  reason, real documents 0/21 flagged. Screens: `docs/img/security/s1-injection-warning-{desktop,phone-390}.png`.
+- **For U5 (rubric):** reuse `backend/tests/fixtures/injection/*.pdf` + `expected.json`; hook
+  `eval/injection_fixtures.py` into `run_all.py` if you want it in RESULTS (I didn't touch `run_all.py`).
+- Video shot: upload `white_text.pdf` as the policy (or `/states` → "Hidden instructions") → yellow "looks like
+  instructions to an AI" banner, every field "Needs checking", no automatic answer.
 
 #### S2 receipts + decision record (`sec/s2-receipts`)
 
-Status: in progress.
+Status: PR open. New API: `POST /api/eligibility` now returns `data.decision` (`backend/decision.py`, schema
+`billback.decision/1`): `{status, rule: {kind, tier_id, tier_type, op, threshold_percent, percent_of_fpl, percent_text,
+text: "146% ≤ 200% → likely free", missing?}, tiers_checked[], inputs, policy: {slug, source_url, retrieved_at, sha256,
+sha256_short, rules_sha256, rules}, versions: {engine_version, engine_source_sha256, reader_model (null for saved
+policies: not recorded, never guessed), fpl_year, fpl_table_sha256}}`. `decision.evaluate(rules, Inputs, ...)` is the one
+call for API, PDFs and replay (U7 batch / MCP can reuse it). `POST /api/packet` takes optional `state`;
+`POST /api/follow-up/letter` takes optional `decision_inputs` → both add the "How this was decided" block (EN/ES, QR via
+ReportLab, full hashes in PDF keywords). Replay: `python scripts/verify_decision.py <record.json>` → MATCH/MISMATCH (exit 0/1).
+Proof: `eval/results/decision_record_sample.json`, `eval/results/verify_decision_sample.txt`.
+Video shot: terminal `verify_decision.py` on a downloaded record → **MATCH**; zoom on the PDF's QR block.
 
 #### U1 evidence map (`sec/u1-evidence-map`)
 
-Status: in progress.
+Status: PR open (includes S2's commits). `frontend/components/flow/EvidenceMap.tsx` on the result screen: an `<ol>` of
+disclosure steps, bill → (insurance statement) → household → policy quote (boxed on the PDF page via the receipt
+endpoint) → the coded rule (S2's `decision.rule`) → result. Each step says **"Checked by code"** (quote found by code /
+rule evaluated) or **"You confirmed"** (patient-confirmed values, typed-in limits); an unmatched quote or a flagged policy
+says "Needs checking". Never "verified" for a patient value. S1 slot: `ResultStep`/`EvidenceMap` take
+`injection: {flagged, reasons[], spans[], notes[]} | null`; Flow still has to pass the policy payload's `injection`.
+`/states` → "Evidence map" shows a clean and a flagged variant. Test: `frontend/tests/security-evidence-map.spec.ts`.
+Video shot: Run 1 "Likely free" → scroll to "How this was decided" → open the policy step (boxed page) and the rule step.
 
 #### S3 security headers (`sec/s3-headers`)
 
-Status: in progress.
+Status: PR #22 open. **Engineering (CI, MCP/API) and anyone adding a page or a third-party script: read this.**
+
+- **CI: yes, fail on CSP violations.** `frontend/tests/security-headers.spec.ts` already fails on any CSP report
+  (console message or `securitypolicyviolation` event) through the main flow and `/states`; run it in the Playwright
+  step (`npm run test:security`, needs the backend with `BILL_CACHE_ONLY=1 DEMO_CACHE_ONLY=1`). For a production
+  build add `PW_PRODUCTION=1` so it also asserts no `'unsafe-eval'`. Build with `BACKEND_URL` set: `next.config.ts`
+  rewrites bake it in at build time (without it `/api` goes to `localhost:8000`).
+- Pages: `frontend/proxy.ts` sets a per-request nonce CSP (`frontend/lib/securityHeaders.ts`):
+  `default-src 'self'; script-src 'self' 'nonce-<per request>' 'strict-dynamic'; style-src 'self' 'unsafe-inline';
+  img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:;
+  frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`
+  (`'unsafe-eval'` added in `next dev` only). `next.config.ts` adds nosniff, `Referrer-Policy: no-referrer`,
+  `Permissions-Policy: camera=(self), microphone=(), geolocation=()`, COOP `same-origin`, `X-Frame-Options: DENY`, and
+  HSTS when `VERCEL_ENV=production`.
+- Consequences: pages render per request (`app/layout.tsx`: `await connection()` + `instant = false`), because a
+  prerendered shell has no nonce. No third-party script, font, image host or `fetch` to another origin works unless
+  its host is added to the CSP. Inline `<script>` needs `nonce` from `(await headers()).get("x-nonce")`.
+- API: `backend/security/headers.py` (outermost middleware, so it also covers the 413 from `body_limit.py`):
+  `default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`, nosniff, no-referrer, COOP, CORP
+  `same-origin`, DENY, HSTS when `VERCEL_ENV=production` or `BILLBACK_ENV=production`. New MCP/API routes on the
+  FastAPI app get these headers automatically, **including unhandled 500s** (the middleware answers them itself with
+  the standard `server_error` body; the log line has the exception type and path only, never its text).
+- **`/docs`, `/redoc`, `/openapi.json` are off on the production deployment** (`VERCEL_ENV=production`); on locally
+  and on previews (no CSP there). Engineering, for E5.1's public `/api/docs`: serve it with its own CSP that allows
+  its CDN scripts, or ship a static page; please don't re-enable FastAPI's docs in production without one.
+- Production pages also get `upgrade-insecure-requests`. No web manifest exists; add `manifest-src 'self'` with one.
+  `frontend/public` holds only sample images/PDFs (no HTML), so files there needing no CSP is fine.
+- PDFs (application, appeal, letters, navigator ZIP) are fetched, then saved from a `blob:` link: nothing is shown
+  in an iframe/object/embed, so `frame-src`/`object-src 'none'` and the API's `default-src 'none'` don't affect them.
+- Tests: `backend/tests/test_security_headers.py`, `frontend/tests/security-headers.spec.ts`,
+  `frontend/lib/securityHeaders.test.mjs`.
+- `TODO(team, A)`: after deploying, run securityheaders.com or Mozilla Observatory on the live URL; paste the grade in
+  `SECURITY.md`.
 
 #### S4 rate limits + spend cap (`sec/s4-abuse`)
 
-Status: in progress.
+Status: PR open. **Engineering (MCP server / API, U7 batch): reuse these on any route that calls a model.**
+
+- Rate limit (`backend/rate_limit.py`): per-IP token bucket, in memory, per instance.
+  ```python
+  from fastapi import Depends
+  from backend import rate_limit
+  rate_limit.LIMITS["mcp_read"] = (10, 600.0)          # burst capacity, seconds to refill it completely
+  @app.post("/api/mcp/read", dependencies=[Depends(rate_limit.rate_limited("mcp_read"))])
+  ```
+  Refused → 429, code `rate_limited`, `Retry-After: <seconds>` header and `retry_after` in the body. Built-in:
+  `bill_read`, `eob_read`, `policy_read` (10 per 10 min each), `policy_manual` (30 per 10 min). At most 10,000
+  buckets (least recently seen dropped first, O(1)); keys are parsed with `ipaddress` (junk → the peer address),
+  IPv6 per /64. The dependency runs after FastAPI has read the body; `body_limit.py` caps that.
+- Client IP behind a proxy (`RATE_LIMIT_CLIENT_IP_HEADER`): **on Vercel use `x-vercel-forwarded-for`** (Vercel sets
+  it; it overwrites `x-forwarded-for` too, per vercel.com/docs/headers/request-headers). Behind another proxy,
+  `x-forwarded-for` uses the **right-most** entry. Empty (default) = forwarded headers ignored.
+- Spend cap (`backend/spend.py`): do the cheap file checks first (`backend/upload_precheck.py::precheck`: empty,
+  size, type from the bytes), then `spend.reserve("<kind>")` (raises `spend.AiPaused` → 503 `ai_paused` via
+  `app.py::_reserve_ai`), then after the call `spend.settle(reservation, model, in_tokens, out_tokens)`. If the file
+  is refused before any model call, `spend.release(reservation)`. Holds are worst case: per-call upper cost
+  (`spend.PER_CALL_UPPER_USD`) × 2 calls (answer + one schema retry); a model error keeps the whole hold.
+  `spend.status()` → `{day, spent_usd, budget_usd, paused, reason}` (no patient data). After PR #18 (S5) merges,
+  `upload_precheck` can give way to `security/uploads.py::check_patient_upload`.
+- `/api/eob/read` now refuses with `demo_only` under `BILL_CACHE_ONLY=1` (no model calls in demo mode; the insurance
+  sample uses saved data), and its model calls use `llm_retry.generate_with_retry` (30 s budget, `ai_unavailable`).
+- `GET /api/config` now also returns `ai_paused: bool`; the UI shows a notice on the upload step.
+- Env: `DAILY_AI_BUDGET_USD` (default 5.00; 0 = AI off), `AI_KILL_SWITCH=1`, `RATE_LIMIT_CLIENT_IP_HEADER`.
+  In `.env.example` with the safe values.
+- New error codes: `ai_paused` (503), `rate_limited` now has `Retry-After`. EN/ES text in `err.*` / `status.*`.
+- Tests: `backend/tests/test_rate_limit.py`, `backend/tests/test_spend_cap.py`, `frontend/tests/security-abuse.spec.ts`,
+  `frontend/lib/errors.test.mjs`. `backend/tests/conftest.py` resets both in-memory limits before every test.
+- Video shot: `/states` → "AI reading paused" and "Too many requests from one place" sections.
+- `TODO(team, A)`: check how the deployed backend sees client IPs. If the API is reached through the Next.js rewrite
+  (frontend project → backend URL), every visitor shares one bucket unless the proxy forwards the client IP and
+  `RATE_LIMIT_CLIENT_IP_HEADER=x-vercel-forwarded-for` (or the proxy's header) names it. Also set a monthly spend limit
+  in the Anthropic console.
 
 #### S5 uploads + privacy logs (`sec/s5-uploads`)
 
-Status: in progress.
+Status: PR open. `backend/security/uploads.py`:
+
+- `sniff(data) -> "jpeg" | "png" | "heif" | "webp" | "pdf" | None`: the type from the bytes; the file name and the
+  browser's Content-Type are ignored everywhere (bills, insurance statements, policy uploads).
+- `check_patient_upload(data, what=)` (bills, EOBs; `check_bill_upload` is the bill shortcut), `check_policy_pdf(data)`,
+  `check_pdf(data, allow_attachments=)` raise `UploadRejected(message, code)`; `strip_pdf_metadata(data)` drops
+  `/Info` + XMP before a bill or EOB PDF goes to the model.
+- Constants: `uploads.MAX_PDF_PAGES = 30` (bills, EOBs, policy uploads, policy links; the longest curated policy is 19),
+  `image_prep.MAX_IMAGE_PIXELS = 60_000_000` (checked from the header before decoding). Photos are re-encoded from
+  pixels only: no EXIF/GPS, XMP, ICC or JPEG comment reaches the model (main already dropped EXIF, but **kept the JPEG
+  comment**; fixed).
+- New error codes (EN + ES `err.*`): `too_many_pages` (413), `pdf_active_content` (422: JavaScript on any PDF, or an
+  attachment on a bill or EOB). Password-protected PDFs → existing `pdf_encrypted`; damaged policy PDFs keep
+  `pdf_empty`. `/api/eob/read` now answers with these codes (it used to send a plain 400 for every refusal).
+- `backend/security/log_policy.py`: pdfminer/pdfplumber/pypdf loggers pinned to WARNING. **Finding:** at DEBUG,
+  pdfminer wrote a text bill's patient name, address and account number into the log.
+- **Rubric session:** `eval/results/privacy_logs.json` (from `eval/privacy_logs.py`, also a step in `run_all.py`): the
+  whole flow on fictional data (incl. the EOB reader) with the root logger at DEBUG, 14 steps, 0 leaks. For RESULTS
+  and the Trust page (U3).
+- **Engineering session (MCP/API):** call `uploads.check_patient_upload` / `check_policy_pdf` on any new upload route.
+- Done after PR #2: the EOB reader (`backend/eob_reader/reader.py`) uses `check_patient_upload`, sniffing, metadata
+  stripping and `MAX_TEXT_PDF_PAGES = uploads.MAX_PDF_PAGES`.
+- Video: none (write-up line: "photos are stripped of GPS/camera data before the AI sees them; 0 patient values in
+  logs at DEBUG").
 
 #### S6 SECURITY.md + threat model (`sec/s6-docs`)
 
@@ -131,6 +250,10 @@ MCP server (E5). Plan: `docs/ENGINEERING_PLAN.md`._
 - **Rubric-gaps**: (1) please add `--strict` to `eval/run_all.py` so it exits non-zero when any step fails; CI wraps it
   with a grep for `FAILED:` until then. (2) README badges for CI and CodeQL; the Markdown is in the E1 PR description.
   (3) RESULTS rows for `engine_properties.json` and `ocr_second_opinion.json` once they land.
+- **Security**: gitleaks flags `backend/tests/test_security_headers.py` line 78 on `sec/s3-headers` (rule
+  `generic-api-key`: a variable named `SECRET` holding a token-like string). It's fake patient text, not a key, but
+  CI's `security` job will fail on that PR. Easiest fix: rename the variable (e.g. `PATIENT_TEXT`) or add
+  `# gitleaks:allow` at the end of that line.
 - **Security**: when your CSP lands, the Playwright job must stay free of CSP console errors; ping here if you want CI
   to fail on CSP violations (easy to add to the Playwright step).
 - **Week-2**: when the messy-bill set lands, please put truth files next to the others (`eval/data/bills/*.truth.json`)

@@ -1,4 +1,8 @@
-"""PDF -> page-numbered text. Tables become pipe rows. Scanned pages go to OCR."""
+"""PDF -> page-numbered text. Tables become pipe rows. Scanned pages go to OCR.
+
+Only text a person can see is kept (backend/security/injection.py): white, tiny, off-page or invisible characters are
+dropped before the text goes to the model or to quote grounding, and reported as `hidden_spans`.
+"""
 
 from __future__ import annotations
 
@@ -9,6 +13,8 @@ from dataclasses import dataclass
 from typing import Literal
 
 import pdfplumber
+
+from backend.security import injection
 
 log = logging.getLogger(__name__)
 
@@ -30,6 +36,7 @@ class ExtractedDoc:
     pages: tuple[PageText, ...]
     needs_raw_pdf: bool
     warnings: tuple[str, ...]
+    hidden_spans: tuple[injection.Span, ...] = ()  # text a person can't see; removed from `pages`
 
     @property
     def page_count(self) -> int:
@@ -83,8 +90,11 @@ def _ocr_or_none(pdf_bytes: bytes, number: int) -> PageText:
 
 def extract_pages(pdf_bytes: bytes) -> ExtractedDoc:
     pages: list[PageText] = []
+    hidden: list[injection.Span] = []
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
-        for number, page in enumerate(pdf.pages, start=1):
+        for number, raw_page in enumerate(pdf.pages, start=1):
+            page, spans = injection.visible_page(raw_page)
+            hidden.extend(spans)
             text = _page_text(page)
             if len(text) >= SCANNED_PAGE_MAX_CHARS:
                 pages.append(PageText(number, text, "text"))
@@ -95,7 +105,9 @@ def extract_pages(pdf_bytes: bytes) -> ExtractedDoc:
     warnings = (RAW_PDF_WARNING,) if needs_raw else ()
     if any(p.method == "ocr" for p in pages):
         warnings = warnings + ("some pages were read with OCR; quotes on them may not match exactly",)
-    return ExtractedDoc(tuple(pages), needs_raw, warnings)
+    if hidden:
+        warnings = warnings + (injection.HIDDEN_TEXT_WARNING,)
+    return ExtractedDoc(tuple(pages), needs_raw, warnings, tuple(hidden))
 
 
 def to_prompt_text(doc: ExtractedDoc) -> str:
