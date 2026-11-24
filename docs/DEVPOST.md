@@ -81,7 +81,7 @@ Results (from `docs/RESULTS.md`; bills and households are fictional):
 | Policy income limits, AI reader vs. regex baseline | agree on 24/38 fields (19 policies); which is right: pending (no person-verified key yet) |
 | Repeat runs identical (5× each, 3 bills + 3 policies; values the app uses) | 30/30 runs; eligibility 15/15. Unseen live-mode hospitals (3× each): 6/9 runs; eligibility 9/9 |
 | Households correct end to end | 9/10 |
-| Tests | 464 passed, 5 skipped in 7.13s |
+| Tests | 499 passed, 5 skipped in 7.33s |
 
 Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
 
