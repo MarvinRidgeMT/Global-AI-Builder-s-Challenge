@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { StatusBanner } from "@/components/ui/StatusBanner";
 import { ApiError } from "@/lib/api";
 import { confidencePercent } from "@/lib/format";
 import { parseCalendarDate } from "@/lib/date";
@@ -32,6 +33,7 @@ interface InsuranceStepProps {
 
 export function InsuranceStep({ entrance, reduce, reading, sample, onConfirm, onRetry, onSkip }: InsuranceStepProps) {
   const t = useT();
+  const idPrefix = useId();
   const [state, setState] = useState<State>({ phase: "loading" });
 
   useEffect(() => {
@@ -48,7 +50,11 @@ export function InsuranceStep({ entrance, reduce, reading, sample, onConfirm, on
 
   return (
     <StepCard step={3} entrance={entrance} reduce={reduce}>
-      {sample && <p className="banner">{t("insurance.sample_banner")}</p>}
+      {sample && (
+        <StatusBanner variant="info">
+          <p>{t("insurance.sample_banner")}</p>
+        </StatusBanner>
+      )}
       <StepHeading>{state.phase === "ready" ? t("insurance.check_title") : t("insurance.reading_title")}</StepHeading>
       {state.phase === "loading" && (
         <p className="status-line" role="status">
@@ -57,17 +63,23 @@ export function InsuranceStep({ entrance, reduce, reading, sample, onConfirm, on
         </p>
       )}
       {state.phase === "error" && (
-        <>
-          <p className="error-text" role="alert">
+        <StatusBanner
+          variant="error"
+          actions={
+            <>
+              <Button onClick={onRetry}>{t("error.try_again")}</Button>
+              <Button variant="ghost" onClick={onSkip}>{t("insurance.skip")}</Button>
+            </>
+          }
+        >
+          <p>
             {state.error.kind === "rejected" && state.error.message ? state.error.message : t("insurance.read_error")}
           </p>
-          <div className="btn-row">
-            <Button onClick={onRetry}>{t("error.try_again")}</Button>
-            <Button variant="ghost" onClick={onSkip}>{t("insurance.skip")}</Button>
-          </div>
-        </>
+        </StatusBanner>
       )}
-      {state.phase === "ready" && <ConfirmInsurance data={state.data} onConfirm={onConfirm} onSkip={onSkip} />}
+      {state.phase === "ready" && (
+        <ConfirmInsurance data={state.data} idPrefix={idPrefix} onConfirm={onConfirm} onSkip={onSkip} />
+      )}
     </StepCard>
   );
 }
@@ -81,7 +93,12 @@ function normalized(name: EobFieldName, value: string): number | string | null {
   return Number.isFinite(amount) && amount >= 0 ? Math.round(amount * 100) : null;
 }
 
-function ConfirmInsurance({ data, onConfirm, onSkip }: Pick<InsuranceStepProps, "onConfirm" | "onSkip"> & { data: EobReadData }) {
+function ConfirmInsurance({
+  data,
+  idPrefix,
+  onConfirm,
+  onSkip,
+}: Pick<InsuranceStepProps, "onConfirm" | "onSkip"> & { data: EobReadData; idPrefix: string }) {
   const t = useT();
   const [document, setDocument] = useState(data.document);
   const [resolved, setResolved] = useState<ReadonlySet<string>>(new Set());
@@ -139,8 +156,8 @@ function ConfirmInsurance({ data, onConfirm, onSkip }: Pick<InsuranceStepProps, 
     <>
       <p className="sub">{t("insurance.check_sub")}</p>
       <div className={needs("plan_name", document.plan_name.confidence) && !resolved.has("plan_name") ? "field-row check" : "field-row"}>
-        <label className="k" htmlFor="eob-plan">{t("insurance.plan")}</label>
-        <input id="eob-plan" className="field-input v" value={document.plan_name.value} onChange={(event) => editPlan(event.target.value)} />
+        <label className="k" htmlFor={`${idPrefix}-plan`}>{t("insurance.plan")}</label>
+        <input id={`${idPrefix}-plan`} className="field-input v" value={document.plan_name.value} onChange={(event) => editPlan(event.target.value)} />
         <span className="chip">{t("reading.sure", { pct: confidencePercent(document.plan_name.confidence) })}</span>
         <span className="note">{t("insurance.source", { source: document.plan_name.location || t("insurance.source_missing") })}</span>
         {needs("plan_name", document.plan_name.confidence) && !resolved.has("plan_name") && (
@@ -149,17 +166,17 @@ function ConfirmInsurance({ data, onConfirm, onSkip }: Pick<InsuranceStepProps, 
       </div>
 
       {document.claims.map((claim, index) => (
-        <section className="insurance-claim" key={`${claim.provider.value}-${index}`} aria-labelledby={`claim-${index}`}>
-          <h2 id={`claim-${index}`}>{t("insurance.claim", { n: index + 1 })}</h2>
+        <section className="insurance-claim" key={`${claim.provider.value}-${index}`} aria-labelledby={`${idPrefix}-claim-${index}`}>
+          <h2 id={`${idPrefix}-claim-${index}`}>{t("insurance.claim", { n: index + 1 })}</h2>
           {EOB_FIELD_NAMES.map((name) => {
             const field = claim[name];
             const path = `claims.${index}.${name}`;
             const check = needs(path, field.confidence) && !resolved.has(path);
             return (
               <div className={check ? "field-row check" : "field-row"} key={name}>
-                <label className="k" htmlFor={`eob-${index}-${name}`}>{t(`insurance.field.${name}` as MessageKey)}</label>
+                <label className="k" htmlFor={`${idPrefix}-${index}-${name}`}>{t(`insurance.field.${name}` as MessageKey)}</label>
                 <input
-                  id={`eob-${index}-${name}`}
+                  id={`${idPrefix}-${index}-${name}`}
                   className="field-input v"
                   value={field.value}
                   onChange={(event) => editClaim(index, name, event.target.value)}
@@ -188,17 +205,17 @@ function ConfirmInsurance({ data, onConfirm, onSkip }: Pick<InsuranceStepProps, 
             return (
               <div className={check ? "field-row check" : "field-row"} key={`${remark.code}-${remarkIndex}`}>
                 <span className="k">{t("insurance.remark", { n: remarkIndex + 1 })}</span>
-                <label className="sr-only" htmlFor={`eob-${index}-remark-${remarkIndex}-code`}>{t("insurance.remark_code")}</label>
+                <label className="sr-only" htmlFor={`${idPrefix}-${index}-remark-${remarkIndex}-code`}>{t("insurance.remark_code")}</label>
                 <input
-                  id={`eob-${index}-remark-${remarkIndex}-code`}
+                  id={`${idPrefix}-${index}-remark-${remarkIndex}-code`}
                   className="field-input v"
                   value={remark.code}
                   placeholder={t("insurance.remark_code")}
                   onChange={(event) => editRemark(index, remarkIndex, "code", event.target.value)}
                 />
-                <label className="sr-only" htmlFor={`eob-${index}-remark-${remarkIndex}-text`}>{t("insurance.remark_text")}</label>
+                <label className="sr-only" htmlFor={`${idPrefix}-${index}-remark-${remarkIndex}-text`}>{t("insurance.remark_text")}</label>
                 <input
-                  id={`eob-${index}-remark-${remarkIndex}-text`}
+                  id={`${idPrefix}-${index}-remark-${remarkIndex}-text`}
                   className="field-input v"
                   value={remark.text}
                   placeholder={t("insurance.remark_text")}
@@ -215,7 +232,11 @@ function ConfirmInsurance({ data, onConfirm, onSkip }: Pick<InsuranceStepProps, 
         </section>
       ))}
 
-      {unresolved.length > 0 && <p className="error-text" role="alert">{t("insurance.check_first", { n: unresolved.length })}</p>}
+      {unresolved.length > 0 && (
+        <StatusBanner variant="warning" size="compact">
+          {t("insurance.check_first", { n: unresolved.length })}
+        </StatusBanner>
+      )}
       <div className="btn-row">
         <Button onClick={() => onConfirm(document)} disabled={unresolved.length > 0}>{t("insurance.continue")}</Button>
         <Button variant="ghost" onClick={onSkip}>{t("insurance.skip")}</Button>

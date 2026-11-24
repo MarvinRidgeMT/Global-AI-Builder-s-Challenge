@@ -172,7 +172,11 @@ export function UploadStep({
         />
       </div>
 
-      {billFile && <p className="banner">{t("upload.bill_selected", { name: billFile.name })}</p>}
+      {billFile && (
+        <StatusBanner variant="success" size="compact">
+          {t("upload.bill_selected", { name: billFile.name })}
+        </StatusBanner>
+      )}
 
       {error && (
         <StatusBanner key={error} variant="error" title={t(ERROR_TITLES[error])}>

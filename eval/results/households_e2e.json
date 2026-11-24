@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-23T23:44:03+00:00",
+  "generated_at": "2026-11-24T04:55:46+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "c01e620+uncommitted",
+  "git_commit": "c6f0e0e+uncommitted",
   "correct": 9,
   "total": 10,
   "rows": [
@@ -21,7 +21,7 @@
       "explanation": "Household income ($15,000) qualifies for free care under 'Free Care' (threshold: at or below $31,920.00 (200.0% FPL)). All verified conditions satisfied. Income: 15000.0",
       "packet_ok": true,
       "correct": true,
-      "seconds": 0.018848874839022756
+      "seconds": 0.017538374988362193
     },
     {
       "id": "E2E-02",
@@ -39,7 +39,7 @@
       "explanation": "Household income ($43,280) qualifies for free care under 'Free Care' (threshold: at or below $43,280.00 (200.0% FPL)). All verified conditions satisfied. Income: 43280.0",
       "packet_ok": true,
       "correct": true,
-      "seconds": 0.008371666073799133
+      "seconds": 0.007524250075221062
     },
     {
       "id": "E2E-03",
@@ -57,7 +57,7 @@
       "explanation": "Household income ($43,281) qualifies for discounted care under 'Reduced basis per Attachment 1 table: 90% discount at 210% FPG, declining stepwise (80% at 220%, 70% at 230%, 60% at 240%, 50% at 250%, 40% at 260%, 35% at 270%, 30% at 280%, 25% at 290%, 20% at 300-320%, 15% at 340-360%, 10% at 380-400%).' (threshold: at or below $86,560.00 (400.0% FPL)) (discount: Sliding scale). All verified conditions satisfied. Income: 43281.0",
       "packet_ok": true,
       "correct": true,
-      "seconds": 0.00812945794314146
+      "seconds": 0.007345416117459536
     },
     {
       "id": "E2E-04",
@@ -75,7 +75,7 @@
       "explanation": "Household income ($99,000) qualifies for discounted care under '75% discount for income 201%-300% FPL per Appendix A table' (threshold: at or below $99,000.00 (300.0% FPL)) with 75.0% discount. All verified conditions satisfied. Income: 99000.0",
       "packet_ok": true,
       "correct": true,
-      "seconds": 0.07770312507636845
+      "seconds": 0.06788966688327491
     },
     {
       "id": "E2E-05",
@@ -93,7 +93,7 @@
       "explanation": "Cannot determine eligibility with current information. Household income: $30,000. FPL reference: $27,320 (2026 contiguous, household size 3). Missing facts: unresolved_savings_rule. Unresolved rules: none.",
       "packet_ok": true,
       "correct": true,
-      "seconds": 0.008027124917134643
+      "seconds": 0.007717125117778778
     },
     {
       "id": "E2E-06",
@@ -111,7 +111,7 @@
       "explanation": "Household income ($160,000) exceeds all assistance thresholds in this policy. FPL reference: $38,680 (2026 contiguous, household size 5).",
       "packet_ok": true,
       "correct": true,
-      "seconds": 0.009701541857793927
+      "seconds": 0.006887166993692517
     },
     {
       "id": "E2E-07",
@@ -129,7 +129,7 @@
       "explanation": "Household income ($100,000) qualifies for discounted care under '85% FAP adjustment applied' (threshold: at or below $123,750.00 (300.0% FPL)) with 85.0% discount. All verified conditions satisfied. Income: 100000.0",
       "packet_ok": true,
       "correct": true,
-      "seconds": 0.0079540831502527
+      "seconds": 0.006690874928608537
     },
     {
       "id": "E2E-08",
@@ -147,7 +147,7 @@
       "explanation": "Cannot determine eligibility with current information. Household income: $25,000. FPL reference: $27,320 (2026 contiguous, household size 3). Missing facts: asset_test. Unresolved rules: none.",
       "packet_ok": true,
       "correct": true,
-      "seconds": 0.00956704095005989
+      "seconds": 0.006568457931280136
     },
     {
       "id": "E2E-09",
@@ -165,7 +165,7 @@
       "explanation": "Household income ($120,000) qualifies for free care under 'Free Care' (threshold: at or below $122,800.00 (200.0% FPL)). All verified conditions satisfied. Income: 120000.0",
       "packet_ok": true,
       "correct": true,
-      "seconds": 0.06578808394260705
+      "seconds": 0.05287900008261204
     },
     {
       "id": "E2E-10",
@@ -183,7 +183,7 @@
       "explanation": "Cannot determine eligibility with current information. Household income: $30,000. FPL reference: $21,640 (2026 contiguous, household size 2). Missing facts: none. Unresolved rules: residency.",
       "packet_ok": true,
       "correct": false,
-      "seconds": 0.007824458181858063
+      "seconds": 0.006919458974152803
     }
   ],
   "live": false,

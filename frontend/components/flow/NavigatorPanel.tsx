@@ -4,6 +4,7 @@ import { useState } from "react";
 import { strToU8, zipSync } from "fflate";
 import { Download, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { StatusBanner } from "@/components/ui/StatusBanner";
 import { buildPacketBlob } from "@/lib/api";
 import { buildIcs, computeDeadline, reminderDate } from "@/lib/deadline";
 import { getFacts } from "@/lib/extras";
@@ -94,7 +95,11 @@ export function NavigatorPanel({ cases, onDownloaded }: Props) {
       <Button variant="ghost" onClick={downloadAll} disabled={state === "working" || packetCases.length === 0}>
         <Download aria-hidden="true" /> {state === "working" ? t("navigator.working") : t("navigator.download_all")}
       </Button>
-      <div aria-live="polite">{state === "failed" && <p className="error-text">{t("navigator.failed")}</p>}</div>
+      {state === "failed" && (
+        <StatusBanner variant="error">
+          <p>{t("navigator.failed")}</p>
+        </StatusBanner>
+      )}
     </section>
   );
 }

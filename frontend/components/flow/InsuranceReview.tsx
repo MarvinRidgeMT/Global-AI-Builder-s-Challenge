@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { StatusBanner } from "@/components/ui/StatusBanner";
 import { compareEob, downloadInsuranceLetter } from "@/lib/api";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import type { ConfirmedBill, EobDocument, ReconciliationData } from "@/lib/types";
@@ -9,16 +10,30 @@ import type { ConfirmedBill, EobDocument, ReconciliationData } from "@/lib/types
 interface InsuranceReviewProps {
   bill: ConfirmedBill;
   eob: EobDocument;
+  /** Static data for the /states gallery; skips the backend comparison. */
+  initialData?: ReconciliationData;
+  initialError?: boolean;
+  initialLetterError?: boolean;
 }
 
 type State = { phase: "loading" } | { phase: "ready"; data: ReconciliationData } | { phase: "error" };
 
-export function InsuranceReview({ bill, eob }: InsuranceReviewProps) {
+export function InsuranceReview({
+  bill,
+  eob,
+  initialData,
+  initialError = false,
+  initialLetterError = false,
+}: InsuranceReviewProps) {
   const { t, lang } = useI18n();
-  const [state, setState] = useState<State>({ phase: "loading" });
-  const [letter, setLetter] = useState<"idle" | "working" | "failed">("idle");
+  const titleId = useId();
+  const [state, setState] = useState<State>(
+    initialError ? { phase: "error" } : initialData ? { phase: "ready", data: initialData } : { phase: "loading" },
+  );
+  const [letter, setLetter] = useState<"idle" | "working" | "failed">(initialLetterError ? "failed" : "idle");
 
   useEffect(() => {
+    if (initialData || initialError) return;
     let live = true;
     compareEob(bill, eob).then(
       (data) => live && setState({ phase: "ready", data }),
@@ -27,7 +42,7 @@ export function InsuranceReview({ bill, eob }: InsuranceReviewProps) {
     return () => {
       live = false;
     };
-  }, [bill, eob]);
+  }, [bill, eob, initialData, initialError]);
 
   const claim = state.phase === "ready" && state.data.matched_claim_index !== null
     ? eob.claims[state.data.matched_claim_index] ?? null
@@ -53,16 +68,22 @@ export function InsuranceReview({ bill, eob }: InsuranceReviewProps) {
   }
 
   return (
-    <section className="insurance-review" aria-labelledby="insurance-review-title">
+    <section className="insurance-review" aria-labelledby={titleId}>
       <p className="feature-tag">{t("insurance.review_tag")}</p>
-      <h2 id="insurance-review-title">{t("insurance.review_title")}</h2>
+      <h2 id={titleId}>{t("insurance.review_title")}</h2>
       <p>{t("insurance.review_sub")}</p>
       {state.phase === "loading" && <p className="status-line" role="status">{t("insurance.comparing")}</p>}
-      {state.phase === "error" && <p className="error-text" role="alert">{t("insurance.compare_error")}</p>}
+      {state.phase === "error" && (
+        <StatusBanner variant="error">
+          <p>{t("insurance.compare_error")}</p>
+        </StatusBanner>
+      )}
       {state.phase === "ready" && (
         <>
           {state.data.discrepancies.length === 0 ? (
-            <p className="banner">{t("insurance.no_flags")}</p>
+            <StatusBanner variant="success">
+              <p>{t("insurance.no_flags")}</p>
+            </StatusBanner>
           ) : (
             <div className="insurance-flags">
               {state.data.discrepancies.map((item, index) => (
@@ -87,7 +108,11 @@ export function InsuranceReview({ bill, eob }: InsuranceReviewProps) {
         <Button variant="ghost" onClick={() => getLetter("itemized_bill")} disabled={letter === "working"}>{t("insurance.itemized_letter")}</Button>
         <Button variant="ghost" onClick={() => getLetter("billing_hold")} disabled={letter === "working"}>{t("insurance.hold_letter")}</Button>
       </div>
-      <div aria-live="polite">{letter === "failed" && <p className="error-text">{t("insurance.letter_error")}</p>}</div>
+      {letter === "failed" && (
+        <StatusBanner variant="error">
+          <p>{t("insurance.letter_error")}</p>
+        </StatusBanner>
+      )}
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { StatusBanner } from "@/components/ui/StatusBanner";
 import { getScheduleHCrosscheck } from "@/lib/api";
 import { useT } from "@/lib/i18n";
 import type { ScheduleHCrosscheck } from "@/lib/types";
@@ -9,11 +10,19 @@ function taxPeriod(value: string): string {
   return /^\d{6}$/.test(value) ? `${value.slice(0, 4)}-${value.slice(4)}` : value;
 }
 
-export function ScheduleHBadge({ hospitalSlug }: { hospitalSlug: string }) {
+export function ScheduleHBadge({
+  hospitalSlug,
+  initialRecord,
+}: {
+  hospitalSlug: string;
+  /** Static filing for the /states gallery; skips the backend lookup. */
+  initialRecord?: ScheduleHCrosscheck;
+}) {
   const t = useT();
-  const [record, setRecord] = useState<ScheduleHCrosscheck | null>(null);
+  const [record, setRecord] = useState<ScheduleHCrosscheck | null>(initialRecord ?? null);
 
   useEffect(() => {
+    if (initialRecord) return;
     let active = true;
     getScheduleHCrosscheck(hospitalSlug).then(
       (value) => active && setRecord(value),
@@ -22,7 +31,7 @@ export function ScheduleHBadge({ hospitalSlug }: { hospitalSlug: string }) {
     return () => {
       active = false;
     };
-  }, [hospitalSlug]);
+  }, [hospitalSlug, initialRecord]);
 
   if (!record) return null;
 
@@ -35,8 +44,11 @@ export function ScheduleHBadge({ hospitalSlug }: { hospitalSlug: string }) {
   const link = record.rendered_schedule_h_url || record.filing_url;
 
   return (
-    <aside className={`schedule-h ${record.status === "agree" ? "schedule-h-agree" : "schedule-h-conflict"}`} aria-label={t("schedule_h.title")}>
-      <p className="schedule-h-label">{record.status === "agree" ? "✓" : "!"} {t("schedule_h.title")}</p>
+    <StatusBanner
+      variant={record.status === "agree" ? "success" : "warning"}
+      title={t("schedule_h.title")}
+      className={`schedule-h ${record.status === "agree" ? "schedule-h-agree" : "schedule-h-conflict"}`}
+    >
       <p>
         {record.status === "agree"
           ? t("schedule_h.agree", { pct: record.free_care_fpl_percent ?? record.discounted_care_fpl_percent ?? "—" })
@@ -53,6 +65,6 @@ export function ScheduleHBadge({ hospitalSlug }: { hospitalSlug: string }) {
         </a>
       </p>
       <p className="schedule-h-meta">{t("schedule_h.no_effect")}</p>
-    </aside>
+    </StatusBanner>
   );
 }

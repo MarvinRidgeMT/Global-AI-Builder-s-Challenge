@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { StatusBanner } from "@/components/ui/StatusBanner";
 import { downloadFollowUpLetter, type FollowUpLetterRequest } from "@/lib/api";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import type { ConfirmedBill } from "@/lib/types";
@@ -131,7 +132,11 @@ export function FollowUpKit({ bill, onAppeal }: { bill: ConfirmedBill; onAppeal:
           {working === "eca_pause_request" ? t("follow_up.working") : t("follow_up.collections_button")}
         </Button>
       </div>
-      <div aria-live="polite">{failed && <p className="error-text">{t("follow_up.failed")}</p>}</div>
+      {failed && (
+        <StatusBanner variant="error">
+          <p>{t("follow_up.failed")}</p>
+        </StatusBanner>
+      )}
     </section>
   );
 }

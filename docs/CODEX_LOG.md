@@ -116,3 +116,11 @@
 - Verification: `20 passed` focused backend tests; `283 passed, 2 skipped` full backend suite; `npx tsc --noEmit`, `npm run lint`, and `npm run build` pass.
 - Research wording correction: the cited 2025 Urban Institute result is **26.6% of adults ages 18–64 in families with medical debt**, not 26% of insured adults. We do not show the inaccurate claim. Source opened: <https://www.urban.org/research/publication/more-one-quarter-us-adults-had-medical-debt-2025>.
 - Video: **Check my bill → Try a sample with insurance → confirm the bill → review the fictional EOB → answer questions → show the side-by-side $4,812/$620 discrepancy → open both letter buttons.**
+
+## 2026-11-23 — rebase onto merged main and shared-state integration
+
+- Rebased `codex/expansion` onto `origin/main` at `5942d24`, preserving main's live-policy flow, hospital search, `/states`, blurry-photo and `ai_unavailable` failures, and the shared `StatusBanner` alongside all seven expansion features.
+- Moved the expansion's upload, insurance, Schedule H, navigator, follow-up, and machine-translation warning/error/success messages onto `StatusBanner`.
+- Kept the five-language menu and verified that the complete human-reviewed English and Spanish catalogs still have identical keys.
+- Added static, backend-free `/states` previews for insurance confirmation/comparison, Schedule H agreement/conflict, navigator cases, follow-up, Ohio Medicaid, and the machine-translation warning.
+- Verification: **447 passed, 5 skipped**; TypeScript, ESLint, Next.js production build, and 4 localization tests pass; both Playwright journeys pass; all **26 axe scans report 0 violations**; `python eval/run_all.py --offline` completes with the existing Tesseract install and refreshes the evidence ledger (57/60 AI bill fields, 37/60 OCR baseline, 9/10 household journeys).

@@ -1233,15 +1233,16 @@
 .schedule-h {
   margin: 14px 0;
   padding: 13px 15px;
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--ink-2);
+  border: 1.5px solid var(--s-border);
+  border-left-width: 5px;
   border-radius: 12px;
-  background: var(--card);
+  background: var(--s-bg);
+  color: var(--s-fg);
   font-size: 15px;
   line-height: 1.5;
 }
 .schedule-h-conflict {
-  border-left-color: var(--coral);
+  border-left-color: var(--s-border);
 }
 .schedule-h p {
   margin: 0;
@@ -1529,11 +1530,11 @@
   gap: 4px;
   margin: 0 max(5vw, 16px) 10px;
   padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--coral);
+  border: 1.5px solid var(--s-border);
+  border-left-width: 5px;
   border-radius: 12px;
-  background: var(--card);
-  color: var(--ink);
+  background: var(--s-bg);
+  color: var(--s-fg);
   font-size: 14px;
   line-height: 1.45;
 }
