@@ -75,7 +75,7 @@ function LimitsNotice({ limits }: { limits: Limits }) {
   }
   if (limits.status === "failed") {
     return (
-      <StatusBanner variant="warning" size="compact" title={t("map.limits_failed_title")}>
+      <StatusBanner variant="warning" title={t("map.limits_failed_title")}>
         {t("map.limits_failed")}
       </StatusBanner>
     );
@@ -88,11 +88,14 @@ function PolicyLimitsLines({ slug, limits }: { slug: string; limits: Limits }) {
   if (limits.status !== "ready") return null;
   const row = limits.bySlug.get(slug);
   if (!row) return null;
-  const pct = (v: number | null) => (v === null ? t("map.not_stated") : `${Math.round(v)}%`);
   return (
     <>
-      <p className="map-limit">{t("map.tip_free", { pct: pct(row.free) })}</p>
-      <p className="map-limit">{t("map.tip_discount", { pct: pct(row.discount) })}</p>
+      <p className="map-limit">
+        {row.free === null ? t("map.free_none") : t("map.tip_free", { pct: `${Math.round(row.free)}%` })}
+      </p>
+      <p className="map-limit">
+        {row.discount === null ? t("map.discount_none") : t("map.tip_discount", { pct: `${Math.round(row.discount)}%` })}
+      </p>
       {row.url && (
         <a className="text-link policy-link" href={row.url} target="_blank" rel="noopener noreferrer">
           {t("result.read_policy")}

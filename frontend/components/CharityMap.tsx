@@ -136,15 +136,23 @@ export function CharityMap({ onCheckBill }: CharityMapProps) {
   // Where focus goes once the view has rendered: the panel heading, or back to what opened it.
   const focusNext = useRef<string | null>(null);
   const openedFromList = useRef(false);
+  // On a phone the sheet covers the lower part of the screen: bring the map up above it once the sheet is in.
+  const liftMap = useRef(false);
 
   useEffect(() => {
+    if (liftMap.current) {
+      liftMap.current = false;
+      if (window.matchMedia(PHONE).matches) {
+        mapRef.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+      }
+    }
     const target = focusNext.current;
     focusNext.current = null;
     if (!target) return;
     if (target === "heading") headingRef.current?.focus({ preventScroll: true });
     else if (target === "select") selectRef.current?.focus({ preventScroll: true });
     else sectionRef.current?.querySelector<HTMLElement>(target)?.focus({ preventScroll: true });
-  }, [view]);
+  }, [view, reduce]);
 
   const dotsIn = (code: string) => POINTS.filter((p) => p.state === code);
 
@@ -155,12 +163,9 @@ export function CharityMap({ onCheckBill }: CharityMapProps) {
       focusNext.current = "heading";
       setView({ state: code, zoomed: false, slug: null });
       setSaid(t("map.announce_state", { state: stateName(code, t) }));
-      // On a phone the sheet covers the lower part of the screen: bring the map up beside it.
-      if (window.matchMedia(PHONE).matches) {
-        mapRef.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-      }
+      liftMap.current = true;
     },
-    [reduce, t],
+    [t],
   );
 
   const zoomIn = useCallback(
@@ -299,9 +304,10 @@ export function CharityMap({ onCheckBill }: CharityMapProps) {
 
         <AnimatePresence initial={false}>
           {open && (
-            <motion.aside
+            <motion.div
               key={phone ? "sheet" : "side"}
               className="map-panel"
+              role="region"
               aria-labelledby={`${id}-panel`}
               initial={reduce ? false : phone ? { y: "100%" } : { opacity: 0, x: 48 }}
               animate={phone ? { y: 0 } : { opacity: 1, x: 0 }}
@@ -318,7 +324,7 @@ export function CharityMap({ onCheckBill }: CharityMapProps) {
                 onZoom={() => view.state && zoomIn(view.state, true)}
                 onCheckBill={checkBill}
               />
-            </motion.aside>
+            </motion.div>
           )}
         </AnimatePresence>
       </div>

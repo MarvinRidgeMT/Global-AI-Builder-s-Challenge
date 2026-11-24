@@ -43,7 +43,6 @@ export function UsMap({ atlas, view, limits, reduce, onState, onDot }: UsMapProp
   const box = view.zoomed && selected ? selected.zoom : FULL_BOX;
   const pointed = atlas.byCode.get(hover ?? focus ?? "");
   const dots = view.zoomed && view.state ? POINTS.filter((p) => p.state === view.state && atlas.dots.has(p.slug)) : [];
-  const pct = (v: number | null) => (v === null ? t("map.not_stated") : `${Math.round(v)}%`);
 
   function onKey(e: KeyboardEvent, code: string) {
     if (e.key !== "Enter" && e.key !== " ") return;
@@ -123,9 +122,11 @@ export function UsMap({ atlas, view, limits, reduce, onState, onDot }: UsMapProp
             style={place(xy.x, xy.y, box)}
             aria-pressed={view.slug === p.slug}
             aria-label={
-              row
-                ? t("map.dot_label", { name: p.name, state: stateName(p.state, t), free: pct(row.free) })
-                : `${p.name}, ${stateName(p.state, t)}`
+              !row
+                ? `${p.name}, ${stateName(p.state, t)}`
+                : row.free === null
+                  ? t("map.dot_label_none", { name: p.name, state: stateName(p.state, t) })
+                  : t("map.dot_label", { name: p.name, state: stateName(p.state, t), free: `${Math.round(row.free)}%` })
             }
             onClick={() => onDot(p.slug)}
             initial={reduce ? false : { opacity: 0, scale: 0.6 }}

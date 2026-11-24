@@ -457,6 +457,9 @@
   flex: none;
   width: 100%;
   min-width: 0;
+  /* A long panel scrolls; the map stays beside it. */
+  position: sticky;
+  top: 16px;
 }
 .us-map {
   position: relative;
@@ -472,7 +475,9 @@
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  /* Zoomed in, the neighbors run past the frame: cut them at its edge. */
+  overflow: hidden;
+  border-radius: var(--radius-lg);
 }
 .map-state {
   stroke: var(--card);
@@ -812,11 +817,18 @@
 @media (max-width: 899px) {
   .map-stage {
     display: block;
+    /* The map is 975 x 610 and as wide as the screen less the page gutters. */
+    --map-h: calc((100vw - 2 * max(5vw, 16px)) * 0.626);
+  }
+  /* Room to scroll the map (and the legend) clear of the open sheet. */
+  .charity-map:has(.map-stage[data-open]) {
+    padding-bottom: 80dvh;
   }
   .us-map {
     scroll-margin-top: 12px;
   }
   .map-frame {
+    position: static;
     scroll-margin-top: 12px;
   }
   .map-panel {
@@ -824,7 +836,8 @@
     z-index: 40;
     inset: auto 0 0;
     width: auto;
-    max-height: 75dvh;
+    /* At most three quarters of the screen, and never over the map above it. */
+    max-height: min(75dvh, calc(100dvh - var(--map-h) - 36px));
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
