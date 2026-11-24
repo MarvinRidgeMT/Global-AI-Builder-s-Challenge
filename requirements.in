@@ -1,0 +1,20 @@
+# Runtime dependencies (what Vercel's Python function installs). Edit THIS file, then recompile:
+#   uv pip compile requirements.in --universal --python-version 3.12 --generate-hashes -o requirements.txt
+# (pip-tools works too: pip-compile --generate-hashes requirements.in). Never hand-edit requirements.txt.
+# Owner: engineering session (docs/SESSIONS.md). Test/dev tools live in requirements-dev.in.
+fastapi
+uvicorn
+python-multipart
+google-genai>=3.6
+pdfplumber
+pytesseract
+pdf2image
+httpx
+pydantic>=2
+rapidfuzz
+python-dotenv
+anthropic
+reportlab
+pillow
+pillow-heif
+pypdf
