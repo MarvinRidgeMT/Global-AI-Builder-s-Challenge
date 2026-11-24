@@ -14,12 +14,16 @@ from pydantic import BaseModel, Field
 
 import hashlib
 
-from backend import demo_mode, errors, fpl, hospital_form, packet, policies
+from backend import demo_mode, errors, follow_up, fpl, hospital_form, packet, policies, schedule_h
 from backend.body_limit import BodyLimitMiddleware, BodyLimitState
 from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
 from backend.bill_reader import reader as bill_reader
+from backend.eob_reader import reader as eob_reader
+from backend.eob_reader.compare import BillSnapshot, reconcile
+from backend.eob_reader.letters import build_insurance_letter
+from backend.eob_reader.schema import EobDocument
 from backend.eligibility import eligibility_result_to_api_response, load_fpl_table_from_json, run_eligibility
 from backend import live_session, manual_policy, rate_limit
 from backend.policy_reader import grounding
@@ -40,13 +44,34 @@ app.add_middleware(BodyLimitMiddleware, state=body_limit_state)
 MAX_HOUSEHOLD = 20  # API and UI agree: 1-20 people
 
 
-def _envelope(data: Any = None, error: str | None = None) -> dict[str, Any]:
-    return {"success": error is None, "data": data, "error": error}
+def _envelope(data: Any = None, error: str | None = None, *, cached: Optional[list[str]] = None) -> dict[str, Any]:
+    """`cached` (rubric R1, honest demo): pass it on every response built from AI output. [] = read live just now;
+    ["sample_bill"] / ["saved_policy"] = a saved reading was reused. Adds `source: "live" | "cache"`."""
+    out = {"success": error is None, "data": data, "error": error}
+    if cached is not None:
+        out.update(source="cache" if cached else "live", cached=cached)
+    return out
+
+
+def _policy_cached(slug: str) -> list[str]:
+    """A curated slug's rules are a saved reading; a live-* slug was read (or typed in) in this session."""
+    return [] if live_session.is_live_slug(slug) else ["saved_policy"]
 
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     return _envelope({"ok": True})
+
+
+@app.get("/api/schedule-h/{hospital_slug}")
+def schedule_h_crosscheck(hospital_slug: str) -> dict[str, Any]:
+    """Return a public IRS filing comparison; it never changes eligibility."""
+    if len(hospital_slug) > 100:
+        raise HTTPException(400, "hospital slug is too long")
+    record = schedule_h.for_hospital(hospital_slug)
+    if record is None:
+        raise HTTPException(404, "no conservatively matched Schedule H filing")
+    return _envelope(record)
 
 
 @dataclass(frozen=True)
@@ -133,7 +158,7 @@ async def policy_read(request: Request) -> dict[str, Any]:
     sha = policy_cache.sha256_bytes(got.pdf_bytes) if got.pdf_bytes else None
     curated = got.curated_slug or (_curated_slug_for_sha(sha) if sha else None) or policies.curated_slug_for_url(got.url)
     if curated:
-        return _envelope(_curated(curated, time.perf_counter() - started, beta))
+        return _envelope(_curated(curated, time.perf_counter() - started, beta), cached=["saved_policy"])
     if demo_mode.demo_cache_only():
         raise AppError("demo_only", "demo mode: this policy isn't cached, so it can't be read right now")
     try:
@@ -151,7 +176,8 @@ async def policy_read(request: Request) -> dict[str, Any]:
         raise AppError("ai_invalid", "could not read that policy; try the PDF or enter the limits by hand") from exc
     key = (sha or policy_cache.sha256_bytes(got.text.encode("utf-8")))[: live_session.SLUG_HEX]
     slug = live_session.put(f"{live_session.PREFIX}{key}", result.rules)
-    return _envelope(_policy_payload(result.rules, slug, source="live", cached=False, seconds=result.seconds, beta=beta))
+    return _envelope(_policy_payload(result.rules, slug, source="live", cached=False, seconds=result.seconds, beta=beta),
+                     cached=[])
 
 
 class ManualPolicyRequest(BaseModel):
@@ -170,7 +196,7 @@ def policy_manual(req: ManualPolicyRequest, request: Request) -> dict[str, Any]:
                        extra={"fields": ["discount_max_percent"]})
     rules = manual_policy.build(req.hospital_name, req.state, req.free_max_percent, req.discount_max_percent)
     slug = live_session.put(manual_policy.slug_for(rules), rules)
-    return _envelope(_policy_payload(rules, slug, source="manual", cached=False, seconds=0.0, beta=False))
+    return _envelope(_policy_payload(rules, slug, source="manual", cached=False, seconds=0.0, beta=False), cached=[])
 
 
 @app.post("/api/bill/read")
@@ -181,7 +207,7 @@ async def bill_read(file: UploadFile) -> dict[str, Any]:
         hit = demo_mode.cached_bill(hashlib.sha256(data).hexdigest())
         if hit is None:
             raise AppError("demo_only", "demo mode: only the sample bills can be read right now")
-        return _envelope({**hit, "cached": True})
+        return _envelope({**hit, "cached": True}, cached=["sample_bill"])
     if len(data) > bill_reader.MAX_BILL_BYTES:
         raise AppError("too_large", "file is larger than 15 MB")
     try:
@@ -194,7 +220,81 @@ async def bill_read(file: UploadFile) -> dict[str, Any]:
     except PolicyReaderError as exc:
         log.exception("bill reader failed")
         raise AppError("ai_invalid", "could not read that bill; please try again") from exc
+    return _envelope(result.to_dict(), cached=[])
+
+
+@app.post("/api/eob/read")
+async def eob_read(file: UploadFile) -> dict[str, Any]:
+    """Read an insurer's statement in memory. Patient/member identifiers are not extracted."""
+    data = await file.read(eob_reader.MAX_EOB_BYTES + 1)
+    try:
+        result = await run_in_threadpool(eob_reader.read_eob, data, file.content_type or "")
+    except eob_reader.EobReadError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except PolicyReaderError as exc:
+        log.exception("insurance statement reader failed")
+        raise HTTPException(502, "could not read that insurance statement; please try again") from exc
     return _envelope(result.to_dict())
+
+
+class EobCompareRequest(BaseModel):
+    bill: BillSnapshot
+    eob: EobDocument
+
+
+@app.post("/api/eob/compare")
+def eob_compare(req: EobCompareRequest) -> dict[str, Any]:
+    """Compare already-confirmed bill/EOB values using plain deterministic code."""
+    return _envelope(reconcile(req.bill, req.eob).model_dump(mode="json"))
+
+
+class InsuranceLetterRequest(BaseModel):
+    kind: Literal["itemized_bill", "billing_hold"]
+    lang: Literal["en", "es"] = "en"
+    hospital: str = Field("", max_length=300)
+    account_number: str = Field("", max_length=60)
+    service_date: str = Field("", max_length=40)
+    bill_amount: str = Field("", max_length=40)
+    eob_patient_responsibility: str = Field("", max_length=40)
+    claim_status: str = Field("", max_length=40)
+
+
+@app.post("/api/eob/letter")
+def insurance_letter(req: InsuranceLetterRequest) -> Response:
+    """Create an editable request letter in memory and stream it to the browser."""
+    pdf = build_insurance_letter(**req.model_dump())
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="BillBack-{req.kind.replace("_", "-")}.pdf"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+class FollowUpLetterRequest(BaseModel):
+    kind: Literal["status_request", "more_documents", "eca_pause_request"]
+    lang: Literal["en", "es"] = "en"
+    hospital: str = Field("", max_length=300)
+    account_number: str = Field("", max_length=60)
+    service_date: str = Field("", max_length=40)
+    application_date: str = Field("", max_length=40)
+    documents: list[Literal["income", "residency", "tax", "bank", "insurance", "benefits"]] = Field(default_factory=list, max_length=6)
+
+
+@app.post("/api/follow-up/letter")
+def follow_up_letter(req: FollowUpLetterRequest) -> Response:
+    """Create a follow-up request in memory and stream it without storage."""
+    pdf = follow_up.build_follow_up_letter(**req.model_dump())
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="BillBack-{req.kind.replace("_", "-")}.pdf"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 class EligibilityRequest(BaseModel):
@@ -246,7 +346,8 @@ def eligibility(req: EligibilityRequest) -> dict[str, Any]:
         residency_state=req.residency_state,
     )
     data = eligibility_result_to_api_response(result, rules, pct, policies.source_url_for(rules))
-    return _envelope({**data, "timings": {"rules_s": round(time.perf_counter() - started, 4)}})
+    return _envelope({**data, "timings": {"rules_s": round(time.perf_counter() - started, 4)}},
+                     cached=_policy_cached(req.hospital_slug))
 
 
 class PacketBill(BaseModel):
@@ -305,6 +406,7 @@ def packet_pdf(req: PacketRequest) -> Response:
             headers={
                 "Content-Disposition": f'attachment; filename="BillBack-appeal-{req.hospital_slug}.pdf"',
                 "Cache-Control": "no-store",
+                "X-BillBack-Source": "cache" if _policy_cached(req.hospital_slug) else "live",
             },
         )
     own_form = hospital_form.form_for(req.hospital_slug, req.lang)
@@ -330,7 +432,8 @@ def packet_pdf(req: PacketRequest) -> Response:
         content=pdf,
         media_type="application/pdf",
         headers={"Content-Disposition": f'attachment; filename="{filename}"', "Cache-Control": "no-store",
-                 "X-Packet-Seconds": f"{time.perf_counter() - started:.3f}"},
+                 "X-Packet-Seconds": f"{time.perf_counter() - started:.3f}",
+                 "X-BillBack-Source": "cache" if _policy_cached(req.hospital_slug) else "live"},
     )
 
 
