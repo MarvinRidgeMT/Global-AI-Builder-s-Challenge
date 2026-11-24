@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "340114"
+ ],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621289349303122"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:24+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.rexhealth.com/rh/patients-visitors/billing",
+ "status": "failed",
+ "target": {
+  "cms_ids": "340114",
+  "ein": "561509260",
+  "facility_indexes": "1",
+  "facility_name": "REX HOSPITAL INC",
+  "object_id": "202621289349303122",
+  "org_name": "REX HOSPITAL INC",
+  "rank": "136",
+  "raw_fap_url": "www.rexhealth.com/rh/patients-visitors/billing",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2024",
+  "url": "https://www.rexhealth.com/rh/patients-visitors/billing"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

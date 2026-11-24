@@ -1,0 +1,134 @@
+{
+ "bytes": 165478,
+ "cms_ids": [],
+ "cost_usd": 0.01861,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:44+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://caromonthealth.org/media/mn0nr1j1/charity_financial-assistance-policy_plain-language_website.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://caromonthealth.org/patients-visitors/financial-assistance/",
+ "final_url": "https://caromonthealth.org/media/mn0nr1j1/charity_financial-assistance-policy_plain-language_website.pdf",
+ "input_tokens": 6236,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202510859349301001"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 614,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:21+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "CaroMont Health",
+  "hospital_state": "NC",
+  "how_to_apply": "Call Patient Financial Services at 704-834-2931, or visit Customer Service at CaroMont Regional Medical Center, 2525 Court Drive, Gastonia, N.C. and ask for a Financial Counselor; policy and application at www.caromonthealth.org.",
+  "income_basis": "unclear",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "c88d8685d651c4cb9c814e568b1070d46dae0dc76039b67034916766a55ccc90",
+   "url": "https://caromonthealth.org/media/mn0nr1j1/charity_financial-assistance-policy_plain-language_website.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "This is only a plain language summary; it gives no FPL thresholds, discount tiers, asset test, residency rule, application window or effective date.",
+   "Income is said to use Federal Poverty Level guidelines, but no percentages are given.",
+   "Insurance is not a bar: assistance is offered to uninsured and underinsured patients.",
+   "Patients may be asked to submit tax returns, bank statements and pay stubs, but the summary does not say assets are counted in the eligibility decision."
+  ]
+ },
+ "seconds": 4.01,
+ "sha256": "c88d8685d651c4cb9c814e568b1070d46dae0dc76039b67034916766a55ccc90",
+ "source_url": "https://caromonthealth.org/patients-visitors/financial-assistance/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "560619359",
+  "facility_indexes": "1",
+  "facility_name": "CAROMONT REGIONAL MEDICAL CENTER",
+  "object_id": "202510859349301001",
+  "org_name": "GASTON MEMORIAL HOSPITAL INC",
+  "rank": "133",
+  "raw_fap_url": "https://caromonthealth.org/patients-visitors/financial-assistance/",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2023",
+  "url": "https://caromonthealth.org/patients-visitors/financial-assistance/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202611119349300116"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:26+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://www.unclenoir.org/patients-visitors/billing-financial-assistance/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "566000674",
+  "facility_indexes": "1",
+  "facility_name": "LENOIR MEMORIAL HOSPITAL INC",
+  "object_id": "202611119349300116",
+  "org_name": "LENOIR MEMORIAL HOSPITAL INC",
+  "rank": "138",
+  "raw_fap_url": "https://www.unclenoir.org/patients-visitors/billing-financial-assistance/",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2024",
+  "url": "https://www.unclenoir.org/patients-visitors/billing-financial-assistance/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

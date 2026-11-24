@@ -1,0 +1,178 @@
+{
+ "cms_ids": [
+  "320011",
+  "320021",
+  "320022",
+  "320090",
+  "321301",
+  "321302",
+  "321306"
+ ],
+ "cost_usd": 0.02251,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:18+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.phs.org/doctors-services/covering-your-care"
+ },
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "http://www.phs.org/FINANCIALASSISTANCE",
+ "final_url": "https://www.phs.org/doctors-services/covering-your-care",
+ "input_tokens": 7967,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202523219349302697"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202523219349302697"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202523219349302697"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202523219349302697"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202523219349302697"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202523219349302697"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202523219349302697"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202523219349302697"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202523219349302697"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 658,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:47+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Presbyterian Healthcare Services",
+  "hospital_state": "NM",
+  "how_to_apply": "Complete the online application or printable application, visit the nearest Presbyterian facility and ask for a Patient Service Representative, or call 505-923-6600 or toll free 1-800-251-9292.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "813cf38ce6238e179bfd265d983d8527a2e653e2d65f6cabe8cf8d74ee315b58",
+   "url": "https://www.phs.org/doctors-services/covering-your-care"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "This is a web summary page, not the full Financial Assistance Policy; FPL thresholds, asset test, residency and application window are in linked documents not included.",
+   "Uninsured patients get a 30% discount on all services, not tied to income; this is not an FPL-based tier so it was not entered as a tier.",
+   "Policy uses Federal Poverty Guidelines as basis for eligibility but gives no percentages.",
+   "Approval remains in effect until December 31 of the year approved.",
+   "Some rural clinics offer a sliding fee scale based on family income and dependents; no numbers given.",
+   "Patients who qualify are charged the lesser of the discounted rate or the Medicare allowable."
+  ]
+ },
+ "seconds": 4.72,
+ "sha256": "813cf38ce6238e179bfd265d983d8527a2e653e2d65f6cabe8cf8d74ee315b58",
+ "source_url": "http://www.phs.org/FINANCIALASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "320011 320021 320022 320090 321301 321302 321306",
+  "ein": "850105601",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9",
+  "facility_name": "PRESBYTERIAN HOSPITAL",
+  "object_id": "202523219349302697",
+  "org_name": "Presbyterian Healthcare Services",
+  "rank": "163",
+  "raw_fap_url": "http://www.phs.org/FINANCIALASSISTANCE",
+  "reason": "b: system with 7 linked CMS hospitals",
+  "state": "NM",
+  "tax_year": "2024",
+  "url": "http://www.phs.org/FINANCIALASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

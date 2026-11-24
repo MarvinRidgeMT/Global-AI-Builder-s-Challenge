@@ -123,6 +123,6 @@ def test_match_api_gives_the_facility_when_there_is_no_policy():
 
 
 def test_cms_lookup_api_for_the_not_listed_screen():
-    data = api.get("/api/hospitals/cms", params={"name": "Mad River Community Hospital", "state": "CA"}).json()["data"]
+    data = api.post("/api/hospitals/cms", json={"hospital_name": "Mad River Community Hospital", "state": "CA"}).json()["data"]
     assert data["ccn"] == "050028"
-    assert api.get("/api/hospitals/cms", params={"name": "x", "state": "TOO"}).status_code == 422
+    assert api.post("/api/hospitals/cms", json={"hospital_name": "x", "state": "TOO"}).status_code == 422

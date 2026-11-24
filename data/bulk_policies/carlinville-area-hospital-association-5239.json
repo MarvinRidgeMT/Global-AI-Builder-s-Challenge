@@ -1,0 +1,147 @@
+{
+ "bytes": 265805,
+ "cms_ids": [
+  "141347"
+ ],
+ "cost_usd": 0.07249,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:31+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.cahcare.com/storage/app/media/Carlinville%20Area%20Hospital%20Financial%20Assistance%20Policy.pdf"
+ },
+ "extraction_warnings": [
+  "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable"
+ ],
+ "fetched_url": "https://www.cahcare.com/financial-assistance-process",
+ "final_url": "https://www.cahcare.com/storage/app/media/Carlinville%20Area%20Hospital%20Financial%20Assistance%20Policy.pdf",
+ "input_tokens": 31246,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631629349301348"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1000,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:40+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.85,
+    "page": 4,
+    "quote": "patients are permitted a minimum of two hundred and forty (240) days to apply and submit an Application.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Maximum Qualifying Household Assets (checking, savings, HSA balances, and non-primary residence real estate) an applicant may have is 300% of FPG.",
+   "evidence": {
+    "confidence": 0.9,
+    "page": 3,
+    "quote": "The maximum amount of Qualifying Household Assets an applicant may have and be eligible for the program is 300% of FPG.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 3,
+    "quote": "Income for 75% discount (300% of",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 300.0,
+   "tiers": [
+    {
+     "description": "Maximum annual household income for 75% discount (300% of FPG); applies above the 200% free-care limit.",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": null,
+     "value": 75.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 3,
+    "quote": "Income for free care (200% of 2024 Federal Poverty Guidelines)",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Carlinville Area Hospital and Clinics",
+  "hospital_state": "IL",
+  "how_to_apply": "Apply via the application at https://www.cahcare.com/financial-assistance-process, at the front desk, or contact the Patient Financial Counselor at 217-854-3141 ext. 356; Carlinville Area Hospital & Clinics, 20733 N Broad Street, Carlinville, IL 62626.",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "Patients may receive discounts without an application based on enrollment in programs such as TANF, SNAP, WIC, LIHEAP, homelessness, or other data sources.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 8,
+   "retrieved_at": "2026-11-24",
+   "sha256": "32420471bf9359c48c96ab219f79d6f94f96ee1f44bb1e7cf7734fabd9b5f9e8",
+   "url": "https://www.cahcare.com/storage/app/media/Carlinville%20Area%20Hospital%20Financial%20Assistance%20Policy.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable",
+   "Dollar table is labeled 2024 for illustration and updated annually; percentages of FPG are stated in column headers.",
+   "Policy effective date not stated.",
+   "The 240 days is stated as a minimum; 90 days is only an encouraged period.",
+   "Asset limit is stated as 300% of FPG, with no dollar amount given.",
+   "Patients are also never charged more than AGB (42%) per policy, but no AGB tier is tied to an FPL band.",
+   "The hospital may make hardship modifications to any aspect of the policy.",
+   "The application form defines Family differently (applicant, spouse, children under 18) than the policy definitions.",
+   "Exhibit B lists providers not covered by the policy."
+  ]
+ },
+ "seconds": 9.86,
+ "sha256": "32420471bf9359c48c96ab219f79d6f94f96ee1f44bb1e7cf7734fabd9b5f9e8",
+ "source_url": "https://www.cahcare.com/financial-assistance-process",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "141347",
+  "ein": "370645239",
+  "facility_indexes": "1",
+  "facility_name": "Carlinville Area Hospital Association",
+  "object_id": "202631629349301348",
+  "org_name": "Carlinville Area Hospital Association",
+  "rank": "78",
+  "raw_fap_url": "www.cahcare.com/financial-assistance-process",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.cahcare.com/financial-assistance-process"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

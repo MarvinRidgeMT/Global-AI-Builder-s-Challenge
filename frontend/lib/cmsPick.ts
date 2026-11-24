@@ -29,14 +29,19 @@ export function asCmsFacility(raw: unknown): CmsFacility | null {
   return s("ccn") && s("name") ? { ccn: s("ccn"), name: s("name"), city: s("city"), state: s("state"), phone: s("phone") } : null;
 }
 
-/** GET /api/hospitals/cms: the national-list facility for a hospital name (+ state), or null. Never throws. */
+/** POST /api/hospitals/cms: the national-list facility for a hospital name (+ state), or null. Never throws.
+ *  POST so the name from the patient's bill never goes in a URL. */
 export async function lookupCms(name: string, state: string): Promise<CmsFacility | null> {
   if (!name.trim()) return null;
   const known = cmsPickFor(name);
   if (known) return known;
   try {
-    const q = new URLSearchParams({ name: name.slice(0, 300), state: state.slice(0, 2) });
-    const res = await fetch(`/api/hospitals/cms?${q}`, { signal: AbortSignal.timeout(6000) });
+    const res = await fetch("/api/hospitals/cms", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ hospital_name: name.slice(0, 300), state: state.slice(0, 2) }),
+      signal: AbortSignal.timeout(6000),
+    });
     const body = (await res.json()) as { data?: unknown };
     return asCmsFacility(body?.data);
   } catch {

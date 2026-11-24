@@ -1,0 +1,39 @@
+{
+ "bytes": 105820,
+ "cms_ids": [
+  "140053"
+ ],
+ "detail": "that document doesn't look like a financial assistance policy",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "not_policy",
+ "fetched_url": "https://www.hshs.org/about-us/patient-financial-services/illinois-financial-assistance",
+ "final_url": "https://www.hshs.org/getmedia/a6ba76f0-ed91-4659-953b-7dcefb04148c/Required-documentation-for-financial-assistance.pdf",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601279349302635"
+  }
+ ],
+ "kind": "pdf",
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:44+00:00",
+ "robots": "robots.txt allows",
+ "sha256": "d967a8c5caedd5323cd33bc99f0919b6c305fd90af89444ad7c90f3ce6a15963",
+ "source_url": "https://www.hshs.org/about-us/patient-financial-services/illinois-financial-assistance",
+ "status": "failed",
+ "target": {
+  "cms_ids": "140053",
+  "ein": "370661238",
+  "facility_indexes": "1",
+  "facility_name": "ST JOHN'S HOSPITAL",
+  "object_id": "202601279349302635",
+  "org_name": "St John's Hospital of the Hospital Sisters of the Third Order of St Francis",
+  "rank": "83",
+  "raw_fap_url": "https://www.hshs.org/about-us/patient-financial-services/illinois-financial-assistance",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.hshs.org/about-us/patient-financial-services/illinois-financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

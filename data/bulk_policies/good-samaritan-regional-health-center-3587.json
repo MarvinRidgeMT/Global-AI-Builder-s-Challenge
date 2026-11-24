@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "robots.txt disallows this path for our user agent",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "blocked_robots",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202523219349317247"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:50+00:00",
+ "robots": "robots.txt disallows this path for our user agent",
+ "source_url": "https://www.ssmhealth.com/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "430653587",
+  "facility_indexes": "1",
+  "facility_name": "SSM HEALTH GOOD SAMARITAN HOSPITAL-MT VERNON",
+  "object_id": "202523219349317247",
+  "org_name": "GOOD SAMARITAN REGIONAL HEALTH CENTER",
+  "rank": "92",
+  "raw_fap_url": "WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.ssmhealth.com/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

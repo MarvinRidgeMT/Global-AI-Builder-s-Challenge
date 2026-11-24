@@ -1,0 +1,152 @@
+{
+ "bytes": 406315,
+ "cms_ids": [
+  "140200"
+ ],
+ "cost_usd": 0.06786,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": true,
+  "notes": [],
+  "reasons": [
+   "hidden_text_color"
+  ],
+  "scanned_at": "2026-11-24T13:17:40+00:00",
+  "sha256_matches_read": true,
+  "spans": [
+   {
+    "page": 10,
+    "reason": "hidden_text_color",
+    "text": ". ."
+   }
+  ],
+  "status": "scanned",
+  "url": "https://www.endeavorhealth.org:443/sites/default/files/2025-07/financial-assistance-policy-english.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://endeavorhealth.org/patients-visitors/billing-insurance/financial-assistance",
+ "final_url": "https://www.endeavorhealth.org:443/sites/default/files/2025-07/financial-assistance-policy-english.pdf",
+ "input_tokens": 26914,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202543219349313114"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1403,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:07+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 1,
+    "quote": "Financial assistance applications are due no later than 240 days after the date of the first billing statement sent for the services for which you are requesting financial assistance.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Applicants must document the value of certain assets (checking, savings, non-retirement investment accounts); the policy does not state how assets affect eligibility.",
+   "evidence": {
+    "confidence": 0.6,
+    "page": 9,
+    "quote": "Applicants are required to provide documentation of the value of certain assets, including checking, savings, and non-retirement investment accounts.",
+    "status": "unclear",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.8,
+    "page": 5,
+    "quote": "Expected Patient Payment | $0 PMT / 100% write-off |  |  | AGB Percentage (see Exhibit 2) |  |  |",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "Uninsured patients: expected payment is the AGB percentage (varies by hospital, 57%-82% discount per Exhibits), with annual maximum payment of 20% of annual family income. Insured patients: AGB percentage times remaining self-pay balance, only up to 400% FPL.",
+     "discount_type": "amount_generally_billed",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": 201.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 5,
+    "quote": "Expected Patient Payment | $0 PMT / 100% write-off |  |  | AGB Percentage (see Exhibit 2) |  |  |",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "NorthShore \u2013 Edward-Elmhurst Health (NS-EEH)",
+  "hospital_state": "IL",
+  "how_to_apply": "Download application at endeavorhealth.org/patients-visitors/billing-insurance/financial-assistance or get it at ED/registration; call (847) 570-5000 (NorthShore), (773) 989-3841 (Swedish), (847) 618-4542 (NCH), (866) 756-8348 (EEH). Mail to NorthShore University HealthSystem, Patient Financial Services, P.O. Box 1006, Suite 330, Skokie, IL 60076-9877 or other hospital addresses listed, or upload via portal.",
+  "income_basis": "both",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "6/2023",
+  "presumptive_eligibility": "Uninsured patients enrolled in programs such as WIC, SNAP, TANF, LIHEAP, or with life circumstances such as homelessness are presumptively eligible for a 100% reduction without an application.",
+  "residency": {
+   "area": "Illinois residency (for uninsured patients, restricted to Illinois residents; all applicants must provide proof of Illinois residency)",
+   "evidence": {
+    "confidence": 0.9,
+    "page": 5,
+    "quote": "eligibility for financial assistance is restricted to patients with Illinois residency and medically necessary charges exceeding $150.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "asset_test"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 19,
+   "retrieved_at": "2026-11-24",
+   "sha256": "0afa52b3ab2b70177e1b4005f7bfcf7200d8581c9538cddfe42ecfc1143f2d39",
+   "url": "https://www.endeavorhealth.org:443/sites/default/files/2025-07/financial-assistance-policy-english.pdf"
+  },
+  "uses_income_table": true,
+  "warnings": [
+   "Policy covers multiple hospitals (NorthShore, Swedish, NCH, Edward, Elmhurst, Linden Oaks); the discount percentage in the 201% tier differs by hospital (72%, 78%, 74%, 82%, 82%, 57%).",
+   "Discount band 201%-600% applies to uninsured patients; insured patients receive discounts only up to 400% FPL.",
+   "Uninsured discount is stated both as AGB percentage and as a fixed percent discount in exhibits, with a 20% of annual family income cap.",
+   "Residency requirement of Illinois applies to uninsured patients and proof of Illinois residency is requested of all applicants; charges must exceed $150 (insured: balance of $150 or greater).",
+   "Asset documentation is required but the policy does not say assets reduce eligibility.",
+   "Exhibit 3 FPL figures are dated 2026 while the policy effective date is 6/2023."
+  ]
+ },
+ "seconds": 10.3,
+ "sha256": "0afa52b3ab2b70177e1b4005f7bfcf7200d8581c9538cddfe42ecfc1143f2d39",
+ "source_url": "https://endeavorhealth.org/patients-visitors/billing-insurance/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "140200",
+  "ein": "352339114",
+  "facility_indexes": "1",
+  "facility_name": "Elmhurst Memorial Hospital",
+  "object_id": "202543219349313114",
+  "org_name": "Elmhurst Memorial Healthcare Group",
+  "rank": "51",
+  "raw_fap_url": "endeavorhealth.org/patients-visitors/billing-insurance/financial-assistance",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://endeavorhealth.org/patients-visitors/billing-insurance/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

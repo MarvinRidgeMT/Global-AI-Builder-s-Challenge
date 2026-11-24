@@ -22,7 +22,7 @@ from typing import Any, Optional, Sequence
 
 from backend.policy_reader.llm_clients import ModelClient
 from backend.policy_reader.validate import normalize
-from backend.security import injection
+from backend.security import injection, uploads
 
 from . import reader as _reader
 from . import triage
@@ -194,7 +194,11 @@ def _jobs(files: Sequence[tuple[bytes, str]]) -> tuple[list[tuple[str, Any]], in
     """One job per page: ('file', (bytes, type)) or ('text', page_text). Returns the jobs and pages left out."""
     jobs: list[tuple[str, Any]] = []
     for data, ctype in files:
-        if data.startswith(b"%PDF"):
+        try:  # S5: the same upload check read_bill runs, before any page of a split PDF is read
+            kind = uploads.check_bill_upload(data)
+        except uploads.UploadRejected as exc:
+            raise BillReadError(str(exc), exc.code) from exc
+        if kind == "pdf":
             texts, total, scan = pdf_pages(data)
             # Split only when every page has a text layer: a scanned page (or one past the first few) would
             # otherwise be dropped without a word. Anything else goes to the model as the whole PDF.
@@ -213,6 +217,11 @@ def needs_pages(files: Sequence[tuple[bytes, str]]) -> bool:
         return len(_jobs(files)[0]) > 1
     except BillReadError:
         return False  # can't open it: let the reader report the problem itself
+
+
+def page_count(files: Sequence[tuple[bytes, str]]) -> int:
+    """How many pages read_pages will read (= model calls), for the AI spend budget."""
+    return len(_jobs(files)[0])
 
 
 def read_pages(files: Sequence[tuple[bytes, str]], *, client: Optional[ModelClient] = None) -> MergedBill:

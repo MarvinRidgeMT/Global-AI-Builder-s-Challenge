@@ -1,0 +1,170 @@
+{
+ "bytes": 339723,
+ "cms_ids": [
+  "150086",
+  "180035",
+  "180045",
+  "181311"
+ ],
+ "cost_usd": 0.03607,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:33+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.stelizabeth.com/docs/default-source/pay-my-bill/documents/2024/2024-financial-assistance-policy-for-website-2024-04-30.pdf?sfvrsn=fd5dee72_2"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.stelizabeth.com/care/pay-my-bill/",
+ "final_url": "https://www.stelizabeth.com/docs/default-source/pay-my-bill/documents/2024/2024-financial-assistance-policy-for-website-2024-04-30.pdf?sfvrsn=fd5dee72_2",
+ "input_tokens": 12117,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202513169349307126"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202513169349307126"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202513169349307126"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202513169349307126"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202513169349307126"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1184,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:11+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": true,
+   "details": "Liquid and non-liquid assets may be considered, excluding personal residence, retirement funds and automobiles. Patients with more than 10K in liquid assets (savings or checking) no longer qualify for FAP, though they may qualify for a settlement.",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 5,
+    "quote": "If the patient has more than 10K in liquid assets (savings or checking account), the patient will no longer qualify for the FAP plan, however they may qualify for a settlement based on the current settlement guidelines.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.95,
+    "page": 1,
+    "quote": "Individuals with an income level from 201% to 300% FPG are eligible for a 50% adjustment and individuals with an income level from 301% to 400% FPG are eligible for a 25% adjustment.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "50% adjustment for income from 201% to 300% FPG",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 201.0,
+     "value": 50.0
+    },
+    {
+     "description": "25% adjustment for income from 301% to 400% FPG",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 301.0,
+     "value": 25.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.97,
+    "page": 1,
+    "quote": "Patients with family incomes at or below 200% of the Federal Poverty Guidelines (FPG) are eligible for 100% charity or free care.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "St. Elizabeth Healthcare",
+  "hospital_state": "KY",
+  "how_to_apply": "Phone 877-424-5750; fax 859-655-3537; write or visit St. Elizabeth Healthcare Financial Assistance Department, One Medical Village Drive, Edgewood, KY 41017; online at https://www.stelizabeth.com/Patientvisitor.aspx",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "St. Elizabeth may provide free services when patients are homeless, eligible for food stamps, deceased without an estate, in low-income housing, or on military active duty, among other listed situations.",
+  "residency": {
+   "area": "Patient does not have to be a Kentucky resident or a U.S. citizen or legal resident.",
+   "evidence": {
+    "confidence": 0.95,
+    "page": 2,
+    "quote": "Patient does not have to be a Kentucky resident.",
+    "status": "stated",
+    "verified": true
+   },
+   "required": false
+  },
+  "review_fields": [
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 8,
+   "retrieved_at": "2026-11-24",
+   "sha256": "7e915335b24c956db53389a0381507887e00f5acb10fd56be208d1d9da3da7c9",
+   "url": "https://www.stelizabeth.com/docs/default-source/pay-my-bill/documents/2024/2024-financial-assistance-policy-for-website-2024-04-30.pdf?sfvrsn=fd5dee72_2"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "No application deadline in days is stated; the policy says an application can cover accounts with admission dates within 365 days before and after receipt of the application.",
+   "Policy covers six hospitals (Florence, Edgewood, Grant, Fort Thomas, Covington, Dearborn in Indiana) with the same rules.",
+   "Patients may be disqualified if liquid assets exceed 10K; other assets may be considered in the final determination.",
+   "Insurance coverage must be exhausted before FAP, and patients with self-pay balances after insurance are eligible.",
+   "Hardship and Catastrophic programs may help patients above 400% FPG at the hospital's discretion.",
+   "No policy effective date is stated."
+  ]
+ },
+ "seconds": 7.97,
+ "sha256": "7e915335b24c956db53389a0381507887e00f5acb10fd56be208d1d9da3da7c9",
+ "source_url": "https://www.stelizabeth.com/CARE/PAY-MY-BILL/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "150086 180035 180045 181311",
+  "ein": "610445850",
+  "facility_indexes": "1 2 3 4 5",
+  "facility_name": "ST ELIZABETH DEARBORN",
+  "object_id": "202513169349307126",
+  "org_name": "St Elizabeth Medical Center Inc",
+  "rank": "180",
+  "raw_fap_url": "WWW.STELIZABETH.COM/CARE/PAY-MY-BILL/",
+  "reason": "b: system with 4 linked CMS hospitals",
+  "state": "IN",
+  "tax_year": "2024",
+  "url": "https://www.stelizabeth.com/CARE/PAY-MY-BILL/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

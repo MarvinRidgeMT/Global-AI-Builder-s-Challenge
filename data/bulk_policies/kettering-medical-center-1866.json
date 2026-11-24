@@ -1,0 +1,158 @@
+{
+ "bytes": 234169,
+ "cms_ids": [
+  "360079",
+  "360239",
+  "360368"
+ ],
+ "cost_usd": 0.03616,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:01+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://cdn.ketteringhealth.org/wp-content/uploads/2026/11/PF-KH-Financial-Assistance.pdf"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://ketteringhealth.org/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+ "final_url": "https://cdn.ketteringhealth.org/wp-content/uploads/2026/11/PF-KH-Financial-Assistance.pdf",
+ "input_tokens": 14073,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202533189349311678"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202533189349311678"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202533189349311678"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202533189349311678"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202533189349311678"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 801,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:12+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.95,
+    "page": 4,
+    "quote": "Financial assistance application will be considered up to 240 days after the first post discharge billing statement.",
+    "status": "stated",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 5,
+    "quote": "Financial Assistance \u2013 Basic 251% - 400% 80%",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Financial Assistance \u2013 Basic: 80% discount",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 251.0,
+     "value": 80.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 5,
+    "quote": "Financial Assistance \u2013 Extended 0% - 250% 100%",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 250.0
+  },
+  "hospital_name": "Kettering Health",
+  "hospital_state": "OH",
+  "how_to_apply": "Submit application in person, by mail, or electronically; form at www.ketteringhealth.org/financial or financialcounselors@ketteringhealth.org; KH Customer Service (866)-319-2981.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": false,
+  "policy_effective_date": null,
+  "presumptive_eligibility": "Individuals may be presumed eligible without an application, e.g., homelessness, deceased with no known estate, incarcerated, or Medicaid eligible but not on date of service.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 8,
+   "retrieved_at": "2026-11-24",
+   "sha256": "a60f1fd5a81330bf20f82be8034d4ca3087df278fa14df492f9c8f55db61a7c2",
+   "url": "https://cdn.ketteringhealth.org/wp-content/uploads/2026/11/PF-KH-Financial-Assistance.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy effective date not stated; only date of origin 10/3/17 given.",
+   "Residency is not stated for the general Financial Assistance Program; the Ohio residency requirement appears only for HCAP (0-100% FPL, which is covered by the 0-250% free tier).",
+   "Eligibility section says income up to 400% FPG is 'prorated in accordance with the KH Sliding Scale', but the sliding scale table gives fixed discounts.",
+   "Policy says insured patients with balances after insurance may qualify."
+  ]
+ },
+ "seconds": 5.83,
+ "sha256": "a60f1fd5a81330bf20f82be8034d4ca3087df278fa14df492f9c8f55db61a7c2",
+ "source_url": "https://ketteringhealth.org/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "360079 360239 360368",
+  "ein": "310621866",
+  "facility_indexes": "1 2 3 4 5",
+  "facility_name": "KETTERING HEALTH TROY",
+  "object_id": "202533189349311678",
+  "org_name": "KETTERING MEDICAL CENTER",
+  "rank": "182",
+  "raw_fap_url": "HTTPS://KETTERINGHEALTH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+  "reason": "b: system with 3 linked CMS hospitals",
+  "state": "OH",
+  "tax_year": "2024",
+  "url": "https://ketteringhealth.org/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

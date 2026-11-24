@@ -1,0 +1,141 @@
+{
+ "bytes": 333366,
+ "cms_ids": [
+  "140100"
+ ],
+ "cost_usd": 0.04001,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "scanned_at": "2026-11-24T13:18:11+00:00",
+  "status": "not_scanned",
+  "url": "https://www.cityofhope.org/sites/www/files/files/Illinois-COH-Financial-Assistance-Policy-012026.pdf",
+  "why": "re-fetch failed: the website returned HTTP 403"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.cityofhope.org/LOCATIONS/CHICAGO/FINANCIAL-ASSISTANCE",
+ "final_url": "https://www.cityofhope.org/sites/www/files/files/Illinois-COH-Financial-Assistance-Policy-012026.pdf",
+ "input_tokens": 14429,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202622339349300662"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1115,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:07:32+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": 4,
+    "quote": "8.2 A patient may apply for financial assistance at any time.",
+    "status": "unclear",
+    "verified": true
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 3,
+    "quote": "In alignment with Illinois law, uninsured patients with Gross Family Income between 201-600% of FPL will qualify for a specific discount, which is calculated based on the cost to charge ratio received from the State of Illinois,",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 600.0,
+   "tiers": [
+    {
+     "description": "Uninsured patients get a discount calculated as 1.0 less the hospital's cost-to-charge ratio multiplied by 1.35 (Illinois law); collections capped at 20% of annual Gross Family Income in a 12-month period.",
+     "discount_type": "other",
+     "fpl_max_percent": 600.0,
+     "fpl_min_percent": 201.0,
+     "value": null
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 3,
+    "quote": "Uninsured patients with Gross Family Income less than or equal to 200% of the Federal Poverty Level (FPL) who are approved for financial assistance qualify for a 100% discount.",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "City of Hope Chicago (Midwestern Regional Medical Center d/b/a City of Hope, Chicago)",
+  "hospital_state": "IL",
+  "how_to_apply": "Submit the Financial Assistance Evaluation Form with proof of income through Financial Counseling; contact Patient Financial Services at (800) 677-5545.",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "09/2/2022",
+  "presumptive_eligibility": "Patients who are homeless, deceased with no estate, mentally incapacitated with no representative, Medicaid eligible, or enrolled in WIC, SNAP, LIHEAP and similar programs are presumptively eligible for 100% assistance.",
+  "residency": {
+   "area": "US resident or resident of a US Territory (lived in the US more than 6 months within the last 12 months); Illinois residency required for the 201-600% FPL discount for uninsured patients.",
+   "evidence": {
+    "confidence": 0.85,
+    "page": 1,
+    "quote": "the individual is a US Resident or resident of a US Territory at the present time or when services were rendered;",
+    "status": "stated",
+    "verified": true
+   },
+   "required": true
+  },
+  "review_fields": [
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 12,
+   "retrieved_at": "2026-11-24",
+   "sha256": "e4a2e9cc4ba10b3f0d17252c19438a0c636e520f6d7ac3e022b40d8367088225",
+   "url": "https://www.cityofhope.org/sites/www/files/files/Illinois-COH-Financial-Assistance-Policy-012026.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Policy says patients may apply at any time, so no application deadline is stated; application_window set to not_stated.",
+   "Insured patients are eligible for the 100% discount at or below 200% FPL only if they have limited or exhausted benefits; the 201-600% discount applies to uninsured patients only.",
+   "Discount for 201-600% FPL is a formula based on cost-to-charge ratio, not a fixed percentage.",
+   "New insured patients when CoH is out of network without out-of-network benefits are not eligible.",
+   "Policy states financial assistance approval lasts 6 months.",
+   "Assets are not mentioned as part of eligibility; Gross Family Income is the basis.",
+   "application_window: marked not_stated but has a value or quote; treated as unclear"
+  ]
+ },
+ "seconds": 7.98,
+ "sha256": "e4a2e9cc4ba10b3f0d17252c19438a0c636e520f6d7ac3e022b40d8367088225",
+ "source_url": "https://www.cityofhope.org/LOCATIONS/CHICAGO/FINANCIAL-ASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "140100",
+  "ein": "362510771",
+  "facility_indexes": "1",
+  "facility_name": "MIDWESTERN REGIONAL MEDICAL CENTER INC",
+  "object_id": "202622339349300662",
+  "org_name": "MIDWESTERN REGIONAL MEDICAL CENTER INC",
+  "rank": "72",
+  "raw_fap_url": "HTTPS://WWW.CITYOFHOPE.ORG/LOCATIONS/CHICAGO/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state IL",
+  "state": "IL",
+  "tax_year": "2024",
+  "url": "https://www.cityofhope.org/LOCATIONS/CHICAGO/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

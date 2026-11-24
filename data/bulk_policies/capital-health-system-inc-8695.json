@@ -1,0 +1,47 @@
+{
+ "cms_ids": [
+  "310044",
+  "310092"
+ ],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202523189349311227"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202523189349311227"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202523189349311227"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202523189349311227"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:35+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.capitalhealth.org/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "310044 310092",
+  "ein": "223548695",
+  "facility_indexes": "1 2 3 4",
+  "facility_name": "CAPITAL HEALTH MEDICAL CNTR-HOPEWELL",
+  "object_id": "202523189349311227",
+  "org_name": "CAPITAL HEALTH SYSTEM INC",
+  "rank": "194",
+  "raw_fap_url": "WWW.CAPITALHEALTH.ORG",
+  "reason": "b: system with 2 linked CMS hospitals",
+  "state": "NJ",
+  "tax_year": "2024",
+  "url": "https://www.capitalhealth.org/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

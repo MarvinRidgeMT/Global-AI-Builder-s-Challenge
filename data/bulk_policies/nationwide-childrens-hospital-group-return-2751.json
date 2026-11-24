@@ -1,0 +1,203 @@
+{
+ "bytes": 597116,
+ "cms_ids": [
+  "363305",
+  "363309"
+ ],
+ "cost_usd": 0.04714,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:12+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.nationwidechildrens.org/-/media/nch/your-visit/documents/financial-assistance/financial-assistance-policy-for-our-families--effective-07162026.pdf"
+ },
+ "extraction_warnings": [
+  "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable"
+ ],
+ "fetched_url": "https://www.nationwidechildrens.org/your-visit/billing-and-insurance/financial-assistance",
+ "final_url": "https://www.nationwidechildrens.org/-/media/nch/your-visit/documents/financial-assistance/financial-assistance-policy-for-our-families--effective-07162026.pdf",
+ "input_tokens": 16452,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202543179349311834"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202543179349311834"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202543179349311834"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202543179349311834"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202543179349311834"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202543179349311834"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202543179349311834"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202543179349311834"
+  },
+  {
+   "facility_index": 9,
+   "object_id": "202543179349311834"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1424,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:09:27+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": "first_post_discharge_billing_statement",
+   "days": 240,
+   "evidence": {
+    "confidence": 0.5,
+    "page": 5,
+    "quote": "If an individual submits an incomplete FAP application during the application period (i.e. the 240 days following the first post-discharge billing statement), Nationwide Children's shall provide",
+    "status": "stated",
+    "verified": false
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.88,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 2,
+    "quote": "Income between 301% and 400% of the FPL will be written off at 45% of the Patient Responsibility.",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 400.0,
+   "tiers": [
+    {
+     "description": "Written off at 80% of the Patient Responsibility",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 250.0,
+     "fpl_min_percent": 201.0,
+     "value": 80.0
+    },
+    {
+     "description": "Written off at 60% of the Patient Responsibility",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 300.0,
+     "fpl_min_percent": 251.0,
+     "value": 60.0
+    },
+    {
+     "description": "Written off at 45% of the Patient Responsibility",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 400.0,
+     "fpl_min_percent": 301.0,
+     "value": 45.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 2,
+    "quote": "Income at 200% or less of the Federal Poverty Level (FPL) will be written off at 100% of the Patient Responsibility.",
+    "status": "stated",
+    "verified": false
+   },
+   "fpl_max_percent": 200.0
+  },
+  "hospital_name": "Nationwide Children's Hospital",
+  "hospital_state": "OH",
+  "how_to_apply": "Apply with the Patient Accounts Department; Financial Counselors at Admitting Office, 700 Children's Drive, (614) 722-2070; Customer Service (phone only) (614) 722-2055; https://www.nationwidechildrens.org/your-visit/billing-and-insurance/financial-assistance",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "01/01/2016",
+  "presumptive_eligibility": "Medicaid recipients get 100% write-off of non-covered care, homeless shelter addresses get a 100% discount, and a third-party predictive model may be used to assess eligibility, all without an application.",
+  "residency": {
+   "area": "Criteria differ by residence: Ohio residents are encouraged to apply for government programs first; non-Ohio U.S. residents need pre-approval for non-emergent care; non-US residents need pre-approval via the international charity process. Emergency care is available regardless of residency; NHSC sites do not consider residency.",
+   "evidence": {
+    "confidence": 0.5,
+    "page": 2,
+    "quote": "Any patients receiving or seeking to receive emergency or other Medically Necessary Care at Nationwide Children's may apply for financial assistance; however, the criteria used to evaluate eligibility may differ based on where the patient resides in the event a patient is seeking non-emergent care.",
+    "status": "stated",
+    "verified": false
+   },
+   "required": true
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "residency",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 7,
+   "retrieved_at": "2026-11-24",
+   "sha256": "6bd066cdefdc41f9800643f8a827ca98a2b30c42c1a4125b64e321442686d65d",
+   "url": "https://www.nationwidechildrens.org/-/media/nch/your-visit/documents/financial-assistance/financial-assistance-policy-for-our-families--effective-07162026.pdf"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "sent as raw PDF: some pages had no text layer and OCR was unavailable or unreadable",
+   "Discount applies to Patient Responsibility (after insurance), and the policy also says amounts charged will not exceed AGB (78.6% for 2026).",
+   "The policy has no explicit 251%-300% line in the main list on page 2 (the list skips from 250% to 301%), but the pages 3 and 7 lists include it at 60%.",
+   "Ohio residents with income above 200% and below 450% FPL whose bills exceed 20% of family income may qualify as medically indigent, with balance capped at 5%, 7% or 10% of income. This is not included in the tiers, and the 450% limit exceeds the 400% maximum.",
+   "Non-Ohio U.S. residents need pre-approval for non-emergent care.",
+   "Non-US residents are subject to a Steering Committee determination with no FPL thresholds.",
+   "Application for the 100% level requires a Financial Assistance Application. Other applicants may apply by phone.",
+   "Outpatient applications must be renewed every 90 or 180 days; Disability Assistance recipients renew monthly.",
+   "The 240-day application window appears only in the page 5 text.",
+   "free_care: quote could not be found in the policy text",
+   "discount: quote could not be found in the policy text",
+   "residency: quote could not be found in the policy text",
+   "application_window: quote could not be found in the policy text"
+  ]
+ },
+ "seconds": 12.22,
+ "sha256": "6bd066cdefdc41f9800643f8a827ca98a2b30c42c1a4125b64e321442686d65d",
+ "source_url": "https://www.nationwidechildrens.org/your-visit/billing-and-insurance/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "363305 363309",
+  "ein": "010782751",
+  "facility_indexes": "1 2 3 4 5 6 7 8 9",
+  "facility_name": "NATIONWIDE CHILDREN'S HOSPITAL (MAIN CAMPUS)",
+  "object_id": "202543179349311834",
+  "org_name": "Nationwide Childrens Hospital Group Return",
+  "rank": "191",
+  "raw_fap_url": "https://www.nationwidechildrens.org/your-visit/billing-and-insurance/financial-assistance",
+  "reason": "b: system with 2 linked CMS hospitals",
+  "state": "OH",
+  "tax_year": "2024",
+  "url": "https://www.nationwidechildrens.org/your-visit/billing-and-insurance/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

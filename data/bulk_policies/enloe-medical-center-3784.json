@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "050039"
+ ],
+ "detail": "the website returned HTTP 403",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_error",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601359349314960"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:38+00:00",
+ "robots": "robots.txt HTTP 403; treated as allowed",
+ "source_url": "https://enloe.org/PATIENT-FAMILY/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+ "status": "failed",
+ "target": {
+  "cms_ids": "050039",
+  "ein": "941603784",
+  "facility_indexes": "1",
+  "facility_name": "ENLOE MEDICAL CENTER",
+  "object_id": "202601359349314960",
+  "org_name": "ENLOE MEDICAL CENTER",
+  "rank": "20",
+  "raw_fap_url": "ENLOE.ORG/PATIENT-FAMILY/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://enloe.org/PATIENT-FAMILY/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

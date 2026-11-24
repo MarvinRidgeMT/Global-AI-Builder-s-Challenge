@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
+import { useAiPaused } from "@/lib/hospitals";
 import { useT, type MessageKey } from "@/lib/i18n";
+import { DemoSampleButtons } from "./DemoTools";
+import { AiPausedBanner } from "./ReadingBanners";
 import { MessySamples } from "./MessySamples";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
@@ -19,6 +22,8 @@ const TYPE_BY_EXTENSION: Record<string, string> = {
 const ALLOWED_TYPES = new Set(Object.values(TYPE_BY_EXTENSION));
 export const ACCEPT = ".jpg,.jpeg,.png,.heic,.heif,.pdf,image/jpeg,image/png,image/heic,image/heif,application/pdf";
 const SAMPLE_URL = "/samples/sample-bill.jpg";
+/** Sample 2 (rubric R2): a different hospital (Marshfield, WI) than sample 1. Same bytes as sample_bills/bill_04. */
+const SAMPLE_2_URL = "/samples/sample-bill-2.jpg";
 
 /** Returns a file the backend will accept, or null. Checked here so a bad file never gets uploaded. */
 export function acceptable(file: File): File | null {
@@ -38,6 +43,8 @@ interface UploadStepProps {
   /** Start with this message showing (the /states page). */
   initialError?: UploadError | null;
   navigator?: boolean;
+  /** Show the "AI reading is paused" notice regardless of /api/config (the /states page). */
+  forceAiPaused?: boolean;
 }
 
 type UploadError = "upload.bad_file" | "upload.sample_failed";
@@ -54,8 +61,10 @@ export function UploadStep({
   onManual,
   initialError = null,
   navigator = false,
+  forceAiPaused = false,
 }: UploadStepProps) {
   const t = useT();
+  const aiPaused = useAiPaused() || forceAiPaused;
   const input = useRef<HTMLInputElement>(null);
   const eobInput = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -89,15 +98,15 @@ export function UploadStep({
     take(e.dataTransfer.files[0]);
   }
 
-  async function trySample() {
+  async function trySample(url = SAMPLE_URL, name = "sample-bill.jpg") {
     setLoadingSample(true);
     setError(null);
     try {
-      const res = await fetch(SAMPLE_URL);
+      const res = await fetch(url);
       if (!res.ok) throw new Error("sample missing");
       const blob = await res.blob();
       if (!alive.current) return;
-      onFile(new File([blob], "sample-bill.jpg", { type: "image/jpeg" }), null);
+      onFile(new File([blob], name, { type: "image/jpeg" }), null);
     } catch {
       if (!alive.current) return;
       setError("upload.sample_failed");
@@ -109,6 +118,7 @@ export function UploadStep({
     <StepCard step={1} entrance={entrance} reduce={reduce}>
       <StepHeading>{t(navigator ? "navigator.upload_title" : "upload.title")}</StepHeading>
       <p className="sub">{t(navigator ? "navigator.upload_sub" : "upload.sub")}</p>
+      {aiPaused && <AiPausedBanner />}
 
       <div className="optional-upload">
         <p className="mb-1 font-medium">{t("upload.eob_title")}</p>
@@ -189,8 +199,11 @@ export function UploadStep({
         <Button onClick={() => billFile && onFile(billFile, eobFile)} disabled={!billFile || loadingSample}>
           {t("upload.continue")}
         </Button>
-        <Button variant="coral" onClick={trySample} disabled={loadingSample}>
+        <Button variant="coral" onClick={() => trySample()} disabled={loadingSample}>
           {t("upload.sample")}
+        </Button>
+        <Button variant="coral" onClick={() => trySample(SAMPLE_2_URL, "sample-bill-2.jpg")} disabled={loadingSample}>
+          {t("upload.sample_2")}
         </Button>
         <Button variant="coral" onClick={onSampleInsurance} disabled={loadingSample}>
           {t("upload.sample_insurance")}
@@ -200,6 +213,8 @@ export function UploadStep({
         </Button>
       </div>
       <MessySamples onFile={(f) => onFile(f, null)} disabled={loadingSample} />
+      <DemoSampleButtons onTry={(url, name) => trySample(url, name)} disabled={loadingSample} />
+      <p className="hint all-you-need">{t("footer.all_you_need")}</p>
     </StepCard>
   );
 }

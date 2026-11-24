@@ -83,24 +83,51 @@ export function hospitalBySlug(slug: string, list: readonly Hospital[] = cached 
   return list.find((h) => h.slug === slug) ?? null;
 }
 
-let liveModeCache: boolean | null = null;
+/** GET /api/config: what the backend offers right now. */
+interface AppConfig {
+  /** LIVE_MODE=1: reading a policy from a pasted link is allowed. */
+  liveMode: boolean;
+  /** AI reads are paused (daily budget used up or AI_KILL_SWITCH=1, backend/spend.py). */
+  aiPaused: boolean;
+}
 
-/** Whether the backend allows reading a policy from a pasted link (LIVE_MODE=1). Off unless it says so. */
-export function useLiveMode(): boolean {
-  const [live, setLive] = useState<boolean>(liveModeCache ?? false);
+const CONFIG_OFF: AppConfig = { liveMode: false, aiPaused: false };
+let configCache: AppConfig | null = null;
+let configRequest: Promise<AppConfig> | null = null;
+
+function loadConfig(): Promise<AppConfig> {
+  configRequest ??= fetch("/api/config", { signal: AbortSignal.timeout(5000) })
+    .then((r) => r.json())
+    .then((body: { data?: { live_mode?: unknown; ai_paused?: unknown } }) => {
+      configCache = { liveMode: body?.data?.live_mode === true, aiPaused: body?.data?.ai_paused === true };
+      return configCache;
+    })
+    .catch(() => {
+      configRequest = null; // try again next time a screen asks
+      return CONFIG_OFF;
+    });
+  return configRequest;
+}
+
+function useConfig(): AppConfig {
+  const [config, setConfig] = useState<AppConfig>(configCache ?? CONFIG_OFF);
   useEffect(() => {
-    if (liveModeCache !== null) return;
+    if (configCache !== null) return;
     let alive = true;
-    fetch("/api/config", { signal: AbortSignal.timeout(5000) })
-      .then((r) => r.json())
-      .then((body: { data?: { live_mode?: unknown } }) => {
-        liveModeCache = body?.data?.live_mode === true;
-        if (alive) setLive(liveModeCache);
-      })
-      .catch(() => {});
+    loadConfig().then((c) => alive && setConfig(c));
     return () => {
       alive = false;
     };
   }, []);
-  return live;
+  return config;
+}
+
+/** Whether the backend allows reading a policy from a pasted link (LIVE_MODE=1). Off unless it says so. */
+export function useLiveMode(): boolean {
+  return useConfig().liveMode;
+}
+
+/** Whether AI reads are paused right now. Off unless the backend says so. */
+export function useAiPaused(): boolean {
+  return useConfig().aiPaused;
 }

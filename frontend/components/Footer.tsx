@@ -30,6 +30,7 @@ export function Footer() {
           <span className="sr-only"> {t("result.new_tab")}</span>
         </a>
       </p>
+      <p className="data-line">{t("footer.all_you_need")}</p>
       <p className="data-line">{t("footer.data")}</p>
     </footer>
   );

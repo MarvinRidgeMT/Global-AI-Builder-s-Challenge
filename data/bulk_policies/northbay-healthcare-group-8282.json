@@ -1,0 +1,141 @@
+{
+ "cms_ids": [
+  "050367"
+ ],
+ "cost_usd": 0.0185,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:12+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.northbay.org/en/patients-and-visitors/billing/"
+ },
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "https://northbay.org/PATIENTS-VISITORS/BILLING.HTML",
+ "final_url": "https://www.northbay.org/en/patients-and-visitors/billing/",
+ "input_tokens": 6327,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202503209349301305"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202503209349301305"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 585,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:38+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Northbay Health",
+  "hospital_state": "CA",
+  "how_to_apply": "Contact a Northbay Health Financial Counselor Ambassador at 707-646-5637.",
+  "income_basis": "unclear",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "56cc64b29543f3778128915d16b0d09e062c728559cdbef6b154c0448791e5ad",
+   "url": "https://www.northbay.org/en/patients-and-visitors/billing/"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "This document is a billing information web page, not the full Financial Assistance Policy; it contains no FPL thresholds, discount tiers, asset, residency, or application deadline rules.",
+   "An Uninsured Discount Program is mentioned for uninsured patients who do not qualify for financial assistance, but no amount or eligibility criteria are given.",
+   "Hospital address for payments is in Los Angeles, CA; state CA inferred from the Northbay Healthcare Group payment address and the Northbay Health location (North Bay Area), not explicitly stated as the hospital's state."
+  ]
+ },
+ "seconds": 4.22,
+ "sha256": "56cc64b29543f3778128915d16b0d09e062c728559cdbef6b154c0448791e5ad",
+ "source_url": "https://northbay.org/PATIENTS-VISITORS/BILLING.HTML",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "050367",
+  "ein": "941458282",
+  "facility_indexes": "1 2",
+  "facility_name": "NORTHBAY MEDICAL CENTER",
+  "object_id": "202503209349301305",
+  "org_name": "NORTHBAY HEALTHCARE GROUP",
+  "rank": "18",
+  "raw_fap_url": "HTTPS://NORTHBAY.ORG/PATIENTS-VISITORS/BILLING.HTML",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://northbay.org/PATIENTS-VISITORS/BILLING.HTML"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

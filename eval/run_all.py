@@ -77,8 +77,14 @@ def run_steps(offline: bool, runs: int) -> dict[str, Optional[str]]:
     errors["grounding"] = _step("policy grounding + accuracy", _main_of("policy_grounding"), [])
     errors["policy_bench"] = _step("policy reader vs regex baseline", _main_of("bench_policy_reader"), [])
     errors["households"] = _step("households end to end", _main_of("run_households"), [])
+    errors["privacy_logs"] = _step("privacy: no patient values in logs (S5)", _main_of("privacy_logs"), [])
     if load_result("live_mode_check") is None:
         errors["live_mode"] = _step("live mode check", _main_of("live_mode_check"), [])
+    errors["irs_coverage"] = _step("IRS Schedule H coverage (committed data)", _main_of("irs_coverage"), [])
+    errors["irs_link_check"] = _step("IRS -> CMS link checks", _main_of("irs_link_check"), [])
+    errors["irs_vs_policy"] = _step("IRS filing vs read policy", _main_of("irs_vs_policy"), [])
+    errors["bulk_policy_read"] = _step("bulk policy read (saved records)", _main_of("bulk_policy_read"), [])
+    errors["citations_check"] = _step("Citations API second check (saved answers, re-scored)", _main_of("citations_check"), ["--offline"])
     return errors
 
 

@@ -174,7 +174,7 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
 
       <ol className="paths">
         <li>
-          <h3>{t("notlisted.step1_title")}</h3>
+          <h2>{t("notlisted.step1_title")}</h2>
           {liveMode ? (
             <form onSubmit={readLink} noValidate>
               <div className="form-field mt-0">
@@ -236,7 +236,7 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
         </li>
 
         <li>
-          <h3>{t("notlisted.step2_title")}</h3>
+          <h2>{t("notlisted.step2_title")}</h2>
           <ul className="find-list">
             <li>{t("notlisted.find_search", { hospital: name || t("notlisted.your_hospital") })}</li>
             <li>{t("notlisted.find_billing")}</li>
@@ -249,7 +249,7 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
         </li>
 
         <li>
-          <h3>{t("notlisted.step3_title")}</h3>
+          <h2>{t("notlisted.step3_title")}</h2>
           <p className="m-0">
             {t("notlisted.dollarfor_body")}{" "}
             <a className="text-link" href={DOLLAR_FOR_URL} target="_blank" rel="noopener noreferrer">
@@ -261,9 +261,9 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
       </ol>
 
       <section className="manual-limits" aria-labelledby={`${id}-manual-title`}>
-        <h3 id={`${id}-manual-title`} ref={manualHeading} tabIndex={-1}>
+        <h2 id={`${id}-manual-title`} ref={manualHeading} tabIndex={-1}>
           {t("notlisted.manual_title")}
-        </h3>
+        </h2>
         <p className="hint mt-0">{t("notlisted.manual_sub")}</p>
         <form onSubmit={submitLimits} noValidate>
           <div className="form-field">

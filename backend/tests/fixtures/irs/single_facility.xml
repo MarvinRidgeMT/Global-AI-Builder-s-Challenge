@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic fixture (fictional organization). Shape follows accepted 2024v5.x Schedule H returns. -->
+<Return xmlns="http://www.irs.gov/efile" returnVersion="2024v5.1">
+  <ReturnHeader>
+    <TaxPeriodEndDt>2024-12-31</TaxPeriodEndDt>
+    <TaxYr>2024</TaxYr>
+    <Filer><EIN>000000001</EIN><BusinessName><BusinessNameLine1Txt>EXAMPLE COMMUNITY HOSPITAL</BusinessNameLine1Txt></BusinessName></Filer>
+  </ReturnHeader>
+  <ReturnData>
+    <IRS990ScheduleH>
+      <FPGReferenceFreeCareInd>X</FPGReferenceFreeCareInd>
+      <FreeCareOthPercentageGrp><OtherInd>X</OtherInd><FreeCareOtherPct>250</FreeCareOtherPct></FreeCareOthPercentageGrp>
+      <FinancialAssistanceAtCostTyp><TotalExpensePct>0.0123</TotalExpensePct></FinancialAssistanceAtCostTyp>
+      <HospitalFacilitiesGrp>
+        <FacilityNum>1</FacilityNum>
+        <BusinessName><BusinessNameLine1Txt>EXAMPLE COMMUNITY HOSPITAL</BusinessNameLine1Txt></BusinessName>
+        <USAddress><AddressLine1Txt>100 MAIN ST</AddressLine1Txt><CityNm>SPRINGFIELD</CityNm><StateAbbreviationCd>OH</StateAbbreviationCd><ZIPCd>450011234</ZIPCd></USAddress>
+        <WebsiteAddressTxt>WWW.EXAMPLE.ORG</WebsiteAddressTxt>
+      </HospitalFacilitiesGrp>
+      <HospitalFcltyPoliciesPrctcGrp>
+        <HospitalFacilityName><BusinessNameLine1Txt>Example Community Hospital</BusinessNameLine1Txt></HospitalFacilityName>
+        <FacilityNum>1</FacilityNum>
+        <FPGFamilyIncmLmtFreeDscntInd>true</FPGFamilyIncmLmtFreeDscntInd>
+        <FPGFamilyIncmLmtFreeCarePct>250.000000000000</FPGFamilyIncmLmtFreeCarePct>
+        <FPGFamilyIncmLmtDscntCarePct>400.0</FPGFamilyIncmLmtDscntCarePct>
+        <FAPAvailableOnWebsiteURLTxt>https://www.example.org/fap.pdf</FAPAvailableOnWebsiteURLTxt>
+      </HospitalFcltyPoliciesPrctcGrp>
+    </IRS990ScheduleH>
+  </ReturnData>
+</Return>

@@ -1,7 +1,9 @@
+import { currentSimulation, withSimulation } from "./demoTriggers";
 import { isDecision } from "./decisionRecord";
 import { asCmsFacility, type CmsFacility } from "./cmsPick";
 import { parseTriage } from "./triage";
 import { sentence } from "./format";
+import { attachProvenance, provenanceOf } from "./provenance";
 import { normalizeCalendarDate } from "./date";
 import { recordBillRead, recordTiming } from "./timings";
 import {
@@ -44,6 +46,8 @@ export class ApiError extends Error {
     readonly status: number | null,
     message = "",
     readonly code: string | null = null,
+    /** Seconds from the Retry-After header on a 429 (rate_limited), when the backend sent one. */
+    readonly retryAfter: number | null = null,
   ) {
     super(message);
     this.name = "ApiError";
@@ -77,14 +81,25 @@ async function request<T>(path: string, init: RequestInit, timeoutMs: number): P
 
   if (res.ok) {
     const envelope = body as Envelope<T> | null;
-    if (envelope && envelope.success === true && envelope.data != null) return envelope.data;
+    // `source` / `cached` (rubric R1) ride along on the data, so screens can say when a saved result was used.
+    if (envelope && envelope.success === true && envelope.data != null) return attachProvenance(envelope.data, provenanceOf(envelope));
     throw new ApiError("failed", res.status);
   }
 
   const code = codeOf(body);
   if (res.status === 503 || body === null) throw new ApiError("unavailable", res.status, detailOf(body), code);
-  if (res.status >= 400 && res.status < 500) throw new ApiError("rejected", res.status, detailOf(body), code);
+  if (res.status >= 400 && res.status < 500) {
+    throw new ApiError("rejected", res.status, detailOf(body), code, retryAfterOf(res.headers.get("Retry-After")));
+  }
   throw new ApiError("failed", res.status, "", code);
+}
+
+/** Retry-After in whole seconds (the backend only sends that form). Anything else -> null. */
+export function retryAfterOf(header: string | null): number | null {
+  const value = header?.trim() ?? "";
+  if (!/^\d+$/.test(value)) return null;
+  const seconds = Number(value);
+  return seconds > 0 ? seconds : null;
 }
 
 function codeOf(body: unknown): string | null {
@@ -112,7 +127,7 @@ export async function readBill(input: File | File[]): Promise<BillReadData> {
   const form = new FormData();
   if (files.length === 1) form.append("file", files[0], files[0].name);
   else files.forEach((f) => form.append("files", f, f.name));
-  const data = await request<BillReadData>("/api/bill/read", { method: "POST", body: form }, READ_TIMEOUT_MS);
+  const data = await request<BillReadData>(withSimulation("/api/bill/read", currentSimulation()), { method: "POST", body: form }, READ_TIMEOUT_MS);
   const raw = data.fields as Record<string, Partial<BillField> | null | undefined> | null | undefined;
   const complete =
     raw &&
@@ -431,7 +446,7 @@ export async function downloadPacket(body: PacketRequest): Promise<void> {
 
 /** POST /api/policy/read with a pasted link (only when GET /api/config says live_mode). */
 export function readPolicyUrl(url: string): Promise<PolicyReadData> {
-  return policyRequest("/api/policy/read", {
+  return policyRequest(withSimulation("/api/policy/read", currentSimulation()), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ url }),
@@ -442,7 +457,7 @@ export function readPolicyUrl(url: string): Promise<PolicyReadData> {
 export function readPolicyFile(file: File): Promise<PolicyReadData> {
   const form = new FormData();
   form.append("file", file, file.name);
-  return policyRequest("/api/policy/read", { method: "POST", body: form });
+  return policyRequest(withSimulation("/api/policy/read", currentSimulation()), { method: "POST", body: form });
 }
 
 export interface ManualPolicyRequest {
@@ -479,6 +494,7 @@ async function policyRequest(path: string, init: RequestInit): Promise<PolicyRea
     seconds: typeof data.seconds === "number" ? data.seconds : 0,
     beta: data.beta === true,
     injection: injectionOf(data.injection),
+    provenance: data.provenance ?? null,
   };
 }
 

@@ -1,0 +1,37 @@
+{
+ "bytes": 29955,
+ "cms_ids": [],
+ "detail": "that document doesn't look like a financial assistance policy",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "not_policy",
+ "fetched_url": "https://www.mwph.org/patients-and-guests/financial/assistance",
+ "final_url": "https://www.mwph.org/-/media/files/mwph/patients-and-guests/financial-information-and-assistance/mwph-patient-financial-assistance-policy-attachment-b2023.pdf?upd=20230815180914",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202621329349304787"
+  }
+ ],
+ "kind": "pdf",
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:01+00:00",
+ "robots": "robots.txt allows",
+ "sha256": "41f44a684745774a1fe9f031147ed7e7a146f41e4e139d88140a90e33f68147b",
+ "source_url": "https://www.mwph.org/patients-and-guests/financial/assistance",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "520591483",
+  "facility_indexes": "1",
+  "facility_name": "MT WASHINGTON PEDIATRIC HOSPITAL",
+  "object_id": "202621329349304787",
+  "org_name": "Mt Washington Pediatric Hospital Inc",
+  "rank": "101",
+  "raw_fap_url": "https://www.mwph.org/patients-and-guests/financial/assistance",
+  "reason": "a: presumptive-eligibility state MD",
+  "state": "MD",
+  "tax_year": "2024",
+  "url": "https://www.mwph.org/patients-and-guests/financial/assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}
