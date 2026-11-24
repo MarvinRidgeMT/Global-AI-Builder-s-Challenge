@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-23T20:24:47+00:00",
+  "generated_at": "2026-11-24T04:49:01+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "a2c4d0d",
+  "git_commit": "2eaed16+uncommitted",
   "runs": 5,
   "bills": [
     {
@@ -274,5 +274,420 @@
       "avg_cost_usd": 0.052770000000000004
     }
   ],
-  "policies_before_prompt_fix_generated_at": "2026-11-23T20:21:10+00:00"
+  "policies_before_prompt_fix_generated_at": "2026-11-23T20:21:10+00:00",
+  "unseen_policies": [
+    {
+      "policy": "http://madriverhospital.com/wp-content/uploads/2026/11/Financial_Assistance_Charity_Care_CLEAN.pdf",
+      "runs": 3,
+      "decision_values_identical_runs": 2,
+      "engine_values_identical_runs": 2,
+      "decision_values_per_run": [
+        {
+          "free_care.fpl_max_percent": 400.0,
+          "discount.fpl_max_percent": 400.0,
+          "discount.tiers": [],
+          "asset_test.applies": false,
+          "residency.required": null,
+          "application_window.days": null,
+          "free_care.status": "stated",
+          "discount.status": "stated",
+          "asset_test.status": "stated",
+          "residency.status": "not_stated",
+          "application_window.status": "stated",
+          "review_fields": [
+            "discount"
+          ],
+          "income_basis": "fpl_percent"
+        },
+        {
+          "free_care.fpl_max_percent": 400.0,
+          "discount.fpl_max_percent": 400.0,
+          "discount.tiers": [],
+          "asset_test.applies": false,
+          "residency.required": null,
+          "application_window.days": null,
+          "free_care.status": "stated",
+          "discount.status": "stated",
+          "asset_test.status": "stated",
+          "residency.status": "not_stated",
+          "application_window.status": "stated",
+          "review_fields": [
+            "discount"
+          ],
+          "income_basis": "fpl_percent"
+        },
+        {
+          "free_care.fpl_max_percent": 400.0,
+          "discount.fpl_max_percent": 400.0,
+          "discount.tiers": [],
+          "asset_test.applies": false,
+          "residency.required": null,
+          "application_window.days": null,
+          "free_care.status": "stated",
+          "discount.status": "unclear",
+          "asset_test.status": "stated",
+          "residency.status": "not_stated",
+          "application_window.status": "stated",
+          "review_fields": [
+            "discount"
+          ],
+          "income_basis": "fpl_percent"
+        }
+      ],
+      "full_json_identical_runs": 1,
+      "eligibility_identical_runs": 3,
+      "decision_differences": {
+        "discount.status": [
+          "stated",
+          "unclear"
+        ]
+      },
+      "eligibility_differences": {},
+      "eligibility_first_run": {
+        "household_1": "likely_free",
+        "household_2": "likely_free",
+        "household_3": "probably_not_eligible"
+      },
+      "avg_seconds": 5.991853916319087,
+      "avg_cost_usd": 0.03149866666666667,
+      "url": "http://madriverhospital.com/wp-content/uploads/2026/11/Financial_Assistance_Charity_Care_CLEAN.pdf"
+    },
+    {
+      "policy": "https://www.bmhvt.org/patients-visitors/patient-information/pfs/charityfree_care/",
+      "runs": 3,
+      "decision_values_identical_runs": 1,
+      "engine_values_identical_runs": 1,
+      "decision_values_per_run": [
+        {
+          "free_care.fpl_max_percent": 250.0,
+          "discount.fpl_max_percent": 400.0,
+          "discount.tiers": [
+            [
+              250.0,
+              300.0,
+              "percent_off",
+              75.0
+            ],
+            [
+              300.0,
+              350.0,
+              "percent_off",
+              50.0
+            ],
+            [
+              350.0,
+              400.0,
+              "percent_off",
+              40.0
+            ],
+            [
+              400.0,
+              600.0,
+              "other",
+              null
+            ]
+          ],
+          "asset_test.applies": true,
+          "residency.required": true,
+          "application_window.days": 240,
+          "free_care.status": "stated",
+          "discount.status": "stated",
+          "asset_test.status": "stated",
+          "residency.status": "stated",
+          "application_window.status": "stated",
+          "review_fields": [
+            "discount"
+          ],
+          "income_basis": "both"
+        },
+        {
+          "free_care.fpl_max_percent": 250.0,
+          "discount.fpl_max_percent": 400.0,
+          "discount.tiers": [
+            [
+              250.0,
+              300.0,
+              "percent_off",
+              75.0
+            ],
+            [
+              300.0,
+              350.0,
+              "percent_off",
+              50.0
+            ],
+            [
+              350.0,
+              400.0,
+              "percent_off",
+              40.0
+            ],
+            [
+              400.0,
+              600.0,
+              "other",
+              null
+            ]
+          ],
+          "asset_test.applies": true,
+          "residency.required": true,
+          "application_window.days": 240,
+          "free_care.status": "stated",
+          "discount.status": "unclear",
+          "asset_test.status": "stated",
+          "residency.status": "stated",
+          "application_window.status": "stated",
+          "review_fields": [
+            "discount"
+          ],
+          "income_basis": "both"
+        },
+        {
+          "free_care.fpl_max_percent": 250.0,
+          "discount.fpl_max_percent": 400.0,
+          "discount.tiers": [
+            [
+              250.0,
+              300.0,
+              "percent_off",
+              75.0
+            ],
+            [
+              300.0,
+              350.0,
+              "percent_off",
+              50.0
+            ],
+            [
+              350.0,
+              400.0,
+              "percent_off",
+              40.0
+            ],
+            [
+              400.0,
+              600.0,
+              "other",
+              20.0
+            ]
+          ],
+          "asset_test.applies": true,
+          "residency.required": true,
+          "application_window.days": 240,
+          "free_care.status": "stated",
+          "discount.status": "stated",
+          "asset_test.status": "stated",
+          "residency.status": "stated",
+          "application_window.status": "stated",
+          "review_fields": [],
+          "income_basis": "both"
+        }
+      ],
+      "full_json_identical_runs": 1,
+      "eligibility_identical_runs": 3,
+      "decision_differences": {
+        "discount.tiers": [
+          [
+            [
+              250.0,
+              300.0,
+              "percent_off",
+              75.0
+            ],
+            [
+              300.0,
+              350.0,
+              "percent_off",
+              50.0
+            ],
+            [
+              350.0,
+              400.0,
+              "percent_off",
+              40.0
+            ],
+            [
+              400.0,
+              600.0,
+              "other",
+              null
+            ]
+          ],
+          [
+            [
+              250.0,
+              300.0,
+              "percent_off",
+              75.0
+            ],
+            [
+              300.0,
+              350.0,
+              "percent_off",
+              50.0
+            ],
+            [
+              350.0,
+              400.0,
+              "percent_off",
+              40.0
+            ],
+            [
+              400.0,
+              600.0,
+              "other",
+              20.0
+            ]
+          ]
+        ],
+        "discount.status": [
+          "stated",
+          "unclear"
+        ],
+        "review_fields": [
+          [
+            "discount"
+          ],
+          []
+        ]
+      },
+      "eligibility_differences": {},
+      "eligibility_first_run": {
+        "household_1": "likely_free",
+        "household_2": "likely_discounted",
+        "household_3": "likely_discounted"
+      },
+      "avg_seconds": 9.67250366640898,
+      "avg_cost_usd": 0.05540733333333333,
+      "url": "https://www.bmhvt.org/patients-visitors/patient-information/pfs/charityfree_care/"
+    },
+    {
+      "policy": "https://stcharleshealthcare.org/patients/billing-and-insurance/patient-financial-assistance",
+      "runs": 3,
+      "decision_values_identical_runs": 3,
+      "engine_values_identical_runs": 3,
+      "decision_values_per_run": [
+        {
+          "free_care.fpl_max_percent": 200.0,
+          "discount.fpl_max_percent": 400.0,
+          "discount.tiers": [
+            [
+              201.0,
+              300.0,
+              "percent_off",
+              75.0
+            ],
+            [
+              301.0,
+              350.0,
+              "percent_off",
+              50.0
+            ],
+            [
+              351.0,
+              400.0,
+              "percent_off",
+              25.0
+            ]
+          ],
+          "asset_test.applies": false,
+          "residency.required": null,
+          "application_window.days": 240,
+          "free_care.status": "stated",
+          "discount.status": "stated",
+          "asset_test.status": "stated",
+          "residency.status": "not_stated",
+          "application_window.status": "stated",
+          "review_fields": [],
+          "income_basis": "fpl_percent"
+        },
+        {
+          "free_care.fpl_max_percent": 200.0,
+          "discount.fpl_max_percent": 400.0,
+          "discount.tiers": [
+            [
+              201.0,
+              300.0,
+              "percent_off",
+              75.0
+            ],
+            [
+              301.0,
+              350.0,
+              "percent_off",
+              50.0
+            ],
+            [
+              351.0,
+              400.0,
+              "percent_off",
+              25.0
+            ]
+          ],
+          "asset_test.applies": false,
+          "residency.required": null,
+          "application_window.days": 240,
+          "free_care.status": "stated",
+          "discount.status": "stated",
+          "asset_test.status": "stated",
+          "residency.status": "not_stated",
+          "application_window.status": "stated",
+          "review_fields": [],
+          "income_basis": "fpl_percent"
+        },
+        {
+          "free_care.fpl_max_percent": 200.0,
+          "discount.fpl_max_percent": 400.0,
+          "discount.tiers": [
+            [
+              201.0,
+              300.0,
+              "percent_off",
+              75.0
+            ],
+            [
+              301.0,
+              350.0,
+              "percent_off",
+              50.0
+            ],
+            [
+              351.0,
+              400.0,
+              "percent_off",
+              25.0
+            ]
+          ],
+          "asset_test.applies": false,
+          "residency.required": null,
+          "application_window.days": 240,
+          "free_care.status": "stated",
+          "discount.status": "stated",
+          "asset_test.status": "stated",
+          "residency.status": "not_stated",
+          "application_window.status": "stated",
+          "review_fields": [],
+          "income_basis": "fpl_percent"
+        }
+      ],
+      "full_json_identical_runs": 1,
+      "eligibility_identical_runs": 3,
+      "decision_differences": {},
+      "eligibility_differences": {},
+      "eligibility_first_run": {
+        "household_1": "likely_free",
+        "household_2": "likely_discounted",
+        "household_3": "probably_not_eligible"
+      },
+      "avg_seconds": 7.629406319387878,
+      "avg_cost_usd": 0.05152533333333333,
+      "url": "https://stcharleshealthcare.org/patients/billing-and-insurance/patient-financial-assistance"
+    },
+    {
+      "policy": "https://www.billingsclinic.com/care-at-billings-clinic/your-visit/billing-insurance-financial-information/financial-assistance/",
+      "skipped": "no_pdf_link: no financial assistance policy found on that page"
+    }
+  ],
+  "unseen_runs": 3,
+  "unseen_generated_at": "2026-11-24T04:47:49+00:00"
 }

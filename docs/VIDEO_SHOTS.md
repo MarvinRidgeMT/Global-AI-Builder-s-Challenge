@@ -1,0 +1,47 @@
+# Video shots (3:55)
+
+Exact shots for the 2–4 minute video. For each: setup, clicks, what the screen shows, whether the data is **live** or
+**saved** (cached), and the rubric box it earns. Judges score only the video and the Devpost text, one box at a time:
+a box that isn't shown scores 0. Timings are the proposal in `docs/RUBRIC_PLAN.md`; C owns the final cut.
+
+**Honesty rule (R1):** if a shot uses saved results, the screen says so (the "saved results" badge, coming with the
+rubric UI PR) *and* the voice-over does. Never imply a saved result was read live.
+
+## Setup
+
+| | |
+|---|---|
+| Backend (saved readings, demo mode) | `DEMO_CACHE_ONLY=1 BILL_CACHE_ONLY=1 DEMO_TRIGGERS=1 .venv/bin/uvicorn backend.app:app --port 8000` |
+| Backend (live shots: live mode, a fresh bill read) | `LIVE_MODE=1 DEMO_TRIGGERS=1 .venv/bin/uvicorn backend.app:app --port 8000` (needs `ANTHROPIC_API_KEY`) |
+| Front end | `NEXT_PUBLIC_DEMO_TRIGGERS=1 NEXT_PUBLIC_SHOW_STATES=1 npm --prefix frontend run dev` |
+| Screen | 1440×900 browser, 125% zoom for legibility; phone shots at 390×844 |
+
+## Shot list
+
+| Time | Shot | Setup / clicks | Screen shows | Live or saved | Boxes |
+|---|---|---|---|---|---|
+| 0:00–0:15 | Hook | Home page; voice-over with one verified fact (`docs/research/week2-facts.md`) | Headline, "You may not owe this bill" | — | V1 |
+| 0:15–0:45 | Run 1 (EN) | Try a sample bill → confirm fields → household 2, $20,000 → result → Download application | "Likely free", the policy's own sentence + page, packet PDF | Bill and policy **saved** (say so); rules engine live | R2 ordinary, A2, D1 |
+| 0:45–1:10 | Run 2 (ES) | Switch to Español → "Try sample 2" (other hospital, other household) → slider | "Probablemente con descuento", Spanish packet with the account number | Saved readings (say so) | R2 ordinary #2, D3, Accessibility. *Needs the sample-2 button (rubric UI PR).* |
+| 1:10–1:40 | Live mode, unseen hospital | "My hospital isn't listed" → paste `https://stcharleshealthcare.org/patients/billing-and-insurance/patient-financial-assistance` → rules → household → result → packet | Rules with quote + page; the split-screen review view; "Hand-checked by the team: x/6" chip | **Live** (~9 s, ~$0.05) | R2 demanding, A2, A3. *Split screen + chip come with the rubric UI PR; until A fills `eval/results/live_mode_check.csv` the chip says "not yet checked".* |
+| 1:40–1:55 | Insurance mode | Upload `frontend/public/samples/eob-discrepancy.pdf` | The billing difference found | per PR #2 | Health & Wellness, Multimodal |
+| 1:55–2:10 | Messy bill | from the week-2 session | multi-page / mixed documents sorted | per week-2 | R2, Multimodal |
+| 2:10–2:20 | Failure 1: blurry photo | "Try a blurry photo" (real `bill_12_very_blurry` fixture) | Warning banner: photo too blurry → *Retake* or *Enter by hand*, pre-filled | Real quality check, live | R3. *Button comes with the rubric UI PR.* |
+| 2:20–2:30 | Failure 2: AI down | Add `?simulate=ai_down` to the URL, upload a bill | ~3 s of retries, then "The bill reader is busy" → *Try again* / *Enter by hand*; fields already read are kept | Real retry path; the outage is simulated and the voice-over says so | R3 |
+| 2:30–2:50 | Easy-read, "not listed", search | Easy-read toggle; search a hospital we don't have → how to find the policy, phone, Dollar For | Plain-language result; never a dead end | — | V3, D2, Accessibility, Community Impact |
+| 2:50–3:05 | Benchmark card | Open `docs/img/benchmark.png` full screen | AI 57/60 vs OCR 37/60 by photo condition; 0 vs 15 wrong values; policy limits: agreement, accuracy pending | From `eval/results/*.json` | A1 |
+| 3:05–3:20 | Results slide | The summary table at the top of `docs/RESULTS.md` | Every headline number, "pending" where a person hasn't checked | From `eval/results/*.json` | A3, R2 repeat, V2, A2 |
+| 3:20–3:35 | A4 script | see below | ✗ FAIL before the fix, ✓ PASS after | Live (real commits, real test) | A4 |
+| 3:35–3:55 | Limits + disclosure | README "Limits" | The blurry-photo miss, "likely, not a guarantee", what is stored; "some results in this video were saved readings" | — | R1, A3 |
+
+## A4: AI-written code, checked by a test (3:20–3:35, 15 s)
+
+| | |
+|---|---|
+| Box | A4 (human-checked AI development) |
+| Live or saved | Live: real commits, real test run; no model call, no network |
+| Setup | Terminal ~100 columns wide, dark theme, font 18 pt+. From the repo root, once: `git fetch origin` |
+| Command | `PYTHON=.venv/bin/python scripts/a4_demo.sh` |
+| Screen | Title, the bug in one line, who found it, then **1. Code before the fix ✗ FAIL** ("the scorer says the two addresses match") and **2. Code after the fix ✓ PASS**. Runs in under 2 seconds. |
+| Voice-over | "Our eval scorer was written with AI. A separate review agent caught that it counted a wrong street number as right. Here's the test failing on the old code, and passing on the fix. It's one of 14 checked entries in our AI dev log." |
+| Backup | `scripts/a4_demo.sh ocr-money` (entry 12: the OCR baseline crashing on money split across lines) |
