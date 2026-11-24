@@ -110,3 +110,17 @@ def test_put_pdf_only_takes_live_slugs():
 
 def test_curated_pages_still_work():
     assert policy_page.locate("fort-healthcare-inc", 1, "")["found"] is False
+
+
+def test_live_pdf_store_caps_total_bytes_not_just_count(monkeypatch):
+    """200 slots x a 25 MB policy would be ~5 GB of memory; the store also caps total bytes, oldest dropped first."""
+    live_session.clear()
+    monkeypatch.setattr(live_session, "MAX_PDF_BYTES_TOTAL", 10)
+    live_session.put_pdf("live-a", b"12345")
+    live_session.put_pdf("live-b", b"12345")
+    live_session.put_pdf("live-c", b"12345")  # 15 bytes > 10: the oldest goes
+    assert live_session.get_pdf("live-a") is None
+    assert live_session.get_pdf("live-b") == b"12345" and live_session.get_pdf("live-c") == b"12345"
+    live_session.put_pdf("live-big", b"x" * 11)  # larger than the whole cap: not kept at all
+    assert live_session.get_pdf("live-big") is None
+    live_session.clear()

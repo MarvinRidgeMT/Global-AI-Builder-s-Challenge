@@ -19,7 +19,9 @@ from backend.body_limit import BodyLimitMiddleware, BodyLimitState
 from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
+from backend.bill_reader import quality as bill_quality
 from backend.bill_reader import reader as bill_reader
+from backend.bill_reader.schema import FIELD_NAMES as BILL_FIELD_NAMES
 from backend.eob_reader import reader as eob_reader
 from backend.eob_reader.compare import BillSnapshot, reconcile
 from backend.eob_reader.letters import build_insurance_letter
@@ -226,6 +228,20 @@ def policy_manual(req: ManualPolicyRequest, request: Request) -> dict[str, Any]:
     return _envelope(_policy_payload(rules, slug, source="manual", cached=False, seconds=0.0, beta=False), cached=[])
 
 
+def _photo_check_only(data: bytes) -> Optional[dict[str, Any]]:
+    """Demo mode (BILL_CACHE_ONLY) has no AI for a photo it hasn't saved. If the plain-code photo check fails, answer
+    with that check and nothing read, the same shape as a live unreadable read; otherwise None (still demo_only)."""
+    if data.startswith(b"%PDF"):
+        return None
+    q = bill_quality.check_image(data)
+    if q.ok:
+        return None
+    names = list(BILL_FIELD_NAMES)
+    return {"fields": {n: {"value": None, "confidence": 0.0, "note": "", "normalized": None} for n in names},
+            "fields_to_confirm": names, "seconds": 0.0, "model": "none (demo mode: photo check only)",
+            "quality": q.to_dict(), "unreadable": True, "weak_fields": names, "timings": {"bill_read_s": 0.0}}
+
+
 @app.post("/api/bill/read")
 async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[str, Any]:
     """Multipart 'file' (photo or PDF). Read into memory only; never saved.
@@ -235,6 +251,9 @@ async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[st
     if demo_mode.bill_cache_only() and outage is None:
         hit = demo_mode.cached_bill(hashlib.sha256(data).hexdigest())
         if hit is None:
+            checked = _photo_check_only(data)  # plain code, no AI: a blurry photo still gets the real answer
+            if checked is not None:
+                return _envelope(checked, cached=[])
             raise AppError("demo_only", "demo mode: only the sample bills can be read right now")
         return _envelope({**hit, "cached": True}, cached=["sample_bill"])
     if len(data) > bill_reader.MAX_BILL_BYTES:

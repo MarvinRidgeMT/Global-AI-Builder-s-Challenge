@@ -4,8 +4,7 @@ Exact shots for the 2–4 minute video. For each: setup, clicks, what the screen
 **saved** (cached), and the rubric box it earns. Judges score only the video and the Devpost text, one box at a time:
 a box that isn't shown scores 0. Timings are the proposal in `docs/RUBRIC_PLAN.md`; C owns the final cut.
 
-**Honesty rule (R1):** if a shot uses saved results, the screen says so (the "saved results" badge, coming with the
-rubric UI PR) *and* the voice-over does. Never imply a saved result was read live.
+**Honesty rule (R1):** if a shot uses saved results, the screen says so (the "saved results" badge) *and* the voice-over does. Never imply a saved result was read live.
 
 ## Setup
 
@@ -22,12 +21,12 @@ rubric UI PR) *and* the voice-over does. Never imply a saved result was read liv
 |---|---|---|---|---|---|
 | 0:00–0:15 | Hook | Home page; voice-over with one verified fact (`docs/research/week2-facts.md`) | Headline, "You may not owe this bill" | — | V1 |
 | 0:15–0:45 | Run 1 (EN) | Try a sample bill → confirm fields → household 2, $20,000 → result → Download application | "Likely free", the policy's own sentence + page, packet PDF | Bill and policy **saved** (say so); rules engine live | R2 ordinary, A2, D1 |
-| 0:45–1:10 | Run 2 (ES) | Switch to Español → "Try sample 2" (other hospital, other household) → slider | "Probablemente con descuento", Spanish packet with the account number | Saved readings (say so) | R2 ordinary #2, D3, Accessibility. *Needs the sample-2 button (rubric UI PR).* |
-| 1:10–1:40 | Live mode, unseen hospital | "My hospital isn't listed" → paste `https://stcharleshealthcare.org/patients/billing-and-insurance/patient-financial-assistance` → rules → household → result → packet | Rules with quote + page; the split-screen review view; "Hand-checked by the team: x/6" chip | **Live** (~9 s, ~$0.05) | R2 demanding, A2, A3. *Split screen + chip come with the rubric UI PR; until A fills `eval/results/live_mode_check.csv` the chip says "not yet checked".* |
+| 0:45–1:10 | Run 2 (ES) | Switch to Español → "Try sample 2" (other hospital, other household) → slider | "Probablemente con descuento", Spanish packet with the account number | Saved readings: the "Using saved results for speed (demo mode)" badge is on screen; say it too | R2 ordinary #2, D3, Accessibility |
+| 1:10–1:40 | Live mode, unseen hospital | "My hospital isn't listed" → paste `https://stcharleshealthcare.org/patients/billing-and-insurance/patient-financial-assistance` → rules → household → result → packet | Rules with quote + page; the split-screen review view; "Hand-checked by the team: x/6" chip | **Live** (~9 s, ~$0.05) | R2 demanding, A2, A3. Until A fills `eval/results/live_mode_check.csv` and runs `python scripts/hand_check_json.py`, the chip says "not yet checked". |
 | 1:40–1:55 | Insurance mode | Upload `frontend/public/samples/eob-discrepancy.pdf` | The billing difference found | per PR #2 | Health & Wellness, Multimodal |
 | 1:55–2:10 | Messy bill | from the week-2 session | multi-page / mixed documents sorted | per week-2 | R2, Multimodal |
-| 2:10–2:20 | Failure 1: blurry photo | "Try a blurry photo" (real `bill_12_very_blurry` fixture) | Warning banner: photo too blurry → *Retake* or *Enter by hand*, pre-filled | Real quality check, live | R3. *Button comes with the rubric UI PR.* |
-| 2:20–2:30 | Failure 2: AI down | Add `?simulate=ai_down` to the URL, upload a bill | ~3 s of retries, then "The bill reader is busy" → *Try again* / *Enter by hand*; fields already read are kept | Real retry path; the outage is simulated and the voice-over says so | R3 |
+| 2:10–2:20 | Failure 1: blurry photo | Check my bill → Demo tools → "Try a blurry photo" (real `bill_12_very_blurry` fixture) | Warning banner: photo too blurry → *Retake* or *Enter by hand*, pre-filled | Real quality check (plain code, no AI); works in the saved-results setup too | R3 |
+| 2:20–2:30 | Failure 2: AI down | Open `/?simulate=ai_down` → Try sample 2 | ~3 s of retries, then "The bill reader is busy" → *Try again* / *Enter by hand*; fields already read are kept | Real retry path; the outage is simulated and the voice-over says so | R3 |
 | 2:30–2:50 | Easy-read, "not listed", search | Easy-read toggle; search a hospital we don't have → how to find the policy, phone, Dollar For | Plain-language result; never a dead end | — | V3, D2, Accessibility, Community Impact |
 | 2:50–3:05 | Benchmark card | Open `docs/img/benchmark.png` full screen | AI 57/60 vs OCR 37/60 by photo condition; 0 vs 15 wrong values; policy limits: agreement, accuracy pending | From `eval/results/*.json` | A1 |
 | 3:05–3:20 | Results slide | The summary table at the top of `docs/RESULTS.md` | Every headline number, "pending" where a person hasn't checked | From `eval/results/*.json` | A3, R2 repeat, V2, A2 |
