@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-11-23T22:27:33+00:00",
+  "generated_at": "2026-11-24T04:45:59+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "537cd5d+uncommitted",
+  "git_commit": "7573146+uncommitted",
   "rows": [
     {
       "url": "http://madriverhospital.com/wp-content/uploads/2026/11/Financial_Assistance_Charity_Care_CLEAN.pdf",
       "kind": "pdf",
       "hospital": "Mad River Community Hospital",
       "state": "CA",
-      "seconds": 9.082429707981646,
-      "cost_usd": 0.031402,
+      "seconds": 8.092537041986361,
+      "cost_usd": 0.032032,
       "fields": {
         "free_care": {
           "value": "400.0",
@@ -18,19 +18,21 @@
           "verified": true,
           "needs_checking": false,
           "problems": [],
-          "source_quote": "Self-pay patients and patients with High Medical Costs whose Family Income is at or below 400% of the Federal Poverty Level are eligible for Charity Care under this Policy when the applicable eligibility requirements are met."
+          "source_quote": "Charity Care: A 100% waiver of the patient financial obligation for Medically Necessary services provided by MRCH. Self-pay patients and patients with High Medical Costs whose Family Income is at or below 400% of the Federal Poverty Level are eligible for Charity Care under this Policy when the applicable eligibility requirements are met."
         },
         "discount": {
           "value": "max 400.0% []",
           "page": 3,
-          "confidence": 0.8,
+          "confidence": 0.7,
           "verified": true,
-          "needs_checking": false,
-          "problems": [],
+          "needs_checking": true,
+          "problems": [
+            "low_confidence"
+          ],
           "source_quote": "Patients at or below 400% FPL are eligible for the statutory Discount Payment if they are not receiving the more generous Charity Care benefit."
         },
         "asset_test": {
-          "value": "applies=False, details=Monetary assets are not considered when determining eligibility.",
+          "value": "applies=False, details=Monetary assets will not be considered when determining eligibility.",
           "page": 4,
           "confidence": 0.95,
           "verified": true,
@@ -41,7 +43,7 @@
         "residency": {
           "value": "not stated",
           "page": null,
-          "confidence": 0.88,
+          "confidence": 0.85,
           "verified": null,
           "needs_checking": false,
           "problems": [],
@@ -57,6 +59,121 @@
           "source_quote": "MRCH will not impose an application deadline; eligibility may be determined whenever MRCH receives the documentation required to establish eligibility."
         }
       }
+    },
+    {
+      "url": "https://www.bmhvt.org/patients-visitors/patient-information/pfs/charityfree_care/",
+      "kind": "pdf",
+      "hospital": "Brattleboro Memorial Hospital",
+      "state": "VT",
+      "seconds": 9.869548207847401,
+      "cost_usd": 0.054624,
+      "fields": {
+        "free_care": {
+          "value": "250.0",
+          "page": 12,
+          "confidence": 0.95,
+          "verified": true,
+          "needs_checking": false,
+          "problems": [],
+          "source_quote": "For uninsured patients whose household income is at or below 250% of FPL, we will waive (i.e., 100% discount) the balance on the account for emergency and medically necessary services rendered (i.e., the care is free)."
+        },
+        "discount": {
+          "value": "max 400.0% [250.0-300.0%: percent_off 75.0; 300.0-350.0%: percent_off 50.0; 350.0-400.0%: percent_off 40.0; 400.0-600.0%: other]",
+          "page": 12,
+          "confidence": 0.9,
+          "verified": true,
+          "needs_checking": false,
+          "problems": [],
+          "source_quote": "For uninsured patients whose household income is between 350% and 400% FPL, we will discount the remaining balance by 40%."
+        },
+        "asset_test": {
+          "value": "applies=True, details=Liquid assets must not exceed 400% of FPL (policy page 8 says 'xx%' placeholder). Liquid assets are cash, bank and investment accounts; excludes primary residence, vehicle, 401(k), IRAs, pensions.",
+          "page": 11,
+          "confidence": 0.85,
+          "verified": true,
+          "needs_checking": false,
+          "problems": [],
+          "source_quote": "BMH will need to confirm that the applicant does not have liquid assets that exceed 400% of FPL."
+        },
+        "residency": {
+          "value": "required=True, area=Vermont resident (no durational requirement); out-of-state applicants eligible for emergent services only",
+          "page": 7,
+          "confidence": 0.95,
+          "verified": true,
+          "needs_checking": false,
+          "problems": [],
+          "source_quote": "To be eligible for general or catastrophic financial assistance, a patient must, at the time services are rendered, be a Vermont resident as defined in the \u201cDefinitions\u201d section of this policy and copied here unless the visit to BMH was for emergent services:"
+        },
+        "application_window": {
+          "value": "days=240, counted_from=first_post_discharge_billing_statement",
+          "page": 10,
+          "confidence": 0.9,
+          "verified": true,
+          "needs_checking": false,
+          "problems": [],
+          "source_quote": "The application period begins on the date a billing statement for the patient balance of care is first presented and ends 240 days later."
+        }
+      }
+    },
+    {
+      "url": "https://stcharleshealthcare.org/patients/billing-and-insurance/patient-financial-assistance",
+      "kind": "pdf",
+      "hospital": "St. Charles Health System",
+      "state": "OR",
+      "seconds": 8.825767375063151,
+      "cost_usd": 0.051542,
+      "fields": {
+        "free_care": {
+          "value": "200.0",
+          "page": 11,
+          "confidence": 0.95,
+          "verified": true,
+          "needs_checking": false,
+          "problems": [],
+          "source_quote": "100% assistance for applicants within 0-200% FPL, the patient has zero financial responsibility."
+        },
+        "discount": {
+          "value": "max 400.0% [201.0-300.0%: percent_off 75.0; 301.0-350.0%: percent_off 50.0; 351.0-400.0%: percent_off 25.0]",
+          "page": 11,
+          "confidence": 0.95,
+          "verified": true,
+          "needs_checking": false,
+          "problems": [],
+          "source_quote": "25% assistance for applicants within 351-400% FPL, the patient has 75% financial responsibility."
+        },
+        "asset_test": {
+          "value": "applies=False, details=Household assets or propensity to pay are not used when determining financial assistance eligibility.",
+          "page": 10,
+          "confidence": 0.97,
+          "verified": true,
+          "needs_checking": false,
+          "problems": [],
+          "source_quote": "Household assets or propensity to pay is not used when determining financial assistance eligibility."
+        },
+        "residency": {
+          "value": "not stated",
+          "page": null,
+          "confidence": 0.85,
+          "verified": null,
+          "needs_checking": false,
+          "problems": [],
+          "source_quote": ""
+        },
+        "application_window": {
+          "value": "days=240, counted_from=first_post_discharge_billing_statement",
+          "page": 9,
+          "confidence": 0.85,
+          "verified": true,
+          "needs_checking": false,
+          "problems": [],
+          "source_quote": "FA applications must be received within 240 days of the first billing statement or 12 months after the service is paid, whichever is greater."
+        }
+      }
+    },
+    {
+      "url": "https://www.billingsclinic.com/care-at-billings-clinic/your-visit/billing-insurance-financial-information/financial-assistance/",
+      "error": "no financial assistance policy found on that page",
+      "code": "no_pdf_link"
     }
   ],
   "error_codes": [
