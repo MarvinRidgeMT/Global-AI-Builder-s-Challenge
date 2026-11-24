@@ -193,7 +193,7 @@ Needs Python 3.11+ and Node 20+.
 
 ```bash
 git clone https://github.com/MarvinRidgeMT/Global-AI-Builder-s-Challenge.git
-cd BillBack
+cd Global-AI-Builder-s-Challenge
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env          # then put your ANTHROPIC_API_KEY in .env
