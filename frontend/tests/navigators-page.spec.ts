@@ -34,6 +34,7 @@ test("/navigators reads in EN and ES, passes axe, works by keyboard and prints w
 
   await page.getByRole("combobox", { name: "Language" }).selectOption("es");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page).toHaveTitle("BillBack para trabajadores sociales y clínicas");
   await expect(page.getByRole("heading", { level: 1, name: "BillBack para trabajadores sociales y clínicas" })).toBeVisible();
   await expect(page.getByText("Probablemente califica", { exact: false }).first()).toBeVisible();
   await audit(page, "/navigators ES");

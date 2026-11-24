@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { ExternalLink, Printer } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { LanguageMenu } from "@/components/LanguageMenu";
@@ -17,7 +18,13 @@ const STEPS: [MessageKey, MessageKey][] = [
 ];
 
 function Body() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+
+  // This page keeps its own title (the provider would set the app's main title), and still sets <html lang>.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t("navigators.meta_title");
+  }, [lang, t]);
   const external = { target: "_blank", rel: "noopener noreferrer" } as const;
   const newTab = <span className="sr-only"> {t("result.new_tab")}</span>;
 
@@ -132,7 +139,7 @@ function Body() {
 
 export function NavigatorsPage() {
   return (
-    <I18nProvider>
+    <I18nProvider syncDocument={false}>
       <Body />
     </I18nProvider>
   );
