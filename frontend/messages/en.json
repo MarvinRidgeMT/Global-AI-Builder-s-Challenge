@@ -391,6 +391,7 @@
   "states.navigator": "Navigator case panel",
   "states.follow_up": "Financial-assistance follow-up kit",
   "states.medicaid": "Ohio Medicaid referral",
+  "states.medicaid_deadline": "Medicaid date alert (preview)",
   "states.translation": "Machine-translation warning",
   "upload.eob_title": "I have insurance: add my insurance statement (optional)",
   "upload.eob_sub": "Usually called an Explanation of Benefits, or EOB. We don't save it.",
@@ -508,6 +509,7 @@
   "navigator.ics_note": "Reminder to review and send this hospital financial-assistance application.",
   "follow_up.title": "What happens after you apply",
   "follow_up.sub": "Track the next step here. It stays only in this tab and is not saved.",
+  "follow_up.medicaid_todo": "Apply for Medicaid before Jan 1, 2027 (if the referral above applies)",
   "follow_up.step.applied": "Applied",
   "follow_up.step.documents": "Documents sent",
   "follow_up.step.decision": "Decision",
@@ -542,5 +544,12 @@
   "medicaid.change_2027": "Rules are changing: for applications on or after January 1, 2027, the federal retroactive window is limited to one month for expansion adults and two months for other Medicaid groups.",
   "medicaid.not_decision": "This is a referral, not an eligibility decision. Apply even if you are unsure and ask the state whether this bill can be covered.",
   "medicaid.apply": "Apply through {state}",
-  "medicaid.federal_source": "Read the federal change"
+  "medicaid.federal_source": "Read the federal change",
+  "medicaid.deadline_title": "Apply before January 1, 2027",
+  "medicaid.deadline_body": "Applying for Medicaid before January 1, 2027 may let it cover more of this bill. After that date, the federal look-back gets shorter.",
+  "medicaid.days_left": "{n} days left",
+  "medicaid.days_left_one": "1 day left",
+  "medicaid.reminder_button": "Add a reminder to apply for Medicaid",
+  "medicaid.reminder_summary": "Apply for Medicaid before January 1, 2027",
+  "medicaid.reminder_description": "Apply for Medicaid in {state} and ask whether it can cover your hospital bill: {url}. This is a reminder, not an eligibility decision."
 }

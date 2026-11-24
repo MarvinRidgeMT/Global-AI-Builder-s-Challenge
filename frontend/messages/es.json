@@ -391,6 +391,7 @@
   "states.navigator": "Panel de casos del navegador",
   "states.follow_up": "Kit de seguimiento de asistencia financiera",
   "states.medicaid": "Referencia a Medicaid de Ohio",
+  "states.medicaid_deadline": "Alerta de fecha de Medicaid (vista previa)",
   "states.translation": "Aviso de traducción automática",
   "upload.eob_title": "Tengo seguro: agregar mi estado del seguro (opcional)",
   "upload.eob_sub": "Suele llamarse Explicación de Beneficios o EOB. No lo guardamos.",
@@ -508,6 +509,7 @@
   "navigator.ics_note": "Recordatorio para revisar y enviar esta solicitud de ayuda financiera del hospital.",
   "follow_up.title": "Qué pasa después de solicitar ayuda",
   "follow_up.sub": "Marca el siguiente paso aquí. Solo queda en esta pestaña y no se guarda.",
+  "follow_up.medicaid_todo": "Solicita Medicaid antes del 1 de enero de 2027 (si aplica la referencia de arriba)",
   "follow_up.step.applied": "Solicitud enviada",
   "follow_up.step.documents": "Documentos enviados",
   "follow_up.step.decision": "Decisión",
@@ -542,5 +544,12 @@
   "medicaid.change_2027": "Las reglas cambiarán: para solicitudes desde el 1 de enero de 2027, el período federal retroactivo se limita a un mes para adultos de expansión y dos meses para otros grupos de Medicaid.",
   "medicaid.not_decision": "Esta es una referencia, no una decisión de elegibilidad. Solicita aunque no estés seguro y pregunta al estado si esta factura puede cubrirse.",
   "medicaid.apply": "Solicitar por medio de {state}",
-  "medicaid.federal_source": "Leer el cambio federal"
+  "medicaid.federal_source": "Leer el cambio federal",
+  "medicaid.deadline_title": "Solicita antes del 1 de enero de 2027",
+  "medicaid.deadline_body": "Si solicitas Medicaid antes del 1 de enero de 2027, es posible que cubra más de esta factura. Después de esa fecha, el período federal hacia atrás se acorta.",
+  "medicaid.days_left": "Quedan {n} días",
+  "medicaid.days_left_one": "Queda 1 día",
+  "medicaid.reminder_button": "Agregar un recordatorio para solicitar Medicaid",
+  "medicaid.reminder_summary": "Solicitar Medicaid antes del 1 de enero de 2027",
+  "medicaid.reminder_description": "Solicita Medicaid en {state} y pregunta si puede cubrir tu factura del hospital: {url}. Esto es un recordatorio, no una decisión de elegibilidad."
 }

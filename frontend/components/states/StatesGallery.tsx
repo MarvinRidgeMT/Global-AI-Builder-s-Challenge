@@ -252,6 +252,9 @@ const DEV_SAMPLE: TimingSnapshot = {
   fields: 10,
 };
 
+// Fixed dates and a verified flag that exists only in this preview; the live app waits for B (lib/medicaid.ts).
+const MEDICAID_PREVIEW = { today: new Date(2026, 10, 24, 12), serviceDate: "Oct 2, 2026", verifiedBy: "preview fixture" };
+
 function Section({ title, children }: { title: MessageKey; children: ReactNode }) {
   const t = useT();
   return (
@@ -481,6 +484,18 @@ function Column() {
       <Section title="states.medicaid">
         <Card>
           <MedicaidReferral state="OH" percentOfFpl={120} />
+        </Card>
+      </Section>
+
+      <Section title="states.medicaid_deadline">
+        <Card>
+          <MedicaidReferral
+            state="OH"
+            percentOfFpl={120}
+            serviceDate={MEDICAID_PREVIEW.serviceDate}
+            today={MEDICAID_PREVIEW.today}
+            previewVerifiedBy={MEDICAID_PREVIEW.verifiedBy}
+          />
         </Card>
       </Section>
 
