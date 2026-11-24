@@ -1,0 +1,1510 @@
+{
+  "generated_at": "2026-11-24T12:17:32+00:00",
+  "model": "none (plain code; the policy values were read earlier by the policy reader)",
+  "git_commit": "581c735",
+  "policy_links_source": "/tmp/billback_irs/pr17/cms_policy_links.json",
+  "policies": 22,
+  "by_source": {
+    "cache/policies (via #17 cms_policy_links)": 22
+  },
+  "policies_with_irs_match": 16,
+  "free_care": {
+    "agree": 11,
+    "comparable": 13,
+    "disagree": 2,
+    "not_comparable": 9
+  },
+  "discount": {
+    "agree": 5,
+    "comparable": 8,
+    "disagree": 3,
+    "not_comparable": 14
+  },
+  "disagreement_reasons": {
+    "different_year (filing older than the policy)": 1,
+    "system_vs_facility": 3,
+    "possible_parse_issue (policy value under 0.8 confidence)": 1
+  },
+  "rows": [
+    {
+      "policy": "adena-health-system",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "05/2021",
+      "irs_facilities": [],
+      "free_care": {
+        "status": "not_comparable",
+        "policy_percent": 200,
+        "policy_quote": "The patient' s individual or family, if applicable, income is at or below 200% of the current Federal Poverty Income Guidelines for a 100% CCP discount.",
+        "policy_page": 2,
+        "irs_percents": [],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": 400,
+        "policy_quote": "The patient's individual or family, if applicable, income is 201%-400% of the current Federal Poverty Income Guidelines for a 67% CCP discount.",
+        "policy_page": 2,
+        "irs_percents": [],
+        "reason": null
+      }
+    },
+    {
+      "policy": "banner-health",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "07/01/2025",
+      "irs_facilities": [
+        {
+          "cms_id": "030002",
+          "facility_name": "BANNER - UNIV MEDICAL CENTER PHOENIX",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "030016",
+          "facility_name": "BANNER CASA GRANDE MEDICAL CENTER",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "030061",
+          "facility_name": "BANNER BOSWELL MEDICAL CENTER",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "030065",
+          "facility_name": "BANNER DESERT MEDICAL CENTER",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "030088",
+          "facility_name": "BANNER BAYWOOD MEDICAL CENTER",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "030093",
+          "facility_name": "BANNER DEL E WEBB MEDICAL CENTER",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "030105",
+          "facility_name": "BANNER HEART HOSPITAL",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "030111",
+          "facility_name": "BANNER - UNIV MEDICAL CENTER SOUTH",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "030115",
+          "facility_name": "BANNER ESTRELLA MEDICAL CENTER",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "030122",
+          "facility_name": "BANNER GATEWAY MEDICAL CENTER",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "030134",
+          "facility_name": "BANNER GOLDFIELD MEDICAL CENTER",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "030147",
+          "facility_name": "BANNER OCOTILLO MEDICAL CENTER",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "034004",
+          "facility_name": "BANNER BEHAVIORAL HEALTH HOSPITAL",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "051320",
+          "facility_name": "BANNER LASSEN MEDICAL CENTER - CRITICAL ACCESS",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "060126",
+          "facility_name": "BANNER FORT COLLINS MEDICAL CENTER",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "061303",
+          "facility_name": "EAST MORGAN COUNTY HOSPITAL - CRITICAL ACCESS",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "281355",
+          "facility_name": "OGALLALA COMMUNITY HOSPITAL",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "291313",
+          "facility_name": "BANNER CHURCHILL COMMUNITY HOSPITAL",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "531305",
+          "facility_name": "PLATTE COUNTY MEMORIAL HOSPITAL",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "531306",
+          "facility_name": "WASHAKIE MEDICAL CENTER - CRITICAL ACCESS",
+          "org_name": "Banner Health",
+          "ein": "450233470",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533219349314283/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "agree",
+        "policy_percent": 200,
+        "policy_quote": "< 200% of 100% discount off AGB 100% discount off BAI",
+        "policy_page": 4,
+        "irs_percents": [
+          200
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "disagree",
+        "policy_percent": 400,
+        "policy_quote": "(1) their household income is 400% of the FPL or less;",
+        "policy_page": 4,
+        "irs_percents": [
+          200
+        ],
+        "reason": "different_year (filing older than the policy)"
+      }
+    },
+    {
+      "policy": "baptist-health-south-florida",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "09/26/2024",
+      "irs_facilities": [
+        {
+          "cms_id": "100002",
+          "facility_name": "BETHESDA HOSPITAL EAST",
+          "org_name": "BETHESDA HOSPITAL INC",
+          "ein": "592447554",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202642259349302184/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "100125",
+          "facility_name": "HOMESTEAD HOSPITAL INC",
+          "org_name": "HOMESTEAD HOSPITAL INC",
+          "ein": "650232993",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 300,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202632259349301823/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "100154",
+          "facility_name": "SOUTH MIAMI HOSPITAL",
+          "org_name": "SOUTH MIAMI HOSPITAL INC",
+          "ein": "590872594",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 300,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202612259349302666/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "100314",
+          "facility_name": "WEST KENDALL BAPTIST HOSPITAL",
+          "org_name": "WEST KENDALL BAPTIST HOSPITAL INC",
+          "ein": "522438452",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 300,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202642259349302189/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "101313",
+          "facility_name": "MARINERS HOSPITAL",
+          "org_name": "MARINERS HOSPITAL INC",
+          "ein": "591987355",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 300,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202622259349302242/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "disagree",
+        "policy_percent": 300,
+        "policy_quote": "Special needs financial assistance Vice President of Revenue Management Family income of 200 to 300% FPL (not to exceed $75,000) 100%",
+        "policy_page": 3,
+        "irs_percents": [
+          200,
+          300
+        ],
+        "reason": "system_vs_facility"
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": 300,
+        "policy_quote": "Patients qualifying for financial assistance under this policy receive a 100% discount (i.e., free care).",
+        "policy_page": 3,
+        "irs_percents": [],
+        "reason": null
+      }
+    },
+    {
+      "policy": "baptist-memorial-health-care-corporation",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "Effective Date: 9/03 (last revision 6/25)",
+      "irs_facilities": [
+        {
+          "cms_id": "040156",
+          "facility_name": "BAPTIST MEMORIAL HOSPITAL-CRITTENDEN",
+          "org_name": "BAPTIST MEMORIAL HOSPITAL-CRITTENDEN INC",
+          "ein": "823844150",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202642269349300104/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "250006",
+          "facility_name": "BAPTIST MEMORIAL HOSPITAL-UNION COUNTY",
+          "org_name": "BAPTIST MEMORIAL HOSPITAL-UNION COUNTY INC",
+          "ein": "630997281",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202602269349301300/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "250044",
+          "facility_name": "BAPTIST MEMORIAL HOSPITAL-BOONEVILLE",
+          "org_name": "BAPTIST MEMORIAL HOSPITAL-BOONEVILLE INC",
+          "ein": "640663760",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202612269349300901/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "250141",
+          "facility_name": "BAPTIST MEMORIAL HOSPITAL-DESOTO",
+          "org_name": "BAPTIST MEMORIAL HOSPITAL-DESOTO INC",
+          "ein": "640682111",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202632269349301203/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "440016",
+          "facility_name": "BAPTIST MEMORIAL HOSPITAL-CARROLL COUNTY",
+          "org_name": "BAPTIST MEMORIAL HOSPITAL- HUNTINGDON INC",
+          "ein": "621166050",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202642269349300209/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "440130",
+          "facility_name": "BAPTIST MEMORIAL HOSPITAL-UNION CITY",
+          "org_name": "BAPTIST MEMORIAL HOSPITAL-UNION CITY INC",
+          "ein": "621138045",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202602269349300210/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "440131",
+          "facility_name": "BAPTIST MEMORIAL HOSPITAL-TIPTON",
+          "org_name": "BAPTIST MEMORIAL HOSPITAL-TIPTON INC",
+          "ein": "621113167",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202612269349301201/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "agree",
+        "policy_percent": 200,
+        "policy_quote": "< 200% 100%",
+        "policy_page": 8,
+        "irs_percents": [
+          200
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "agree",
+        "policy_percent": 400,
+        "policy_quote": "351-400% 80%",
+        "policy_page": 8,
+        "irs_percents": [
+          400
+        ],
+        "reason": null
+      }
+    },
+    {
+      "policy": "baycare-health-system",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "January 1, 2026",
+      "irs_facilities": [
+        {
+          "cms_id": "100362",
+          "facility_name": "BayCare Hospital Wesley Chapel",
+          "org_name": "BAYCARE PASCO INC",
+          "ein": "832099849",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 250,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533159349306058/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "agree",
+        "policy_percent": 250,
+        "policy_quote": "Patients who have submitted a financial assistance application with complete information and who have qualified for financial assistance will receive a 100 percent discount.",
+        "policy_page": 2,
+        "irs_percents": [
+          250
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": 250,
+        "policy_quote": "Hardship charity, under guidelines established by BayCare, extends beyond AHCA charity limits and includes patients with gross family income up to 250 percent of the federal poverty level.",
+        "policy_page": 2,
+        "irs_percents": [],
+        "reason": null
+      }
+    },
+    {
+      "policy": "boys-town-national-research-hospital",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "02/1/23",
+      "irs_facilities": [
+        {
+          "cms_id": "283300",
+          "facility_name": "Boys Town National Research Hospital West",
+          "org_name": "Father Flanagan's Boys' Home",
+          "ein": "470376606",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202503189349307945/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "agree",
+        "policy_percent": 200,
+        "policy_quote": "have a household income at or below 200% of Federal Poverty Guidelines (FPG) (shown in the table below) may receive free care (an 100% discount.)",
+        "policy_page": 2,
+        "irs_percents": [
+          200
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "agree",
+        "policy_percent": 400,
+        "policy_quote": "Individuals that do not have the necessary available funds to pay for services, with annual household incomes between 201% and 400% FPG will be eligible for up to a 75% discount of gross charges, as illustrated by the table below.",
+        "policy_page": 2,
+        "irs_percents": [
+          400
+        ],
+        "reason": null
+      }
+    },
+    {
+      "policy": "children-s-hospital-colorado",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": null,
+      "irs_facilities": [
+        {
+          "cms_id": "063301",
+          "facility_name": "CHILDREN'S HOSPITAL COLORADO (CHCO) - ANSCHUTZ MEDICAL CAMPUS",
+          "org_name": "Children's Hospital Colorado",
+          "ein": "840166760",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 250,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202543219349315484/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "063303",
+          "facility_name": "CHCO - COLORADO SPRINGS",
+          "org_name": "Children's Hospital Colorado",
+          "ein": "840166760",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 250,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202543219349315484/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "not_comparable",
+        "policy_percent": null,
+        "policy_quote": "",
+        "policy_page": null,
+        "irs_percents": [
+          250
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "disagree",
+        "policy_percent": 250,
+        "policy_quote": "Federal Poverty Level below 250%; accounting for household size, income, and liquid assets",
+        "policy_page": 1,
+        "irs_percents": [
+          400
+        ],
+        "reason": "possible_parse_issue (policy value under 0.8 confidence)"
+      }
+    },
+    {
+      "policy": "deaconess-regional-healthcare-services-illinois-inc-heartlan",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "October 27, 2025",
+      "irs_facilities": [
+        {
+          "cms_id": "140294",
+          "facility_name": "Deaconess Illinois Crossroads Inc",
+          "org_name": "Deaconess Illinois Crossroads Inc",
+          "ein": "920573933",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 350,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202632249349302633/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "141342",
+          "facility_name": "Deaconess Illinois Union County Hospital Inc",
+          "org_name": "Deaconess Illinois Union County Hospital Inc",
+          "ein": "920574426",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 350,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202632259349301048/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "141348",
+          "facility_name": "Deaconess Illinois Red Bud Regional Hospital Inc",
+          "org_name": "Deaconess Illinois Red Bud Regional Hospital Inc",
+          "ein": "884142509",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 350,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202602249349302325/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "agree",
+        "policy_percent": 200,
+        "policy_quote": "Patients whose family income is at or below 200% of the FPL are eligible to receive free care.",
+        "policy_page": 3,
+        "irs_percents": [
+          200
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "agree",
+        "policy_percent": 350,
+        "policy_quote": "Patients whose family income is above 200% and up to 350% of the FPL are eligible to receive services at a discount rate.",
+        "policy_page": 3,
+        "irs_percents": [
+          350
+        ],
+        "reason": null
+      }
+    },
+    {
+      "policy": "duke-university-health-system",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": null,
+      "irs_facilities": [
+        {
+          "cms_id": "340129",
+          "facility_name": "DUKE HEALTH LAKE NORMAN HOSPITAL",
+          "org_name": "DUKE HEALTH LAKE NORMAN REGIONAL MEDICAL CENTER INC",
+          "ein": "332476324",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202611359349305046/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "340155",
+          "facility_name": "DUKE REGIONAL HOSPITAL",
+          "org_name": "DUKE UNIVERSITY HEALTH SYSTEM INC",
+          "ein": "562070036",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "organization",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202641359349301294/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "not_comparable",
+        "policy_percent": null,
+        "policy_quote": "",
+        "policy_page": null,
+        "irs_percents": [
+          200
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": null,
+        "policy_quote": "",
+        "policy_page": null,
+        "irs_percents": [
+          300,
+          400
+        ],
+        "reason": null
+      }
+    },
+    {
+      "policy": "emory-healthcare",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "Effective 02/01/2026, updated 05/01/2026",
+      "irs_facilities": [
+        {
+          "cms_id": "110010",
+          "facility_name": "EMORY UNIVERSITY HOSPITAL",
+          "org_name": "Emory University",
+          "ein": "580566256",
+          "tax_year": "2024",
+          "free_care_fpl_percent": null,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "none",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202611959349300411/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "110078",
+          "facility_name": "EMORY UNIVERSITY HOSPITAL MIDTOWN",
+          "org_name": "Emory University",
+          "ein": "580566256",
+          "tax_year": "2024",
+          "free_care_fpl_percent": null,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "none",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202611959349300411/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "110226",
+          "facility_name": "EMORY HILLANDALE HOSPITAL",
+          "org_name": "EMORY GROUP RETURN",
+          "ein": "900790361",
+          "tax_year": "2024",
+          "free_care_fpl_percent": null,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "none",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202621969349300747/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "110230",
+          "facility_name": "EMORY JOHNS CREEK HOSPITAL",
+          "org_name": "EMORY GROUP RETURN",
+          "ein": "900790361",
+          "tax_year": "2024",
+          "free_care_fpl_percent": null,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "none",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202621969349300747/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "not_comparable",
+        "policy_percent": 200,
+        "policy_quote": "If Family Income of a patient not enrolled in Medicaid is less than or equal to 200% of the Federal Poverty Guidelines, the patient will receive 100% charity care adjustment for Eligible Health Care Services (consistent with Indigent Care Trust Fund requirements).",
+        "policy_page": 5,
+        "irs_percents": [],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": 350,
+        "policy_quote": "If Family Income of a patient who is not enrolled in Medicaid and is uninsured is at least 201% but less than or equal to 350% of the Federal Poverty Guidelines, the patient will receive 100% financial assistance for the patient\u2019s personal responsibility for Eligible Health Care Services.",
+        "policy_page": 5,
+        "irs_percents": [],
+        "reason": null
+      }
+    },
+    {
+      "policy": "fort-healthcare-inc",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "01/01/2025",
+      "irs_facilities": [
+        {
+          "cms_id": "520071",
+          "facility_name": "FORT HEALTHCARE INC",
+          "org_name": "FORT HEALTHCARE INC",
+          "ein": "390286215",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202602269349300325/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "agree",
+        "policy_percent": 200,
+        "policy_quote": "Persons whose income is at or up to 200% of the guidelines will be considered for complete forgiveness of their outstanding bill.",
+        "policy_page": 1,
+        "irs_percents": [
+          200
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "agree",
+        "policy_percent": 400,
+        "policy_quote": "Persons whose income is greater than 200% of the guidelines, but not more than 400% of the guidelines, shall be eligible for Community Care on a reduced basis.",
+        "policy_page": 1,
+        "irs_percents": [
+          400
+        ],
+        "reason": null
+      }
+    },
+    {
+      "policy": "heartland-health-services",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": null,
+      "irs_facilities": [],
+      "free_care": {
+        "status": "not_comparable",
+        "policy_percent": null,
+        "policy_quote": "",
+        "policy_page": null,
+        "irs_percents": [],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": 200,
+        "policy_quote": "In order to qualify for the program, patients must provide proof of income below 200% of the current federal poverty level.",
+        "policy_page": 1,
+        "irs_percents": [],
+        "reason": null
+      }
+    },
+    {
+      "policy": "los-angeles-county-department-of-health-services",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "06/01/2026",
+      "irs_facilities": [],
+      "free_care": {
+        "status": "not_comparable",
+        "policy_percent": 200,
+        "policy_quote": "Charity care is available for persons with income up to 200% of FPL; however, ATP has no upper income cap for eligibility for discounted care, but liability increases on a sliding scale above 200% FPL.",
+        "policy_page": 3,
+        "irs_percents": [],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": null,
+        "policy_quote": "Charity care is available for persons with income up to 200% of FPL; however, ATP has no upper income cap for eligibility for discounted care, but liability increases on a sliding scale above 200% FPL.",
+        "policy_page": 3,
+        "irs_percents": [],
+        "reason": null
+      }
+    },
+    {
+      "policy": "marshfield-clinic-health-system",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "7/2/2025",
+      "irs_facilities": [
+        {
+          "cms_id": "231342",
+          "facility_name": "MARSHFIELD MEDICAL CENTER - DICKINSON",
+          "org_name": "DICKINSON COUNTY HEALTHCARE SYSTEM",
+          "ein": "382780429",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 100,
+          "discounted_care_fpl_percent": 200,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202523089349302272/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "520011",
+          "facility_name": "MARSHFIELD MEDICAL CENTER - RICE LAKE",
+          "org_name": "LAKEVIEW MEDICAL CENTER INC OF RICE LAKE",
+          "ein": "390837206",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533089349302728/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "520037",
+          "facility_name": "MARSHFIELD MEDICAL CENTER",
+          "org_name": "MCHS HOSPITALS INC",
+          "ein": "810977948",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533089349302333/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "520202",
+          "facility_name": "MARSHFIELD MEDICAL CENTER-WESTON",
+          "org_name": "MCHS HOSPITALS INC",
+          "ein": "810977948",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533089349302333/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "520210",
+          "facility_name": "MARSHFIELD MEDICAL CENTER-EAU CLAIRE",
+          "org_name": "MCHS HOSPITALS INC",
+          "ein": "810977948",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533089349302333/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "521328",
+          "facility_name": "MARSHFIELD MEDICAL CENTER-LADYSMITH",
+          "org_name": "MCHS HOSPITALS INC",
+          "ein": "810977948",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533089349302333/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "disagree",
+        "policy_percent": 200,
+        "policy_quote": "Free Care: The gross (undiscounted) charge amount for eligible services will be waived for applicants whose total Income is at or below 200% of the current federal poverty level, shown on Appendix A.",
+        "policy_page": 6,
+        "irs_percents": [
+          100,
+          200
+        ],
+        "reason": "system_vs_facility"
+      },
+      "discount": {
+        "status": "disagree",
+        "policy_percent": 400,
+        "policy_quote": "Clinics (Marshfield Clinic- freestanding clinic locations | 100% | 75% | 65% |",
+        "policy_page": 11,
+        "irs_percents": [
+          200,
+          400
+        ],
+        "reason": "system_vs_facility"
+      }
+    },
+    {
+      "policy": "mercy-mercy-revenue-cycle",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "8/27/24",
+      "irs_facilities": [
+        {
+          "cms_id": "260001",
+          "facility_name": "MERCY HOSPITAL JOPLIN",
+          "org_name": "MERCY HOSPITAL JOPLIN",
+          "ein": "270814858",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202631329349301988/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "260020",
+          "facility_name": "MERCY HOSPITAL ST LOUIS",
+          "org_name": "MERCY HOSPITALS EAST COMMUNITIES",
+          "ein": "430653493",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202611279349301886/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "260023",
+          "facility_name": "MERCY HOSPITAL JEFFERSON",
+          "org_name": "MERCY HOSPITAL JEFFERSON",
+          "ein": "430687077",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202611279349301676/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "260052",
+          "facility_name": "MERCY HOSPITAL WASHINGTON",
+          "org_name": "MERCY HOSPITALS EAST COMMUNITIES",
+          "ein": "430653493",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202611279349301886/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "260059",
+          "facility_name": "MERCY HOSPITAL LEBANON",
+          "org_name": "MERCY HOSPITAL LEBANON",
+          "ein": "431767432",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202641289349303274/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "260077",
+          "facility_name": "MERCY HOSPITAL SOUTH",
+          "org_name": "MERCY HOSPITAL SOUTH",
+          "ein": "430980256",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202621279349301932/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "261311",
+          "facility_name": "MERCY HOSPITAL PERRY",
+          "org_name": "MERCY HOSPITAL PERRY",
+          "ein": "923065473",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202631339349304708/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "261316",
+          "facility_name": "MERCY HOSPITAL AURORA",
+          "org_name": "MERCY HOSPITAL AURORA",
+          "ein": "431936696",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202621339349303317/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "261317",
+          "facility_name": "MERCY HOSPITAL CASSVILLE",
+          "org_name": "MERCY HOSPITAL CASSVILLE",
+          "ein": "431936699",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202621339349304557/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "261319",
+          "facility_name": "MERCY HOSPITAL LINCOLN",
+          "org_name": "MERCY HOSPITAL LINCOLN",
+          "ein": "472219204",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202621339349304497/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "261338",
+          "facility_name": "MERCY HOSPITAL CARTHAGE",
+          "org_name": "MERCY HOSPITAL CARTHAGE",
+          "ein": "453808607",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": 300,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202601339349309825/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "agree",
+        "policy_percent": 200,
+        "policy_quote": "Mercy will grant these patients financial assistance presumptively, without the requirement of an application.",
+        "policy_page": 5,
+        "irs_percents": [
+          200
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": null,
+        "policy_quote": "Patients who qualify for financial assistance will not be asked to pay more than 21% of the patient\u2019s liability.",
+        "policy_page": 2,
+        "irs_percents": [
+          300
+        ],
+        "reason": null
+      }
+    },
+    {
+      "policy": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "Jan26+",
+      "irs_facilities": [
+        {
+          "cms_id": "340014",
+          "facility_name": "FMH DBA NOVANT HEALTH FORSYTH MEDICAL CENTER",
+          "org_name": "FORSYTH MEMORIAL HOSPITAL INC",
+          "ein": "560928089",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 300,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "organization",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202543189349307914/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "agree",
+        "policy_percent": 300,
+        "policy_quote": "Uninsured Patients meeting the requirements above and any uninsured patients presumed to be eligible to receive Financial Assistance under this Policy will obtain a 100% adjustment to any charges for services covered under this Policy.",
+        "policy_page": 2,
+        "irs_percents": [
+          300
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": 300,
+        "policy_quote": "Income between 200%-250% of FPL: 75% discount. Income between 250%-300% FPL: 50% discount.",
+        "policy_page": 2,
+        "irs_percents": [],
+        "reason": null
+      }
+    },
+    {
+      "policy": "ochsner-health",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "1/1/2025",
+      "irs_facilities": [
+        {
+          "cms_id": "190014",
+          "facility_name": "OCHSNER ST MARY",
+          "org_name": "OCHSNER CLINIC FOUNDATION",
+          "ein": "720502505",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202503189349314185/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "190044",
+          "facility_name": "ACADIA GENERAL HOSPITAL INC",
+          "org_name": "ACADIA GENERAL HOSPITAL INC",
+          "ein": "464958152",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202513189349316201/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "190053",
+          "facility_name": "OCHSNER AMERICAN LEGION HOSPITAL",
+          "org_name": "LAFAYETTE GENERAL HEALTH SYSTEM INC",
+          "ein": "383646817",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202543189349315524/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "190202",
+          "facility_name": "OCHSNER MEDICAL CENTER-BATON ROUGE",
+          "org_name": "OCHSNER CLINIC FOUNDATION",
+          "ein": "720502505",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202503189349314185/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "190274",
+          "facility_name": "OCHSNER MEDICAL CENTER-KENNER LLC",
+          "org_name": "OCHSNER CLINIC FOUNDATION",
+          "ein": "720502505",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202503189349314185/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "191322",
+          "facility_name": "ABROM KAPLAN MEMORIAL HOSPITAL",
+          "org_name": "KAPLAN GENERAL HOSPITAL ABROM KAPLAN MEMORIAL HOSPITAL",
+          "ein": "472540179",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533189349315728/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "191324",
+          "facility_name": "OCHSNER ST ANNE GENERAL HOSPITAL",
+          "org_name": "OCHSNER CLINIC FOUNDATION",
+          "ein": "720502505",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 200,
+          "discounted_care_fpl_percent": null,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202503189349314185/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "agree",
+        "policy_percent": 200,
+        "policy_quote": "Ochsner Health shall provide a 100% Financial Assistance discount for eligible services to patients whose Family Income is at 200% of the FPL Guidelines or less.",
+        "policy_page": 3,
+        "irs_percents": [
+          200
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": null,
+        "policy_quote": "Patients whose Family Income exceeds 200% of the FPL may be eligible to receive discounted rates based on their specific circumstances, such as catastrophic illness or medical indigence, at the discretion of Ochsner Health.",
+        "policy_page": 3,
+        "irs_percents": [],
+        "reason": null
+      }
+    },
+    {
+      "policy": "texas-health-resources-texas-health",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "04/21/2026",
+      "irs_facilities": [
+        {
+          "cms_id": "450064",
+          "facility_name": "Texas Health Arlington Memorial",
+          "org_name": "Texas Health Arlington Memorial Hospital",
+          "ein": "750972805",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 250,
+          "discounted_care_fpl_percent": 500,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202503109349302130/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "670260",
+          "facility_name": "Texas Health Hospital Frisco",
+          "org_name": "Texas Health Hospital Frisco",
+          "ein": "831954982",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 250,
+          "discounted_care_fpl_percent": 500,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202533109349301838/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "agree",
+        "policy_percent": 250,
+        "policy_quote": "Discount: 100% of balance due",
+        "policy_page": 16,
+        "irs_percents": [
+          250
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": null,
+        "policy_quote": "These Medically Indigent patients are eligible for a 95% discount as set forth in Attachment B.",
+        "policy_page": 13,
+        "irs_percents": [
+          500
+        ],
+        "reason": null
+      }
+    },
+    {
+      "policy": "uchealth",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": null,
+      "irs_facilities": [
+        {
+          "cms_id": "060010",
+          "facility_name": "POUDRE VALLEY HOSPITAL",
+          "org_name": "POUDRE VALLEY HEALTH CARE INC",
+          "ein": "841262971",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 250,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202611339349307706/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "060020",
+          "facility_name": "PARKVIEW MEDICAL CENTER",
+          "org_name": "PARKVIEW MEDICAL CENTER",
+          "ein": "840935136",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 250,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202641359349305304/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "060119",
+          "facility_name": "MEDICAL CENTER OF THE ROCKIES",
+          "org_name": "MEDICAL CENTER OF THE ROCKIES",
+          "ein": "043730045",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 250,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202621349349310807/IRS990ScheduleH"
+        },
+        {
+          "cms_id": "060131",
+          "facility_name": "UCHEALTH GREELEY HOSPITAL",
+          "org_name": "UCHEALTH GREELEY HOSPITAL",
+          "ein": "822666059",
+          "tax_year": "2024",
+          "free_care_fpl_percent": 250,
+          "discounted_care_fpl_percent": 400,
+          "other_text": null,
+          "value_level": "facility",
+          "filing_view_url": "https://projects.propublica.org/nonprofits/full_text/202601349349311870/IRS990ScheduleH"
+        }
+      ],
+      "free_care": {
+        "status": "agree",
+        "policy_percent": 250,
+        "policy_quote": "Patients approved for Financial Assistance with an annual Family Income of 250% of FPL guidelines or less will receive a 100% discount on gross charges for care covered by this policy.",
+        "policy_page": 4,
+        "irs_percents": [
+          250
+        ],
+        "reason": null
+      },
+      "discount": {
+        "status": "agree",
+        "policy_percent": 400,
+        "policy_quote": "Patients approved for Financial Assistance with an annual Family Income between 251% and 400% of FPL guidelines will receive a discount on gross charges as outlined in Appendix A.",
+        "policy_page": 4,
+        "irs_percents": [
+          400
+        ],
+        "reason": null
+      }
+    },
+    {
+      "policy": "usa-health",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "04/2025",
+      "irs_facilities": [],
+      "free_care": {
+        "status": "not_comparable",
+        "policy_percent": 200,
+        "policy_quote": "up to 200% 100% FAP adjustment applied",
+        "policy_page": 4,
+        "irs_percents": [],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": 400,
+        "policy_quote": "300-400% 75% FAP adjustment applied",
+        "policy_page": 4,
+        "irs_percents": [],
+        "reason": null
+      }
+    },
+    {
+      "policy": "uw-medicine-harborview-medical-center-uw-medical-center-airl",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": "v12 8/2026",
+      "irs_facilities": [],
+      "free_care": {
+        "status": "not_comparable",
+        "policy_percent": 300,
+        "policy_quote": "0% - 300% of the Federal Poverty Level (FPL) for a 100% financial assistance discount",
+        "policy_page": 4,
+        "irs_percents": [],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": 400,
+        "policy_quote": "351% - 400% of the Federal Poverty Level (FPL) for a 50% financial assistance discount",
+        "policy_page": 4,
+        "irs_percents": [],
+        "reason": null
+      }
+    },
+    {
+      "policy": "washington-hospital-healthcare-system",
+      "source": "cache/policies (via #17 cms_policy_links)",
+      "policy_effective_date": null,
+      "irs_facilities": [],
+      "free_care": {
+        "status": "not_comparable",
+        "policy_percent": 400,
+        "policy_quote": "(b) The patient\u2019s family income does not exceed 400% of the FPL; and",
+        "policy_page": 4,
+        "irs_percents": [],
+        "reason": null
+      },
+      "discount": {
+        "status": "not_comparable",
+        "policy_percent": 400,
+        "policy_quote": "A patient who satisfies all the following criteria shall receive a 100% charity discount on all Eligible Hospital Services provided by Washington Hospital:",
+        "policy_page": 4,
+        "irs_percents": [],
+        "reason": null
+      }
+    }
+  ]
+}
