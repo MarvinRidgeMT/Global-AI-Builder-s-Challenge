@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { DevPanel } from "@/components/DevPanel";
 import { TranslationNotice } from "@/components/TranslationNotice";
+import { DemoSampleButtons, SimulationNotice } from "@/components/flow/DemoTools";
 import { FollowUpKit } from "@/components/flow/FollowUpKit";
 import { InsuranceReview } from "@/components/flow/InsuranceReview";
 import { InsuranceStep } from "@/components/flow/InsuranceStep";
@@ -14,13 +15,14 @@ import { QuestionsStep } from "@/components/flow/QuestionsStep";
 import { BlurryBanner } from "@/components/flow/ReadingBanners";
 import { ReadingStep } from "@/components/flow/ReadingStep";
 import { PacketStatus, ResultStep } from "@/components/flow/ResultStep";
+import { SavedResultsBadge } from "@/components/flow/SavedResultsBadge";
 import { ScheduleHBadge } from "@/components/flow/ScheduleHBadge";
 import { UploadStep } from "@/components/flow/UploadStep";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { I18nProvider, useT, type Lang, type MessageKey } from "@/lib/i18n";
-import { MOCK_BILL_READ, MOCK_EOB_READ } from "@/lib/mock";
+import { MOCK_BILL_READ, MOCK_ELIGIBILITY, MOCK_EOB_READ } from "@/lib/mock";
 import type { NavigatorCase } from "@/lib/navigator";
 import type {
   BillReadData,
@@ -33,7 +35,8 @@ import type {
 } from "@/lib/types";
 import type { TimingSnapshot } from "@/lib/timings";
 
-// Everything on this page is sample data. Nothing here calls the backend: every promise is made up front.
+// Everything on this page is sample data. Every promise is made up front; only the completion screen's optional
+// extras (Schedule H, policy facts, income slider) ask the backend, and they hide themselves when it isn't there.
 
 function quiet<T>(p: Promise<T>): Promise<T> {
   p.catch(() => {});
@@ -257,6 +260,11 @@ const NAVIGATOR_CASES: NavigatorCase[] = [
     packet: null,
   },
 ];
+// The completion screen, from sample data. A saved policy reading, so the R1 badge shows on it too.
+const DONE_READ = Promise.resolve<EligibilityData>({
+  ...MOCK_ELIGIBILITY.likely_discounted,
+  provenance: { source: "cache", cached: ["saved_policy"] },
+});
 const RULES_DOWN = quiet<EligibilityData>(Promise.reject(new ApiError("rejected", 404, "", "not_found")));
 
 const DEV_SAMPLE: TimingSnapshot = {
@@ -309,6 +317,26 @@ function Column() {
           <StatusBanner variant="info" size="compact">
             {t("hospital.not_listed_hint")}
           </StatusBanner>
+          <StatusBanner variant="warning" size="compact">
+            {t("reading.check_first")}
+          </StatusBanner>
+          <StatusBanner variant="success" size="compact">
+            {t("upload.bill_selected", { name: "sample-bill.jpg" })}
+          </StatusBanner>
+        </Card>
+      </Section>
+
+      <Section title="states.saved_badge">
+        <Card>
+          <SavedResultsBadge provenance={{ source: "cache", cached: ["sample_bill"] }} />
+          <SavedResultsBadge provenance={{ source: "cache", cached: ["saved_policy"] }} />
+        </Card>
+      </Section>
+
+      <Section title="states.demo_tools">
+        <Card>
+          <SimulationNotice force />
+          <DemoSampleButtons force onTry={noop} disabled={false} />
         </Card>
       </Section>
 
@@ -515,12 +543,13 @@ function Column() {
       <Section title="states.navigator">
         <Card>
           <NavigatorPanel cases={NAVIGATOR_CASES} onDownloaded={noop} />
+          <NavigatorPanel cases={NAVIGATOR_CASES} onDownloaded={noop} initialFailed />
         </Card>
       </Section>
 
       <Section title="states.follow_up">
         <Card>
-          <FollowUpKit bill={BILL} onAppeal={async () => {}} />
+          <FollowUpKit bill={BILL} onAppeal={async () => {}} initialFailed />
         </Card>
       </Section>
 
@@ -544,6 +573,20 @@ function Column() {
           <PacketStatus state="failed" onRetry={noop} />
           <p className="result-live-note">{t("result.live_note")}</p>
         </Card>
+      </Section>
+
+      <Section title="states.result_ready">
+        <ResultStep
+          entrance="step"
+          reduce
+          checking={DONE_READ}
+          bill={BILL}
+          household={4}
+          income={99000}
+          onRetry={noop}
+          onEditAnswers={noop}
+          onStartOver={noop}
+        />
       </Section>
 
       <Section title="states.dev">

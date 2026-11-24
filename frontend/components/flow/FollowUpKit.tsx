@@ -14,13 +14,22 @@ type DownloadKind = FollowUpLetterRequest["kind"] | "appeal";
 const STEPS: Step[] = ["applied", "documents", "decision", "appeal"];
 const DOCUMENTS: DocumentKind[] = ["income", "residency", "tax", "bank", "insurance", "benefits"];
 
-export function FollowUpKit({ bill, onAppeal }: { bill: ConfirmedBill; onAppeal: () => Promise<void> }) {
+export function FollowUpKit({
+  bill,
+  onAppeal,
+  initialFailed = false,
+}: {
+  bill: ConfirmedBill;
+  onAppeal: () => Promise<void>;
+  /** Start with the letter error showing (the /states page). */
+  initialFailed?: boolean;
+}) {
   const { t, lang } = useI18n();
   const [step, setStep] = useState<Step>("applied");
   const [applicationDate, setApplicationDate] = useState("");
   const [documents, setDocuments] = useState<Set<DocumentKind>>(new Set());
   const [working, setWorking] = useState<DownloadKind | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(initialFailed);
 
   function toggle(document: DocumentKind) {
     setDocuments((current) => {
@@ -133,7 +142,7 @@ export function FollowUpKit({ bill, onAppeal }: { bill: ConfirmedBill; onAppeal:
         </Button>
       </div>
       {failed && (
-        <StatusBanner variant="error">
+        <StatusBanner variant="error" title={t("follow_up.failed_title")}>
           <p>{t("follow_up.failed")}</p>
         </StatusBanner>
       )}

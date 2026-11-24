@@ -31,6 +31,8 @@ export function InsuranceReview({
     initialError ? { phase: "error" } : initialData ? { phase: "ready", data: initialData } : { phase: "loading" },
   );
   const [letter, setLetter] = useState<"idle" | "working" | "failed">(initialLetterError ? "failed" : "idle");
+  // "Try again" after a failed comparison bumps this, which runs the comparison again.
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (initialData || initialError) return;
@@ -42,7 +44,7 @@ export function InsuranceReview({
     return () => {
       live = false;
     };
-  }, [bill, eob, initialData, initialError]);
+  }, [bill, eob, initialData, initialError, attempt]);
 
   const claim = state.phase === "ready" && state.data.matched_claim_index !== null
     ? eob.claims[state.data.matched_claim_index] ?? null
@@ -72,9 +74,24 @@ export function InsuranceReview({
       <p className="feature-tag">{t("insurance.review_tag")}</p>
       <h2 id={titleId}>{t("insurance.review_title")}</h2>
       <p>{t("insurance.review_sub")}</p>
-      {state.phase === "loading" && <p className="status-line" role="status">{t("insurance.comparing")}</p>}
+      {state.phase === "loading" && (
+        <p className="status-line" role="status">
+          <span className="pulse-dot" aria-hidden="true" />
+          <span>{t("insurance.comparing")}</span>
+        </p>
+      )}
       {state.phase === "error" && (
-        <StatusBanner variant="error">
+        <StatusBanner
+          variant="error"
+          title={t("insurance.compare_error_title")}
+          actions={
+            !initialError && (
+              <Button onClick={() => { setState({ phase: "loading" }); setAttempt((n) => n + 1); }}>
+                {t("error.try_again")}
+              </Button>
+            )
+          }
+        >
           <p>{t("insurance.compare_error")}</p>
         </StatusBanner>
       )}
@@ -109,7 +126,7 @@ export function InsuranceReview({
         <Button variant="ghost" onClick={() => getLetter("billing_hold")} disabled={letter === "working"}>{t("insurance.hold_letter")}</Button>
       </div>
       {letter === "failed" && (
-        <StatusBanner variant="error">
+        <StatusBanner variant="error" title={t("insurance.letter_error_title")}>
           <p>{t("insurance.letter_error")}</p>
         </StatusBanner>
       )}

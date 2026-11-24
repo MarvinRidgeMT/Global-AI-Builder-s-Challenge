@@ -14,6 +14,8 @@ import { summaryHtml, type NavigatorCase } from "@/lib/navigator";
 interface Props {
   cases: NavigatorCase[];
   onDownloaded: (ids: string[]) => void;
+  /** Start with the download error showing (the /states page). */
+  initialFailed?: boolean;
 }
 
 function save(blob: Blob, name: string) {
@@ -27,9 +29,9 @@ function save(blob: Blob, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-export function NavigatorPanel({ cases, onDownloaded }: Props) {
+export function NavigatorPanel({ cases, onDownloaded, initialFailed = false }: Props) {
   const { t, lang } = useI18n();
-  const [state, setState] = useState<"idle" | "working" | "failed">("idle");
+  const [state, setState] = useState<"idle" | "working" | "failed">(initialFailed ? "failed" : "idle");
   const packetCases = cases.filter((item) => item.packet);
 
   function print(item: NavigatorCase) {
@@ -96,7 +98,7 @@ export function NavigatorPanel({ cases, onDownloaded }: Props) {
         <Download aria-hidden="true" /> {state === "working" ? t("navigator.working") : t("navigator.download_all")}
       </Button>
       {state === "failed" && (
-        <StatusBanner variant="error">
+        <StatusBanner variant="error" title={t("navigator.failed_title")}>
           <p>{t("navigator.failed")}</p>
         </StatusBanner>
       )}

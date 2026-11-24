@@ -10,6 +10,7 @@ import { Nav } from "@/components/Nav";
 import { TranslationNotice } from "@/components/TranslationNotice";
 import { Hero } from "@/components/hero/Hero";
 import { Sky } from "@/components/hero/Sky";
+import { StatusBanner } from "@/components/ui/StatusBanner";
 import { AccessibilityProvider } from "@/lib/accessibility";
 import { checkEligibility, manualPolicy, readBill, readEob, readPolicyFile, readPolicyUrl } from "@/lib/api";
 import type { LiveAction } from "@/lib/errors";
@@ -379,7 +380,13 @@ function FlowInner() {
         }} />
         <TranslationNotice />
         <SimulationNotice />
-        {navigatorMode && <p className="navigator-notice">{t("navigator.active_note")}</p>}
+        {navigatorMode && (
+          <div className="navigator-notice">
+            <StatusBanner variant="info" title={t("navigator.active_title")}>
+              <p>{t("navigator.active_note")}</p>
+            </StatusBanner>
+          </div>
+        )}
         <main>
           <AnimatePresence mode="wait">
             {step === "hero" && (

@@ -562,5 +562,12 @@
   "footer.all_you_need": "All you need: a phone or a computer with a web browser, your bill, and your household size and income. No account. No printer: a library or the hospital can print it for you.",
   "states.saved_badge": "Saved-results badge (shown only when the API says cache)",
   "states.demo_tools": "Demo tools (only with NEXT_PUBLIC_DEMO_TRIGGERS=1)",
-  "states.result_ready": "Result: the completion screen"
+  "states.result_ready": "Result: the completion screen",
+  "insurance.sample_title": "Sample insurance statement",
+  "insurance.read_error_title": "We couldn't read your insurance statement",
+  "insurance.compare_error_title": "We couldn't compare your bill and insurance",
+  "insurance.letter_error_title": "The letter didn't download",
+  "follow_up.failed_title": "The letter didn't download",
+  "navigator.failed_title": "The ZIP file didn't download",
+  "navigator.active_title": "Navigator mode is on"
 }

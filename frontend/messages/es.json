@@ -562,5 +562,12 @@
   "footer.all_you_need": "Solo necesitas un teléfono o una computadora con navegador, tu factura, y cuántas personas hay en tu hogar y cuánto ganan. No necesitas cuenta ni impresora: una biblioteca o el hospital te lo pueden imprimir.",
   "states.saved_badge": "Aviso de resultados guardados (solo cuando la API dice que vienen de la caché)",
   "states.demo_tools": "Herramientas de demostración (solo con NEXT_PUBLIC_DEMO_TRIGGERS=1)",
-  "states.result_ready": "Resultado: la pantalla final"
+  "states.result_ready": "Resultado: la pantalla final",
+  "insurance.sample_title": "Estado del seguro de ejemplo",
+  "insurance.read_error_title": "No pudimos leer tu estado del seguro",
+  "insurance.compare_error_title": "No pudimos comparar tu factura con el seguro",
+  "insurance.letter_error_title": "La carta no se descargó",
+  "follow_up.failed_title": "La carta no se descargó",
+  "navigator.failed_title": "El archivo ZIP no se descargó",
+  "navigator.active_title": "El modo de orientador está activado"
 }
