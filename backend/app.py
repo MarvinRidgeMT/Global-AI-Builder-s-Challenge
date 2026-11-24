@@ -37,7 +37,20 @@ MAX_REQUEST_BYTES = MAX_BYTES + 1024 * 1024  # 25 MB file + form overhead; enfor
 # threshold is above the request cap, and BodyLimitMiddleware stops reading at the cap (even for chunked uploads).
 MultiPartParser.spool_max_size = MAX_REQUEST_BYTES + 1024 * 1024
 
-app = FastAPI(title="BillBack API")
+app = FastAPI(
+    title="BillBack API",
+    summary="Hospital bill -> charity-care eligibility (plain-code rules engine) -> application packet.",
+    description=(
+        "AI reads bills and policies; plain code decides eligibility; anything under 0.8 confidence goes to the "
+        "person to confirm. Nothing about the person is stored. Results are 'likely', not a guarantee. "
+        "The same lookups are available to AI assistants over MCP: see docs/MCP.md."
+    ),
+    version="1.0.0",
+    # Under /api so the docs work behind the front end's /api proxy and Vercel's /api rewrite.
+    docs_url="/api/docs",
+    openapi_url="/api/openapi.json",
+    redoc_url=None,
+)
 errors.install(app)
 body_limit_state = BodyLimitState(max_bytes=MAX_REQUEST_BYTES)
 app.add_middleware(BodyLimitMiddleware, state=body_limit_state)
