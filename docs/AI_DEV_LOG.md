@@ -202,7 +202,7 @@ runs it on the fix (it passes). `scripts/a4_demo.sh ocr-money` does the same for
   that would have been a fake proof: a failure that had nothing to do with the bug.
 - Decision: **changed**: the script checks the Python can import the requirements before starting, and counts the
   "before" run only if pytest reports a failing test (exit code 1); a collection or import error stops the script.
-- Commit: `COMMIT_13`
+- Commit: `532ca62`
 
 ### 14. A repeat-run "disagreement" that couldn't change any answer
 - Date: 2026-11-23
