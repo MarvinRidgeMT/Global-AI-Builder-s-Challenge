@@ -75,14 +75,14 @@ def test_preview_deployments_get_no_hsts(monkeypatch: pytest.MonkeyPatch):
     assert "strict-transport-security" not in client.get("/api/health").headers
 
 
-SECRET = "patient-income-48213"
+PATIENT_TEXT = "fictional household income 48213"  # stands in for patient data; must never be echoed
 
 
 @pytest.fixture()
 def boom_route():
     """A route on the real app that crashes with patient data in the exception text."""
     def boom() -> None:
-        raise RuntimeError(f"crashed while reading {SECRET}")
+        raise RuntimeError(f"crashed while reading {PATIENT_TEXT}")
 
     app_module.app.add_api_route("/api/__test_boom", boom, methods=["GET"])
     yield
@@ -98,8 +98,8 @@ def test_unhandled_500_has_security_headers_and_no_exception_text(boom_route, ca
     _assert_headers(resp)
     body = resp.json()
     assert body["code"] == "server_error" and body["success"] is False
-    assert SECRET not in resp.text
-    assert SECRET not in caplog.text  # the log says what failed (type + path), not the exception's text
+    assert PATIENT_TEXT not in resp.text
+    assert PATIENT_TEXT not in caplog.text  # the log says what failed (type + path), not the exception's text
     assert "RuntimeError" in caplog.text
 
 
