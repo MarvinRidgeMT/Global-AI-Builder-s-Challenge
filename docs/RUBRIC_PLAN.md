@@ -132,7 +132,7 @@ E2E-10 is a Texas household at Fort HealthCare (Wisconsin), whose policy limits 
 ### Tue Nov 24, 1am
 
 **PR merge order:** #7 (lands #4 + #5, which merged into PR #1's branch after #1 merged, so they weren't on `main`)
-→ #6 → #8 → #12 (docs, this file). #9, #10, #11 are independent and based on `main`. #2 merged at ~1am; front-end
+→ #6 → #8 → #16 (docs, this file). #9, #10, #11 are independent and based on `main`. #2 merged at ~1am; front-end
 rubric work starts now.
 
 | Box | Pts | Status now | Evidence (PR) |
@@ -143,14 +143,14 @@ rubric work starts now.
 | R2 repeat | 4 | ✅ | `income_basis` proven unused (test on 22 policies); 30/30 runs, eligibility 15/15; unseen hospitals 6/9, eligibility 9/9 (#7, #8) |
 | R3 failures | 8 | 🟡 backend done | `?simulate=ai_down` (DEMO_TRIGGERS=1) through the real retry path (#10). Buttons + Playwright next. |
 | A1 AI choice | 6 | 🟡 | policy regex baseline: agree 24/38, accuracy pending B; benchmark card `docs/img/benchmark.png` (#6). Gemini: no key. ⏳ A approves "why" wording. |
-| A2 | keep | ✅ | RESULTS §6: 0 of 3 wrong bill fields got past the confirm step (#6); architecture Mermaid in README (#12) |
-| A3 | 8 | ⏳ B | verify page: keys, quote boxed on the page, progress (#11); `run_all` fills accuracy, precision and baseline scores when B's CSV lands; Limits from real misses (#12) |
+| A2 | keep | ✅ | RESULTS §6: 0 of 3 wrong bill fields got past the confirm step (#6); architecture Mermaid in README (#16) |
+| A3 | 8 | ⏳ B | verify page: keys, quote boxed on the page, progress (#11); `run_all` fills accuracy, precision and baseline scores when B's CSV lands; Limits from real misses (#16) |
 | A4 | 6 | ✅ | dev log hashes fixed, entries 13–14; `scripts/a4_demo.sh` (#7). ⏳ team story |
-| V1 | keep | ✅ | 6 facts checked in primary sources; 4 reworded (`docs/research/week2-facts.md`, #12) |
+| V1 | keep | ✅ | 6 facts checked in primary sources; 4 reworded (`docs/research/week2-facts.md`, #16) |
 | V2 | 5 | ⏳ team | stopwatch rows still TODO; per-step timings exist |
 | V3 | 4 | 🟡 | README "What a patient needs" ✅; UI line + Playwright "not listed" next |
 | D2 | 4 | 🔴 | audit of PR #2's screens next (now merged) |
-| Docs | — | ✅ draft | DEVPOST (category paragraphs, AI disclosure, dated changes), VIDEO_SHOTS (3:55 shot list), SUBMIT_CHECKLIST, `scripts/check_numbers.py` (#12) |
+| Docs | — | ✅ draft | DEVPOST (category paragraphs, AI disclosure, dated changes), VIDEO_SHOTS (3:55 shot list), SUBMIT_CHECKLIST, `scripts/check_numbers.py` (#16) |
 
 Findings: live mode on hospital *web pages* had never been tested and failed on both first tries (one bug, fixed; one
 real limit, a JavaScript-only page, kept as a recorded failure). The A4 demo script printed FAIL on an import error
