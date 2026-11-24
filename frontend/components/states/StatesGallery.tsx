@@ -12,6 +12,7 @@ import { BatchStep } from "@/components/flow/BatchStep";
 import { NavigatorPanel } from "@/components/flow/NavigatorPanel";
 import { NotListed, type PolicyInput } from "@/components/flow/NotListed";
 import { QuestionsStep } from "@/components/flow/QuestionsStep";
+import { EvidenceMap } from "@/components/flow/EvidenceMap";
 import { BlurryBanner } from "@/components/flow/ReadingBanners";
 import { ReadingStep } from "@/components/flow/ReadingStep";
 import { PacketStatus, ResultStep } from "@/components/flow/ResultStep";
@@ -21,8 +22,8 @@ import { StatusBanner } from "@/components/ui/StatusBanner";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { I18nProvider, useT, type Lang, type MessageKey } from "@/lib/i18n";
-import { MOCK_BILL_READ, MOCK_EOB_READ } from "@/lib/mock";
 import { countRows, newRow, type BatchRow } from "@/lib/batch";
+import { MOCK_BILL_READ, MOCK_DECISION, MOCK_ELIGIBILITY_DEFAULT, MOCK_EOB_READ } from "@/lib/mock";
 import type { NavigatorCase } from "@/lib/navigator";
 import type {
   BillReadData,
@@ -520,6 +521,32 @@ function Column() {
           onEditAnswers={noop}
           onStartOver={noop}
         />
+      </Section>
+
+      <Section title="states.evidence_map">
+        <Card>
+          <EvidenceMap
+            data={MOCK_ELIGIBILITY_DEFAULT}
+            decision={MOCK_DECISION}
+            bill={BILL}
+            household={3}
+            income={41000}
+            reduce
+            sessionPolicy
+          />
+        </Card>
+        <Card>
+          <EvidenceMap
+            data={{ ...MOCK_ELIGIBILITY_DEFAULT, evidence: { ...MOCK_ELIGIBILITY_DEFAULT.evidence, verified: false } }}
+            decision={MOCK_DECISION}
+            bill={BILL}
+            household={3}
+            income={41000}
+            reduce
+            sessionPolicy
+            injection={{ flagged: true, reasons: ["hidden_text_color"], spans: [], notes: [] }}
+          />
+        </Card>
       </Section>
 
       <Section title="states.schedule_h">

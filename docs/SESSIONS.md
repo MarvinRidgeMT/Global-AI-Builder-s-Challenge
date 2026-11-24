@@ -88,11 +88,27 @@ Status: PR open. Bills, policies **and insurance statements (EOB, PR #2)** are s
 
 #### S2 receipts + decision record (`sec/s2-receipts`)
 
-Status: in progress.
+Status: PR open. New API: `POST /api/eligibility` now returns `data.decision` (`backend/decision.py`, schema
+`billback.decision/1`): `{status, rule: {kind, tier_id, tier_type, op, threshold_percent, percent_of_fpl, percent_text,
+text: "146% ≤ 200% → likely free", missing?}, tiers_checked[], inputs, policy: {slug, source_url, retrieved_at, sha256,
+sha256_short, rules_sha256, rules}, versions: {engine_version, engine_source_sha256, reader_model (null for saved
+policies: not recorded, never guessed), fpl_year, fpl_table_sha256}}`. `decision.evaluate(rules, Inputs, ...)` is the one
+call for API, PDFs and replay (U7 batch / MCP can reuse it). `POST /api/packet` takes optional `state`;
+`POST /api/follow-up/letter` takes optional `decision_inputs` → both add the "How this was decided" block (EN/ES, QR via
+ReportLab, full hashes in PDF keywords). Replay: `python scripts/verify_decision.py <record.json>` → MATCH/MISMATCH (exit 0/1).
+Proof: `eval/results/decision_record_sample.json`, `eval/results/verify_decision_sample.txt`.
+Video shot: terminal `verify_decision.py` on a downloaded record → **MATCH**; zoom on the PDF's QR block.
 
 #### U1 evidence map (`sec/u1-evidence-map`)
 
-Status: in progress.
+Status: PR open (includes S2's commits). `frontend/components/flow/EvidenceMap.tsx` on the result screen: an `<ol>` of
+disclosure steps, bill → (insurance statement) → household → policy quote (boxed on the PDF page via the receipt
+endpoint) → the coded rule (S2's `decision.rule`) → result. Each step says **"Checked by code"** (quote found by code /
+rule evaluated) or **"You confirmed"** (patient-confirmed values, typed-in limits); an unmatched quote or a flagged policy
+says "Needs checking". Never "verified" for a patient value. S1 slot: `ResultStep`/`EvidenceMap` take
+`injection: {flagged, reasons[], spans[], notes[]} | null`; Flow still has to pass the policy payload's `injection`.
+`/states` → "Evidence map" shows a clean and a flagged variant. Test: `frontend/tests/security-evidence-map.spec.ts`.
+Video shot: Run 1 "Likely free" → scroll to "How this was decided" → open the policy step (boxed page) and the rule step.
 
 #### S3 security headers (`sec/s3-headers`)
 

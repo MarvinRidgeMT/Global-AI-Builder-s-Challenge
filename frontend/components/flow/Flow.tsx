@@ -43,6 +43,7 @@ import { emptyDraft, NotListed, type NotListedDraft, type NotListedFocus, type P
 import { EMPTY_DRAFT, QuestionsStep, type Answers, type AnswersDraft } from "./QuestionsStep";
 import { InsuranceStep } from "./InsuranceStep";
 import { ReadingStep } from "./ReadingStep";
+import type { InjectionFlag } from "./EvidenceMap";
 import { ResultStep } from "./ResultStep";
 import type { Entrance } from "./StepCard";
 import { UploadStep } from "./UploadStep";
@@ -113,6 +114,7 @@ function FlowInner() {
   const [notListedDraft, setNotListedDraft] = useState<NotListedDraft>(() => emptyDraft("", null));
   const [notListedFocus, setNotListedFocus] = useState<NotListedFocus>(null);
   const [policyJob, setPolicyJob] = useState<PolicyJob | null>(null);
+  const [policyInjection, setPolicyInjection] = useState<InjectionFlag | null>(null);
   const [answers, setAnswers] = useState<AnswersDraft>(EMPTY_DRAFT);
   const [billFromPolicy, setBillFromPolicy] = useState(false);
   const liveMode = useLiveMode();
@@ -266,9 +268,14 @@ function FlowInner() {
     (hospital: Hospital) => {
       setBill({ fields: pendingFields ?? EMPTY_FIELDS, hospital });
       setBillFromPolicy(true);
+      // S1: the policy we just read may carry text aimed at the AI; the evidence map warns about it on the result.
+      policyJob?.promise.then(
+        (data) => setPolicyInjection(data.injection ?? null),
+        () => setPolicyInjection(null),
+      );
       go("questions");
     },
-    [go, pendingFields],
+    [go, pendingFields, policyJob],
   );
 
   const confirmInsurance = useCallback((confirmed: EobDocument) => {
@@ -331,6 +338,7 @@ function FlowInner() {
     setNotListedDraft(emptyDraft("", null));
     setNotListedFocus(null);
     setPolicyJob(null);
+    setPolicyInjection(null);
     setAnswers(EMPTY_DRAFT);
     setBillFromPolicy(false);
     activeCase.current = null;
@@ -581,6 +589,7 @@ function FlowInner() {
                 income={checking.request.annual_income}
                 benefits={checking.benefits}
                 eob={eob}
+                injection={billFromPolicy ? policyInjection : null}
                 onRetry={() => startChecking(checking.request, checking.benefits)}
                 onEditAnswers={() => go("questions")}
                 onStartOver={startOver}

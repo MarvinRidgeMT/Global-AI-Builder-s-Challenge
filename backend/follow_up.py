@@ -13,6 +13,8 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
+from backend.packet_receipt import Receipt, receipt_flowables
+
 Lang = Literal["en", "es"]
 Kind = Literal["status_request", "more_documents", "eca_pause_request"]
 
@@ -107,6 +109,7 @@ def build_follow_up_letter(
     application_date: str = "",
     documents: list[str] | None = None,
     today: date | None = None,
+    receipt: Receipt | None = None,
 ) -> bytes:
     tx = TEXT[lang]
     today = today or date.today()
@@ -133,6 +136,10 @@ def build_follow_up_letter(
     if kind == "eca_pause_request":
         story.extend([Spacer(1, 8), p(tx["legal"])])
     story.extend([Spacer(1, 20), p(tx["sign"])])
+    if receipt is not None:  # S2: the same "How this was decided" block as the application
+        small = ParagraphStyle("small", parent=style, fontSize=9, leading=12, textColor=HexColor("#4A5F58"))
+        h2 = ParagraphStyle("h2", parent=title, fontSize=12, leading=16)
+        story.extend(receipt_flowables(receipt, lang, {"h2": h2, "small": small}))
 
     def footer(canvas, doc) -> None:  # noqa: ANN001
         canvas.saveState()
@@ -145,6 +152,8 @@ def build_follow_up_letter(
     document = SimpleDocTemplate(
         buffer, pagesize=LETTER, leftMargin=0.85 * inch, rightMargin=0.85 * inch,
         topMargin=0.65 * inch, bottomMargin=0.8 * inch, title=tx[kind], author="BillBack",
+        **({"subject": f"Policy SHA-256 {receipt.policy_sha256 or 'none'}", "keywords": receipt.keywords()}
+           if receipt is not None else {}),
     )
     document.build(story, onFirstPage=footer, onLaterPages=footer)
     return buffer.getvalue()
