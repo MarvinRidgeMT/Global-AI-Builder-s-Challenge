@@ -379,29 +379,132 @@ def _manual_rows() -> list[dict[str, str]]:
     return list(csv.DictReader(MANUAL_TIMING.open(newline="")))
 
 
-def timing_section(bench_stats: dict[str, Any], rep: Optional[dict[str, Any]], hh: Optional[dict[str, Any]]) -> list[str]:
+BILL_COST_TARGET_USD = 0.05  # the brief's target: under $0.05 per bill
+
+
+def _mean(xs: list[float]) -> Optional[float]:
+    return sum(xs) / len(xs) if xs else None
+
+
+def manual_vs_billback(rep: Optional[dict[str, Any]], pb_accuracy: Optional[dict[str, Any]] = None) -> str:
+    """One line for the results slide: a person with a stopwatch vs BillBack on the same job."""
+    rows = [r for r in _manual_rows() if r["minutes_to_find_6_fields"] and TODO not in r["minutes_to_find_6_fields"]]
+    minutes = []
+    for r in rows:
+        try:
+            minutes.append(float(r["minutes_to_find_6_fields"]))
+        except ValueError:
+            continue
+    policy_secs = _mean([p["avg_seconds"] for p in (rep or {}).get("policies", [])])
+    by_hand = f"avg {minutes and round(_mean(minutes), 1)} min per policy (n={len(minutes)})" if minutes else f"pending ({TODO}: stopwatch rows)"
+    correct = ("pending (person-verified key)" if not pb_accuracy or pb_accuracy.get("status") == "pending"
+               else f"{pb_accuracy['ai_correct']}/{pb_accuracy['verified_fields']} (person-verified)")
+    return f"By hand: {by_hand} · BillBack: {secs(policy_secs)} per new policy (cached hospital ~0 s) · fields correct: {correct}"
+
+
+def timing_section(bench_stats: dict[str, Any], rep: Optional[dict[str, Any]], hh: Optional[dict[str, Any]],
+                   live: Optional[dict[str, Any]] = None, pb: Optional[dict[str, Any]] = None) -> list[str]:
     lines = ["## 5. Speed and cost (rubric V2)", ""]
     a = bench_stats.get("a") or {}
-    policy_secs = [p["avg_seconds"] for p in (rep or {}).get("policies", [])]
-    policy_cost = [p["avg_cost_usd"] for p in (rep or {}).get("policies", [])]
-    avg_policy = sum(policy_secs) / len(policy_secs) if policy_secs else None
+    policy_secs = _mean([p["avg_seconds"] for p in (rep or {}).get("policies", [])])
+    policy_cost = _mean([p["avg_cost_usd"] for p in (rep or {}).get("policies", [])])
+    live_ok = [r for r in (live or {}).get("rows", []) if "error" not in r]
+    live_secs, live_cost = _mean([r["seconds"] for r in live_ok]), _mean([r["cost_usd"] for r in live_ok if r.get("cost_usd")])
+    bill_cost = a.get("avg_cost_usd")
     lines += ["| Step | Average | Source |", "|---|---|---|",
-              f"| Bill read (AI) | {secs(a.get('avg_seconds'))}, {money(a.get('avg_cost_usd'))} | bill benchmark, Method A |",
-              f"| Policy read, first time a hospital is seen (AI) | {secs(avg_policy)}, "
-              f"{money(sum(policy_cost) / len(policy_cost) if policy_cost else None)} | repeat runs (3 policies × {(rep or {}).get('runs', '—')}) |",
+              f"| Bill read (AI) | {secs(a.get('avg_seconds'))}, {money(bill_cost)} | bill benchmark, Method A ({a.get('bills_run', '—')} bills) |",
+              f"| Policy read, first time a curated hospital is seen (AI) | {secs(policy_secs)}, {money(policy_cost)} | "
+              f"repeat runs (3 policies × {(rep or {}).get('runs', '—')}) |",
+              f"| Policy read, live mode, a hospital we'd never seen (fetch + AI) | {secs(live_secs)}, {money(live_cost)} | "
+              f"live-mode check ({len(live_ok)} hospitals) |",
               "| Policy read, cached hospital | ~0 s, $0 | cache lookup, no model call |",
-              f"| Rules engine + packet, per household | {secs(sum(r['seconds'] for r in hh['rows']) / len(hh['rows']) if hh else None)} (incl. match) | households end to end |",
-              "", "The app also logs these per step in memory and shows them on the dev panel (`?dev=1`).", ""]
-    rows = _manual_rows()
-    filled = [r for r in rows if r["minutes_to_find_6_fields"] and TODO not in r["minutes_to_find_6_fields"]]
-    lines += ["### A person vs. BillBack, finding the 6 fields in a policy", ""]
-    if not filled:
-        lines += [f"Pending: {TODO} fill in `eval/manual_timing.csv` (time yourself finding the 6 fields in 3 policies); "
-                  "this table fills itself in on the next run.", ""]
+              f"| Rules engine + packet, per household | {secs(_mean([r['seconds'] for r in hh['rows']]) if hh else None)} (incl. match) | households end to end |",
+              "", "The app also logs these per step in memory and shows them on the dev panel (`?dev=1`). Timings for the "
+              "week-2 flows (multi-page and messy bills, insurance statements) are added when their evals write results.", ""]
+    if bill_cost is not None and policy_cost is not None:
+        first = bill_cost + policy_cost
+        verdict = "under" if first < BILL_COST_TARGET_USD else "over"
+        lines += [f"**Cost against the $0.05-per-bill target:** a bill at a hospital we've already read costs "
+                  f"{money(bill_cost)} (under). The first bill at a new hospital also pays for reading its policy once: "
+                  f"{money(bill_cost)} + {money(policy_cost)} = {money(first)}, which is **{verdict}** the target; every "
+                  "later bill at that hospital uses the saved reading. Trimming pages with no financial-assistance words "
+                  "before sending the policy is the planned fix.", ""]
+    lines += ["### A person vs. BillBack, finding the 6 fields in a policy", "", manual_vs_billback(rep, (pb or {}).get("accuracy")), ""]
+    rows = [r for r in _manual_rows() if r["minutes_to_find_6_fields"] and TODO not in r["minutes_to_find_6_fields"]]
+    if not rows:
+        lines += [f"{TODO}: fill in `eval/manual_timing.csv` (3 people × 3 policies, stopwatch minutes to find the 6 fields "
+                  "by reading the PDF); this table fills itself in on the next run.", ""]
     else:
         lines += ["| Policy | Person | Person (minutes) | BillBack policy read (seconds) |", "|---|---|---|---|"]
-        lines += [f"| {r['policy']} | {r['reader']} | {r['minutes_to_find_6_fields']} | {secs(avg_policy)} |" for r in filled]
+        lines += [f"| {r['policy']} | {r['reader']} | {r['minutes_to_find_6_fields']} | {secs(policy_secs)} |" for r in rows]
         lines.append("")
+    lines += ["Why manual reading matters: Dollar For's staff built their database by reading hospital policies by hand, "
+              "two researchers per policy ([Health Affairs, 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC12230784/)).", ""]
+    return lines
+
+
+# Rubric R3: each failure the app handles, how plain code detects it, what the patient sees, and the test that covers it.
+# run_all checks every test listed here still exists, so the table can't silently point at a deleted test.
+FAILURES = [
+    ("Blurry, dark or tiny photo",
+     "plain code: sharpness (variance of the Laplacian) < 150, short side < 500 px, or mean brightness < 40; unreadable "
+     "if > 2 fields are missing or under 0.5 confidence", "warning: the photo is hard to read → *Retake* or *Enter by hand*, "
+     "pre-filled with what was read",
+     ["backend/tests/test_failures.py::test_blurred_copy_is_detected_as_blurry",
+      "backend/tests/test_failures.py::test_blurry_photo_with_shaky_fields_is_unreadable_but_keeps_what_was_read",
+      "backend/tests/test_failures.py::test_tiny_photo_is_too_small"]),
+    ("AI service down, slow or rate-limited",
+     "transient error → 3 tries with backoff, each try capped (12 s bills), 30 s total; then `ai_unavailable` (503)",
+     "error: the reader is busy → *Try again* or *Enter by hand*; curated hospitals don't need the AI after the bill",
+     ["backend/tests/test_failures.py::test_three_failures_raise_model_unavailable",
+      "backend/tests/test_failures.py::test_one_hung_call_cannot_use_the_whole_budget",
+      "backend/tests/test_failures.py::test_api_returns_clean_503_with_code_and_no_stack_trace",
+      "backend/tests/test_demo_triggers.py::test_ai_down_runs_every_retry_then_says_ai_unavailable"]),
+    ("A bill field the AI isn't sure of",
+     "confidence < 0.8 or a failed code check → `fields_to_confirm`", "the field is highlighted for the patient to confirm",
+     ["backend/tests/test_failures.py::test_fields_under_point_eight_must_be_confirmed"]),
+    ("Policy link that isn't a policy",
+     "typed codes: `not_pdf`, `no_pdf_link`, `not_policy`, `pdf_encrypted`, `pdf_empty`, `too_short`, `fetch_timeout`, `bad_url`",
+     "a plain message for each, plus *upload the PDF* or *type the two limits yourself*",
+     ["backend/tests/test_live_mode.py::test_unreadable_documents_get_a_clear_code",
+      "backend/tests/test_live_mode.py::test_fetch_failures_map_to_codes",
+      "backend/tests/test_live_mode.py::test_html_page_without_a_policy",
+      "backend/tests/test_live_mode.py::test_download_timeout"]),
+    ("A policy quote that isn't in the document",
+     "code checks every quote against the PDF text (normalized, fuzzy ≥ 0.90); not found → confidence capped",
+     "the rule shows “needs checking” and is never used as a pass (“we can't tell” instead)",
+     ["backend/tests/test_live_mode.py::test_quote_missing_from_the_pdf_needs_checking_and_is_never_a_pass"]),
+    ("Invalid household answers",
+     "size 1–20, income 0–10,000,000, state code; checked in the API and the form",
+     "an inline message on the field, in English or Spanish",
+     ["backend/tests/test_failures.py::test_invalid_household_input_is_rejected_with_the_field_named"]),
+    ("Hospital not in our list",
+     "fuzzy search must match every word of the query; no confident wrong match",
+     "how to find the policy, paste a link or upload it, type the limits, or Dollar For: never a dead end",
+     ["backend/tests/test_live_mode.py::test_search_does_not_match_a_different_hospital_on_a_shared_word",
+      "backend/tests/test_live_mode.py::test_unknown_hospital_is_not_matched"]),
+]
+
+
+def _test_exists(node: str) -> bool:
+    path, _, name = node.partition("::")
+    file = REPO / path
+    return file.exists() and re.search(rf"^def {re.escape(name)}\(", file.read_text(), re.M) is not None
+
+
+def failures_section() -> list[str]:
+    lines = ["## 10. Failures the app handles (rubric R3)", "",
+             "| Failure | How plain code detects it | What the patient sees | Tests |", "|---|---|---|---|"]
+    missing = []
+    for what, detect, message, tests in FAILURES:
+        missing += [t for t in tests if not _test_exists(t)]
+        names = "<br>".join(f"`{t.split('::')[1]}`" for t in tests)
+        lines.append(f"| {what} | {detect} | {message} | {names} |")
+    lines += ["", ("All listed tests exist and run in `pytest` (section 7)." if not missing else
+                   "**Listed tests that no longer exist:** " + ", ".join(f"`{t}`" for t in missing)),
+              "Both failures shown in the video use the shipping code: the blurry-photo sample is a real fixture "
+              "(`eval/data/bills/bill_12_very_blurry.jpg`) through the real check, and `?simulate=ai_down` (only with "
+              "`DEMO_TRIGGERS=1`) swaps in a model client that times out, so the real retry path runs.", ""]
     return lines
 
 
@@ -474,6 +577,7 @@ def summary_table(bench_stats, g, rep, hh, pt, pb=None) -> list[str]:
                      + ("pending" if acc["status"] == "pending" else pct(acc["flagged_and_wrong"], acc["flagged_rows"])) + ")"))
     if a:
         rows.append(confirm_row(a, g))
+    rows.append(("A person vs. BillBack (finding the 6 policy fields)", manual_vs_billback(rep, (pb or {}).get("accuracy"))))
     if pb:
         rows.append(policy_bench_row(pb))
     if rep:
@@ -523,10 +627,11 @@ def write_results(step_errors: dict[str, Optional[str]]) -> str:
              "from a script run recorded in `eval/results/*.json` with its time, model and commit. Bills and households are fictional.", "",
              *summary_table(bench_stats, g, rep, hh, pt, pb),
              *bill_lines, *policy_section(g), *policy_bench_section(pb), *repeat_section(rep), *households_section(hh),
-             *timing_section(bench_stats, rep, hh), *low_conf_section(bench_stats, g), *tests_section(pt),
+             *timing_section(bench_stats, rep, hh, live, pb), *low_conf_section(bench_stats, g), *tests_section(pt),
              "## 8. How fields are compared", "", compare.RULES_TEXT + " (Code: `eval/compare.py`, tests: `backend/tests/test_compare.py`.)", "",
              "## 9. Live mode on hospitals we hadn't seen", ""]
     lines += live_section(live)
+    lines += failures_section()
     failed = {k: v for k, v in step_errors.items() if v}
     if failed:
         lines += ["", "## Steps that failed on the last run", "", *[f"- {k}: {v}" for k, v in failed.items()]]
