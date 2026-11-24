@@ -20,6 +20,7 @@ from backend.errors import AppError
 from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
 from backend.bill_reader import reader as bill_reader
+from backend.bill_reader import second_opinion
 from backend.eob_reader import reader as eob_reader
 from backend.eob_reader.compare import BillSnapshot, reconcile
 from backend.eob_reader.letters import build_insurance_letter
@@ -220,7 +221,9 @@ async def bill_read(file: UploadFile) -> dict[str, Any]:
     except PolicyReaderError as exc:
         log.exception("bill reader failed")
         raise AppError("ai_invalid", "could not read that bill; please try again") from exc
-    return _envelope(result.to_dict(), cached=[])
+    # OCR_SECOND_OPINION=1 + tesseract installed: a second reader checks money, dates, account numbers (off on Vercel).
+    payload = await run_in_threadpool(second_opinion.apply, result.to_dict(), data)
+    return _envelope(payload, cached=[])
 
 
 @app.post("/api/eob/read")
