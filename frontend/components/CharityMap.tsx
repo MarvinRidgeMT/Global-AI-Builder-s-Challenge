@@ -178,7 +178,9 @@ export function CharityMap() {
         ))}
       </ul>
 
-      <table className="sr-only">
+      {/* sr-only on a wrapper: a <table> ignores the 1px width and pushed phone pages to ~1350px wide. */}
+      <div className="sr-only">
+      <table>
         <caption>{t("map.table_caption")}</caption>
         <thead>
           <tr>
@@ -199,6 +201,7 @@ export function CharityMap() {
           ))}
         </tbody>
       </table>
+      </div>
     </section>
   );
 }
