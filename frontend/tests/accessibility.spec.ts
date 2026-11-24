@@ -102,3 +102,17 @@ test("easy-read mode holds at 200% zoom and keyboard focus reaches every control
   await expect(page.locator(":focus-visible")).toBeVisible();
   await audit(page, "easy read at 200% zoom");
 });
+
+test("messy-document screens (\"Here's what we found\") have no serious or critical axe violations", async ({ page }) => {
+  // /states renders the three messy samples (collections letter, page 2 of 2, several accounts) in EN and ES.
+  await page.goto("/states");
+  const sections = page.locator('[data-section="states.messy"]');
+  await expect(sections).toHaveCount(2);
+  await expect(sections.first().getByRole("radio").first()).toBeVisible();
+  await page.waitForTimeout(700);
+  const results = await new AxeBuilder({ page }).include('[data-section="states.messy"]').analyze();
+  const serious = results.violations.filter((item) => item.impact === "serious" || item.impact === "critical");
+  const ids = results.violations.map((item) => `${item.id}:${item.impact ?? "unknown"}`).join(", ") || "none";
+  console.log(`AXE messy documents EN+ES: ${results.violations.length} total, ${serious.length} serious/critical (${ids})`);
+  expect(serious, serious.map((item) => item.id).join(", ")).toEqual([]);
+});

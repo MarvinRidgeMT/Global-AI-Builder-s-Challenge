@@ -279,7 +279,7 @@ const MESSY_READS = MESSY_SAMPLES.map((s) => ({ id: s.id, reading: Promise.resol
 function Section({ title, children }: { title: MessageKey; children: ReactNode }) {
   const t = useT();
   return (
-    <section className="states-section">
+    <section className="states-section" data-section={title}>
       <h2>{t(title)}</h2>
       {children}
     </section>
