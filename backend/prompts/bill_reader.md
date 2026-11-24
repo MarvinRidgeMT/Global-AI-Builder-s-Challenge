@@ -9,9 +9,9 @@ Extract exactly these five fields, copying each value as printed:
 
 Then fill `document`, which describes the document itself:
 - doc_type, with doc_type_confidence (0.0-1.0) and doc_type_evidence (the words that show it, word for word):
-  - hospital_bill: a patient statement from a hospital or health system with an amount to pay.
-  - itemized_statement: a hospital statement listing every charge line by line (codes, many lines), with a total at the end.
-  - summary_statement: a hospital statement with only totals (no line-by-line charges).
+  - hospital_bill: an ordinary patient statement from a hospital or health system with an amount to pay. It may list a few charges by name (for example "Emergency department visit", "Laboratory services"). Most bills are this type; also use it for a page that lists several accounts or visits.
+  - itemized_statement: a statement that calls itself itemized, or lists charges one per line with billing codes (CPT/HCPCS/revenue codes) or per-line dates, usually 10 or more lines.
+  - summary_statement: a statement that shows only totals (previous balance, payments, amount due) with no charges listed at all.
   - collections_letter: a letter from a collection agency or law firm about a hospital debt.
   - payment_plan_notice: a notice about a payment plan or installment amount, not a full bill.
   - insurance_eob: an insurer's Explanation of Benefits ("This is not a bill").
