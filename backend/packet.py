@@ -121,6 +121,7 @@ TEXT: dict[str, dict[str, str]] = {
 # Added for the result-screen extras: the optional benefit letter and the appeal letter ("If they say no").
 EXTRA_TEXT: dict[str, dict[str, str]] = {
     "en": {
+        "presumptive": "Please also screen my account for presumptive eligibility under {citation}.",
         "doc_benefit": "Your SNAP, Medicaid or WIC benefit letter (it can qualify you faster)",
         "doc_own_form": ("{hospital}'s own application form, included after this page. Fill in the rest and sign it. "
                          "We filled in only the date."),
@@ -141,6 +142,7 @@ EXTRA_TEXT: dict[str, dict[str, str]] = {
         "appeal_send": "Send it to the same financial assistance office, and keep a copy",
     },
     "es": {
+        "presumptive": "Por favor, revisen también mi cuenta para la elegibilidad presunta según {citation}.",
         "doc_benefit": "Su carta del beneficio de SNAP, Medicaid o WIC (puede ayudarle a calificar más rápido)",
         "doc_own_form": ("El formulario de solicitud de {hospital}, incluido después de esta página. Complete el resto "
                          "y fírmelo."),
@@ -230,8 +232,12 @@ def build_packet(
     today: Optional[date] = None,
     benefits: bool = False,
     own_form_hospital: Optional[str] = None,
+    presumptive_citation: Optional[str] = None,
 ) -> bytes:
-    """Return the packet as PDF bytes. Nothing touches the filesystem."""
+    """Return the packet as PDF bytes. Nothing touches the filesystem.
+
+    presumptive_citation: a state's automatic-screening law, passed only when a person verified it (policy_facts).
+    """
     tx = {**TEXT[lang], **EXTRA_TEXT[lang]}
     st = _styles()
     today = today or date.today()
@@ -282,8 +288,10 @@ def build_packet(
         ]
         if source_url:
             story.append(_p(tx["source"].format(url=source_url), st["small"]))
+    story.append(_p(tx["body2"], st["base"]))
+    if presumptive_citation:
+        story.append(_p(tx["presumptive"].format(citation=presumptive_citation), st["base"]))
     story += [
-        _p(tx["body2"], st["base"]),
         _p(tx["body3"], st["base"]),
         Spacer(1, 6),
         _p(tx["closing"], st["base"]),

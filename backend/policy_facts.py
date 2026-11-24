@@ -5,6 +5,7 @@ presumptive eligibility and the hospital's state. Plain code from cached rules; 
 from __future__ import annotations
 
 import json
+from datetime import date
 from functools import lru_cache
 from typing import Any, Optional
 
@@ -22,9 +23,30 @@ def _state_laws() -> dict[str, dict[str, Any]]:
     return {row["state"]: row for row in json.loads(STATE_LAWS_PATH.read_text())["states"]}
 
 
-def state_law(state: Optional[str]) -> Optional[dict[str, Any]]:
-    """Information only: never used by the eligibility call."""
-    return _state_laws().get(state.upper()) if state else None
+def _in_effect(block: dict[str, Any], today: date) -> bool:
+    """A person verified it (verified_by) and it already applies (effective <= today). Anything unclear stays hidden."""
+    if not str(block.get("verified_by") or "").strip():
+        return False
+    try:
+        return date.fromisoformat(str(block.get("effective") or "")) <= today
+    except ValueError:
+        return False
+
+
+def state_law(state: Optional[str], today: Optional[date] = None) -> Optional[dict[str, Any]]:
+    """Information only: never used by the eligibility call.
+
+    The automatic-screening block (`presumptive`) passes through only when verified and in effect; otherwise it is
+    None. A row that exists only for that block (`presumptive_only`) is hidden entirely until then.
+    """
+    row = _state_laws().get(state.upper()) if state else None
+    if row is None:
+        return None
+    block = row.get("presumptive")
+    shown = dict(block) if block and _in_effect(block, today or date.today()) else None
+    if row.get("presumptive_only") and shown is None:
+        return None
+    return {**row, "presumptive": shown}
 
 
 def _tier_label(tier: Any) -> str:

@@ -321,6 +321,9 @@
 .law-box {
   background: color-mix(in srgb, var(--mint) 25%, transparent);
 }
+.auto-screen-ask {
+  font-weight: 700;
+}
 
 /* Optional benefits question */
 .benefits-q {

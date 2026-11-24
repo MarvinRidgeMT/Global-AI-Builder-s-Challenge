@@ -416,6 +416,7 @@ def packet_pdf(req: PacketRequest) -> Response:
             },
         )
     own_form = hospital_form.form_for(req.hospital_slug, req.lang)
+    screening = (policy_facts.state_law(policy_facts.hospital_state(req.hospital_slug, rules)) or {}).get("presumptive")
     pdf = packet.build_packet(
         bill=req.bill.model_dump(),
         hospital_name=req.bill.hospital_name or rules.hospital_name,
@@ -430,6 +431,7 @@ def packet_pdf(req: PacketRequest) -> Response:
         lang=req.lang,
         benefits=req.benefits,
         own_form_hospital=own_form.hospital if own_form else None,
+        presumptive_citation=screening["citation"] if screening else None,
     )
     if own_form is not None:
         pdf = hospital_form.append_form(pdf, own_form)
