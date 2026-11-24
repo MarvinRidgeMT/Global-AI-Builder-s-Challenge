@@ -81,7 +81,7 @@ Results (from `docs/RESULTS.md`; bills and households are fictional):
 | Policy income limits, AI reader vs. regex baseline | agree on 24/38 fields (19 policies); which is right: pending (no person-verified key yet) |
 | Repeat runs identical (5× each, 3 bills + 3 policies; values the app uses) | 30/30 runs; eligibility 15/15. Unseen live-mode hospitals (3× each): 6/9 runs; eligibility 9/9 |
 | Households correct end to end | 9/10 |
-| Tests | 499 passed, 5 skipped in 7.33s |
+| Tests | 499 passed, 5 skipped in 7.22s |
 
 Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
 
@@ -139,13 +139,22 @@ What changed, by day (generated from `git log`; regenerate with `python scripts/
 - `988c4be` eval: OCR baseline on all 12 bills (Tesseract 5.5.4): AI 57/60 vs baseline 37/60, 0 vs 15 wrong values
 - `5daf9f5` fix: five bugs from Graphify's review of PR #1
 - `c8d1144` eval(repeat): count the values the engine uses separately; prove income_basis never changes the answer
-- `8dc92da` eval(A1): policy reader vs a plain-code regex baseline (free-care and top discount limits)
-- `4f8d5cd` eval(A1): policy baseline in run_all.py and RESULTS (agreement until B's key; every disagreement listed)
-- `9917a73` eval(A1, A2): benchmark card for the video; RESULTS row for what the patient is asked to confirm
-- `2eaed16` fix(live mode): pick the policy PDF on a hospital page, not the application form listed first; 3 unseen hospitals
-- `2e9ed43` eval(R2): unseen live-mode hospitals in the repeat check; hand-check status from the CSV
+- `713a970` feat: reconcile hospital bills with insurance statements
+- `538320b` feat: add easy-read glossary and accessibility audit
+- `c8991f6` feat: add responsible multilingual UI previews
+- `fc505cc` feat: cross-check policies with IRS Schedule H
+- `fdc853f` feat: add in-memory navigator case mode
+- `bf6a64f` feat: add financial assistance follow-up kit
+- `4425e18` feat: add verified Ohio Medicaid referral
+- `c6f0e0e` fix: harden insurance review after code review
+- `39f6833` fix: integrate expansion with merged main
+- `8dc4b03` eval(A1): policy reader vs a plain-code regex baseline (free-care and top discount limits)
+- `e01f7bf` eval(A1): policy baseline in run_all.py and RESULTS (agreement until B's key; every disagreement listed)
+- `ef62a0d` eval(A1, A2): benchmark card for the video; RESULTS row for what the patient is asked to confirm
+- `52f60d2` fix(live mode): pick the policy PDF on a hospital page, not the application form listed first; 3 unseen hospitals
+- `0a9279a` eval(R2): unseen live-mode hospitals in the repeat check; hand-check status from the CSV
 
-Plus 11 docs, results and chore commits. Full list: `git log --since=2026-11-23 --no-merges`.
+Plus 21 docs, results and chore commits. Full list: `git log --since=2026-11-23 --no-merges`.
 <!-- changes:end -->
 
 ## AI disclosure
