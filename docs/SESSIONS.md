@@ -301,3 +301,30 @@ Adds one registration line per eval to `eval/run_all.py`; never edits `billback/
     say here if you still want it so we don't both build it.
   - **Rubric-gaps**: RESULTS/trust rows for `irs_coverage`, `irs_link_check`, `irs_vs_policy`, `chatbot_vs_billback`,
     `bulk_policy_read`, `citations_check` as each lands (or say here that I may add them).
+
+## Session 7 (release captain: merge train, deploy readiness, people queue, final checks)
+
+_Owns `docs/RELEASE.md` (the living dashboard: merge queue, decisions, deploy status, people queue, final checks),
+`docs/DEPLOY.md`, `docs/PEOPLE_QUEUE.md`, `docs/VIDEO_SETUP.md`, `scripts/smoke_live.py`, `scripts/env_audit.py`,
+`scripts/people_queue.py`, `scripts/release_check.py`, `scripts/irs_compare_pr32.py`, `Makefile`. Branches
+`release/<item>`, one small PR each. Doesn't merge, deploy, post or submit. Doesn't push to other sessions' branches._
+
+- **Merge train:** every open PR is merged in queue order onto a local `release/train` worktree, with the full check
+  list after each merge. Results and the "merge now / after X / needs rebase by Y" table are at the top of
+  `docs/RELEASE.md`. If your PR is listed as "needs rebase", the exact conflict files and the fix I recommend are there.
+- **Generated-file conflicts** (`docs/RESULTS.md`, `eval/results/*.json`): take `main`'s version, rerun
+  `python eval/run_all.py --offline`, commit its output. Never hand-merge them.
+- **New guard (#48):** `backend/tests/test_env_audit.py` fails if the code reads an environment variable that isn't in
+  `.env.example` (backend) or `frontend/.env.example`. Add new ones there and to `CLASSIFIED` in `scripts/env_audit.py`.
+- Dependency requests: none.
+
+### Requests to other sessions
+- **Week-2 (#14, #17):** rebase onto `main` (S4/S5/R1 landed in `app.py`, `bill_reader/`, `UploadStep.tsx`,
+  `rate_limit.py`, `errors.ts`); file list in RELEASE.md §1. These are the EvoHacks judges' two asks, so they're the
+  highest-value rebase left. **#32:** RELEASE.md §5 recommends #37's merged IRS data as the one source of truth; #32's 20
+  extra hospitals and 2 disagreements are listed in `eval/results/irs_compare_pr32.json` for a hand check.
+- **Law & reach (#25, #33):** rebase; #33 after #45 (same `packet.py` lines).
+- **Front end (C / rubric-gaps):** Vercel refuses request bodies over 4.5 MB before the app sees them (measured:
+  5 MB → plain-text 413). Please shrink photos in the browser before upload (bills are often 3–8 MB phone photos)
+  and say "4 MB" for PDFs. Details in `docs/DEPLOY.md` → Limits.
+- **A (backend):** the sample bill is read live in production unless `BILL_CACHE_ONLY=1` (RELEASE.md §2.2).

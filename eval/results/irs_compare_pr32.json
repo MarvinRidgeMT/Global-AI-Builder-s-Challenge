@@ -1,0 +1,193 @@
+{
+  "states": [
+    "WI",
+    "CO",
+    "MN",
+    "IA",
+    "MT",
+    "NE",
+    "ND",
+    "SD"
+  ],
+  "cms_facilities": 492,
+  "pr37_has_estimate": 317,
+  "pr32_matched": 164,
+  "both_same_limits": 142,
+  "both_different_limits": 2,
+  "pr32_only": [
+    {
+      "ccn": "060027",
+      "state": "CO",
+      "ein": "840175870",
+      "free": 250,
+      "discount": 350
+    },
+    {
+      "ccn": "060008",
+      "state": "CO",
+      "ein": "840255530",
+      "free": 100,
+      "discount": 250
+    },
+    {
+      "ccn": "060096",
+      "state": "CO",
+      "ein": "840563230",
+      "free": 250,
+      "discount": 550
+    },
+    {
+      "ccn": "161359",
+      "state": "IA",
+      "ein": "420859940",
+      "free": 100,
+      "discount": 250
+    },
+    {
+      "ccn": "161306",
+      "state": "IA",
+      "ein": "421487967",
+      "free": 200,
+      "discount": 600
+    },
+    {
+      "ccn": "160079",
+      "state": "IA",
+      "ein": "420698295",
+      "free": 200,
+      "discount": 400
+    },
+    {
+      "ccn": "160040",
+      "state": "IA",
+      "ein": "420758901",
+      "free": 200,
+      "discount": 400
+    },
+    {
+      "ccn": "241375",
+      "state": "MN",
+      "ein": "410837659",
+      "free": 200,
+      "discount": 250
+    },
+    {
+      "ccn": "271302",
+      "state": "MT",
+      "ein": "810264548",
+      "free": 150,
+      "discount": 250
+    },
+    {
+      "ccn": "351323",
+      "state": "ND",
+      "ein": "450306787",
+      "free": 100,
+      "discount": 200
+    },
+    {
+      "ccn": "351314",
+      "state": "ND",
+      "ein": "450222079",
+      "free": 100,
+      "discount": 200
+    },
+    {
+      "ccn": "351320",
+      "state": "ND",
+      "ein": "450310159",
+      "free": null,
+      "discount": 200
+    },
+    {
+      "ccn": "283301",
+      "state": "NE",
+      "ein": "911858433",
+      "free": 200,
+      "discount": 400
+    },
+    {
+      "ccn": "280139",
+      "state": "NE",
+      "ein": "352621082",
+      "free": 200,
+      "discount": 400
+    },
+    {
+      "ccn": "520033",
+      "state": "WI",
+      "ein": "390868982",
+      "free": 200,
+      "discount": 300
+    },
+    {
+      "ccn": "523300",
+      "state": "WI",
+      "ein": "390812532",
+      "free": 300,
+      "discount": 400
+    },
+    {
+      "ccn": "521325",
+      "state": "WI",
+      "ein": "390973724",
+      "free": 200,
+      "discount": 400
+    },
+    {
+      "ccn": "520177",
+      "state": "WI",
+      "ein": "396105970",
+      "free": 250,
+      "discount": 400
+    },
+    {
+      "ccn": "524018",
+      "state": "WI",
+      "ein": "391139101",
+      "free": 100,
+      "discount": 400
+    },
+    {
+      "ccn": "520063",
+      "state": "WI",
+      "ein": "390806302",
+      "free": 250,
+      "discount": 400
+    }
+  ],
+  "disagreements": [
+    {
+      "ccn": "241301",
+      "state": "MN",
+      "pr32": {
+        "ein": "411842965",
+        "free": 100,
+        "discount": 240
+      },
+      "pr37": {
+        "ein": "410758434",
+        "free": 200,
+        "discount": 400,
+        "org": "LAKEWOOD HEALTH CENTER",
+        "value_level": "facility"
+      }
+    },
+    {
+      "ccn": "241377",
+      "state": "MN",
+      "pr32": {
+        "ein": "410907986",
+        "free": 275,
+        "discount": null
+      },
+      "pr37": {
+        "ein": "410695598",
+        "free": 200,
+        "discount": 400,
+        "org": "ST FRANCIS MEDICAL CENTER",
+        "value_level": "facility"
+      }
+    }
+  ]
+}
