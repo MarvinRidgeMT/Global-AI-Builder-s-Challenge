@@ -17,6 +17,7 @@ from typing import Any, Optional
 from rapidfuzz import fuzz
 
 from backend import live_session
+from backend.hospital_names import covers_distinctive
 from backend.policy_reader.cache import DEFAULT_CACHE_DIR, REPO_ROOT
 from backend.policy_reader.schema import PolicyRules
 
@@ -129,6 +130,10 @@ def _limits(slug: str) -> dict[str, Any]:
     }
 
 
+def name_for(slug: str) -> Optional[str]:
+    return next((h["hospital_name"] for h in load_index() if h["slug"] == slug), None)
+
+
 def list_hospitals() -> list[dict[str, Any]]:
     return [
         {"slug": h["slug"], "name": h["hospital_name"], "state": h["state"], "source_url": h.get("source_url"), **_limits(h["slug"])}
@@ -161,7 +166,10 @@ def match_hospital(name: Optional[str], address: Optional[str] = None) -> dict[s
     bill_state = _state_from_address(address)
     best: dict[str, Any] = {"slug": None, "hospital_name": None, "score": 0.0}
     for h in load_index():
-        names = [h["hospital_name"], *h["aliases"]]
+        # Only names whose distinctive words are on the bill can match (not "Memorial Hospital" alone).
+        names = [n for n in [h["hospital_name"], *h["aliases"]] if covers_distinctive(name, n)]
+        if not names:
+            continue
         score = max(fuzz.token_set_ratio(name.lower(), n.lower()) for n in names)
         if bill_state and h["states"] and bill_state not in h["states"]:
             score -= STATE_MISMATCH_PENALTY
