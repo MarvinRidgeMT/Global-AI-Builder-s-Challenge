@@ -36,7 +36,7 @@ def test_live_bill_read_says_live(monkeypatch):
         def to_dict(self):
             return {"fields": {}, "fields_to_confirm": []}
 
-    monkeypatch.setattr(app_module.bill_reader, "read_bill", lambda data, ctype: Fake())
+    monkeypatch.setattr(app_module.bill_reader, "read_bill", lambda data, ctype, client=None: Fake())
     body = client.post("/api/bill/read", files={"file": ("b.pdf", b"%PDF-1.4 x", "application/pdf")}).json()
     assert body["source"] == "live" and body["cached"] == []
 
