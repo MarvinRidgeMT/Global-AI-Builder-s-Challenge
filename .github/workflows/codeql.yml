@@ -1,0 +1,80 @@
+# CodeQL static analysis for Python (backend, eval, billback) and JavaScript/TypeScript (frontend).
+# While the repo is private without GitHub Advanced Security, results can't be uploaded to the Security tab, so the job
+# keeps the SARIF as an artifact and fails on any error-level finding. Once the repo is public, results upload as well.
+name: CodeQL
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC: new queries catch old code too
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    env:
+      UPLOAD: ${{ github.event.repository.private && 'never' || 'always' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@800a1d8701a65d150a672fef0923dbf2660a62ec # v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-and-quality
+          config: |
+            paths-ignore:
+              - frontend/node_modules
+              - cache
+              - data
+              - sample_bills
+      - uses: github/codeql-action/analyze@800a1d8701a65d150a672fef0923dbf2660a62ec # v4
+        with:
+          category: /language:${{ matrix.language }}
+          output: sarif-results
+          upload: ${{ env.UPLOAD }}
+      - name: Fail on error-level findings
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          errors = []
+          for path in glob.glob("sarif-results/*.sarif"):
+              for run in json.load(open(path))["runs"]:
+                  rules = {r["id"]: r for r in run["tool"]["driver"].get("rules", [])}
+                  for res in run.get("results", []):
+                      level = res.get("level") or rules.get(res.get("ruleId"), {}).get("defaultConfiguration", {}).get("level", "warning")
+                      if level == "error":
+                          loc = res["locations"][0]["physicalLocation"]
+                          errors.append(f'{res["ruleId"]} {loc["artifactLocation"]["uri"]}:{loc.get("region", {}).get("startLine", "?")}')
+          print(f"{len(errors)} error-level finding(s)")
+          for e in errors:
+              print("::error::" + e)
+          sys.exit(1 if errors else 0)
+          PY
+      - name: Upload SARIF
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: codeql-${{ matrix.language }}
+          path: sarif-results
+          retention-days: 14

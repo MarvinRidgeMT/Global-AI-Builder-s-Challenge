@@ -1,0 +1,194 @@
+# CI for every pull request and every push to main. Four jobs run in parallel:
+#   backend  - pytest
+#   frontend - typecheck, lint, build, then Playwright + axe (once frontend/playwright.config.ts exists)
+#   evals    - python eval/run_all.py --offline (no API key; must pass without one)
+#   security - gitleaks (full history), npm audit (high+), pip-audit
+# CodeQL runs in codeql.yml. Third-party actions are pinned to a commit SHA (tag in the comment).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "24"
+  # No model calls in CI, ever: no key is configured, and cache-only modes are on for the app the browser tests drive.
+  ANTHROPIC_API_KEY: ""
+  GEMINI_API_KEY: ""
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  backend:
+    name: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: pytest
+        run: python -m pytest -q -p no:cacheprovider
+
+  frontend:
+    name: frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        # Next.js route types (LayoutProps, PageProps) are generated; a clean clone has none until typegen runs.
+        run: |
+          npx next typegen
+          npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      # ---- Playwright + axe: turns on by itself once PR #2's frontend/playwright.config.ts is on the branch ----
+      - name: Detect Playwright suite
+        id: pw
+        run: |
+          if [ -f playwright.config.ts ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Playwright skipped::frontend/playwright.config.ts is not on this branch yet (arrives with PR #2)."
+          fi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.pw.outputs.present == 'true'
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Start the backend (cache-only, no AI)
+        if: steps.pw.outputs.present == 'true'
+        working-directory: .
+        env:
+          DEMO_CACHE_ONLY: "1"
+          BILL_CACHE_ONLY: "1"
+        run: |
+          python -m pip install -r requirements.txt
+          nohup python -m uvicorn backend.app:app --port 8000 > "$RUNNER_TEMP/backend.log" 2>&1 &
+          for i in $(seq 1 30); do curl -fsS localhost:8000/api/hospitals > /dev/null && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/backend.log"; exit 1
+      - name: Install Playwright browsers
+        if: steps.pw.outputs.present == 'true'
+        run: npx playwright install --with-deps chrome chromium
+      - name: Playwright journeys + axe
+        if: steps.pw.outputs.present == 'true'
+        env:
+          CI: "true"
+          DEMO_CACHE_ONLY: "1"
+          BILL_CACHE_ONLY: "1"
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npx playwright test
+      - name: Upload Playwright report
+        if: failure() && steps.pw.outputs.present == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+            ${{ runner.temp }}/backend.log
+          retention-days: 7
+
+  evals:
+    name: evals
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install Tesseract + Poppler (OCR baseline)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends tesseract-ocr poppler-utils
+          tesseract --version | head -1
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Offline evals (no API key)
+        run: bash scripts/ci_eval_offline.sh
+      - name: Upload eval results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: eval-results
+          path: |
+            eval/results/
+            docs/RESULTS.md
+          retention-days: 14
+
+  security:
+    name: security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # full history: a key committed and later deleted is still a leak
+      - name: gitleaks (full history)
+        run: |
+          cd "$RUNNER_TEMP"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLO "$base/$tarball"
+          curl -fsSLO "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " ${tarball}\$" "gitleaks_${GITLEAKS_VERSION}_checksums.txt" | sha256sum -c -
+          tar xzf "$tarball" gitleaks
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/gitleaks" git . --redact --no-banner --exit-code 1 --log-opts="--all"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: npm audit (production deps, high or worse)
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: pip-audit
+        run: |
+          python -m pip install pip-audit
+          pip-audit -r requirements.txt --progress-spinner off
