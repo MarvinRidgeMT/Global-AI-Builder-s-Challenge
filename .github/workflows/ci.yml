@@ -180,7 +180,10 @@ jobs:
           grep " ${tarball}\$" "gitleaks_${GITLEAKS_VERSION}_checksums.txt" | sha256sum -c -
           tar xzf "$tarball" gitleaks
           cd "$GITHUB_WORKSPACE"
-          "$RUNNER_TEMP/gitleaks" git . --redact --no-banner --exit-code 1 --log-opts="--all"
+          # Every commit reachable from what this run checks (the PR's merge commit, or main), back to the first one.
+          # HEAD only: gitleaks' default is every ref, so another session's unmerged branch would fail this PR;
+          # that branch is scanned in its own PR.
+          "$RUNNER_TEMP/gitleaks" git . --redact --no-banner --exit-code 1 --log-opts="HEAD"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
