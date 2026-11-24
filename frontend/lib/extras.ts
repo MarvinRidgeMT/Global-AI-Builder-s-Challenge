@@ -44,6 +44,8 @@ export interface PolicyFacts {
   state_law: StateLaw | null;
   application_window: { days: number | null; counted_from: CountedFrom | null; quote: string; page: number | null };
   presumptive_eligibility: string | null;
+  /** What the policy says about insured patients: true / false / null (it doesn't say). Optional for older backends. */
+  insured_patients_eligible?: boolean | null;
   has_page_images: boolean;
   /** The packet also includes the hospital's own application form. */
   own_form?: boolean;

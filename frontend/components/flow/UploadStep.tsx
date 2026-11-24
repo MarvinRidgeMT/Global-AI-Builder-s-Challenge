@@ -37,6 +37,8 @@ interface UploadStepProps {
   /** Start with this message showing (the /states page). */
   initialError?: UploadError | null;
   navigator?: boolean;
+  /** Navigator mode: open batch mode (several bills at once). */
+  onBatch?: () => void;
 }
 
 type UploadError = "upload.bad_file" | "upload.sample_failed";
@@ -53,6 +55,7 @@ export function UploadStep({
   onManual,
   initialError = null,
   navigator = false,
+  onBatch,
 }: UploadStepProps) {
   const t = useT();
   const input = useRef<HTMLInputElement>(null);
@@ -197,6 +200,11 @@ export function UploadStep({
         <Button variant="ghost" onClick={onManual} disabled={loadingSample}>
           {t("upload.manual")}
         </Button>
+        {onBatch && (
+          <Button variant="ghost" onClick={onBatch} disabled={loadingSample}>
+            {t("batch.open")}
+          </Button>
+        )}
       </div>
     </StepCard>
   );

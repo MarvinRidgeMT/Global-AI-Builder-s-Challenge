@@ -1289,6 +1289,70 @@
   font-size: 13px;
   font-weight: 700;
 }
+/* Batch mode (caseworkers): a real table on wide screens, one card per bill on phones. */
+/* The triage table needs room: the batch step's card is wider than the one-bill steps. */
+.panel:has(.batch-table-wrap) {
+  width: min(1120px, 100%);
+}
+.batch-return {
+  position: relative;
+  z-index: 8;
+  margin: 0 max(5vw, 16px) 10px;
+}
+.batch-table-wrap {
+  margin: 14px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.batch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.batch-table th,
+.batch-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.batch-table thead th {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.batch-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.batch-table tbody th {
+  font-weight: 600;
+}
+.batch-file {
+  display: block;
+  margin-bottom: 4px;
+  overflow-wrap: break-word;
+}
+.batch-row.batch-ready .navigator-status {
+  background: var(--mint);
+}
+.batch-row.batch-failed .navigator-status,
+.batch-row.batch-paused .navigator-status {
+  background: var(--coral-bg);
+}
+.batch-row.batch-waiting .navigator-status,
+.batch-row.batch-reading .navigator-status,
+.batch-row.batch-retrying .navigator-status {
+  background: color-mix(in srgb, var(--line) 70%, var(--card));
+}
+.batch-actions {
+  white-space: nowrap;
+}
+.batch-actions > * + * {
+  margin-left: 8px;
+}
 .follow-up-kit {
   margin: 18px 0;
   padding: 16px;
@@ -1921,6 +1985,43 @@
   }
   .navigator-panel li {
     grid-template-columns: 1fr;
+  }
+  .batch-table-wrap {
+    border: 0;
+    background: transparent;
+  }
+  .batch-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .batch-table,
+  .batch-table tbody,
+  .batch-table tr,
+  .batch-table th,
+  .batch-table td {
+    display: block;
+  }
+  .batch-table tr {
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .batch-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .batch-actions {
+    white-space: normal;
+  }
+  .batch-table td.batch-actions::before {
+    display: none;
   }
   .follow-up-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
