@@ -1,7 +1,7 @@
 // Run: node --test frontend/lib/errors.test.mjs
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ERROR_CODES, errorKey, isErrorCode, isFileProblem, liveActions } from "./errors.ts";
+import { ERROR_CODES, errorKey, isAiPaused, isErrorCode, isFileProblem, liveActions } from "./errors.ts";
 import en from "../messages/en.json" with { type: "json" };
 import es from "../messages/es.json" with { type: "json" };
 
@@ -48,4 +48,16 @@ test("file problems can't be fixed by sending the same file again", () => {
   assert.equal(isFileProblem("too_large"), true);
   assert.equal(isFileProblem("ai_unavailable"), false);
   assert.equal(isFileProblem(null), false);
+});
+
+test("AI paused offers typing it in, never a retry; rate limited offers a retry", () => {
+  assert.deepEqual(liveActions("ai_paused"), ["manual"]);
+  assert.deepEqual(liveActions("rate_limited"), ["retry", "manual"]);
+  assert.equal(isAiPaused("ai_paused"), true);
+  assert.equal(isAiPaused("ai_unavailable"), false);
+  assert.equal(isFileProblem("ai_paused"), false);
+  for (const key of ["err.rate_limited_wait", "err.rate_limited_wait_min"]) {
+    const slot = key.endsWith("_min") ? "{minutes}" : "{seconds}";
+    assert.ok(en[key]?.includes(slot) && es[key]?.includes(slot), `${key} keeps ${slot} in EN and ES`);
+  }
 });

@@ -40,6 +40,8 @@ export class ApiError extends Error {
     readonly status: number | null,
     message = "",
     readonly code: string | null = null,
+    /** Seconds from the Retry-After header on a 429 (rate_limited), when the backend sent one. */
+    readonly retryAfter: number | null = null,
   ) {
     super(message);
     this.name = "ApiError";
@@ -79,8 +81,18 @@ async function request<T>(path: string, init: RequestInit, timeoutMs: number): P
 
   const code = codeOf(body);
   if (res.status === 503 || body === null) throw new ApiError("unavailable", res.status, detailOf(body), code);
-  if (res.status >= 400 && res.status < 500) throw new ApiError("rejected", res.status, detailOf(body), code);
+  if (res.status >= 400 && res.status < 500) {
+    throw new ApiError("rejected", res.status, detailOf(body), code, retryAfterOf(res.headers.get("Retry-After")));
+  }
   throw new ApiError("failed", res.status, "", code);
+}
+
+/** Retry-After in whole seconds (the backend only sends that form). Anything else -> null. */
+export function retryAfterOf(header: string | null): number | null {
+  const value = header?.trim() ?? "";
+  if (!/^\d+$/.test(value)) return null;
+  const seconds = Number(value);
+  return seconds > 0 ? seconds : null;
 }
 
 function codeOf(body: unknown): string | null {

@@ -87,7 +87,31 @@ Status: in progress.
 
 #### S4 rate limits + spend cap (`sec/s4-abuse`)
 
-Status: in progress.
+Status: PR open. **Engineering (MCP server / API, U7 batch): reuse these on any route that calls a model.**
+
+- Rate limit (`backend/rate_limit.py`): per-IP token bucket, in memory, per instance.
+  ```python
+  from fastapi import Depends
+  from backend import rate_limit
+  rate_limit.LIMITS["mcp_read"] = (10, 600.0)          # burst capacity, seconds to refill it completely
+  @app.post("/api/mcp/read", dependencies=[Depends(rate_limit.rate_limited("mcp_read"))])
+  ```
+  Refused → 429, code `rate_limited`, `Retry-After: <seconds>` header and `retry_after` in the body. Built-in:
+  `bill_read`, `eob_read`, `policy_read` (10 per 10 min each), `policy_manual` (30 per 10 min).
+- Spend cap (`backend/spend.py`): call `spend.reserve("<kind>")` before a model call (raises `spend.AiPaused`;
+  `backend/app.py::_reserve_ai` turns it into 503 `ai_paused`), then `spend.settle(reservation, model, in_tokens,
+  out_tokens)` after it. Add your kind to `spend.RESERVE_USD` with an upper-end cost per call. A failed call keeps its
+  reservation. `spend.status()` → `{day, spent_usd, budget_usd, paused, reason}` (no patient data).
+- `GET /api/config` now also returns `ai_paused: bool`; the UI shows a notice on the upload step.
+- Env: `DAILY_AI_BUDGET_USD` (default 5.00; 0 = AI off), `AI_KILL_SWITCH=1`, `RATE_LIMIT_CLIENT_IP_HEADER` (empty =
+  ignore forwarded headers). In `.env.example`.
+- New error codes: `ai_paused` (503), `rate_limited` now has `Retry-After`. EN/ES text in `err.*` / `status.*`.
+- Tests: `backend/tests/test_rate_limit.py`, `backend/tests/test_spend_cap.py`, `frontend/tests/security-abuse.spec.ts`,
+  `frontend/lib/errors.test.mjs`. `backend/tests/conftest.py` resets both in-memory limits before every test.
+- Video shot: `/states` → "AI reading paused" and "Too many requests from one place" sections.
+- `TODO(team, A)`: check how the deployed backend sees client IPs. If the API is reached through the Next.js rewrite
+  (frontend project → backend URL), every visitor shares one bucket unless the proxy forwards the client IP and
+  `RATE_LIMIT_CLIENT_IP_HEADER` names it. Also set a monthly spend limit in the Anthropic console.
 
 #### S5 uploads + privacy logs (`sec/s5-uploads`)
 

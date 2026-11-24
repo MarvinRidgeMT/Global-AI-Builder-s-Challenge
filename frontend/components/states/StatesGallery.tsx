@@ -54,6 +54,12 @@ const UNREADABLE: BillReadData = {
 };
 const UNREADABLE_READ = Promise.resolve(UNREADABLE);
 const AI_DOWN_READ = quiet<BillReadData>(Promise.reject(new ApiError("unavailable", 503, "", "ai_unavailable")));
+const AI_PAUSED_READ = quiet<BillReadData>(
+  Promise.reject(new ApiError("unavailable", 503, "", "ai_paused")),
+);
+const RATE_LIMITED_READ = quiet<BillReadData>(
+  Promise.reject(new ApiError("rejected", 429, "", "rate_limited", 45)),
+);
 const INSURANCE_READ: Promise<EobReadData> = Promise.resolve({
   ...MOCK_EOB_READ,
   fields_to_confirm: ["claims.0.patient_responsibility"],
@@ -322,6 +328,37 @@ function Column() {
           entrance="step"
           reduce
           reading={AI_DOWN_READ}
+          sample={false}
+          onConfirm={noop}
+          onNotListed={noop}
+          onRetry={noop}
+          onRetake={noop}
+          onManual={noop}
+          onSample={noop}
+        />
+      </Section>
+
+      <Section title="states.ai_paused">
+        <UploadStep entrance="step" reduce onFile={noop} onManual={noop} forceAiPaused />
+        <ReadingStep
+          entrance="step"
+          reduce
+          reading={AI_PAUSED_READ}
+          sample={false}
+          onConfirm={noop}
+          onNotListed={noop}
+          onRetry={noop}
+          onRetake={noop}
+          onManual={noop}
+          onSample={noop}
+        />
+      </Section>
+
+      <Section title="states.rate_limited">
+        <ReadingStep
+          entrance="step"
+          reduce
+          reading={RATE_LIMITED_READ}
           sample={false}
           onConfirm={noop}
           onNotListed={noop}

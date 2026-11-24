@@ -32,6 +32,7 @@ CODES: dict[str, int] = {
     "not_policy": 422,
     "ai_unavailable": 503,
     "ai_invalid": 502,
+    "ai_paused": 503,
     "unsupported": 415,
     "rate_limited": 429,
     "server_error": 500,
@@ -39,13 +40,15 @@ CODES: dict[str, int] = {
 
 
 class AppError(Exception):
-    def __init__(self, code: str, message: str, status: int | None = None, extra: dict[str, Any] | None = None):
+    def __init__(self, code: str, message: str, status: int | None = None, extra: dict[str, Any] | None = None,
+                 headers: dict[str, str] | None = None):
         if code not in CODES:
             raise ValueError(f"unknown error code {code!r}")
         super().__init__(message)
         self.code, self.message = code, message
         self.status = status or CODES[code]
         self.extra = extra or {}
+        self.headers = headers or {}  # e.g. Retry-After on rate_limited
 
 
 def error_body(code: str, message: str, **extra: Any) -> dict[str, Any]:
@@ -55,7 +58,8 @@ def error_body(code: str, message: str, **extra: Any) -> dict[str, Any]:
 def install(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def _app_error(_: Request, exc: AppError) -> JSONResponse:
-        return JSONResponse(error_body(exc.code, exc.message, **exc.extra), status_code=exc.status)
+        return JSONResponse(error_body(exc.code, exc.message, **exc.extra), status_code=exc.status,
+                            headers=exc.headers or None)
 
     @app.exception_handler(RequestValidationError)
     async def _validation(_: Request, exc: RequestValidationError) -> JSONResponse:
