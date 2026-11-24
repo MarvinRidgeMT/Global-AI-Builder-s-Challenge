@@ -22,6 +22,7 @@ from backend.llm_retry import ModelUnavailable
 from backend.policy_reader import cache as policy_cache
 from backend.bill_reader import quality as bill_quality
 from backend.bill_reader import reader as bill_reader
+from backend.bill_reader import second_opinion
 from backend.bill_reader.schema import FIELD_NAMES as BILL_FIELD_NAMES
 from backend.eob_reader import reader as eob_reader
 from backend.eob_reader.compare import BillSnapshot, reconcile
@@ -320,7 +321,10 @@ async def bill_read(file: UploadFile, simulate: Optional[str] = None) -> dict[st
         log.exception("bill reader failed")
         raise AppError("ai_invalid", "could not read that bill; please try again") from exc
     _settle_ai(reservation, result)
-    return _envelope(result.to_dict(), cached=[])
+    # OCR_SECOND_OPINION=1 + tesseract installed: a second reader checks money, dates, account numbers (off on Vercel).
+    # Local OCR, no AI call: it doesn't touch the spend budget settled above.
+    payload = await run_in_threadpool(second_opinion.apply, result.to_dict(), data)
+    return _envelope(payload, cached=[])
 
 
 @app.post("/api/eob/read", dependencies=[Depends(rate_limit.rate_limited("eob_read"))])
