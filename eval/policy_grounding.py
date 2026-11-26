@@ -56,7 +56,7 @@ def flag_stats(policies: dict[str, PolicyRules]) -> dict[str, Any]:
 def _verified_rows() -> list[dict[str, str]]:
     if not KEY.exists():
         return []
-    rows = list(csv.DictReader(KEY.open(newline="")))
+    rows = list(csv.DictReader(KEY.open(newline="", encoding="latin-1")))
     return [r for r in rows if (r.get("is_correct") or "").strip().lower() in YES | NO and (r.get("verified_by") or "").strip()]
 
 
@@ -89,7 +89,7 @@ def accuracy_and_precision(policies: dict[str, PolicyRules]) -> dict[str, Any]:
 
 
 def _key_size() -> int:
-    return sum(1 for _ in csv.DictReader(KEY.open(newline=""))) if KEY.exists() else 0
+    return sum(1 for _ in csv.DictReader(KEY.open(newline="", encoding="latin-1"))) if KEY.exists() else 0
 
 
 def main(argv: Optional[list[str]] = None) -> int:
