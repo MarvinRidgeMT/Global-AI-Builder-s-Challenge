@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useT } from "@/lib/i18n";
 
 const DOLLAR_FOR_URL = "https://dollarfor.org";
@@ -24,6 +25,10 @@ export function Footer() {
             Dollar For<span className="sr-only"> {t("result.new_tab")}</span>
           </a>
         </span>
+        <span aria-hidden="true"> · </span>
+        <Link className="text-link" href="/navigators">
+          {t("footer.navigators")}
+        </Link>
         <span aria-hidden="true"> · </span>
         <a className="text-link" href={REPO_URL} {...external}>
           {t("footer.github")}

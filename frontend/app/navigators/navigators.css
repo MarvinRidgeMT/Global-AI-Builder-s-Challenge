@@ -1,0 +1,92 @@
+/* /navigators: one readable column on screen, 1–2 printed pages. Uses the app's tokens from globals.css. */
+.navigators-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+.navigators-page h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 7vw, 52px);
+  line-height: 1.04;
+  margin: 8px 0 10px;
+  color: var(--ink);
+}
+.navigators-page h2 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.navigators-page section {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.navigators-page ul,
+.navigators-page ol {
+  margin: 0 0 8px;
+  padding-left: 22px;
+}
+.navigators-page li + li {
+  margin-top: 6px;
+}
+.navigators-actions {
+  align-items: center;
+  margin: 4px 0 22px;
+}
+.navigators-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.navigators-fine {
+  font-weight: 700;
+}
+.navigators-page .inline-icon {
+  display: inline;
+  margin-left: 4px;
+  vertical-align: -2px;
+}
+.navigators-page .print-url {
+  display: none;
+}
+
+@media print {
+  .navigators-nav,
+  .navigators-actions,
+  .navigators-page ~ .site-footer,
+  .translation-notice {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .navigators-page {
+    max-width: none;
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+  .navigators-page h1 {
+    font-size: 24pt;
+    color: #000;
+  }
+  .navigators-page h2 {
+    font-size: 13pt;
+    color: #000;
+  }
+  .navigators-page section {
+    padding: 8pt 0;
+    break-inside: avoid;
+  }
+  .navigators-page .print-url {
+    display: inline;
+  }
+  .navigators-page .inline-icon {
+    display: none;
+  }
+  .navigators-page a {
+    color: #000;
+  }
+}
