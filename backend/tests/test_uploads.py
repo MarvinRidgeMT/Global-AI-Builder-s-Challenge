@@ -122,11 +122,17 @@ def test_photo_sent_to_the_model_has_no_exif_gps_icc_xmp_or_comment(gps_photo):
 
 
 def test_orientation_is_applied_before_the_exif_is_dropped(gps_photo):
-    """Orientation 6 = rotate 90 degrees: the portrait bill photo comes out landscape, so the text is upright."""
+    """Orientation 6 = rotate 90 degrees. The fixture tags an upright photo, so after the EXIF turn its text is
+    sideways; the week-2 orientation check then turns it back (90 or 270). That turn only happens if the EXIF rotation
+    was applied first, and the model gets upright text either way."""
+    from backend.bill_reader.orientation import detect_rotation
+
     original = Image.open(SHARP)
-    part = image_prep.prepare_image(gps_photo)
-    w, h = Image.open(io.BytesIO(part.data)).size
-    assert (w > h) == (original.height > original.width)
+    part, rotation = image_prep.prepare_upright(gps_photo)
+    out = Image.open(io.BytesIO(part.data))
+    assert rotation.degrees in (90, 270)
+    assert (out.width > out.height) == (original.width > original.height)
+    assert detect_rotation(out).degrees == 0
 
 
 def test_bill_pdf_sent_raw_to_the_model_has_no_document_metadata():

@@ -545,6 +545,62 @@
   margin-top: 3px;
 }
 
+/* "Here's what we found" (week 2: messy documents). Inside a StatusBanner, so colors come from the banner. */
+.found-choices {
+  border: 0;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.choice-col {
+  flex-direction: column;
+  align-items: stretch;
+}
+.choice-col .choice {
+  border-radius: 14px;
+  border-color: currentColor;
+  font-variant-numeric: tabular-nums;
+}
+.found-note {
+  margin-top: 8px;
+  font-size: 0.95em;
+}
+.found-next {
+  margin-top: 12px;
+  font-weight: 600;
+}
+.messy-samples {
+  margin-top: 18px;
+}
+.messy-samples summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.messy-samples summary:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Hospital search rows from the national (CMS) list: a small honest status next to the name (week 2). */
+.hit-status {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 600;
+  background: var(--status-success-bg, color-mix(in srgb, var(--mint) 45%, transparent));
+  color: var(--status-success-fg, var(--ink));
+  vertical-align: 1px;
+}
+.hit-status.none {
+  background: var(--status-info-bg);
+  color: var(--status-info-fg);
+}
+
 /* U1: evidence map (components/flow/EvidenceMap.tsx). One column at every width; a line joins the steps. */
 .evidence-map {
   margin: 18px 0;

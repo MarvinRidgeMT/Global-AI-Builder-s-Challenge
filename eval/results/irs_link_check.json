@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-24T12:16:39+00:00",
+  "generated_at": "2026-11-24T17:31:51+00:00",
   "model": "none (plain code)",
-  "git_commit": "52211d4+uncommitted",
+  "git_commit": "a638219+uncommitted",
   "links": 2105,
   "links_generated_at": "2026-11-24T12:16:39+00:00",
   "distinctive_word_rule_failed_ids": [],
@@ -10,7 +10,7 @@
     "irs_facility_linked_to_several_cms": 0,
     "cms_id_linked_twice": 0,
     "distinctive_word_rule_failures": 0,
-    "distinctive_word_rule_source": "/tmp/billback_irs/pr17/hospital_names.py"
+    "distinctive_word_rule_source": "backend/hospital_names.py"
   },
   "all_automated_checks_pass": true,
   "match_types": {

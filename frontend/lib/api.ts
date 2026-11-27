@@ -1,5 +1,7 @@
 import { currentSimulation, withSimulation } from "./demoTriggers";
 import { isDecision } from "./decisionRecord";
+import { asCmsFacility, type CmsFacility } from "./cmsPick";
+import { parseTriage } from "./triage";
 import { sentence } from "./format";
 import { attachProvenance, provenanceOf } from "./provenance";
 import { normalizeCalendarDate } from "./date";
@@ -119,9 +121,12 @@ function detailOf(body: unknown): string {
 }
 
 /** POST /api/bill/read. The file goes straight to the backend, which reads it in memory. */
-export async function readBill(file: File): Promise<BillReadData> {
+/** One photo/PDF, or several pages of the same document (read page by page and merged by the backend). */
+export async function readBill(input: File | File[]): Promise<BillReadData> {
+  const files = Array.isArray(input) ? input : [input];
   const form = new FormData();
-  form.append("file", file, file.name);
+  if (files.length === 1) form.append("file", files[0], files[0].name);
+  else files.forEach((f) => form.append("files", f, f.name));
   const data = await request<BillReadData>(withSimulation("/api/bill/read", currentSimulation()), { method: "POST", body: form }, READ_TIMEOUT_MS);
   const raw = data.fields as Record<string, Partial<BillField> | null | undefined> | null | undefined;
   const complete =
@@ -157,7 +162,14 @@ export async function readBill(file: File): Promise<BillReadData> {
     unreadable: data.unreadable === true,
     injection: injectionOf(data.injection),
     weak_fields: strings(data.weak_fields),
+    triage: parseTriage(data.triage),
+    page_count: pageCount(data, files.length),
   };
+}
+
+function pageCount(data: BillReadData, uploaded: number): number {
+  const pages = (data as { pages?: { count?: unknown } }).pages;
+  return typeof pages?.count === "number" && pages.count > 0 ? pages.count : uploaded;
 }
 
 function strings(v: unknown): string[] {
@@ -503,19 +515,39 @@ function groundedField(raw: unknown): GroundedField {
 
 export interface HospitalHit extends Hospital {
   city: string | null;
+  /** From the national CMS list: "policy" = a policy we read covers it; "none" = no policy yet. Absent for the
+   *  curated list (always "policy"). */
+  status?: "policy" | "none";
+  /** Set for national-list hospitals: the facility, with its phone number for the "not listed" screen. */
+  cms?: CmsFacility;
 }
 
-/** GET /api/hospitals/search?q=. [] means no match. Throws ApiError when the search itself fails. */
+/** GET /api/hospitals/search?q=. [] means no match. Throws ApiError when the search itself fails.
+ *  Policies we read come first; then every other US hospital (CMS). A hospital with no policy yet gets the
+ *  placeholder slug `cms-<CCN>` and must go to the "not listed" path, never to an eligibility check. */
 export async function searchHospitals(q: string, signal?: AbortSignal): Promise<HospitalHit[]> {
   const rows = await request<unknown>(`/api/hospitals/search?q=${encodeURIComponent(q)}`, { signal }, SEARCH_TIMEOUT_MS);
   if (!Array.isArray(rows)) throw new ApiError("failed", 200);
-  return rows
-    .filter((h): h is Record<string, unknown> => !!h && typeof h === "object")
-    .filter((h) => typeof h.slug === "string" && typeof h.name === "string")
-    .map((h) => ({
-      slug: h.slug as string,
-      name: h.name as string,
-      state: typeof h.state === "string" ? h.state : "",
-      city: typeof h.city === "string" ? h.city : null,
-    }));
+  const seen = new Set<string>();
+  const hits: HospitalHit[] = [];
+  for (const h of rows) {
+    if (!h || typeof h !== "object") continue;
+    const r = h as Record<string, unknown>;
+    if (typeof r.name !== "string") continue;
+    const cms = r.source === "cms" ? asCmsFacility(r) : null;
+    const slug = typeof r.slug === "string" ? r.slug : cms ? `cms-${cms.ccn}` : null;
+    if (!slug) continue;
+    const key = cms ? `cms-${cms.ccn}` : slug;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    hits.push({
+      slug,
+      name: r.name,
+      state: typeof r.state === "string" ? r.state : "",
+      city: typeof r.city === "string" ? r.city : null,
+      status: r.status === "none" ? "none" : "policy",
+      ...(cms ? { cms } : {}),
+    });
+  }
+  return hits;
 }

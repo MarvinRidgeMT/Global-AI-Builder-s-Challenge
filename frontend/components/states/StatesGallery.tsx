@@ -27,6 +27,7 @@ import { ApiError } from "@/lib/api";
 import { I18nProvider, useT, type Lang, type MessageKey } from "@/lib/i18n";
 import { countRows, newRow, type BatchRow } from "@/lib/batch";
 import { MOCK_BILL_READ, MOCK_DECISION, MOCK_ELIGIBILITY, MOCK_ELIGIBILITY_DEFAULT, MOCK_EOB_READ } from "@/lib/mock";
+import { MESSY_SAMPLES } from "@/lib/messy";
 import type { NavigatorCase } from "@/lib/navigator";
 import type {
   BillReadData,
@@ -311,6 +312,9 @@ const DEV_SAMPLE: TimingSnapshot = {
   fields: 10,
 };
 
+// Module-level so each ReadingStep gets one stable promise (a new one per render would re-run its effect forever).
+const MESSY_READS = MESSY_SAMPLES.map((s) => ({ id: s.id, reading: Promise.resolve(s.read) }));
+
 // Batch mode: one row in each state the table can show. Fictional files; nothing is read.
 const FAKE_FILE = (name: string) => ({ name }) as File;
 const BATCH_DEADLINE = { kind: "at_least" as const, date: new Date(Date.UTC(2027, 3, 18)), days: 240, service: null, daysLeft: 145 };
@@ -329,7 +333,7 @@ const BATCH_ROWS: BatchRow[] = [
 function Section({ title, children }: { title: MessageKey; children: ReactNode }) {
   const t = useT();
   return (
-    <section className="states-section">
+    <section className="states-section" data-section={title}>
       <h2>{t(title)}</h2>
       {children}
     </section>
@@ -390,6 +394,16 @@ function Column() {
         <UploadStep entrance="step" reduce onFile={noop} onManual={noop} initialError="upload.bad_file" />
       </Section>
 
+      <Section title="states.photo_check">
+        <UploadStep
+          entrance="step"
+          reduce
+          onFile={noop}
+          onManual={noop}
+          initialCheck={{ checked: true, ok: false, reasons: ["blurry", "dark"], sharpness: 61.2, brightness: 31.4, width: 1545, height: 2000 }}
+        />
+      </Section>
+
       <Section title="states.unreadable">
         <ReadingStep
           entrance="step"
@@ -403,6 +417,25 @@ function Column() {
           onManual={noop}
           onSample={noop}
         />
+      </Section>
+
+      <Section title="states.messy">
+        {MESSY_READS.map((s) => (
+          <ReadingStep
+            key={s.id}
+            entrance="step"
+            reduce
+            reading={s.reading}
+            sample={false}
+            onConfirm={noop}
+            onNotListed={noop}
+            onRetry={noop}
+            onRetake={noop}
+            onManual={noop}
+            onSample={noop}
+            onAddPages={noop}
+          />
+        ))}
       </Section>
 
       <Section title="states.blurry">

@@ -13,6 +13,8 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from backend.policy_reader.llm_clients import ImagePart
 
+from . import orientation
+
 MAX_LONG_EDGE = 1600
 JPEG_QUALITY = 85
 # Largest photo we decode: above a 48 MP phone photo (8064 x 6048 = 48.8 M pixels), far below a decompression bomb.
@@ -51,14 +53,21 @@ def _open_checked(data: bytes) -> Image.Image:
 
 
 def prepare_image(data: bytes) -> ImagePart:
+    return prepare_upright(data)[0]
+
+
+def prepare_upright(data: bytes) -> tuple[ImagePart, orientation.Rotation]:
+    """Decode safely, apply EXIF rotation, turn a sideways/upside-down page upright (orientation.py, week 2), shrink,
+    and re-encode from pixels only."""
     try:
         img = _open_checked(data)
         img = ImageOps.exif_transpose(img)  # apply the rotation, then forget the EXIF
         img = img.convert("RGB")
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as exc:
         raise ImageError("could not read that image; try a JPG or PNG photo") from exc
+    img, rotation = orientation.upright(img)
     img.thumbnail((MAX_LONG_EDGE, MAX_LONG_EDGE))
     clean = Image.frombytes("RGB", img.size, img.tobytes())  # pixels only: no info dict carried over
     out = io.BytesIO()
     clean.save(out, format="JPEG", quality=JPEG_QUALITY)
-    return ImagePart(data=out.getvalue(), media_type="image/jpeg")
+    return ImagePart(data=out.getvalue(), media_type="image/jpeg"), rotation

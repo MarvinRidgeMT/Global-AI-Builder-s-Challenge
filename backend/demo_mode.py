@@ -45,6 +45,12 @@ def live_mode() -> bool:
     return _flag("LIVE_MODE", "1")
 
 
+def upload_key(datas: list[bytes]) -> str:
+    """Cache key for an upload: sha256 of the file, or for several pages sha256 of their sha256s joined by '|'."""
+    shas = [hashlib.sha256(d).hexdigest() for d in datas]
+    return shas[0] if len(shas) == 1 else hashlib.sha256("|".join(shas).encode()).hexdigest()
+
+
 def cached_bill(sha256: str) -> Optional[dict[str, Any]]:
     path = BILL_CACHE_DIR / f"{sha256}.json"
     return json.loads(path.read_text()) if path.exists() else None

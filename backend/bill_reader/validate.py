@@ -8,7 +8,7 @@ from typing import Optional
 
 from backend.policy_reader.validate import normalize
 
-from .schema import CONFIRM_THRESHOLD, FIELD_NAMES, BillField, BillModelOutput
+from .schema import AMOUNT_KINDS, CONFIRM_THRESHOLD, FIELD_NAMES, BillField, BillModelOutput, DocumentInfo
 
 FAILED_CHECK_CAP = 0.5
 _ACCOUNT_RE = re.compile(r"^[A-Za-z0-9-]{4,30}$")
@@ -25,8 +25,30 @@ def parse_cents(value: str) -> Optional[int]:
     return int(whole) * 100 + int((frac + "00")[:2])
 
 
+_ES_MONTHS = {"enero": 1, "ene": 1, "febrero": 2, "feb": 2, "marzo": 3, "mar": 3, "abril": 4, "abr": 4, "mayo": 5,
+              "may": 5, "junio": 6, "jun": 6, "julio": 7, "jul": 7, "agosto": 8, "ago": 8, "septiembre": 9,
+              "setiembre": 9, "sep": 9, "sept": 9, "set": 9, "octubre": 10, "oct": 10, "noviembre": 11, "nov": 11,
+              "diciembre": 12, "dic": 12}
+_ES_DATE_RE = re.compile(r"^(\d{1,2})\s+(?:de\s+)?([a-záéíóú]+)\.?,?\s+(?:de\s+|del\s+)?(\d{4})$", re.IGNORECASE)
+
+
+def _spanish_date(text: str) -> Optional[date]:
+    """'14 de agosto de 2026', '3 de marzo, 2026', '14 ago 2026' -> date. Bills printed in Spanish (week 2)."""
+    m = _ES_DATE_RE.match(text)
+    month = _ES_MONTHS.get(m.group(2).lower()) if m else None
+    if not m or not month:
+        return None
+    try:
+        return date(int(m.group(3)), month, int(m.group(1)))
+    except ValueError:
+        return None
+
+
 def parse_service_date(value: str, today: Optional[date] = None) -> Optional[str]:
     text = re.sub(r"\s+", " ", value.strip())
+    spanish = _spanish_date(text)
+    if spanish:
+        return spanish.isoformat() if spanish <= (today or date.today()) else None
     for fmt in _DATE_FORMATS:
         try:
             parsed = datetime.strptime(text, fmt).date()
@@ -85,3 +107,13 @@ def validate_fields(raw: BillModelOutput, pdf_text: Optional[str]) -> dict[str, 
 
 def fields_to_confirm(fields: dict[str, BillField]) -> list[str]:
     return [n for n in FIELD_NAMES if fields[n].value is None or fields[n].confidence < CONFIRM_THRESHOLD]
+
+
+def normalize_document(doc: DocumentInfo) -> DocumentInfo:
+    """Set cents on every amount the model quoted (None when it isn't a dollar amount)."""
+    amounts = doc.amounts.model_copy(update={
+        kind: getattr(doc.amounts, kind).model_copy(
+            update={"normalized": parse_cents(getattr(doc.amounts, kind).value or "")})
+        for kind in AMOUNT_KINDS
+    })
+    return doc.model_copy(update={"amounts": amounts})

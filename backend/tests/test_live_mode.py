@@ -318,7 +318,11 @@ def test_search_finds_by_name_typo_city_and_state():
 
 def test_search_does_not_match_a_different_hospital_on_a_shared_word():
     assert policies.search_hospitals("Mayo Clinic") == []
-    assert client.get("/api/hospitals/search?q=St%20Jude%20Childrens").json()["data"] == []
+    rows = client.get("/api/hospitals/search?q=St%20Jude%20Childrens").json()["data"]
+    # Week 2: every US hospital is searchable (CMS), so St Jude itself is found, with no policy yet; no other
+    # hospital comes back on the shared word "Childrens".
+    assert rows and all(r.get("source") == "cms" and "JUDE" in r["cms_name"] for r in rows)
+    assert rows[0]["status"] == "none"
 
 
 def test_unknown_hospital_is_not_matched():

@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-11-24T12:19:12+00:00",
-  "git_commit": "2e7e775+uncommitted",
+  "git_commit": "a638219+uncommitted",
   "model": "claude-sonnet-5-5",
   "docs": "https://platform.claude.com/docs/en/build-with-claude/citations",
   "question": "What household income limit, as a percent of the federal poverty guidelines, qualifies for free care? For discounted care?\n\nAnswer in exactly two lines and cite the policy for each:\nFREE: <number>% (or NONE if the policy gives no such limit)\nDISCOUNT: <number>% (or NONE)",
@@ -12,22 +12,13 @@
   ],
   "candidates": 95,
   "checked": 75,
-  "excluded_after_run": [
-    "bayhealth-medical-center-inc-4318",
-    "elmhurst-memorial-healthcare-group-9114",
-    "ferrell-hospital-community-foundation-4058",
-    "frederick-health-hospital-inc-1612",
-    "honorhealth-1654",
-    "hugh-chatham-memorial-hospital-inc-2846",
-    "memorial-health-system-group-6744",
-    "scripps-health-4089"
-  ],
+  "excluded_after_run": [],
   "by_source": {
     "cache": 22,
     "bulk": 53
   },
   "skipped": 20,
-  "cost_usd": 4.9247,
+  "cost_usd": 4.4015,
   "seconds_median": 4.3,
   "summary": {
     "free_care": {
@@ -9695,5 +9686,5 @@
       "skipped": "budget"
     }
   ],
-  "rescored_at": "2026-11-24T13:20:01+00:00"
+  "rescored_at": "2026-11-24T17:31:51+00:00"
 }

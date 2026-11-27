@@ -17,12 +17,10 @@ from pydantic import ValidationError
 from backend.policy_reader.llm_clients import ModelClient, PolicyReaderError, PromptInput, default_client
 
 from backend.llm_retry import BILL_TOTAL_TIMEOUT_S, generate_with_retry
-from backend.security import injection
+from backend.security import injection, uploads
 
-from backend.security import uploads
-
-from . import image_prep, quality, validate
-from .schema import FIELD_NAMES, BillField, BillModelOutput, bill_strict_schema
+from . import image_prep, orientation, quality, triage, validate
+from .schema import FIELD_NAMES, BillField, BillModelOutput, DocumentInfo, bill_strict_schema
 
 log = logging.getLogger(__name__)
 
@@ -52,6 +50,8 @@ class BillResult:
     output_tokens: int = 0
     quality: quality.ImageQuality = quality.NOT_CHECKED
     injection: injection.InjectionScan = injection.CLEAN  # S1: flagged -> the patient confirms every field
+    document: DocumentInfo = dataclasses.field(default_factory=DocumentInfo)
+    rotation: orientation.Rotation = orientation.NOT_CHECKED
 
     @property
     def weak_fields(self) -> list[str]:
@@ -63,22 +63,34 @@ class BillResult:
         weak = len(self.weak_fields)
         return weak > MAX_WEAK_FIELDS or (not self.quality.ok and weak >= 1)
 
+    def decide(self, page_labels: tuple[str, ...] = ()) -> triage.Triage:
+        return triage.triage(self.document, self.fields, unreadable=self.unreadable, rotation=self.rotation.degrees,
+                             page_labels=page_labels or (self.document.page_label,))
+
     def to_dict(self) -> dict[str, Any]:
+        t = self.decide()
+        # Triage's list plus anything already required (S1: a flagged bill needs every field confirmed).
+        confirm = set(triage.fields_to_confirm(self.fields, t)) | set(self.fields_to_confirm)
         return {
             "fields": {k: v.model_dump() for k, v in self.fields.items()},
-            "fields_to_confirm": self.fields_to_confirm,
+            "fields_to_confirm": [n for n in FIELD_NAMES if n in confirm],
             "seconds": round(self.seconds, 2),
             "model": self.model,
             "quality": self.quality.to_dict(),
-            "unreadable": self.unreadable,
+            # "We couldn't read this photo" only when triage says so: page 2 of 2 or a multi-account statement has
+            # blank fields by nature and gets its own screen.
+            "unreadable": t.action == triage.UNREADABLE,
             "weak_fields": self.weak_fields,
+            "document": self.document.model_dump(),
+            "triage": t.to_dict(),
+            "rotation": self.rotation.to_dict(),
             "timings": {"bill_read_s": round(self.seconds, 2)},
             "injection": self.injection.to_dict(),
         }
 
 
-def _pdf_text(data: bytes) -> tuple[str, tuple[injection.Span, ...]]:
-    """Visible text of the first pages (hidden characters dropped), and the hidden spans."""
+def _visible_pages(data: bytes) -> tuple[list[str], int, tuple[injection.Span, ...]]:
+    """Visible text of the first TEXT_PDF_PAGES pages (hidden characters dropped), total pages, and the hidden spans."""
     try:
         with pdfplumber.open(io.BytesIO(data)) as pdf:
             texts, hidden = [], []
@@ -86,27 +98,51 @@ def _pdf_text(data: bytes) -> tuple[str, tuple[injection.Span, ...]]:
                 shown, spans = injection.visible_page(page)
                 texts.append(shown.extract_text() or "")
                 hidden.extend(spans)
-            return "\n".join(texts), tuple(hidden)
+            return texts, len(pdf.pages), tuple(hidden)
     except Exception as exc:  # pdfplumber raises many types on corrupt files
         raise BillReadError("could not open that PDF") from exc
 
 
-def _build_prompt(data: bytes, kind: uploads.Kind) -> tuple[PromptInput, Optional[str], injection.InjectionScan]:
-    """Return the prompt, for text PDFs the text used for value checks, and what the S1 scan found before the call.
-    `kind` comes from the file's bytes (S5)."""
-    base = PromptInput(instructions=PROMPT_PATH.read_text(), policy_text="", strict_schema=bill_strict_schema(),
+def _pdf_text(data: bytes) -> tuple[str, tuple[injection.Span, ...]]:
+    """Visible text of the first pages (hidden characters dropped), and the hidden spans."""
+    texts, _total, hidden = _visible_pages(data)
+    return "\n".join(texts), hidden
+
+
+def pdf_pages(data: bytes) -> tuple[list[str], int, injection.InjectionScan]:
+    """Visible text per page ("" without a text layer), the total page count, and the S1 scan of the whole document
+    (hidden text, instruction text, PDF structure)."""
+    texts, total, hidden = _visible_pages(data)
+    scan = injection.scan_document(data, {i + 1: t for i, t in enumerate(texts)}, hidden)
+    return texts, total, scan
+
+
+def pdf_page_texts(data: bytes) -> list[str]:
+    return pdf_pages(data)[0]
+
+
+def _base_prompt() -> PromptInput:
+    return PromptInput(instructions=PROMPT_PATH.read_text(), policy_text="", strict_schema=bill_strict_schema(),
                        loose_schema=bill_strict_schema())
+
+
+def _build_prompt(data: bytes, kind: uploads.Kind) -> tuple[PromptInput, Optional[str], injection.InjectionScan,
+                                                             orientation.Rotation]:
+    """Return the prompt, for text PDFs the text used for value checks, what the S1 scan found before the call, and
+    the rotation applied to a photo. `kind` comes from the file's bytes (S5)."""
+    base = _base_prompt()
     if kind == "pdf":
-        text, hidden = _pdf_text(data)
-        scan = injection.scan_document(data, {1: text}, hidden)
+        texts, _total, scan = pdf_pages(data)
+        text = "\n".join(texts)
         if len(text.strip()) >= TEXT_PDF_MIN_CHARS:
-            return dataclasses.replace(base, policy_text=f"=== BILL TEXT ===\n{text}"), text, scan
-        return dataclasses.replace(base, pdf_bytes=uploads.strip_pdf_metadata(data)), None, scan
+            return dataclasses.replace(base, policy_text=f"=== BILL TEXT ===\n{text}"), text, scan, orientation.NOT_CHECKED
+        return (dataclasses.replace(base, pdf_bytes=uploads.strip_pdf_metadata(data)), None, scan,
+                orientation.NOT_CHECKED)
     try:
-        part = image_prep.prepare_image(data)
+        part, rotation = image_prep.prepare_upright(data)
     except image_prep.ImageError as exc:
         raise BillReadError(str(exc)) from exc
-    return dataclasses.replace(base, images=(part,)), None, injection.CLEAN
+    return dataclasses.replace(base, images=(part,)), None, injection.CLEAN, rotation
 
 
 def _parse(text: str) -> BillModelOutput:
@@ -143,12 +179,26 @@ def read_bill(data: bytes, content_type: str = "", *, client: Optional[ModelClie
     start = time.perf_counter()
     try:
         kind = uploads.check_bill_upload(data)
-        prompt, pdf_text, scan = _build_prompt(data, kind)
+        prompt, pdf_text, scan, rotation = _build_prompt(data, kind)
     except uploads.UploadRejected as exc:
         raise BillReadError(str(exc), exc.code) from exc
     photo_quality = quality.NOT_CHECKED if kind == "pdf" else quality.check_image(data)
-    client = client or default_client()
+    return _read(prompt, pdf_text, photo_quality, rotation, client, start, scan)
 
+
+def read_bill_text(text: str, *, client: Optional[ModelClient] = None,
+                   scan: injection.InjectionScan = injection.CLEAN) -> BillResult:
+    """One page of a text PDF (multi-page uploads read each page on its own; see pages.py). `scan` is the S1 scan of
+    the whole PDF the page came from, so splitting a document never skips it."""
+    start = time.perf_counter()
+    prompt = dataclasses.replace(_base_prompt(), policy_text=f"=== BILL TEXT ===\n{text}")
+    return _read(prompt, text, quality.NOT_CHECKED, orientation.NOT_CHECKED, client, start, scan)
+
+
+def _read(prompt: PromptInput, pdf_text: Optional[str], photo_quality: quality.ImageQuality,
+          rotation: orientation.Rotation, client: Optional[ModelClient], start: float,
+          scan: injection.InjectionScan) -> BillResult:
+    client = client or default_client()
     deadline = time.monotonic() + BILL_TOTAL_TIMEOUT_S  # one budget for the read and its schema retry
     result = generate_with_retry(client, prompt, total_timeout_s=BILL_TOTAL_TIMEOUT_S)
     tokens_in, tokens_out = result.input_tokens, result.output_tokens
@@ -181,4 +231,6 @@ def read_bill(data: bytes, content_type: str = "", *, client: Optional[ModelClie
         input_tokens=tokens_in,
         output_tokens=tokens_out,
         quality=photo_quality,
+        document=validate.normalize_document(raw.document),
+        rotation=rotation,
     )

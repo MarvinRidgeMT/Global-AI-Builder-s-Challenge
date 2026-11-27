@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-24T12:16:39+00:00",
+  "generated_at": "2026-11-24T17:31:51+00:00",
   "model": "none (no AI: public IRS filings + plain code)",
-  "git_commit": "52211d4+uncommitted",
+  "git_commit": "a638219+uncommitted",
   "sources": {
     "dataset": "data/irs/schedule_h_facilities.json.gz",
     "meta": "data/irs/schedule_h_facilities.meta.json",
