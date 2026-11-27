@@ -1,6 +1,9 @@
 {
   "about": "The site's own sample bills (frontend/public/samples) with a saved reading in cache/bills. backend/app.py answers these from the cache in every mode. Rewrite with: python -m backend.demo_mode --write-ui-samples",
   "samples": {
+    "messy-accounts.jpg": "dae2b7f8a2ad3b50298fc0ad3bfb3363a97767fba5bb60cea45f07054f3b0505",
+    "messy-collections.jpg": "2ee2b69ffd140e271e9c8dd2741bccb57c151b8f1bbfc7c58e0f471a1e9629cb",
+    "messy-page2.jpg": "f5063c1330d3bbe0cb18dfddd274a5f889bf784551070312f3c408c2528331aa",
     "sample-bill-2.jpg": "9faf186bf9495fa387496e5d01725ac3fb3b7cdbc803dfb291e5340b89368dca",
     "sample-bill.jpg": "c7782bd6968756235f45e0822b88ed82c7780e4e45a572ba0793d57a60f66ba5",
     "sample-bill.png": "71646c82b83718e273e96de9a4c192c38e484165196539e68ba2f62a6c3c1a40"

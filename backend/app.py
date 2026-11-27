@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import time
 from dataclasses import dataclass
@@ -300,7 +301,9 @@ async def bill_read(file: Optional[UploadFile] = File(None), files: Optional[lis
     datas = [(await u.read(bill_reader.MAX_BILL_BYTES + 1), u.content_type or "") for u in parts]
     key = demo_mode.upload_key([d for d, _ in datas])
     outage = demo_triggers.client_for(simulate)
-    sample = demo_mode.ui_sample_bill(hashlib.sha256(data).hexdigest()) if outage is None else None
+    # The site's own sample bills are single photos: match on the one upload's hash (multi-page uploads never are).
+    sample = (demo_mode.ui_sample_bill(hashlib.sha256(datas[0][0]).hexdigest())
+              if outage is None and len(datas) == 1 else None)
     if sample is not None:  # the site's own sample bill: its saved reading, disclosed (R1), no model, no budget
         paused = {"ai_paused": True} if spend.paused_reason() else {}  # S4: the UI still says AI is paused
         return _envelope({**sample, "cached": True, **paused}, cached=["sample_bill"])
