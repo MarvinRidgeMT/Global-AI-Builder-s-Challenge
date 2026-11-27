@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BillBack review</title>
+<style>
+  :root { --ink:#14231d; --muted:#5b6b64; --line:#d5dfda; --bg:#f7faf8; --card:#fff; --ok:#1d6b45; --bad:#a3271b; --focus:#1a56db; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--card); position:sticky; top:0; }
+  header h1 { font-size:18px; margin:0 12px 0 0; }
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  a { color:var(--focus); }
+  label { font-weight:600; }
+  input, select, button { font:inherit; }
+  input[type=text], input[type=number], select { padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  button { padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:var(--card); cursor:pointer; }
+  button.yes { border-color:var(--ok); color:var(--ok); } button.no { border-color:var(--bad); color:var(--bad); }
+  button[aria-pressed=true].yes { background:var(--ok); color:#fff; } button[aria-pressed=true].no { background:var(--bad); color:#fff; }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:12px 0; }
+  .grid { display:grid; grid-template-columns: max-content 1fr; gap:4px 16px; }
+  .grid dt { color:var(--muted); } .grid dd { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .q { font-size:18px; font-weight:600; margin:8px 0 12px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+  .keys { color:var(--muted); font-size:14px; }
+  pre.tr { white-space:pre-wrap; overflow-wrap:anywhere; max-height:50vh; overflow:auto; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px; font:14px/1.45 ui-monospace, monospace; }
+  .status { min-height:1.5em; } .err { color:var(--bad); font-weight:600; } .okmsg { color:var(--ok); }
+  table { border-collapse:collapse; width:100%; } td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  .big { font-size:48px; font-variant-numeric: tabular-nums; margin:8px 0; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/">BillBack review</a></h1>
+  <label for="who">Your name</label>
+  <input id="who" type="text" autocomplete="name" placeholder="required: a row only counts with a name">
+  <span id="prog" class="keys" aria-live="polite"></span>
+</header>
+<main id="app"></main>
+<script>
+"use strict";
+const app = document.getElementById("app");
+const who = document.getElementById("who");
+const prog = document.getElementById("prog");
+try { who.value = localStorage.getItem("bb-review-name") || ""; } catch (e) {}
+who.addEventListener("input", () => { try { localStorage.setItem("bb-review-name", who.value.trim()); } catch (e) {} });
+
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") n.textContent = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const kid of kids) if (kid != null) n.append(kid);
+  return n;
+};
+const post = async (url, body) => {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+};
+
+async function home() {
+  const items = await (await fetch("/api/progress")).json();
+  const rows = items.map(it => el("tr", {},
+    el("td", {}, it.total ? el("a", { href: "/review/" + it.key, text: it.title }) : el("span", { text: it.title })),
+    el("td", { text: it.total ? `${it.done} / ${it.total}` : "file not on this branch yet" }),
+    el("td", {}, el("code", { text: it.csv }))));
+  app.replaceChildren(
+    el("p", { text: "One row at a time. Y / N to answer, J / K to move, U for the next unchecked row. Answers save straight into the CSV. Nothing is pre-filled." }),
+    el("table", {}, el("thead", {}, el("tr", {}, el("th", { text: "Check" }), el("th", { text: "Done" }), el("th", { text: "Saves into" }))), el("tbody", {}, ...rows)),
+    el("p", {}, el("a", { href: "/timer", text: "Stopwatch: minutes to find the 6 policy fields by hand" }), " → eval/manual_timing.csv"),
+    el("p", { class: "keys", text: "The policy answer key (102 fields) has its own page: python -m eval.verify_serve → http://127.0.0.1:8765/eval/verify/" }));
+}
+
+async function review(key) {
+  const data = await (await fetch("/api/review/" + key)).json();
+  if (data.missing) { app.replaceChildren(el("p", { class: "err", text: data.missing })); return; }
+  const rows = data.rows;
+  let at = Math.max(0, rows.findIndex(r => !(r.answer && r.name)));
+  const done = () => rows.filter(r => r.answer && r.name).length;
+  const status = el("p", { class: "status", role: "status", "aria-live": "polite" });
+
+  async function save(answer) {
+    const r = rows[at];
+    const extra = {};
+    for (const col of data.extra_cols) { const f = document.getElementById("x-" + col); if (f) extra[col] = f.value; }
+    try {
+      await post("/api/review/" + key, { i: r.i, answer, name: who.value.trim(), extra });
+      r.answer = answer; r.name = answer ? who.value.trim() : ""; Object.assign(r.extra, extra);
+      status.className = "status okmsg"; status.textContent = `Saved row ${at + 1}.`;
+      const next = rows.findIndex((x, j) => j > at && !(x.answer && x.name));
+      if (answer && next >= 0) at = next;
+      draw(true);
+    } catch (e) { status.className = "status err"; status.textContent = e.message; if (!who.value.trim()) who.focus(); }
+  }
+
+  function draw(keepStatus) {
+    if (!keepStatus) status.textContent = "";
+    const r = rows[at];
+    prog.textContent = `${data.title}: ${done()} of ${rows.length} done · row ${at + 1}`;
+    const dl = el("dl", { class: "grid" });
+    for (const [k, v] of Object.entries(r.show)) dl.append(el("dt", { text: k }), el("dd", { text: v || "—" }));
+    const link = r.link ? el("p", {}, el("a", { href: r.link.startsWith("http") ? r.link : "/" + r.link.split("#")[0], target: "_blank", rel: "noopener noreferrer", text: "Open the source ↗" })) : null;
+    const isCount = key === "chatbot" && r.show.criterion === "C6";
+    const answerBox = isCount
+      ? el("div", { class: "row" }, el("label", { for: "count", text: "Real inventions" }),
+          el("input", { id: "count", type: "number", min: "0", step: "1", value: r.answer || "" }),
+          el("button", { text: "Save (Enter)", onclick: () => save(document.getElementById("count").value.trim()) }))
+      : el("div", { class: "row" },
+          el("button", { class: "yes", "aria-pressed": String(r.answer === "Y"), text: "Y: right", onclick: () => save("Y") }),
+          el("button", { class: "no", "aria-pressed": String(r.answer === "N"), text: "N: wrong", onclick: () => save("N") }),
+          el("button", { text: "Clear", onclick: () => save("") }));
+    const extras = data.extra_cols.map(col => el("div", { class: "row" },
+      el("label", { for: "x-" + col, text: col }), el("input", { id: "x-" + col, type: "text", size: "50", value: r.extra[col] || "" })));
+    app.replaceChildren(
+      el("div", { class: "card" },
+        el("p", { class: "q", text: r.question || data.question }),
+        dl, link,
+        r.transcript ? el("pre", { class: "tr", tabindex: "0", "aria-label": "Transcript", text: r.transcript }) : null,
+        answerBox, ...extras, status,
+        el("p", { class: "keys", text: "Keys: Y / N answer · J / K next / previous · U next unchecked · type in a box to add notes" })));
+  }
+
+  document.onkeydown = (e) => {
+    if (e.target.matches("input, textarea, select")) {
+      if (e.key === "Enter" && e.target.id === "count") save(e.target.value.trim());
+      return;
+    }
+    const k = e.key.toLowerCase();
+    if (k === "j" && at < rows.length - 1) { at++; draw(); }
+    else if (k === "k" && at > 0) { at--; draw(); }
+    else if (k === "u") { const n = rows.findIndex(x => !(x.answer && x.name)); if (n >= 0) { at = n; draw(); } }
+    else if (k === "y" && !(key === "chatbot" && rows[at].show.criterion === "C6")) save("Y");
+    else if (k === "n" && !(key === "chatbot" && rows[at].show.criterion === "C6")) save("N");
+  };
+  if (!rows.length) { app.replaceChildren(el("p", { text: "No rows." })); return; }
+  draw();
+}
+
+async function timer() {
+  const policies = await (await fetch("/api/policies")).json();
+  let started = null, elapsed = 0, tick = null;
+  const big = el("p", { class: "big", "aria-live": "off", text: "0:00" });
+  const status = el("p", { class: "status", role: "status", "aria-live": "polite" });
+  const pick = el("select", { id: "policy" }, el("option", { value: "", text: "pick a policy PDF" }), ...policies.map(p => el("option", { value: p, text: p })));
+  const notes = el("input", { id: "notes", type: "text", size: "50" });
+  const show = () => { const s = Math.floor(elapsed / 1000); big.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  const startStop = el("button", { text: "Start", onclick: () => {
+    if (started === null) { started = Date.now() - elapsed; tick = setInterval(() => { elapsed = Date.now() - started; show(); }, 250); startStop.textContent = "Stop"; }
+    else { clearInterval(tick); elapsed = Date.now() - started; started = null; show(); startStop.textContent = "Resume"; }
+  } });
+  const save = el("button", { class: "yes", text: "Save to manual_timing.csv", onclick: async () => {
+    if (started !== null) { status.className = "status err"; status.textContent = "Stop the clock first."; return; }
+    try {
+      const r = await post("/api/timing", { policy: pick.value, reader: who.value.trim(), minutes: elapsed / 60000, notes: notes.value });
+      status.className = "status okmsg"; status.textContent = `Saved: ${r.row.policy}, ${r.row.minutes_to_find_6_fields} min.`;
+      elapsed = 0; show(); startStop.textContent = "Start";
+    } catch (e) { status.className = "status err"; status.textContent = e.message; }
+  } });
+  prog.textContent = "Stopwatch";
+  app.replaceChildren(el("div", { class: "card" },
+    el("p", { class: "q", text: "Find these 6 in the PDF, by hand: free-care %, discount %, discount amount, asset test, residency, application window." }),
+    el("div", { class: "row" }, el("label", { for: "policy", text: "Policy" }), pick,
+      el("a", { href: "#", text: "open it ↗", onclick: (e) => { e.preventDefault(); if (pick.value) window.open("/data/policies/" + pick.value, "_blank", "noopener"); } })),
+    big, el("div", { class: "row" }, startStop, save),
+    el("div", { class: "row" }, el("label", { for: "notes", text: "Notes" }), notes), status));
+}
+
+const path = location.pathname;
+if (path.startsWith("/review/")) review(path.slice(8)); else if (path === "/timer") timer(); else home();
+</script>
+</body>
+</html>

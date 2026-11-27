@@ -620,6 +620,7 @@ def packet_pdf(req: PacketRequest) -> Response:
         benefits=req.benefits,
         own_form_hospital=own_form.hospital if own_form else None,
         receipt=receipt,
+        application_window=rules.application_window,
     )
     if own_form is not None:
         pdf = hospital_form.append_form(pdf, own_form)
