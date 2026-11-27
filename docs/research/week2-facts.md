@@ -13,6 +13,7 @@ open the link for the original sentence.
 | 4 | "~29% of eligible patients receive assistance" | ✅ narrower wording | "In a 2023 Dollar For survey, only 29% of people with hospital bills they couldn't afford managed to learn about, apply for, and get charity care." |
 | 5 | OHSU ~12% → 60%+ | ✅ with correction (64%) | "After Oregon required hospitals to screen patients automatically (HB 3320, in effect July 2024), the share of OHSU patients getting financial aid rose from 12% to 64% in the law's early months." |
 | 6 | Dollar For staff read policies by hand (Health Affairs *Scholar*) | ✅ journal corrected (*Health Affairs*) | "To build their database, Dollar For staff manually read the financial assistance policies of nearly 3,000 nonprofit hospitals, with two researchers reviewing each one (Health Affairs, 2024)." |
+| 7 | "NYT: ChatGPT and Claude often miss charity care in medical-bill advice" | ⚠️ newsletter opened; NYT article **not** opened | "As *An Arm and a Leg*'s First Aid Kit reported, citing the New York Times, popular chatbots often miss charity care when people ask them about medical bills." |
 
 ## 1. Urban Institute: 26.6%
 
@@ -66,6 +67,19 @@ open the link for the original sentence.
 - **Source:** Messac, Janke, Rogers, Fonfield, Walker, Rushbanks, Becker, Bai, "US Nonprofit Hospitals Have Widely
   Varying Criteria To Decide Who Qualifies For Free And Discounted Charity Care," *Health Affairs* 43(11):1569–1577,
   Nov 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC12230784/
+
+## 7. Chatbots and charity care (added by session 6, Nov 24)
+
+- **Opened:** Claire Davenport, "Chatbots haven't totally nailed fighting medical bills," *An Arm and a Leg* First Aid
+  Kit, Apr 23, 2026. It reports that, according to experts and patients interviewed by The Times, popular AI tools like
+  ChatGPT and Claude regularly miss charity care in medical-bill advice.
+  https://armandalegshow.com/first-aid-kit/chatbots-havent-totally-nailed-fighting-medical-bills/
+- **Not opened:** the New York Times article it cites (Apr 8, 2026,
+  https://www.nytimes.com/2026/04/08/health/ai-chatbots-medical-bills-claude-chatgpt.html). Our fetch tool doesn't
+  support nytimes.com and we didn't try to get around the paywall. So attribute it to the newsletter "citing the New
+  York Times", never to the Times directly, unless a person opens the article and updates this entry.
+- Our own measurement of the same question is `eval/results/chatbot_vs_billback.md` (G3). Use those numbers, not the
+  newsletter's, for anything quantitative.
 
 ## Dropped or reworded
 
