@@ -257,7 +257,7 @@ const BILL: ConfirmedBill = {
     hospital_address: "100 Example Street, Sampletown, AL 00000",
     amount_due: "$4,812.00",
     service_date: "Aug 14, 2026",
-    account_number: "FAKE-88-20417",
+    account_number: "SAMPLE-88-20417",
   },
   hospital: { slug: "live-0000demo", name: "Sample General Hospital (fictional)", state: "AL" },
 };

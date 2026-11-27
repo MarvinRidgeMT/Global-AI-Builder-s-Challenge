@@ -28,6 +28,7 @@ import {
   type ScheduleHCrosscheck,
 } from "./types";
 import { GROUNDED_FIELDS } from "./grounded";
+import { FileTooLargeError, fitAllForUpload, fitForUpload } from "./shrink";
 
 /**
  * rejected:    the backend understood the request and said no (4xx). `message` is safe to show.
@@ -69,6 +70,10 @@ async function request<T>(path: string, init: RequestInit, timeoutMs: number): P
     throw new ApiError("unavailable", null);
   }
 
+  // The host refused the upload before BillBack saw it (Vercel: plain-text FUNCTION_PAYLOAD_TOO_LARGE).
+  // That's "the file is too big", not "we can't reach BillBack".
+  if (res.status === 413) throw new ApiError("rejected", 413, "", "too_large");
+
   let body: unknown = null;
   try {
     body = await res.json();
@@ -92,6 +97,17 @@ async function request<T>(path: string, init: RequestInit, timeoutMs: number): P
     throw new ApiError("rejected", res.status, detailOf(body), code, retryAfterOf(res.headers.get("Retry-After")));
   }
   throw new ApiError("failed", res.status, "", code);
+}
+
+/** Photos are made smaller in the browser to fit the host's upload limit (lib/shrink.ts); a file that can't be
+ *  shrunk and is too big gets the same "too big" error the backend would send. */
+async function shrunk(files: File[]): Promise<File[]> {
+  try {
+    return files.length === 1 ? [await fitForUpload(files[0])] : await fitAllForUpload(files);
+  } catch (err) {
+    if (err instanceof FileTooLargeError) throw new ApiError("rejected", 413, "", "too_large");
+    throw err;
+  }
 }
 
 /** Retry-After in whole seconds (the backend only sends that form). Anything else -> null. */
@@ -123,7 +139,7 @@ function detailOf(body: unknown): string {
 /** POST /api/bill/read. The file goes straight to the backend, which reads it in memory. */
 /** One photo/PDF, or several pages of the same document (read page by page and merged by the backend). */
 export async function readBill(input: File | File[]): Promise<BillReadData> {
-  const files = Array.isArray(input) ? input : [input];
+  const files = await shrunk(Array.isArray(input) ? input : [input]);
   const form = new FormData();
   if (files.length === 1) form.append("file", files[0], files[0].name);
   else files.forEach((f) => form.append("files", f, f.name));
@@ -207,7 +223,8 @@ function qualityOf(raw: unknown): ImageQuality {
 }
 
 /** POST /api/eob/read. The insurer statement is read in memory and is never saved. */
-export async function readEob(file: File): Promise<EobReadData> {
+export async function readEob(input: File): Promise<EobReadData> {
+  const [file] = await shrunk([input]);
   const form = new FormData();
   form.append("file", file, file.name);
   const data = await request<EobReadData>("/api/eob/read", { method: "POST", body: form }, READ_TIMEOUT_MS);
@@ -454,7 +471,8 @@ export function readPolicyUrl(url: string): Promise<PolicyReadData> {
 }
 
 /** POST /api/policy/read with an uploaded policy PDF. Read in memory on the backend, never saved. */
-export function readPolicyFile(file: File): Promise<PolicyReadData> {
+export async function readPolicyFile(input: File): Promise<PolicyReadData> {
+  const [file] = await shrunk([input]);
   const form = new FormData();
   form.append("file", file, file.name);
   return policyRequest(withSimulation("/api/policy/read", currentSimulation()), { method: "POST", body: form });

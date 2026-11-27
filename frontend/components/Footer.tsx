@@ -3,7 +3,7 @@
 import { useT } from "@/lib/i18n";
 
 const DOLLAR_FOR_URL = "https://dollarfor.org";
-const REPO_URL = "https://github.com/MarvinRidgeMT/BillBack";
+const REPO_URL = "https://github.com/MarvinRidgeMT/Global-AI-Builder-s-Challenge";
 
 /** Who made this, what we do with data (nothing), and where the numbers come from. */
 export function Footer() {

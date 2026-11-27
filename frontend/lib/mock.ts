@@ -13,7 +13,7 @@ export const MOCK_BILL_READ: BillReadData = {
     amount_due: { value: "$4,812.00", confidence: 0.99, note: "", normalized: 481200 },
     service_date: { value: "08/14/2026", confidence: 0.93, note: "", normalized: "2026-08-14" },
     account_number: {
-      value: "FAKE-88-20417",
+      value: "SAMPLE-88-20417",
       confidence: 0.71,
       note: "One digit is smudged in the photo.",
       normalized: null,
