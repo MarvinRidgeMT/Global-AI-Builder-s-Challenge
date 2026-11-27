@@ -78,6 +78,7 @@ def run_steps(offline: bool, runs: int) -> dict[str, Optional[str]]:
     errors["policy_bench"] = _step("policy reader vs regex baseline", _main_of("bench_policy_reader"), [])
     errors["households"] = _step("households end to end", _main_of("run_households"), [])
     errors["privacy_logs"] = _step("privacy: no patient values in logs (S5)", _main_of("privacy_logs"), [])
+    errors["chatbot"] = _step("chatbot vs BillBack (saved transcripts, re-scored)", _main_of("chatbot_vs_billback"), ["--offline"])
     if load_result("live_mode_check") is None:
         errors["live_mode"] = _step("live mode check", _main_of("live_mode_check"), [])
     errors["irs_coverage"] = _step("IRS Schedule H coverage (committed data)", _main_of("irs_coverage"), [])
