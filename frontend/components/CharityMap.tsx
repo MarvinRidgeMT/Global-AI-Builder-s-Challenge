@@ -155,7 +155,11 @@ export function CharityMap() {
                           className={`map-dot band-${band(h.free)}`}
                           aria-expanded={isOpen}
                           aria-controls={`${id}-${h.slug}`}
-                          aria-label={t("map.dot_label", { name: h.name, state, free: pct(h.free) })}
+                          aria-label={
+                            h.free === null
+                              ? t("map.dot_label_unknown", { name: h.name, state })
+                              : t("map.dot_label", { name: h.name, state, free: pct(h.free) })
+                          }
                           onClick={() => setOpen(h.slug)}
                           onMouseEnter={() => setOpen(h.slug)}
                           onFocus={() => setOpen(h.slug)}

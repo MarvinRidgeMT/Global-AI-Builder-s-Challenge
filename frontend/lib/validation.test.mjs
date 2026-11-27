@@ -61,10 +61,11 @@ test("policy links: http(s) only, scheme added when missing", () => {
   assert.deepEqual(checkPolicyUrl("not a link"), { ok: false, error: "not_web" });
 });
 
-test("policy files: PDFs up to 25 MB", () => {
+test("policy files: PDFs up to 4 MB (the host's upload limit)", () => {
   assert.equal(checkPolicyFile({ name: "fap.pdf", type: "application/pdf", size: 1000 }), "ok");
   assert.equal(checkPolicyFile({ name: "FAP.PDF", type: "", size: 1000 }), "ok");
   assert.equal(checkPolicyFile({ name: "bill.jpg", type: "image/jpeg", size: 1000 }), "not_pdf");
   assert.equal(checkPolicyFile({ name: "empty.pdf", type: "application/pdf", size: 0 }), "not_pdf");
-  assert.equal(checkPolicyFile({ name: "big.pdf", type: "application/pdf", size: 26 * 1024 * 1024 }), "too_large");
+  assert.equal(checkPolicyFile({ name: "big.pdf", type: "application/pdf", size: 5 * 1024 * 1024 }), "too_large");
+  assert.equal(checkPolicyFile({ name: "ok.pdf", type: "application/pdf", size: 3 * 1024 * 1024 }), "ok");
 });

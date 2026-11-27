@@ -5,7 +5,8 @@ export const MAX_HOUSEHOLD = 20; // the backend accepts 1-20
 export const MAX_INCOME = 10_000_000;
 export const MIN_LIMIT_PERCENT = 100;
 export const MAX_LIMIT_PERCENT = 600;
-export const MAX_POLICY_BYTES = 25 * 1024 * 1024;
+// The site runs on Vercel, which refuses uploads over 4.5 MB before BillBack sees them (lib/shrink.ts).
+export const MAX_POLICY_BYTES = 4 * 1024 * 1024;
 
 export type Checked<E extends string> = { ok: true; value: number } | { ok: false; error: E };
 
@@ -81,7 +82,7 @@ export function checkPolicyUrl(raw: string): { ok: true; value: string } | { ok:
   }
 }
 
-/** A policy upload must be a PDF of at most 25 MB. */
+/** A policy upload must be a PDF of at most 4 MB (the host's upload limit). */
 export function checkPolicyFile(file: { name: string; type: string; size: number }): "ok" | "not_pdf" | "too_large" {
   const pdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
   if (!pdf || file.size === 0) return "not_pdf";

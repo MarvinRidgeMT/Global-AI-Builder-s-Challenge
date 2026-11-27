@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { Stamp } from "@/components/hero/Stamp";
 import { Glossary } from "@/components/accessibility/Glossary";
@@ -15,6 +15,7 @@ import { MOCK_ELIGIBILITY_DEFAULT } from "@/lib/mock";
 import {
   CONFIRM_THRESHOLD,
   type ConfirmedBill,
+  type DiscountTier,
   type EobDocument,
   type EligibilityData,
   type EligibilityStatus,
@@ -408,11 +409,7 @@ function Verdict({
         </div>
       </div>
 
-      {data.status === "likely_discounted" && data.tier?.description && (
-        <p className="mt-3 mb-0" lang="en">
-          {data.tier.description}
-        </p>
-      )}
+      {data.status === "likely_discounted" && data.tier && tierLine(data.tier, lang, t)}
 
       <div className="quote-box">
         <p className="lead">{lead}</p>
@@ -596,5 +593,24 @@ function Verdict({
 
       {helpLine}
     </>
+  );
+}
+
+/** The discount tier in the patient's language. The policy reader writes `description` in English, so other
+ *  languages get a sentence built from the tier's numbers, or nothing when the numbers aren't all there. */
+function tierLine(tier: DiscountTier, lang: string, t: Translate): ReactNode {
+  if (lang === "en") {
+    return tier.description ? (
+      <p className="mt-3 mb-0" lang="en">
+        {tier.description}
+      </p>
+    ) : null;
+  }
+  const { discount_type: kind, value, fpl_min_percent: min, fpl_max_percent: max } = tier;
+  if (kind !== "percent_off" || value === null || min === null || max === null) return null;
+  return (
+    <p className="mt-3 mb-0">
+      {t("result.tier_percent_off", { value: Math.round(value), min: Math.round(min), max: Math.round(max) })}
+    </p>
   );
 }

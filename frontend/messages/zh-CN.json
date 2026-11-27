@@ -20,7 +20,7 @@
   "upload.title": "添加您的账单",
   "upload.sub": "照片或 PDF 均可。我们不会保存您的账单。",
   "upload.drop": "将账单拖到这里",
-  "upload.formats": "JPG、PNG、HEIC 或 PDF，最大 15 MB",
+  "upload.formats": "JPG、PNG、HEIC 或 PDF，最大 4 MB",
   "upload.choose": "选择文件",
   "upload.sample": "试用示例账单",
   "upload.manual": "改为手动输入",
