@@ -751,5 +751,20 @@
   "notlisted.call_hospital": "Call {hospital} ({city}) at {phone}. Ask for the “financial assistance policy” and the “plain language summary”.",
   "map.coverage": "Policies read: {policies} (covering {covered} hospitals) · Hospitals you can search: {searchable}",
   "map.coverage_estimates": "Estimates from IRS tax filings: {estimates}",
-  "map.coverage_source": "Hospital list: CMS Hospital General Information, released {date}."
+  "map.coverage_source": "Hospital list: CMS Hospital General Information, released {date}.",
+  "hospital.status_estimate": "Estimate (IRS filing)",
+  "notlisted.estimate_title": "There's an estimate from this hospital's tax filing",
+  "notlisted.estimate_body": "Estimate from {org}'s {year} IRS tax filing: free care up to {free}% of the poverty line. Hospitals can change their policy, so ask for the current one.",
+  "notlisted.estimate_text_only": "{org}'s IRS tax filing describes its limits in words, not a number. See the filing, or get the policy below.",
+  "notlisted.estimate_org_level": "This hospital's own line in the filing was blank, so this is the whole organization's answer.",
+  "notlisted.estimate_filing_link": "See the tax filing",
+  "notlisted.estimate_use": "Use this estimate",
+  "live.irs_title": "An estimate from the tax filing",
+  "live.irs_note_title": "This is an estimate, not the hospital's policy",
+  "live.irs_note": "Estimate from {org}'s {year} IRS tax filing: free care up to {free}% of the poverty line. Hospitals can change their policy, so ask for the current one. The filing doesn't list savings or residency rules.",
+  "live.from_irs_filing": "From the hospital's IRS tax filing (Form 990, Schedule H)",
+  "result.quote_lead_irs": "From {hospital}'s IRS tax filing (an estimate, not its policy):",
+  "result.irs_note": "This is an estimate from the hospital's IRS tax filing, not its policy. Ask the billing office for the current policy.",
+  "evidence.policy.title_irs": "What {hospital}'s IRS tax filing says",
+  "notlisted.estimate_mixed_level": "Part of this estimate is the whole organization's answer, because the hospital's own line in the filing was blank for it."
 }

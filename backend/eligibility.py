@@ -335,6 +335,15 @@ def _plain_missing(fact: str) -> str:
 
 
 def _caveats(rules: PolicyRules, result: EligibilityResult) -> list[str]:
+    from backend import irs_estimate_policy
+
+    if irs_estimate_policy.is_estimate(rules):
+        # An estimate from the IRS filing: its own warnings say what it is and what wasn't checked.
+        notes = list(rules.warnings)
+        missing = sorted({_plain_missing(m) for m in result.missing_facts})
+        if missing:
+            notes.append("We still need to know: " + "; ".join(missing) + ".")
+        return notes
     notes = []
     if rules.residency.evidence.status != "not_stated" and rules.residency.required:
         notes.append(f"You may need to live in: {rules.residency.area or 'the hospital area'}.")

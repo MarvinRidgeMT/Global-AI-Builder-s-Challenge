@@ -116,7 +116,8 @@ function Found({ data, fallbackName, fallbackState, onContinue, onBack, policyUr
   const t = useT();
   const id = useId();
   const manual = data.source === "manual";
-  const shown = manual ? MANUAL_FIELDS : GROUNDED_FIELDS;
+  const irs = data.source === "irs_filing";
+  const shown = manual || irs ? MANUAL_FIELDS : GROUNDED_FIELDS;
   const toCheck = shown.filter((n) => data.grounded[n].needs_checking);
   const knownState = data.state ?? checkState(fallbackState ?? "");
   const [stateInput, setStateInput] = useState("");
@@ -134,14 +135,22 @@ function Found({ data, fallbackName, fallbackState, onContinue, onBack, policyUr
     onContinue({ slug: data.slug, name: data.hospital_name || fallbackName, state });
   }
 
+  const est = data.estimate;
   const note =
     data.source === "live"
       ? { title: t("live.read_now_title"), body: t("live.read_now_body") }
-      : { title: undefined, body: t(manual ? "live.manual_note" : "live.curated_note") };
+      : irs
+        ? {
+            title: t("live.irs_note_title"),
+            body: t("live.irs_note", { org: est?.orgName || data.hospital_name, year: est?.taxYear ?? "", free: est?.free ?? "" }),
+          }
+        : { title: undefined, body: t(manual ? "live.manual_note" : "live.curated_note") };
 
   return (
     <>
-      <StepHeading key="found">{manual ? t("live.manual_title") : t("live.found_title")}</StepHeading>
+      <StepHeading key="found">
+        {irs ? t("live.irs_title") : manual ? t("live.manual_title") : t("live.found_title")}
+      </StepHeading>
       <p className="sub">
         <strong>{data.hospital_name || fallbackName}</strong>
         {data.source === "live" && data.seconds > 0 && <> · {t("live.seconds", { seconds: data.seconds.toFixed(1) })}</>}
@@ -149,6 +158,16 @@ function Found({ data, fallbackName, fallbackState, onContinue, onBack, policyUr
       <SavedResultsBadge provenance={data.provenance} />
       <StatusBanner variant="info" title={note.title}>
         <p>{note.body}</p>
+        {irs && est?.valueLevel === "organization" && <p>{t("notlisted.estimate_org_level")}</p>}
+        {irs && est?.valueLevel === "mixed" && <p>{t("notlisted.estimate_mixed_level")}</p>}
+        {irs && est?.filingUrl && (
+          <p>
+            <a className="text-link" href={est.filingUrl} target="_blank" rel="noopener noreferrer">
+              {t("notlisted.estimate_filing_link")}
+              <span className="sr-only"> {t("result.new_tab")}</span>
+            </a>
+          </p>
+        )}
       </StatusBanner>
       <InjectionWarning scan={data.injection} kind="policy" />
       {toCheck.length > 0 && (
@@ -165,7 +184,7 @@ function Found({ data, fallbackName, fallbackState, onContinue, onBack, policyUr
           <GroundedRows data={data} shown={shown} manual={manual} />
         </LiveReview>
       ) : (
-        <GroundedRows data={data} shown={shown} manual={manual} />
+        <GroundedRows data={data} shown={shown} manual={manual} irs={irs} />
       )}
 
       {!knownState && (
@@ -204,18 +223,29 @@ function Found({ data, fallbackName, fallbackState, onContinue, onBack, policyUr
   );
 }
 
-export function GroundedRows({ data, shown, manual }: { data: PolicyReadData; shown: readonly GroundedName[]; manual: boolean }) {
+export function GroundedRows({ data, shown, manual, irs = false }: {
+  data: PolicyReadData;
+  shown: readonly GroundedName[];
+  manual: boolean;
+  /** Values from the hospital's IRS filing (an estimate): show the filing line, no AI confidence. */
+  irs?: boolean;
+}) {
   return (
     <div className="grounded">
       {shown.map((name) => (
-        <GroundedRow key={name} name={name} field={data.grounded[name]} manual={manual} />
+        <GroundedRow key={name} name={name} field={data.grounded[name]} manual={manual} irs={irs} />
       ))}
     </div>
   );
 }
 
 /** One policy fact: in plain words, the sentence it came from (with its page), and whether to check it. */
-function GroundedRow({ name, field, manual }: { name: GroundedName; field: GroundedField; manual: boolean }) {
+function GroundedRow({ name, field, manual, irs = false }: {
+  name: GroundedName;
+  field: GroundedField;
+  manual: boolean;
+  irs?: boolean;
+}) {
   const t = useT();
   const id = useId();
   const described = describeGrounded(name, field.value, field.status);
@@ -235,6 +265,7 @@ function GroundedRow({ name, field, manual }: { name: GroundedName; field: Groun
           </span>
         ) : (
           !manual &&
+          !irs &&
           quote && (
             <span className="badge" data-tone="ok">
               <CircleCheck size={14} aria-hidden="true" />
@@ -245,10 +276,15 @@ function GroundedRow({ name, field, manual }: { name: GroundedName; field: Groun
       </div>
       <p className="g-value">
         {t(described.key, described.vars)}
-        {!manual && <span className="chip g-sure">{t("reading.sure", { pct: confidencePercent(field.confidence) })}</span>}
+        {!manual && !irs && <span className="chip g-sure">{t("reading.sure", { pct: confidencePercent(field.confidence) })}</span>}
       </p>
       {manual ? (
         <p className="g-source">{t("live.you_entered")}</p>
+      ) : irs && quote ? (
+        <figure className="g-quote">
+          <figcaption>{t("live.from_irs_filing")}</figcaption>
+          <blockquote lang="en">{quote}</blockquote>
+        </figure>
       ) : quote ? (
         <figure className="g-quote">
           <figcaption>

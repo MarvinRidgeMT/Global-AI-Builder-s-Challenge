@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { AccessibilityProvider } from "@/lib/accessibility";
 import type { BatchRow } from "@/lib/batch";
-import { checkEligibility, manualPolicy, readBill, readEob, readPolicyFile, readPolicyUrl } from "@/lib/api";
+import { checkEligibility, manualPolicy, readBill, readEob, readPolicyFile, readPolicyUrl, estimatePolicy } from "@/lib/api";
 import type { LiveAction } from "@/lib/errors";
 import { useLiveMode } from "@/lib/hospitals";
 import { I18nProvider, useI18n, type MessageKey } from "@/lib/i18n";
@@ -34,6 +34,7 @@ import {
   type ManualInitial,
   type PolicyReadData,
 } from "@/lib/types";
+import { setCmsPick } from "@/lib/cmsPick";
 import { nextNotListedDraft } from "@/lib/notListedDraft";
 import { stateFromAddress } from "@/lib/validation";
 import type { Benefits } from "./BenefitsQuestion";
@@ -85,6 +86,7 @@ const EMPTY_FIELDS = Object.fromEntries(FIELD_NAMES.map((n) => [n, ""])) as Reco
 function readPolicy(input: PolicyInput): Promise<PolicyReadData> {
   if (input.kind === "url") return readPolicyUrl(input.url);
   if (input.kind === "file") return readPolicyFile(input.file);
+  if (input.kind === "estimate") return estimatePolicy(input.body);
   return manualPolicy(input.body);
 }
 
@@ -344,6 +346,7 @@ function FlowInner() {
     setManualInitial(null);
     setPendingFields(null);
     setNotListedDraft(emptyDraft("", null));
+    setCmsPick(null);
     setNotListedFocus(null);
     setPolicyJob(null);
     setPolicyInjection(null);

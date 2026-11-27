@@ -1,6 +1,6 @@
 import { currentSimulation, withSimulation } from "./demoTriggers";
 import { isDecision } from "./decisionRecord";
-import { asCmsFacility, type CmsFacility } from "./cmsPick";
+import { asCmsFacility, asEstimate, type CmsFacility } from "./cmsPick";
 import { parseTriage } from "./triage";
 import { sentence } from "./format";
 import { attachProvenance, provenanceOf } from "./provenance";
@@ -366,6 +366,11 @@ export function isSessionPolicy(slug: string): boolean {
   return slug.startsWith("live-");
 }
 
+/** Limits built from the hospital's IRS filing (Schedule H), not read from its policy. */
+export function isIrsEstimate(slug: string): boolean {
+  return slug.startsWith("live-irs-");
+}
+
 /** Public filing context only. A missing match is expected and is not an error. */
 export async function getScheduleHCrosscheck(hospitalSlug: string): Promise<ScheduleHCrosscheck | null> {
   try {
@@ -476,6 +481,20 @@ export function manualPolicy(body: ManualPolicyRequest): Promise<PolicyReadData>
   });
 }
 
+/** Only the CMS id: the server takes the hospital's name and state from the CMS record. */
+export interface EstimatePolicyRequest {
+  ccn: string;
+}
+
+/** POST /api/policy/estimate: rules from the hospital's IRS filing (an estimate; off unless IRS_ESTIMATES=1). */
+export function estimatePolicy(body: EstimatePolicyRequest): Promise<PolicyReadData> {
+  return policyRequest("/api/policy/estimate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
 async function policyRequest(path: string, init: RequestInit): Promise<PolicyReadData> {
   const data = await request<PolicyReadData>(path, init, POLICY_TIMEOUT_MS);
   if (!data || typeof data.slug !== "string" || !data.slug) throw new ApiError("failed", 200);
@@ -486,7 +505,8 @@ async function policyRequest(path: string, init: RequestInit): Promise<PolicyRea
   ) as Grounded;
   return {
     slug: data.slug,
-    source: data.source === "curated" || data.source === "manual" ? data.source : "live",
+    source: data.source === "curated" || data.source === "manual" || data.source === "irs_filing" ? data.source : "live",
+    estimate: data.source === "irs_filing" ? asEstimate((data as { estimate?: unknown }).estimate) : null,
     hospital_name: typeof data.hospital_name === "string" ? data.hospital_name : "",
     state: typeof data.state === "string" && /^[A-Za-z]{2}$/.test(data.state) ? data.state.toUpperCase() : null,
     grounded,
@@ -515,9 +535,9 @@ function groundedField(raw: unknown): GroundedField {
 
 export interface HospitalHit extends Hospital {
   city: string | null;
-  /** From the national CMS list: "policy" = a policy we read covers it; "none" = no policy yet. Absent for the
-   *  curated list (always "policy"). */
-  status?: "policy" | "none";
+  /** From the national CMS list: "policy" = a policy we read covers it; "estimate" = no policy read, but the
+   *  hospital reported its limits to the IRS; "none" = no policy yet. Absent for the curated list ("policy"). */
+  status?: "policy" | "estimate" | "none";
   /** Set for national-list hospitals: the facility, with its phone number for the "not listed" screen. */
   cms?: CmsFacility;
 }
@@ -545,7 +565,7 @@ export async function searchHospitals(q: string, signal?: AbortSignal): Promise<
       name: r.name,
       state: typeof r.state === "string" ? r.state : "",
       city: typeof r.city === "string" ? r.city : null,
-      status: r.status === "none" ? "none" : "policy",
+      status: r.status === "none" || r.status === "estimate" ? r.status : "policy",
       ...(cms ? { cms } : {}),
     });
   }

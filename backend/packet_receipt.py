@@ -39,6 +39,12 @@ TEXT: dict[str, dict[str, str]] = {
         "fpl": "Poverty guidelines",
         "fpl_value": "{year} HHS",
         "typed": "limits typed in by you",
+        "intro_irs": ("No AI was used for these limits: they are the hospital's own answers on its IRS tax filing, an "
+                      "estimate, not its current policy. Plain code compared your answers with them."),
+        "irs_source": "Source (estimate)",
+        "irs_value": "IRS tax filing (Form 990, Schedule H): {url}",
+        "reader_irs": "none (numbers from the tax filing)",
+        "qr_irs": "Scan to open the tax filing",
         "qr": "Scan to open the policy",
         "full_hash": "Full hashes are in this PDF's properties (keywords).",
         "lt_incl": "at or below", "lt_excl": "below",
@@ -66,6 +72,13 @@ TEXT: dict[str, dict[str, str]] = {
         "fpl": "Guías de pobreza",
         "fpl_value": "HHS {year}",
         "typed": "límites escritos por usted",
+        "intro_irs": ("No se usó IA para estos límites: son las respuestas del propio hospital en su declaración de "
+                      "impuestos al IRS, una estimación, no su política actual. Un programa común comparó sus "
+                      "respuestas con ellos."),
+        "irs_source": "Fuente (estimación)",
+        "irs_value": "Declaración de impuestos al IRS (Formulario 990, Anexo H): {url}",
+        "reader_irs": "ninguno (números de la declaración de impuestos)",
+        "qr_irs": "Escanee para abrir la declaración de impuestos",
         "qr": "Escanee para abrir la política",
         "full_hash": "Los hashes completos están en las propiedades de este PDF (palabras clave).",
         "lt_incl": "igual o menor que", "lt_excl": "menor que",
@@ -94,18 +107,20 @@ class Receipt:
     reader_model: Optional[str]
     fpl_year: int
     manual: bool = False  # the patient typed the limits (no policy file)
+    irs: bool = False  # limits from the hospital's IRS filing (an estimate; no policy file, no AI)
 
     @classmethod
-    def from_decision(cls, record: dict[str, Any], manual: bool = False) -> "Receipt":
+    def from_decision(cls, record: dict[str, Any], manual: bool = False, irs: bool = False) -> "Receipt":
         policy, versions = record["policy"], record["versions"]
         return cls(rule=record["rule"], status=record["status"], source_url=policy["source_url"],
                    retrieved_at=policy["retrieved_at"], policy_sha256=policy["sha256"],
                    rules_sha256=policy["rules_sha256"], engine_version=versions["engine_version"],
-                   reader_model=versions["reader_model"], fpl_year=versions["fpl_year"], manual=manual)
+                   reader_model=versions["reader_model"], fpl_year=versions["fpl_year"], manual=manual, irs=irs)
 
     def keywords(self) -> str:
         """PDF metadata: full hashes and versions, machine-readable."""
-        parts = ["billback-decision", f"policy-sha256={self.policy_sha256 or 'none'}",
+        policy_hash = None if self.irs else self.policy_sha256  # an estimate has no policy file
+        parts = ["billback-decision", f"policy-sha256={policy_hash or 'none'}",
                  f"rules-sha256={self.rules_sha256}", f"engine={self.engine_version}", f"fpl={self.fpl_year}"]
         return " ".join(parts)
 
@@ -149,6 +164,8 @@ def receipt_flowables(receipt: Receipt, lang: Lang, styles: dict[str, ParagraphS
     rows = [_row(tx["rule"], rule_sentence(receipt.rule, receipt.status, lang), styles)]
     if receipt.manual:
         rows.append(_row(tx["policy"], tx["typed"], styles))
+    elif receipt.irs:
+        rows.append(_row(tx["irs_source"], tx["irs_value"].format(url=receipt.source_url or "-"), styles))
     else:
         rows.append(_row(tx["policy"], receipt.source_url or "-", styles))
         if receipt.retrieved_at:
@@ -158,7 +175,7 @@ def receipt_flowables(receipt: Receipt, lang: Lang, styles: dict[str, ParagraphS
     rows += [
         _row(tx["rules_hash"], receipt.rules_sha256[:12], styles),
         _row(tx["engine"], receipt.engine_version, styles),
-        _row(tx["reader"], receipt.reader_model or tx["reader_none"], styles),
+        _row(tx["reader"], tx["reader_irs"] if receipt.irs else (receipt.reader_model or tx["reader_none"]), styles),
         _row(tx["fpl"], tx["fpl_value"].format(year=receipt.fpl_year), styles),
     ]
     table = Table(rows, colWidths=[1.75 * inch, 3.35 * inch])
@@ -170,7 +187,7 @@ def receipt_flowables(receipt: Receipt, lang: Lang, styles: dict[str, ParagraphS
     ]))
     url = receipt.source_url if receipt.source_url and not receipt.manual else None
     if url and len(url) <= MAX_QR_URL_CHARS:
-        qr_cell = [qr_drawing(url), Paragraph(escape(tx["qr"]), styles["small"])]
+        qr_cell = [qr_drawing(url), Paragraph(escape(tx["qr_irs" if receipt.irs else "qr"]), styles["small"])]
         body: Flowable = Table([[table, qr_cell]], colWidths=[5.15 * inch, 1.35 * inch])
         body.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
     else:
@@ -178,7 +195,7 @@ def receipt_flowables(receipt: Receipt, lang: Lang, styles: dict[str, ParagraphS
     return [KeepTogether([
         Spacer(1, 12),
         Paragraph(escape(tx["title"]), styles["h2"]),
-        Paragraph(escape(tx["intro"]), styles["small"]),
+        Paragraph(escape(tx["intro_irs" if receipt.irs else "intro"]), styles["small"]),
         body,
         Paragraph(escape(tx["full_hash"]), styles["small"]),
     ])]

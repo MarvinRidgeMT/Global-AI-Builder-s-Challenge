@@ -6,7 +6,7 @@ import { Stamp } from "@/components/hero/Stamp";
 import { Glossary } from "@/components/accessibility/Glossary";
 import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
-import { ApiError, DEMO_MODE, downloadPacket, isSessionPolicy } from "@/lib/api";
+import { ApiError, DEMO_MODE, downloadPacket, isIrsEstimate, isSessionPolicy } from "@/lib/api";
 import { apiErrorText, asApiError } from "@/lib/errorText";
 import { useI18n, useT, type MessageKey, type Translate } from "@/lib/i18n";
 import { EASE_OUT, SNAPPY_SETTLE_MS } from "@/lib/motion";
@@ -288,6 +288,7 @@ function Verdict({
   const [lastKind, setLastKind] = useState<"application" | "appeal">("application");
   // Read during this visit (link, PDF or typed limits): no stored page image to show, and nothing kept.
   const sessionPolicy = isSessionPolicy(bill.hospital.slug);
+  const irsEstimate = isIrsEstimate(bill.hospital.slug);
 
   const free = data.status === "likely_free";
   // "$0" finale: the mini bill flips, the amount is struck through, the stamp lands and the scraps burst. Once.
@@ -307,8 +308,9 @@ function Verdict({
     evidence.verified === false || evidence.status !== "stated" || evidence.confidence < CONFIRM_THRESHOLD;
   const policyUrl = safeUrl(data.source_url);
   const hospitalName = data.hospital_name || bill.hospital.name;
-  const lead =
-    typeof evidence.page === "number"
+  const lead = irsEstimate
+    ? t("result.quote_lead_irs", { hospital: hospitalName })
+    : typeof evidence.page === "number"
       ? t("result.quote_lead_page", { hospital: hospitalName, page: evidence.page })
       : t("result.quote_lead", { hospital: hospitalName });
 
@@ -436,7 +438,7 @@ function Verdict({
             {quote && doubleCheck && <>{t("result.double_check")} </>}
             {policyUrl && (
               <a className="text-link policy-link" href={policyUrl} target="_blank" rel="noopener noreferrer">
-                {t("result.read_policy")}
+                {t(irsEstimate ? "notlisted.estimate_filing_link" : "result.read_policy")}
                 <span className="sr-only"> {t("result.new_tab")}</span>
               </a>
             )}
@@ -444,7 +446,9 @@ function Verdict({
         )}
       </div>
 
-      {sessionPolicy && !sample && <p className="result-live-note">{t("result.live_note")}</p>}
+      {sessionPolicy && !sample && (
+        <p className="result-live-note">{t(irsEstimate ? "result.irs_note" : "result.live_note")}</p>
+      )}
 
       {quote && typeof evidence.page === "number" && !sample && !sessionPolicy && (
         <PolicyReceipt

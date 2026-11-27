@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { CircleCheck, TriangleAlert, UserCheck } from "lucide-react";
 import { StatusBanner } from "@/components/ui/StatusBanner";
+import { isIrsEstimate } from "@/lib/api";
 import { ruleSentence } from "@/lib/decisionRecord";
 import { getPolicyPage, type PolicyPage } from "@/lib/extras";
 import { useI18n, type MessageKey, type Translate } from "@/lib/i18n";
@@ -122,7 +123,7 @@ export function EvidenceMap({
         </Step>
 
         <Step
-          title={t("evidence.policy.title", { hospital })}
+          title={t(isIrsEstimate(bill.hospital.slug) ? "evidence.policy.title_irs" : "evidence.policy.title", { hospital })}
           summary={quote ? `“${preview(quote)}”` : t("result.no_quote")}
           summaryLang="en"
           checkedBy={policyCheckedBy}

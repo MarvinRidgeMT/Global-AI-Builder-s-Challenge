@@ -57,7 +57,7 @@ CLASSIFIED: dict[str, tuple[str, str, str, bool, str]] = {
     "CITATIONS_BUDGET_USD": ("unset", "unset", "optional", False, "local eval script only (eval/citations_check), default 5"),
     "CHATBOT_EVAL_BUDGET_USD": ("unset", "unset", "optional", False, "local eval script only (eval/chatbot_vs_billback), default 5"),
     "OCR_SECOND_OPINION": ("unset", "unset", "optional", False, "needs the tesseract binary: off on Vercel"),
-    "IRS_ESTIMATES": ("decide", "optional", "optional", False, "PR #32 only: IRS-filing estimate endpoint (see RELEASE.md §5)"),
+    "IRS_ESTIMATES": ("decide", "optional", "optional", False, "PR #53: IRS-filing estimate for hospitals with no read policy; 1 only after B's OK"),
     "BACKEND_URL": ("set", "set", "optional", False, "front-end project; baked in at build time"),
     "NEXT_PUBLIC_DEMO_MODE": ("decide", "optional", "optional", False, "front end; 1 = labeled sample if the API is down"),
     "NEXT_PUBLIC_SHOW_STATES": ("unset", "optional", "optional", False, "front end; must be unset in production"),

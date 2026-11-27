@@ -4,8 +4,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { FileUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
-import type { ManualPolicyRequest } from "@/lib/api";
-import { lookupCms, type CmsFacility } from "@/lib/cmsPick";
+import type { EstimatePolicyRequest, ManualPolicyRequest } from "@/lib/api";
+import { useIrsEstimates } from "@/lib/hospitals";
+import { cmsPicked, lookupCms, type CmsFacility } from "@/lib/cmsPick";
 import { useT, type MessageKey } from "@/lib/i18n";
 import {
   checkLimit,
@@ -23,7 +24,8 @@ const PDF_ACCEPT = ".pdf,application/pdf";
 export type PolicyInput =
   | { kind: "url"; url: string }
   | { kind: "file"; file: File }
-  | { kind: "manual"; body: ManualPolicyRequest };
+  | { kind: "manual"; body: ManualPolicyRequest }
+  | { kind: "estimate"; body: EstimatePolicyRequest };
 
 /** What was typed on this screen, so coming back after a failure shows it again. */
 export interface NotListedDraft {
@@ -67,8 +69,10 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
   const [url, setUrl] = useState(draft.url);
   const [urlError, setUrlError] = useState<MessageKey | null>(null);
   const [fileError, setFileError] = useState<MessageKey | null>(null);
-  const [hospital, setHospital] = useState(draft.hospital);
-  const [state, setState] = useState(draft.state);
+  // The bill's hospital box can be empty when the patient picked the hospital from the search: use that pick.
+  const pickedOnly = draft.hospital.trim() ? null : cmsPicked();
+  const [hospital, setHospital] = useState(draft.hospital || pickedOnly?.name || "");
+  const [state, setState] = useState(draft.state || pickedOnly?.state || "");
   const [free, setFree] = useState(draft.free);
   const [discount, setDiscount] = useState(draft.discount);
   const [tried, setTried] = useState(revealErrors);
@@ -80,11 +84,12 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
   const name = hospital.trim();
   // The hospital's own phone number from the national CMS list, when we can tell which hospital it is.
   const [facility, setFacility] = useState<CmsFacility | null>(null);
-  const lookupName = draft.hospital.trim();
-  const lookupState = draft.state.trim();
+  const estimatesOn = useIrsEstimates();
+  const lookupName = (draft.hospital || pickedOnly?.name || "").trim();
+  const lookupState = (draft.state || pickedOnly?.state || "").trim();
   useEffect(() => {
     let live = true;
-    lookupCms(lookupName, lookupState).then((f) => live && setFacility(f && f.phone ? f : null));
+    lookupCms(lookupName, lookupState).then((f) => live && setFacility(f));
     return () => {
       live = false;
     };
@@ -172,6 +177,47 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
         <p>{t("notlisted.banner_body")}</p>
       </StatusBanner>
 
+      {estimatesOn && facility?.estimate && (
+        <StatusBanner
+          variant="info"
+          title={t("notlisted.estimate_title")}
+          actions={
+            facility.estimate.usable ? (
+              <Button
+                onClick={() =>
+                  onRead(
+                    { kind: "estimate", body: { ccn: facility.ccn } },
+                    current(),
+                  )
+                }
+              >
+                {t("notlisted.estimate_use")}
+              </Button>
+            ) : undefined
+          }
+        >
+          <p>
+            {facility.estimate.usable
+              ? t("notlisted.estimate_body", {
+                  org: facility.estimate.orgName || facility.name,
+                  year: facility.estimate.taxYear,
+                  free: facility.estimate.free ?? "",
+                })
+              : t("notlisted.estimate_text_only", { org: facility.estimate.orgName || facility.name })}
+          </p>
+          {facility.estimate.valueLevel === "organization" && <p>{t("notlisted.estimate_org_level")}</p>}
+          {facility.estimate.valueLevel === "mixed" && <p>{t("notlisted.estimate_mixed_level")}</p>}
+          {facility.estimate.filingUrl && (
+            <p>
+              <a className="text-link" href={facility.estimate.filingUrl} target="_blank" rel="noopener noreferrer">
+                {t("notlisted.estimate_filing_link")}
+                <span className="sr-only"> {t("result.new_tab")}</span>
+              </a>
+            </p>
+          )}
+        </StatusBanner>
+      )}
+
       <ol className="paths">
         <li>
           <h2>{t("notlisted.step1_title")}</h2>
@@ -241,7 +287,7 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
             <li>{t("notlisted.find_search", { hospital: name || t("notlisted.your_hospital") })}</li>
             <li>{t("notlisted.find_billing")}</li>
             <li>
-              {facility
+              {facility?.phone
                 ? t("notlisted.call_hospital", { hospital: facility.name, city: facility.city, phone: facility.phone })
                 : t("notlisted.find_call")}
             </li>

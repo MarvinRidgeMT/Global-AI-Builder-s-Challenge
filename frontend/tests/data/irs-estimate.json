@@ -1,0 +1,423 @@
+{
+ "search": {
+  "success": true,
+  "data": [
+   {
+    "ccn": "020024",
+    "name": "Central Peninsula General Hospital",
+    "cms_name": "CENTRAL PENINSULA GENERAL HOSPITAL",
+    "city": "Soldotna",
+    "state": "AK",
+    "zip": "99669",
+    "phone": "(907) 714-4404",
+    "hospital_type": "Acute Care Hospitals",
+    "ownership": "Voluntary non-profit - Other",
+    "nonprofit": true,
+    "slug": null,
+    "status": "estimate",
+    "link_evidence": null,
+    "estimate": {
+     "free_care_fpl_percent": 200,
+     "discounted_care_fpl_percent": 300,
+     "other_text": null,
+     "value_level": "facility",
+     "tax_year": "2024",
+     "org_name": "CENTRAL PENINSULA GENERAL HOSPITAL INC",
+     "filing_url": "https://projects.propublica.org/nonprofits/full_text/202621319349302987/IRS990ScheduleH",
+     "usable": true
+    },
+    "score": 100.0,
+    "source": "cms"
+   }
+  ],
+  "error": null
+ },
+ "estimate": {
+  "success": true,
+  "data": {
+   "slug": "live-irs-7eccbdae1f517446",
+   "source": "irs_filing",
+   "hospital_name": "Central Peninsula General Hospital",
+   "state": "AK",
+   "rules": {
+    "schema_version": "1.0",
+    "hospital_name": "Central Peninsula General Hospital",
+    "hospital_state": "AK",
+    "source": {
+     "url": "https://projects.propublica.org/nonprofits/full_text/202621319349302987/IRS990ScheduleH",
+     "sha256": "7eccbdae1f5174464a83d2370d2119282b12e6d242b2badbd2f0457072ac0e39",
+     "retrieved_at": "2026-11-24",
+     "page_count": 0
+    },
+    "policy_effective_date": null,
+    "free_care": {
+     "fpl_max_percent": 200.0,
+     "evidence": {
+      "quote": "IRS Form 990 Schedule H, tax year 2024 (Part V line 13): free care up to 200% of the Federal Poverty Guidelines",
+      "page": null,
+      "confidence": 0.9,
+      "status": "stated",
+      "verified": null
+     }
+    },
+    "discount": {
+     "fpl_max_percent": 300.0,
+     "tiers": [
+      {
+       "fpl_min_percent": 200.0,
+       "fpl_max_percent": 300.0,
+       "discount_type": "other",
+       "value": null,
+       "description": "Discount amount not in the tax filing; the hospital will tell you"
+      }
+     ],
+     "evidence": {
+      "quote": "IRS Form 990 Schedule H, tax year 2024 (Part V line 13): discounted care up to 300% of the Federal Poverty Guidelines",
+      "page": null,
+      "confidence": 0.9,
+      "status": "stated",
+      "verified": null
+     }
+    },
+    "asset_test": {
+     "applies": null,
+     "details": null,
+     "evidence": {
+      "quote": "",
+      "page": null,
+      "confidence": 0.9,
+      "status": "not_stated",
+      "verified": null
+     }
+    },
+    "residency": {
+     "required": null,
+     "area": null,
+     "evidence": {
+      "quote": "",
+      "page": null,
+      "confidence": 0.9,
+      "status": "not_stated",
+      "verified": null
+     }
+    },
+    "application_window": {
+     "days": null,
+     "counted_from": null,
+     "evidence": {
+      "quote": "",
+      "page": null,
+      "confidence": 0.9,
+      "status": "not_stated",
+      "verified": null
+     }
+    },
+    "income_basis": "fpl_percent",
+    "uses_income_table": false,
+    "insured_patients_eligible": null,
+    "presumptive_eligibility": null,
+    "how_to_apply": null,
+    "needs_human_review": true,
+    "review_fields": [
+     "application_window"
+    ],
+    "warnings": [
+     "Estimate from CENTRAL PENINSULA GENERAL HOSPITAL INC's 2024 IRS tax filing: free care up to 200% of the poverty line. Hospitals can change their policy, so ask for the current one.",
+     "Savings (assets) and residency rules are unknown: the tax filing doesn't list them."
+    ]
+   },
+   "grounded": {
+    "free_care": {
+     "value": 200.0,
+     "source_quote": "IRS Form 990 Schedule H, tax year 2024 (Part V line 13): free care up to 200% of the Federal Poverty Guidelines",
+     "page": null,
+     "confidence": 0.9,
+     "status": "stated",
+     "verified": null,
+     "needs_checking": false,
+     "problems": [],
+     "sanity_messages": []
+    },
+    "discount": {
+     "value": {
+      "fpl_max_percent": 300.0,
+      "tiers": [
+       {
+        "fpl_min_percent": 200.0,
+        "fpl_max_percent": 300.0,
+        "discount_type": "other",
+        "value": null,
+        "description": "Discount amount not in the tax filing; the hospital will tell you"
+       }
+      ]
+     },
+     "source_quote": "IRS Form 990 Schedule H, tax year 2024 (Part V line 13): discounted care up to 300% of the Federal Poverty Guidelines",
+     "page": null,
+     "confidence": 0.9,
+     "status": "stated",
+     "verified": null,
+     "needs_checking": false,
+     "problems": [],
+     "sanity_messages": []
+    },
+    "asset_test": {
+     "value": {
+      "applies": null,
+      "details": null
+     },
+     "source_quote": "",
+     "page": null,
+     "confidence": 0.9,
+     "status": "not_stated",
+     "verified": null,
+     "needs_checking": false,
+     "problems": [],
+     "sanity_messages": []
+    },
+    "residency": {
+     "value": {
+      "required": null,
+      "area": null
+     },
+     "source_quote": "",
+     "page": null,
+     "confidence": 0.9,
+     "status": "not_stated",
+     "verified": null,
+     "needs_checking": false,
+     "problems": [],
+     "sanity_messages": []
+    },
+    "application_window": {
+     "value": {
+      "days": null,
+      "counted_from": null
+     },
+     "source_quote": "",
+     "page": null,
+     "confidence": 0.9,
+     "status": "not_stated",
+     "verified": null,
+     "needs_checking": true,
+     "problems": [
+      "not_stated"
+     ],
+     "sanity_messages": []
+    }
+   },
+   "needs_checking": [
+    "application_window"
+   ],
+   "injection": null,
+   "cached": false,
+   "seconds": 0.0,
+   "timings": {
+    "policy_read_s": 0.0
+   },
+   "beta": false,
+   "estimate": {
+    "free_care_fpl_percent": 200,
+    "discounted_care_fpl_percent": 300,
+    "other_text": null,
+    "value_level": "facility",
+    "tax_year": "2024",
+    "org_name": "CENTRAL PENINSULA GENERAL HOSPITAL INC",
+    "filing_url": "https://projects.propublica.org/nonprofits/full_text/202621319349302987/IRS990ScheduleH",
+    "usable": true
+   }
+  },
+  "error": null,
+  "source": "live",
+  "cached": []
+ },
+ "eligibility": {
+  "success": true,
+  "data": {
+   "status": "likely_free",
+   "tier": null,
+   "evidence": {
+    "quote": "IRS Form 990 Schedule H, tax year 2024 (Part V line 13): free care up to 200% of the Federal Poverty Guidelines",
+    "page": null,
+    "confidence": 0.9,
+    "status": "stated",
+    "verified": null,
+    "source_url": "https://projects.propublica.org/nonprofits/full_text/202621319349302987/IRS990ScheduleH"
+   },
+   "caveats": [
+    "Estimate from CENTRAL PENINSULA GENERAL HOSPITAL INC's 2024 IRS tax filing: free care up to 200% of the poverty line. Hospitals can change their policy, so ask for the current one.",
+    "Savings (assets) and residency rules are unknown: the tax filing doesn't list them."
+   ],
+   "disclaimer": "Likely eligible, not a guarantee.",
+   "percent_of_fpl": 87.85,
+   "hospital_name": "Central Peninsula General Hospital",
+   "source_url": "https://projects.propublica.org/nonprofits/full_text/202621319349302987/IRS990ScheduleH",
+   "engine": "rules",
+   "explanation": "Household income ($30,000) qualifies for free care under 'Free Care' (threshold: at or below $68,300.00 (200.0% FPL)). All verified conditions satisfied. Income: 30000.0",
+   "missing_facts": [],
+   "unresolved_rules": [],
+   "engine_tier": {
+    "tier_id": "free",
+    "name": "Free Care",
+    "type": "free",
+    "threshold_value": "200.0",
+    "inclusivity": "inclusive",
+    "discount_percent": null,
+    "discount_formula": null
+   },
+   "policy_id": "central-peninsula-general-hospital",
+   "fpl_used": "34150",
+   "fpl_year": 2026,
+   "fpl_region": "alaska",
+   "fpl_evidence": {
+    "type": "fpl_reference",
+    "year": 2026,
+    "region": "alaska",
+    "household_size": 3,
+    "amount": "34150"
+   },
+   "decision": {
+    "schema": "billback.decision/1",
+    "decided_at": "2026-11-24T18:05:29+00:00",
+    "status": "likely_free",
+    "rule": {
+     "percent_of_fpl": 87.85,
+     "percent_text": "88%",
+     "kind": "income_limit",
+     "tier_id": "free",
+     "tier_type": "free",
+     "op": "<=",
+     "threshold_percent": 200.0,
+     "text": "88% \u2264 200% \u2192 likely free"
+    },
+    "tiers_checked": [
+     {
+      "tier_id": "free",
+      "type": "free",
+      "threshold_percent": 200.0,
+      "op": "<=",
+      "income_qualifies": true,
+      "qualifies": true,
+      "missing": []
+     }
+    ],
+    "inputs": {
+     "household_size": 3,
+     "annual_income": 30000.0,
+     "state": "AK"
+    },
+    "policy": {
+     "slug": "live-irs-7eccbdae1f517446",
+     "hospital_name": "Central Peninsula General Hospital",
+     "source_url": "https://projects.propublica.org/nonprofits/full_text/202621319349302987/IRS990ScheduleH",
+     "retrieved_at": "2026-11-24",
+     "sha256": "7eccbdae1f5174464a83d2370d2119282b12e6d242b2badbd2f0457072ac0e39",
+     "sha256_short": "7eccbdae1f51",
+     "rules_sha256": "7d20dc7c183e354277d38c19f0ec25bfdf4a1e8a846ab491552281c55174f919",
+     "page_count": 0,
+     "rules": {
+      "schema_version": "1.0",
+      "hospital_name": "Central Peninsula General Hospital",
+      "hospital_state": "AK",
+      "source": {
+       "url": "https://projects.propublica.org/nonprofits/full_text/202621319349302987/IRS990ScheduleH",
+       "sha256": "7eccbdae1f5174464a83d2370d2119282b12e6d242b2badbd2f0457072ac0e39",
+       "retrieved_at": "2026-11-24",
+       "page_count": 0
+      },
+      "policy_effective_date": null,
+      "free_care": {
+       "fpl_max_percent": 200.0,
+       "evidence": {
+        "quote": "IRS Form 990 Schedule H, tax year 2024 (Part V line 13): free care up to 200% of the Federal Poverty Guidelines",
+        "page": null,
+        "confidence": 0.9,
+        "status": "stated",
+        "verified": null
+       }
+      },
+      "discount": {
+       "fpl_max_percent": 300.0,
+       "tiers": [
+        {
+         "fpl_min_percent": 200.0,
+         "fpl_max_percent": 300.0,
+         "discount_type": "other",
+         "value": null,
+         "description": "Discount amount not in the tax filing; the hospital will tell you"
+        }
+       ],
+       "evidence": {
+        "quote": "IRS Form 990 Schedule H, tax year 2024 (Part V line 13): discounted care up to 300% of the Federal Poverty Guidelines",
+        "page": null,
+        "confidence": 0.9,
+        "status": "stated",
+        "verified": null
+       }
+      },
+      "asset_test": {
+       "applies": null,
+       "details": null,
+       "evidence": {
+        "quote": "",
+        "page": null,
+        "confidence": 0.9,
+        "status": "not_stated",
+        "verified": null
+       }
+      },
+      "residency": {
+       "required": null,
+       "area": null,
+       "evidence": {
+        "quote": "",
+        "page": null,
+        "confidence": 0.9,
+        "status": "not_stated",
+        "verified": null
+       }
+      },
+      "application_window": {
+       "days": null,
+       "counted_from": null,
+       "evidence": {
+        "quote": "",
+        "page": null,
+        "confidence": 0.9,
+        "status": "not_stated",
+        "verified": null
+       }
+      },
+      "income_basis": "fpl_percent",
+      "uses_income_table": false,
+      "insured_patients_eligible": null,
+      "presumptive_eligibility": null,
+      "how_to_apply": null,
+      "needs_human_review": true,
+      "review_fields": [
+       "application_window"
+      ],
+      "warnings": [
+       "Estimate from CENTRAL PENINSULA GENERAL HOSPITAL INC's 2024 IRS tax filing: free care up to 200% of the poverty line. Hospitals can change their policy, so ask for the current one.",
+       "Savings (assets) and residency rules are unknown: the tax filing doesn't list them."
+      ]
+     }
+    },
+    "versions": {
+     "engine_version": "0bd04f1e032e",
+     "engine_source_sha256": "4d2d601268c1fc167fb056285daca25ac9520e1608cfebcb2b584c3abbed1481",
+     "rules_schema_version": "1.0",
+     "reader_model": null,
+     "fpl_year": 2026,
+     "fpl_source_url": "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines",
+     "fpl_table_sha256": "b4fc7000acf2974ae02030f7a3415427121564063bd54b49825fe2114da22454"
+    }
+   },
+   "timings": {
+    "rules_s": 0.0002
+   }
+  },
+  "error": null,
+  "source": "live",
+  "cached": []
+ }
+}
