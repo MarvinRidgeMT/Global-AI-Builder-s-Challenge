@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "050441"
+ ],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202611919349301436"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:41+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "http://stanfordhealthcare.org/",
+ "status": "failed",
+ "target": {
+  "cms_ids": "050441",
+  "ein": "946174066",
+  "facility_indexes": "1",
+  "facility_name": "STANFORD HEALTH CARE",
+  "object_id": "202611919349301436",
+  "org_name": "STANFORD HEALTH CARE",
+  "rank": "24",
+  "raw_fap_url": "HTTP://STANFORDHEALTHCARE.ORG",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "http://stanfordhealthcare.org/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

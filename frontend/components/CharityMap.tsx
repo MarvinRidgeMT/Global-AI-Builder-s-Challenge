@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import coverage from "@/lib/coverage.json";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 
 // Standard US tile-grid layout: [state, column, row]. Pure CSS grid, no map library.
@@ -84,7 +85,7 @@ function useMapHospitals(): MapHospital[] {
 
 /** "Same bill, very different rules": a tile map of the hospitals whose policies we've read. */
 export function CharityMap() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const id = useId();
   const hospitals = useMapHospitals();
   const [open, setOpen] = useState<string | null>(null);
@@ -107,6 +108,18 @@ export function CharityMap() {
       <h2 id={`${id}-title`}>{t("map.title")}</h2>
       <p className="map-lead">
         {t("map.lead", { n: hospitals.length, min: Math.min(...limits), max: Math.max(...limits) })}
+      </p>
+      <p className="map-coverage">
+        {t("map.coverage", {
+          policies: coverage.policies_read,
+          covered: coverage.hospitals_covered_by_a_policy.toLocaleString(lang === "es" ? "es-US" : "en-US"),
+          searchable: coverage.hospitals_searchable.toLocaleString(lang === "es" ? "es-US" : "en-US"),
+        })}
+        {coverage.irs_filing_estimates > 0 && (
+          <> · {t("map.coverage_estimates", { estimates: coverage.irs_filing_estimates })}</>
+        )}
+        <br />
+        <small>{t("map.coverage_source", { date: coverage.cms_released })}</small>
       </p>
 
       <div className="tile-map">
@@ -178,7 +191,9 @@ export function CharityMap() {
         ))}
       </ul>
 
-      <table className="sr-only">
+      {/* sr-only on a wrapper: a <table> ignores the 1px width and pushed phone pages to ~1350px wide. */}
+      <div className="sr-only">
+      <table>
         <caption>{t("map.table_caption")}</caption>
         <thead>
           <tr>
@@ -199,6 +214,7 @@ export function CharityMap() {
           ))}
         </tbody>
       </table>
+      </div>
     </section>
   );
 }

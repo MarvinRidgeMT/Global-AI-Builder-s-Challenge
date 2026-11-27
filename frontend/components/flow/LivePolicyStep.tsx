@@ -10,8 +10,12 @@ import { liveActions, type LiveAction } from "@/lib/errors";
 import { describeGrounded, GROUNDED_FIELDS, problemKeys, type GroundedName } from "@/lib/grounded";
 import { useT, type MessageKey } from "@/lib/i18n";
 import type { GroundedField, Hospital, PolicyReadData } from "@/lib/types";
+import { confidencePercent } from "@/lib/format";
 import { checkState } from "@/lib/validation";
+import { InjectionWarning } from "./InjectionWarning";
 import type { PolicyInput } from "./NotListed";
+import { LiveReview } from "./LiveReview";
+import { SavedResultsBadge } from "./SavedResultsBadge";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
 const FIELD_LABELS: Record<GroundedName, MessageKey> = {
@@ -38,6 +42,8 @@ interface LivePolicyStepProps {
   onContinue: (hospital: Hospital) => void;
   onAction: (action: LiveAction) => void;
   onBack: () => void;
+  /** The pasted link (url reads only): keys the hand-check chip on the review view. */
+  policyUrl?: string | null;
 }
 
 export function LivePolicyStep(props: LivePolicyStepProps) {
@@ -106,7 +112,7 @@ export function LiveErrorBanner({ error, kind, onAction }: LiveErrorBannerProps)
   );
 }
 
-function Found({ data, fallbackName, fallbackState, onContinue, onBack }: LivePolicyStepProps & { data: PolicyReadData }) {
+function Found({ data, fallbackName, fallbackState, onContinue, onBack, policyUrl = null }: LivePolicyStepProps & { data: PolicyReadData }) {
   const t = useT();
   const id = useId();
   const manual = data.source === "manual";
@@ -140,9 +146,11 @@ function Found({ data, fallbackName, fallbackState, onContinue, onBack }: LivePo
         <strong>{data.hospital_name || fallbackName}</strong>
         {data.source === "live" && data.seconds > 0 && <> · {t("live.seconds", { seconds: data.seconds.toFixed(1) })}</>}
       </p>
+      <SavedResultsBadge provenance={data.provenance} />
       <StatusBanner variant="info" title={note.title}>
         <p>{note.body}</p>
       </StatusBanner>
+      <InjectionWarning scan={data.injection} kind="policy" />
       {toCheck.length > 0 && (
         <StatusBanner
           variant="warning"
@@ -152,11 +160,13 @@ function Found({ data, fallbackName, fallbackState, onContinue, onBack }: LivePo
         </StatusBanner>
       )}
 
-      <div className="grounded">
-        {shown.map((name) => (
-          <GroundedRow key={name} name={name} field={data.grounded[name]} manual={manual} />
-        ))}
-      </div>
+      {data.source === "live" ? (
+        <LiveReview data={data} policyUrl={policyUrl} hospital={data.hospital_name || fallbackName}>
+          <GroundedRows data={data} shown={shown} manual={manual} />
+        </LiveReview>
+      ) : (
+        <GroundedRows data={data} shown={shown} manual={manual} />
+      )}
 
       {!knownState && (
         <div className="form-field">
@@ -194,6 +204,16 @@ function Found({ data, fallbackName, fallbackState, onContinue, onBack }: LivePo
   );
 }
 
+export function GroundedRows({ data, shown, manual }: { data: PolicyReadData; shown: readonly GroundedName[]; manual: boolean }) {
+  return (
+    <div className="grounded">
+      {shown.map((name) => (
+        <GroundedRow key={name} name={name} field={data.grounded[name]} manual={manual} />
+      ))}
+    </div>
+  );
+}
+
 /** One policy fact: in plain words, the sentence it came from (with its page), and whether to check it. */
 function GroundedRow({ name, field, manual }: { name: GroundedName; field: GroundedField; manual: boolean }) {
   const t = useT();
@@ -223,7 +243,10 @@ function GroundedRow({ name, field, manual }: { name: GroundedName; field: Groun
           )
         )}
       </div>
-      <p className="g-value">{t(described.key, described.vars)}</p>
+      <p className="g-value">
+        {t(described.key, described.vars)}
+        {!manual && <span className="chip g-sure">{t("reading.sure", { pct: confidencePercent(field.confidence) })}</span>}
+      </p>
       {manual ? (
         <p className="g-source">{t("live.you_entered")}</p>
       ) : quote ? (

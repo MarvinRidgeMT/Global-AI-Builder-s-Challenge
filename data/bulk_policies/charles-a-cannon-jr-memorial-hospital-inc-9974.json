@@ -1,0 +1,34 @@
+{
+ "cms_ids": [
+  "341323"
+ ],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601359349304660"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:18+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.unchealth.org/records-insurance/financial-assistance-programs",
+ "status": "failed",
+ "target": {
+  "cms_ids": "341323",
+  "ein": "560529974",
+  "facility_indexes": "1",
+  "facility_name": "CHARLES A CANNON JR MEMORIAL HOSPITAL",
+  "object_id": "202601359349304660",
+  "org_name": "CHARLES A CANNON JR MEMORIAL HOSPITAL INC",
+  "rank": "124",
+  "raw_fap_url": "https://www.unchealth.org/records-insurance/financial-assistance-programs",
+  "reason": "a: presumptive-eligibility state NC",
+  "state": "NC",
+  "tax_year": "2024",
+  "url": "https://www.unchealth.org/records-insurance/financial-assistance-programs"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

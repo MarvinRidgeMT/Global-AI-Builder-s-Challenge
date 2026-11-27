@@ -1,0 +1,67 @@
+{
+ "cms_ids": [
+  "420009",
+  "420015",
+  "420037",
+  "420038",
+  "420078",
+  "420102"
+ ],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202612249349300611"
+  },
+  {
+   "facility_index": 2,
+   "object_id": "202612249349300611"
+  },
+  {
+   "facility_index": 3,
+   "object_id": "202612249349300611"
+  },
+  {
+   "facility_index": 4,
+   "object_id": "202612249349300611"
+  },
+  {
+   "facility_index": 5,
+   "object_id": "202612249349300611"
+  },
+  {
+   "facility_index": 6,
+   "object_id": "202612249349300611"
+  },
+  {
+   "facility_index": 7,
+   "object_id": "202612249349300611"
+  },
+  {
+   "facility_index": 8,
+   "object_id": "202612249349300611"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:55+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://prismahealth.org/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+ "status": "failed",
+ "target": {
+  "cms_ids": "420009 420015 420037 420038 420078 420102",
+  "ein": "811723202",
+  "facility_indexes": "1 2 3 4 5 6 7 8",
+  "facility_name": "PRISMA HEALTH GREENVILLE MEMORIAL HOSPITAL",
+  "object_id": "202612249349300611",
+  "org_name": "PRISMA HEALTH-UPSTATE",
+  "rank": "168",
+  "raw_fap_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+  "reason": "b: system with 6 linked CMS hospitals",
+  "state": "SC",
+  "tax_year": "2024",
+  "url": "https://prismahealth.org/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

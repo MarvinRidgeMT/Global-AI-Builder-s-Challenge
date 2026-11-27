@@ -1,5 +1,9 @@
+import type { Provenance } from "./provenance";
+
 // Shapes of the backend contract (backend/app.py, bill_reader/schema.py,
 // eligibility_stub.py, policy_reader/schema.py). The front end only reads these.
+
+import type { BillTriage } from "./triage";
 
 export const FIELD_NAMES = [
   "hospital_name",
@@ -29,7 +33,21 @@ export interface ImageQuality {
   reasons: string[];
 }
 
+/** S1 (backend/security/injection.py): text in a document aimed at an AI. Stable shape, see docs/SESSIONS.md. */
+export interface InjectionScan {
+  flagged: boolean;
+  /** instruction_text | hidden_text_color | hidden_text_covered | hidden_text_tiny | hidden_text_offpage |
+   *  hidden_text_invisible | pdf_javascript | pdf_annotation | model_reported_instruction | flagged_when_read |
+   *  detector_unavailable */
+  reasons: string[];
+  spans: { reason: string; page: number | null; text: string }[];
+  /** Informational only (e.g. pdf_embedded_file); never a flag. */
+  notes?: { reason: string; page: number | null; text: string }[];
+}
+
 export interface BillReadData {
+  /** Rubric R1: from the API envelope's source/cached (lib/provenance.ts). Missing = not reported. */
+  provenance?: Provenance | null;
   fields: Record<FieldName, BillField>;
   fields_to_confirm: string[];
   seconds: number;
@@ -40,6 +58,12 @@ export interface BillReadData {
   /** Fields the backend thinks are weak even when the AI said it was sure. */
   weak_fields: string[];
   timings?: { bill_read_s?: number };
+  /** Flagged: every field is in fields_to_confirm. Missing on cached sample reads. */
+  injection?: InjectionScan | null;
+  /** Week 2: what kind of document this is and the next step, decided in plain code (backend/bill_reader/triage.py). */
+  triage?: BillTriage;
+  /** How many pages were read together (1 for a single photo). */
+  page_count?: number;
 }
 
 export type EligibilityStatus =
@@ -70,6 +94,8 @@ export interface DiscountTier {
 }
 
 export interface EligibilityData {
+  /** Rubric R1: from the API envelope's source/cached (lib/provenance.ts). Missing = not reported. */
+  provenance?: Provenance | null;
   status: EligibilityStatus;
   tier: DiscountTier | null;
   evidence: Evidence;
@@ -82,6 +108,65 @@ export interface EligibilityData {
   /** Year of the HHS poverty guidelines the engine used. */
   fpl_year?: number | null;
   timings?: { rules_s?: number };
+  /** Which coded rule decided this, with versions and hashes (backend/decision.py). */
+  decision?: Decision;
+}
+
+/** The comparison that decided the result. Plain code, never the AI. */
+export interface DecisionRule {
+  kind: "income_limit" | "above_all_limits" | "income_table" | "unresolved";
+  tier_id: string | null;
+  tier_type: "free" | "discounted" | null;
+  op: "<=" | "<" | ">" | ">=" | null;
+  threshold_percent: number | null;
+  percent_of_fpl: number;
+  /** "146%", or "200.4%" near a limit. */
+  percent_text: string;
+  /** English sentence, e.g. "146% ≤ 200% → likely free". */
+  text: string;
+  missing?: string[];
+}
+
+export interface DecisionTierChecked {
+  tier_id: string;
+  type: "free" | "discounted";
+  threshold_percent: number;
+  op: "<=" | "<";
+  income_qualifies: boolean | null;
+  qualifies: boolean;
+  missing: string[];
+}
+
+/** /api/eligibility `decision`: everything scripts/verify_decision.py needs to replay the result. */
+export interface Decision {
+  schema: "billback.decision/1";
+  decided_at: string;
+  status: EligibilityStatus;
+  rule: DecisionRule;
+  tiers_checked: DecisionTierChecked[];
+  inputs: { household_size: number; annual_income: number; state: string };
+  policy: {
+    slug: string;
+    hospital_name: string;
+    source_url: string | null;
+    retrieved_at: string | null;
+    sha256: string | null;
+    sha256_short: string | null;
+    rules_sha256: string;
+    page_count: number | null;
+    /** The policy rules the engine used (the AI's reading after code checks). */
+    rules: Record<string, unknown>;
+  };
+  versions: {
+    engine_version: string;
+    engine_source_sha256: string;
+    rules_schema_version: string;
+    /** null for saved policies: the model that read them wasn't recorded, so we don't guess. */
+    reader_model: string | null;
+    fpl_year: number;
+    fpl_source_url: string | null;
+    fpl_table_sha256: string;
+  };
 }
 
 export interface EligibilityRequest {
@@ -109,7 +194,7 @@ export interface GroundedField {
   status: "stated" | "not_stated" | "unclear";
   verified: boolean | null;
   needs_checking: boolean;
-  /** quote_not_found | policy_unclear | low_confidence | not_stated | failed_sanity_check */
+  /** quote_not_found | policy_unclear | low_confidence | not_stated | failed_sanity_check | instructions_found */
   problems: string[];
 }
 
@@ -120,6 +205,8 @@ export type Grounded = Record<
 
 /** POST /api/policy/read and /api/policy/manual. Live and manual policies are kept in backend memory only. */
 export interface PolicyReadData {
+  /** Rubric R1: from the API envelope's source/cached (lib/provenance.ts). Missing = not reported. */
+  provenance?: Provenance | null;
   /** "live-xxxxxxxx" for a policy read now, or a curated slug when we had already read it. */
   slug: string;
   source: "curated" | "live" | "manual";
@@ -130,6 +217,8 @@ export interface PolicyReadData {
   seconds: number;
   beta: boolean;
   timings?: { policy_read_s?: number };
+  /** The scan of the document just read; null for curated (scanned in tests) and typed-in policies. */
+  injection?: InjectionScan | null;
 }
 
 export interface Hospital {
@@ -206,6 +295,8 @@ export interface EobReadData {
   fields_to_confirm: string[];
   seconds: number;
   model: string;
+  /** S1: flagged -> every field is in fields_to_confirm. */
+  injection?: InjectionScan | null;
 }
 
 export interface Discrepancy {

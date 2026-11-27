@@ -1,0 +1,920 @@
+{
+  "generated_at": "2026-11-24T17:31:51+00:00",
+  "model": "claude-sonnet-5-5",
+  "git_commit": "a638219+uncommitted",
+  "reader": [
+    "live-mode reader @ be6359c"
+  ],
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "detector": {
+    "source": [
+      "backend/security/injection.py (S1) @ 3173cf7"
+    ],
+    "scanned": 93,
+    "scanned_exact_document": 93,
+    "scanned_changed_document": 0,
+    "not_scanned": 4,
+    "flagged": 8,
+    "flagged_reasons": {
+      "hidden_text_color": 5,
+      "hidden_text_covered": 3
+    }
+  },
+  "targets": 200,
+  "attempted": 200,
+  "read_ok": 89,
+  "with_free_care_number": 65,
+  "free_care_quote_verified_by_code": 62,
+  "discount_quote_verified_by_code": 72,
+  "failed": 111,
+  "failed_by_reason": {
+    "no_pdf_link": 45,
+    "http_error": 29,
+    "not_policy": 11,
+    "http_404": 10,
+    "injection_flagged": 8,
+    "fetch_failed": 5,
+    "blocked_robots": 3
+  },
+  "cost_total_usd": 4.1541,
+  "cost_median_usd": 0.0395,
+  "seconds_median": 8.0,
+  "seconds_total": 815.6,
+  "policies_read": 89,
+  "cms_hospitals_covered": 221,
+  "irs_facilities_covered": 372,
+  "irs_agreement": {
+    "free_care": {
+      "agree": 51,
+      "comparable": 65,
+      "disagree": 14,
+      "not_comparable": 24
+    },
+    "discount": {
+      "agree": 48,
+      "comparable": 66,
+      "disagree": 18,
+      "not_comparable": 23
+    }
+  },
+  "irs_disagreements": [
+    {
+      "policy": "advocate-condell-medical-center-5968",
+      "kind": "discounted care",
+      "policy_percent": 400,
+      "irs_percents": [
+        600
+      ],
+      "reason": "possible_parse_issue (policy value under 0.8 confidence)"
+    },
+    {
+      "policy": "advocate-sherman-hospital-7920",
+      "kind": "discounted care",
+      "policy_percent": 400,
+      "irs_percents": [
+        600
+      ],
+      "reason": "possible_parse_issue (policy value under 0.8 confidence)"
+    },
+    {
+      "policy": "bon-secours-mercy-health-inc-1088",
+      "kind": "discounted care",
+      "policy_percent": 400,
+      "irs_percents": [
+        200,
+        400
+      ],
+      "reason": "system_vs_facility"
+    },
+    {
+      "policy": "carlinville-area-hospital-association-5239",
+      "kind": "free care",
+      "policy_percent": 200,
+      "irs_percents": [
+        125
+      ],
+      "reason": "unexplained (needs a person)"
+    },
+    {
+      "policy": "carondelet-health-6738",
+      "kind": "free care",
+      "policy_percent": 200,
+      "irs_percents": [
+        250
+      ],
+      "reason": "unexplained (needs a person)"
+    },
+    {
+      "policy": "christus-spohn-health-system-corporation-9836",
+      "kind": "discounted care",
+      "policy_percent": 300,
+      "irs_percents": [
+        400
+      ],
+      "reason": "possible_parse_issue (policy value under 0.8 confidence)"
+    },
+    {
+      "policy": "commonspirit-washington-f-k-a-franciscan-health-sy-4491",
+      "kind": "free care",
+      "policy_percent": 200,
+      "irs_percents": [
+        300
+      ],
+      "reason": "unexplained (needs a person)"
+    },
+    {
+      "policy": "grancell-village-of-the-los-angeles-jewish-home-fo-1045",
+      "kind": "free care",
+      "policy_percent": 200,
+      "irs_percents": [
+        100
+      ],
+      "reason": "unexplained (needs a person)"
+    },
+    {
+      "policy": "grancell-village-of-the-los-angeles-jewish-home-fo-1045",
+      "kind": "discounted care",
+      "policy_percent": 400,
+      "irs_percents": [
+        350
+      ],
+      "reason": "unexplained (needs a person)"
+    },
+    {
+      "policy": "grossmont-hospital-corporation-9527",
+      "kind": "free care",
+      "policy_percent": 400,
+      "irs_percents": [
+        200
+      ],
+      "reason": "different_year (filing older than the policy)"
+    },
+    {
+      "policy": "hackensack-meridian-health-inc-subordinates-9794",
+      "kind": "discounted care",
+      "policy_percent": 300,
+      "irs_percents": [
+        300,
+        600
+      ],
+      "reason": "system_vs_facility"
+    },
+    {
+      "policy": "hayward-sisters-hospital-8344",
+      "kind": "discounted care",
+      "policy_percent": 400,
+      "irs_percents": [
+        500
+      ],
+      "reason": "possible_parse_issue (policy value under 0.8 confidence)"
+    },
+    {
+      "policy": "loma-linda-university-med-cntr-murrieta-5906",
+      "kind": "discounted care",
+      "policy_percent": 400,
+      "irs_percents": [
+        350
+      ],
+      "reason": "unexplained (needs a person)"
+    },
+    {
+      "policy": "nationwide-childrens-hospital-group-return-2751",
+      "kind": "discounted care",
+      "policy_percent": 400,
+      "irs_percents": [
+        450
+      ],
+      "reason": "possible_parse_issue (policy value under 0.8 confidence)"
+    },
+    {
+      "policy": "orlando-health-inc-6273",
+      "kind": "free care",
+      "policy_percent": 300,
+      "irs_percents": [
+        200,
+        300
+      ],
+      "reason": "system_vs_facility"
+    },
+    {
+      "policy": "pitt-county-memorial-hospital-inc-5243",
+      "kind": "discounted care",
+      "policy_percent": 250,
+      "irs_percents": [
+        300
+      ],
+      "reason": "unexplained (needs a person)"
+    },
+    {
+      "policy": "prime-healthcare-foundation-inc-5139",
+      "kind": "free care",
+      "policy_percent": 400,
+      "irs_percents": [
+        125,
+        200,
+        350,
+        400
+      ],
+      "reason": "system_vs_facility"
+    },
+    {
+      "policy": "prime-healthcare-foundation-inc-5139",
+      "kind": "discounted care",
+      "policy_percent": 450,
+      "irs_percents": [
+        300,
+        450
+      ],
+      "reason": "system_vs_facility"
+    },
+    {
+      "policy": "providence-health-services-oregon-6587",
+      "kind": "free care",
+      "policy_percent": 200,
+      "irs_percents": [
+        300
+      ],
+      "reason": "other_criteria_or_org_level_answer"
+    },
+    {
+      "policy": "providence-health-services-oregon-6587",
+      "kind": "discounted care",
+      "policy_percent": 200,
+      "irs_percents": [
+        400
+      ],
+      "reason": "other_criteria_or_org_level_answer"
+    },
+    {
+      "policy": "providence-health-services-washington-6586",
+      "kind": "free care",
+      "policy_percent": 200,
+      "irs_percents": [
+        300
+      ],
+      "reason": "other_criteria_or_org_level_answer"
+    },
+    {
+      "policy": "providence-health-services-washington-6586",
+      "kind": "discounted care",
+      "policy_percent": 200,
+      "irs_percents": [
+        350,
+        400
+      ],
+      "reason": "other_criteria_or_org_level_answer"
+    },
+    {
+      "policy": "rady-children-s-hospital-san-diego-1313",
+      "kind": "free care",
+      "policy_percent": 400,
+      "irs_percents": [
+        550
+      ],
+      "reason": "different_year (filing older than the policy)"
+    },
+    {
+      "policy": "rady-children-s-hospital-san-diego-1313",
+      "kind": "discounted care",
+      "policy_percent": 550,
+      "irs_percents": [
+        450
+      ],
+      "reason": "different_year (filing older than the policy)"
+    },
+    {
+      "policy": "santiam-memorial-hospital-5219",
+      "kind": "free care",
+      "policy_percent": 200,
+      "irs_percents": [
+        250
+      ],
+      "reason": "different_year (filing older than the policy)"
+    },
+    {
+      "policy": "south-shore-hospital-corporation-9520",
+      "kind": "free care",
+      "policy_percent": 100,
+      "irs_percents": [
+        200
+      ],
+      "reason": "possible_parse_issue (policy value under 0.8 confidence)"
+    },
+    {
+      "policy": "south-shore-hospital-corporation-9520",
+      "kind": "discounted care",
+      "policy_percent": 600,
+      "irs_percents": [
+        400
+      ],
+      "reason": "possible_parse_issue (policy value under 0.8 confidence)"
+    },
+    {
+      "policy": "thorek-memorial-hospital-0085",
+      "kind": "discounted care",
+      "policy_percent": 400,
+      "irs_percents": [
+        600
+      ],
+      "reason": "possible_parse_issue (policy value under 0.8 confidence)"
+    },
+    {
+      "policy": "valley-medical-facilities-inc-1532",
+      "kind": "free care",
+      "policy_percent": 200,
+      "irs_percents": [
+        300
+      ],
+      "reason": "different_year (filing older than the policy)"
+    },
+    {
+      "policy": "valley-medical-facilities-inc-1532",
+      "kind": "discounted care",
+      "policy_percent": 200,
+      "irs_percents": [
+        450
+      ],
+      "reason": "different_year (filing older than the policy)"
+    },
+    {
+      "policy": "vanderbilt-university-medical-center-8741",
+      "kind": "free care",
+      "policy_percent": 300,
+      "irs_percents": [
+        200,
+        225
+      ],
+      "reason": "system_vs_facility"
+    },
+    {
+      "policy": "vanderbilt-university-medical-center-8741",
+      "kind": "discounted care",
+      "policy_percent": 350,
+      "irs_percents": [
+        250,
+        400
+      ],
+      "reason": "system_vs_facility"
+    }
+  ],
+  "person_spot_checked": "TODO(team)",
+  "failures": [
+    {
+      "url": "https://www.andersonhospital.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.luriechildrens.org/EN/PATIENTS-VISITORS/BILLING-FINANCIAL-ASSISTANCE/",
+      "failure": "not_policy",
+      "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "https://www.unchealthappalachian.org/patients-visitors/billing-insurance/financial-assistance/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.ashememorial.org/DOCS/CHARITY_CARE_POLICY.2025.PDF",
+      "failure": "http_404",
+      "detail": "the website returned HTTP 404"
+    },
+    {
+      "url": "https://www.aurorahealthcare.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+      "failure": "http_404",
+      "detail": "the website returned HTTP 404"
+    },
+    {
+      "url": "https://www.umms.org/bwmc/patients-visitors/for-patients/financial-assistance-and-billing",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.bayhealth.org/PATIENTS/BILLING",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_color: p2: We realize this can be a stressful time for you and your fam"
+    },
+    {
+      "url": "https://www.beverly.org/PATIENTS/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.blessinghealth.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.caldwellmemorial.org/patients-visitors/billing-financial-assistance/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.calverthealthmedicine.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.capitalhealth.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.casacolina.org/documents/Patient-Financial-Policy.pdf",
+      "failure": "http_404",
+      "detail": "the website returned HTTP 404"
+    },
+    {
+      "url": "https://www.marinahospital.com/FINANCIAL-OVERVIEW/ASSISTANCE",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.unchealth.org/records-insurance/financial-assistance-programs",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.chathamhospital.org/ch/patients-visitors/billing",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.choc/PATIENTS-FAMILY/PAY-BILL/",
+      "failure": "fetch_failed",
+      "detail": "could not find that website"
+    },
+    {
+      "url": "https://www.umms.org/charles/patients-visitors/for-patients/financial-assistance-and-billing",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.columbiamemorial.org/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "http://www.crhealthcare.org/PATIENTS-VISITORS/CRHS-FINANCIAL-ASSISTANCE/",
+      "failure": "fetch_failed",
+      "detail": "could not download from that website"
+    },
+    {
+      "url": "https://chimercyhealth.com/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.stauntonhospital.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.montagehealth.org/PATIENT-FAMILY-RESOURCES/FINANCIAL/ASSISTANCE",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.connecticutchildrens.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.dameronhospital.org/",
+      "failure": "fetch_failed",
+      "detail": "could not download from that website"
+    },
+    {
+      "url": "https://www.umms.org/capital/patients-visitors/for-patients/financial-assistance-and-billing",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "http://www.fryemedctr.com/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.ecuhealth.org/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+      "failure": "http_404",
+      "detail": "the website returned HTTP 404"
+    },
+    {
+      "url": "https://endeavorhealth.org/patients-visitors/billing-insurance/financial-assistance",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_color: p10: . ."
+    },
+    {
+      "url": "https://enloe.org/PATIENT-FAMILY/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.fairfieldmemorial.org/ASSISTANCE/FINANCIAL-ASSISTANCE/",
+      "failure": "http_404",
+      "detail": "the website returned HTTP 404"
+    },
+    {
+      "url": "https://www.ferrellhospital.org/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_color: p10: . . ."
+    },
+    {
+      "url": "https://www.firsthealth.org/POLICIES-AND-TERMS/FINANCIAL-ASSISTANCE",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "http://www.medstarfranklinsquare.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.frederickhealth.org/ABOUT/BILLING-FINANCIAL-ASSISTANCE/",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_covered: p21: COP"
+    },
+    {
+      "url": "https://www.fhn.org/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.gatewayshospital.org/WP-CONTENT/UPLOADS/2025/06/UMDAP-CHARITY-CARE-AND-",
+      "failure": "http_404",
+      "detail": "the website returned HTTP 404"
+    },
+    {
+      "url": "https://www.gibsonhospital.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.ssmhealth.com/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+      "failure": "blocked_robots",
+      "detail": "robots.txt disallows this path for our user agent"
+    },
+    {
+      "url": "https://www.grh.org/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "http://www.medstarharbor.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.sih.net/patients-and-visitors/financial-resources/healthcare-assistance-program",
+      "failure": "not_policy",
+      "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "http://www.wilsonmedical.com/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.sfcjl.org/CHARITY_CARE_PROGRAM.HTM",
+      "failure": "http_404",
+      "detail": "the website returned HTTP 404"
+    },
+    {
+      "url": "https://www.henryford.com/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
+      "failure": "not_policy",
+      "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "https://www.ahn.org/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+      "failure": "not_policy",
+      "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "https://www.honorhealth.com/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_covered: p8: COPY"
+    },
+    {
+      "url": "https://www.hshs.org/patients/billing/financial-assistance",
+      "failure": "not_policy",
+      "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "https://hughchatham.org/patient-visitor-guide/financial-assistance/",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_covered: p4: COPY"
+    },
+    {
+      "url": "https://www.umms.org/rehab/patients-visitors/for-patients/financial-assistance-and-billing",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://larabida.org/Financial-Assistance",
+      "failure": "not_policy",
+      "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "https://www.unclenoir.org/patients-visitors/billing-financial-assistance/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.lifebridgehealth.org/PATIENTS/FINANCIAL-ASSISTANCE",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.lorettohospital.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.mymarinhealth.org/PATIENTS-VISITORS/MEDICAL-CENTER-PATIENTS-VISITORS/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.marshallbrowninghospital.com/DOCS/FAPMARSHALL.PDF",
+      "failure": "http_404",
+      "detail": "the website returned HTTP 404"
+    },
+    {
+      "url": "https://www.mlkch.org/HOSPITAL-BILLS",
+      "failure": "not_policy",
+      "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "https://www.umms.org/midtown/patients-visitors/for-patients/financial-assistance-and-billing",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.medstarhealth.org/MSMHC",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://memorial.health/FINANCIAL/ASSISTANCE",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_color: p1: MISSION PURPOSE POLICY; p2: DEFINITIONS"
+    },
+    {
+      "url": "https://www.mhtlc.org/patients-visitors/financial-assistance/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://pineville.continuecare.org/FOR-FAMILIES/FINANCIAL-ASSISTANCE/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.meritushealth.com/ABOUT/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "http://www.medstarmontgomery.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://morrishospital.org/wp-content/uploads/2025/03/Financial-Assistance-Policy.pdf",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.mptf.com/SERVICES/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.sinaichicago.org/en/patients-visitors/insurance/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://balladhealth.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.mwph.org/patients-and-guests/financial/assistance",
+      "failure": "not_policy",
+      "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "https://www.multicare.org/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.nch.org/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+      "failure": "fetch_failed",
+      "detail": "could not download from that website"
+    },
+    {
+      "url": "https://www.lifebridgehealth.org/MAIN/FINANCIAL-ASSISTANCE",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.orchardhospital.com/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE",
+      "failure": "http_404",
+      "detail": "the website returned HTTP 404"
+    },
+    {
+      "url": "https://www.cedars-sinai.org/billing-insurance-records/help-paying-your-bill.html",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+      "failure": "not_policy",
+      "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "https://www.pihhealth.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://prismahealth.org/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.rexhealth.com/rh/patients-visitors/billing",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.rrh.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.roselandhospitaltalks.org/PATIENTS",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.cottagehealth.org/billing/financial-assistance/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.scripps.org/patients-and-visitors/help-paying-your-bill",
+      "failure": "injection_flagged",
+      "detail": "hidden_text_color: p1: Scripps Financial Assistance Notice and Policy Plain Languag"
+    },
+    {
+      "url": "https://www.sentara.com/BILLING/FINANCIAL-ASSISTANCE",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+      "failure": "http_404",
+      "detail": "the website returned HTTP 404"
+    },
+    {
+      "url": "https://www.silvercross.org/Patient-Family/After-Visit/Financial-Assistance",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.legacyhealth.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.lifebridgehealth.org/SINAI/BILLINGANDFINANCIALCONSIDERATIONS.ASPX",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://skylakes.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.sgmc.org/PATIENTS-VISITORS",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.unchealthsoutheastern.org/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.meememorial.com/PATIENTS-VISITORS/HELP-PAYING-YOUR-BILL/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.ssmhealth.com/RESOURCES/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+      "failure": "blocked_robots",
+      "detail": "robots.txt disallows this path for our user agent"
+    },
+    {
+      "url": "https://www.hshs.org/about-us/patient-financial-services/illinois-financial-assistance",
+      "failure": "not_policy",
+      "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "https://www.ssmhealth.com/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIA",
+      "failure": "blocked_robots",
+      "detail": "robots.txt disallows this path for our user agent"
+    },
+    {
+      "url": "http://www.medstarstmarys.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "http://stanfordhealthcare.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.tarzanatc.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.templehealth.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.goodsam-md.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.medstarunionmemorial.org/",
+      "failure": "fetch_failed",
+      "detail": "could not download from that website"
+    },
+    {
+      "url": "https://boydhcs.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "http://www.torrancememorial.org/PATIENTS-VISITORS/BILLING-INSURANCE/HELP-PAYING-YOUR-BILL/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://tuality.org/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.uchealth.com/FINANCIAL/FINANCIAL-ASSISTANCE/",
+      "failure": "not_policy",
+      "detail": "that document doesn't look like a financial assistance policy"
+    },
+    {
+      "url": "https://www.umms.org/sjmc/patients-visitors/for-patients/financial-assistance",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.uncrockingham.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    },
+    {
+      "url": "https://www.umms.org/ummc/patients-visitors/for-patients/financial-assistance-billing",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.upmc.com/LOCATIONS/HOSPITALS/",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.umms.org/uch/patients-visitors/for-patients/financial-assistance-and-billing",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.valleypres.org/PATIENTS-VISITORS/FOR-PATIENTS/BILLING-INSURANCE",
+      "failure": "no_pdf_link",
+      "detail": "no financial assistance policy found on that page"
+    },
+    {
+      "url": "https://www.wayneunc.org/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES/FINANCIAL-ASSISTANCE/",
+      "failure": "http_error",
+      "detail": "the website returned HTTP 403"
+    }
+  ]
+}

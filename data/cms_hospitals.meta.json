@@ -1,0 +1,23 @@
+{
+  "dataset": "xubh-q36u",
+  "title": "Hospital General Information",
+  "source_page": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+  "download_url": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+  "cms_modified": "2026-10-26",
+  "cms_released": "2026-11-12",
+  "rows": 5435,
+  "fetched_at": "2026-11-24T04:56:40+00:00",
+  "columns": {
+    "Facility ID": "ccn",
+    "Facility Name": "name",
+    "Address": "address",
+    "City/Town": "city",
+    "State": "state",
+    "ZIP Code": "zip",
+    "County/Parish": "county",
+    "Telephone Number": "phone",
+    "Hospital Type": "hospital_type",
+    "Hospital Ownership": "ownership",
+    "Emergency Services": "emergency_services"
+  }
+}

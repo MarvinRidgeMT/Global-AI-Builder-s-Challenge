@@ -17,8 +17,12 @@ export const ERROR_CODES = [
   "pdf_empty",
   "too_short",
   "not_policy",
+  "too_many_pages",
+  "pdf_active_content",
   "ai_unavailable",
   "ai_invalid",
+  "ai_paused",
+  "rate_limited",
   "server_error",
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
@@ -56,6 +60,8 @@ const UNREADABLE: readonly string[] = [
   "pdf_empty",
   "too_short",
   "not_policy",
+  "too_many_pages",
+  "pdf_active_content",
   "ai_invalid",
   "bad_file",
   "too_large",
@@ -70,12 +76,27 @@ export function liveActions(code: string | null): LiveAction[] {
   if (code === "live_off") return ["upload"];
   if (code !== null && LINK_PROBLEMS.includes(code)) return ["upload", "manual"];
   if (code === "ai_unavailable") return ["retry", "manual"];
+  if (code === "ai_paused") return ["manual"]; // AI reads are off for now: retrying can't help
+  if (code === "rate_limited") return ["retry", "manual"];
   if (code === "invalid_input") return ["manual"];
   if (code !== null && UNREADABLE.includes(code)) return ["manual", "upload"];
   return ["retry", "manual"];
 }
 
+/** AI reads are paused (daily budget or kill switch, backend/spend.py): lead with typing it in or a sample. */
+export function isAiPaused(code: string | null): boolean {
+  return code === "ai_paused";
+}
+
 /** Bill-read failures where sending the same file again can't help: pick another file instead. */
+const FILE_PROBLEMS: readonly string[] = [
+  "bad_file",
+  "too_large",
+  "demo_only",
+  "pdf_encrypted",
+  "too_many_pages",
+  "pdf_active_content",
+];
 export function isFileProblem(code: string | null): boolean {
-  return code === "bad_file" || code === "too_large" || code === "demo_only";
+  return code !== null && FILE_PROBLEMS.includes(code);
 }

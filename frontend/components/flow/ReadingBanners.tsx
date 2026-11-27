@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import type { ApiError } from "@/lib/api";
 import { apiErrorText } from "@/lib/errorText";
-import { isFileProblem } from "@/lib/errors";
+import { isAiPaused, isFileProblem } from "@/lib/errors";
 import { useI18n, type Lang, type MessageKey, type Translate } from "@/lib/i18n";
 
 const REASONS: Record<string, MessageKey> = {
@@ -33,10 +33,31 @@ interface ReadErrorBannerProps {
 export function ReadErrorBanner({ error, onRetry, onRetake, onManual, onSample }: ReadErrorBannerProps) {
   const { t } = useI18n();
   const fileProblem = isFileProblem(error.code);
+  if (isAiPaused(error.code)) {
+    // AI reads are off for now (daily budget / kill switch): retrying can't help. Typing it in and the
+    // sample bill (its saved reading) still work.
+    return (
+      <StatusBanner
+        variant="warning"
+        title={t("status.ai_paused_title")}
+        focusOnMount
+        actions={
+          <>
+            <Button onClick={onManual}>{t("reading.enter_by_hand")}</Button>
+            <Button variant="ghost" onClick={onRetake}>
+              {t("status.ai_paused_sample")}
+            </Button>
+          </>
+        }
+      >
+        <p>{apiErrorText(error, t)}</p>
+      </StatusBanner>
+    );
+  }
   return (
     <StatusBanner
-      variant="error"
-      title={t("reading.error_title")}
+      variant={error.code === "rate_limited" ? "warning" : "error"}
+      title={error.code === "rate_limited" ? t("status.rate_limited_title") : t("reading.error_title")}
       focusOnMount
       actions={
         <>
@@ -57,6 +78,16 @@ export function ReadErrorBanner({ error, onRetry, onRetake, onManual, onSample }
       }
     >
       <p>{apiErrorText(error, t)}</p>
+    </StatusBanner>
+  );
+}
+
+/** Shown on the upload step while AI reads are paused, so nobody uploads a bill only to be told so. */
+export function AiPausedBanner() {
+  const { t } = useI18n();
+  return (
+    <StatusBanner variant="warning" title={t("status.ai_paused_title")}>
+      <p>{t("status.ai_paused_upload")}</p>
     </StatusBanner>
   );
 }

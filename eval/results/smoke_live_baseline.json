@@ -1,0 +1,84 @@
+{
+  "base_url": "https://billback-ten.vercel.app",
+  "label": "baseline: old EvoHacks build, before the new repo is deployed",
+  "run_at": "2026-11-24T13:39:11+00:00",
+  "seconds": 8.3,
+  "counts": {
+    "PASS": 5,
+    "FAIL": 5,
+    "WARN": 4,
+    "SKIP": 0
+  },
+  "checks": [
+    {
+      "name": "api health",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "home page renders",
+      "status": "WARN",
+      "detail": "renders, but no per-request CSP nonce (old build?)"
+    },
+    {
+      "name": "security headers (page)",
+      "status": "FAIL",
+      "detail": "missing/wrong: content-security-policy, x-content-type-options, referrer-policy, permissions-policy, x-frame-options"
+    },
+    {
+      "name": "security headers (API)",
+      "status": "FAIL",
+      "detail": "missing/wrong: content-security-policy, x-content-type-options, referrer-policy"
+    },
+    {
+      "name": "sample bill",
+      "status": "WARN",
+      "detail": "read LIVE by the model (FORT HEALTHCARE): costs money, no saved-result badge"
+    },
+    {
+      "name": "hospital match",
+      "status": "PASS",
+      "detail": "FORT HEALTHCARE -> fort-healthcare-inc"
+    },
+    {
+      "name": "eligibility (saved policy)",
+      "status": "WARN",
+      "detail": "likely_free at 109.81% FPL; envelope has no cached=saved_policy"
+    },
+    {
+      "name": "version / commit",
+      "status": "WARN",
+      "detail": "this build's answers carry no decision record (pre-S2 build)"
+    },
+    {
+      "name": "packet PDF (EN)",
+      "status": "PASS",
+      "detail": "4 KB; title + hospital found"
+    },
+    {
+      "name": "packet PDF (ES)",
+      "status": "PASS",
+      "detail": "4 KB; title + hospital found"
+    },
+    {
+      "name": "/states hidden in production",
+      "status": "PASS",
+      "detail": "HTTP 404"
+    },
+    {
+      "name": "/trust up",
+      "status": "FAIL",
+      "detail": "HTTP 404 (not found page)"
+    },
+    {
+      "name": "/navigators up",
+      "status": "FAIL",
+      "detail": "HTTP 404 (not found page)"
+    },
+    {
+      "name": "rate limit",
+      "status": "FAIL",
+      "detail": "HTTP 404 on request 1"
+    }
+  ]
+}

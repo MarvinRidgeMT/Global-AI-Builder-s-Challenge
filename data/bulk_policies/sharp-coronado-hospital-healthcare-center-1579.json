@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "the website returned HTTP 404",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "http_404",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202602269349303270"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:42+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "950651579",
+  "facility_indexes": "1",
+  "facility_name": "SHARP CORONADO HOSPITAL & HEALTHCARE",
+  "object_id": "202602269349303270",
+  "org_name": "SHARP CORONADO HOSPITAL & HEALTHCARE CENTER",
+  "rank": "25",
+  "raw_fap_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.sharp.com/patient/billing/financial-assistance.cfm"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

@@ -20,11 +20,14 @@ import {
   type EligibilityStatus,
 } from "@/lib/types";
 import type { Benefits } from "./BenefitsQuestion";
+import { DecisionRecordLink } from "./DecisionRecord";
+import { EvidenceMap, type InjectionFlag } from "./EvidenceMap";
 import { IncomeSlider } from "./IncomeSlider";
 import { InsuranceReview } from "./InsuranceReview";
 import { PolicyReceipt } from "./PolicyReceipt";
 import { ReadAloud } from "./ReadAloud";
 import { ResultExtras } from "./ResultExtras";
+import { SavedResultsBadge } from "./SavedResultsBadge";
 import { ScheduleHBadge } from "./ScheduleHBadge";
 import { NavigatorPanel } from "./NavigatorPanel";
 import { FollowUpKit } from "./FollowUpKit";
@@ -70,6 +73,8 @@ interface ResultStepProps {
   onResult?: (data: EligibilityData) => void;
   onPacketDownloaded?: () => void;
   onNavigatorDownloaded?: (ids: string[]) => void;
+  /** S1: the policy's hidden-instruction scan (from the policy payload), shown on the evidence map. */
+  injection?: InjectionFlag | null;
 }
 
 export function ResultStep({
@@ -81,6 +86,7 @@ export function ResultStep({
   income,
   benefits = "skip",
   eob = null,
+  injection = null,
   onRetry,
   onEditAnswers,
   onStartOver,
@@ -168,6 +174,7 @@ export function ResultStep({
           income={income}
           benefits={benefits}
           eob={eob}
+          injection={injection}
           reduce={reduce}
           onEditAnswers={onEditAnswers}
           onStartOver={onStartOver}
@@ -221,6 +228,7 @@ interface VerdictProps {
   income: number;
   benefits: Benefits;
   eob: EobDocument | null;
+  injection: InjectionFlag | null;
   reduce: boolean;
   onEditAnswers?: () => void;
   onStartOver: () => void;
@@ -264,6 +272,7 @@ function Verdict({
   income,
   benefits,
   eob,
+  injection,
   reduce,
   onEditAnswers,
   onStartOver,
@@ -328,6 +337,7 @@ function Verdict({
           fpl_year: data.fpl_year ?? null,
         },
         lang: lang === "es" ? "es" : "en",
+        state: data.decision?.inputs.state ?? bill.hospital.state,
       });
       onPacketDownloaded?.();
       setPacket("done");
@@ -353,6 +363,7 @@ function Verdict({
           <p>{t("result.sample_banner")}</p>
         </StatusBanner>
       )}
+      {!sample && <SavedResultsBadge provenance={data.provenance} />}
 
       <div className={`verdict ${TONE[data.status]}`}>
         <motion.div
@@ -445,6 +456,23 @@ function Verdict({
         />
       )}
 
+      {data.decision && !sample && (
+        <EvidenceMap
+          data={data}
+          decision={data.decision}
+          bill={bill}
+          household={household}
+          income={income}
+          reduce={reduce}
+          eob={eob}
+          injection={injection}
+          sessionPolicy={sessionPolicy}
+          footer={
+            <DecisionRecordLink decision={data.decision} bill={bill} household={household} income={income} showRule={false} />
+          }
+        />
+      )}
+
       {!sample && <ScheduleHBadge hospitalSlug={bill.hospital.slug} />}
 
       {!sample && (
@@ -499,7 +527,7 @@ function Verdict({
 
       {!sample && <MedicaidReferral state={bill.hospital.state} percentOfFpl={data.percent_of_fpl} />}
 
-      {!sample && <FollowUpKit bill={bill} onAppeal={() => getPacket("appeal")} />}
+      {!sample && <FollowUpKit bill={bill} decision={data.decision} onAppeal={() => getPacket("appeal")} />}
 
       {navigator && onNavigatorDownloaded && (
         <NavigatorPanel cases={navigatorCases} onDownloaded={onNavigatorDownloaded} />

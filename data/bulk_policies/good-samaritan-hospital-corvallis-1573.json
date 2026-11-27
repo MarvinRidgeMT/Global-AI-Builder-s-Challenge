@@ -1,0 +1,137 @@
+{
+ "cms_ids": [],
+ "cost_usd": 0.01953,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:17:45+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://samhealth.org/patient-visitors/make-a-payment/financial-assistance/"
+ },
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "https://www.samhealth.org/financialassistance",
+ "final_url": "https://samhealth.org/patient-visitors/make-a-payment/financial-assistance/",
+ "input_tokens": 6475,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202523179349309027"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 658,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:32+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.5,
+    "page": 1,
+    "quote": "Financial assistance may be allowed in full or at a reduced amount depending upon the evaluation of the patient\u2019s ability to pay. Financial assistance is based on the Federal Poverty Guidelines published by the U.S. Department of Health & Human Services.",
+    "status": "unclear",
+    "verified": true
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Samaritan Health Services",
+  "hospital_state": "OR",
+  "how_to_apply": "Complete the Application for Financial Assistance form with required documentation; Oregon Health Plan application center 800-699-9075.",
+  "income_basis": "unclear",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "f9b06c7fa8641aa3f055032f0d1a556fe7a71f7ab13abf6ea910da256623d20c",
+   "url": "https://samhealth.org/patient-visitors/make-a-payment/financial-assistance/"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "This is a web page summary; the full Financial Assistance Policy with FPL thresholds is a separate document not included.",
+   "Financial assistance is stated to be based on Federal Poverty Guidelines but no percentages are given.",
+   "Bank statements are required documentation, but no section states whether assets are counted, so asset test is not_stated.",
+   "A 20% uninsured self-pay discount applies regardless of income; it is not an FPL-based tier.",
+   "Application processing takes no more than 30 days; no application deadline is stated."
+  ]
+ },
+ "seconds": 5.27,
+ "sha256": "f9b06c7fa8641aa3f055032f0d1a556fe7a71f7ab13abf6ea910da256623d20c",
+ "source_url": "https://www.samhealth.org/FINANCIALASSISTANCE",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "",
+  "ein": "930391573",
+  "facility_indexes": "1",
+  "facility_name": "GOOD SAMARITAN HOSPITAL CORVALLIS",
+  "object_id": "202523179349309027",
+  "org_name": "GOOD SAMARITAN HOSPITAL CORVALLIS",
+  "rank": "149",
+  "raw_fap_url": "WWW.SAMHEALTH.ORG/FINANCIALASSISTANCE",
+  "reason": "a: presumptive-eligibility state OR",
+  "state": "OR",
+  "tax_year": "2024",
+  "url": "https://www.samhealth.org/FINANCIALASSISTANCE"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

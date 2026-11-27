@@ -1,0 +1,32 @@
+{
+ "cms_ids": [],
+ "detail": "no financial assistance policy found on that page",
+ "detector": "not run: the security session's hidden-instruction detector is not on main (PR #13/#18)",
+ "failure": "no_pdf_link",
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631339349305128"
+  }
+ ],
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:14+00:00",
+ "robots": "robots.txt allows",
+ "source_url": "https://www.umms.org/capital/patients-visitors/for-patients/financial-assistance-and-billing",
+ "status": "failed",
+ "target": {
+  "cms_ids": "",
+  "ein": "521289729",
+  "facility_indexes": "1",
+  "facility_name": "UM Capital Region Medical Center",
+  "object_id": "202631339349305128",
+  "org_name": "Dimensions Health Corporation",
+  "rank": "120",
+  "raw_fap_url": "https://www.umms.org/capital/patients-visitors/for-patients/financial-assistance-and-billing",
+  "reason": "a: presumptive-eligibility state MD",
+  "state": "MD",
+  "tax_year": "2024",
+  "url": "https://www.umms.org/capital/patients-visitors/for-patients/financial-assistance-and-billing"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

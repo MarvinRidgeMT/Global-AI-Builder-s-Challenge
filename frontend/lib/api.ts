@@ -1,4 +1,9 @@
+import { currentSimulation, withSimulation } from "./demoTriggers";
+import { isDecision } from "./decisionRecord";
+import { asCmsFacility, type CmsFacility } from "./cmsPick";
+import { parseTriage } from "./triage";
 import { sentence } from "./format";
+import { attachProvenance, provenanceOf } from "./provenance";
 import { normalizeCalendarDate } from "./date";
 import { recordBillRead, recordTiming } from "./timings";
 import {
@@ -17,6 +22,7 @@ import {
   type GroundedField,
   type Hospital,
   type ImageQuality,
+  type InjectionScan,
   type PolicyReadData,
   type ReconciliationData,
   type ScheduleHCrosscheck,
@@ -40,6 +46,8 @@ export class ApiError extends Error {
     readonly status: number | null,
     message = "",
     readonly code: string | null = null,
+    /** Seconds from the Retry-After header on a 429 (rate_limited), when the backend sent one. */
+    readonly retryAfter: number | null = null,
   ) {
     super(message);
     this.name = "ApiError";
@@ -73,14 +81,25 @@ async function request<T>(path: string, init: RequestInit, timeoutMs: number): P
 
   if (res.ok) {
     const envelope = body as Envelope<T> | null;
-    if (envelope && envelope.success === true && envelope.data != null) return envelope.data;
+    // `source` / `cached` (rubric R1) ride along on the data, so screens can say when a saved result was used.
+    if (envelope && envelope.success === true && envelope.data != null) return attachProvenance(envelope.data, provenanceOf(envelope));
     throw new ApiError("failed", res.status);
   }
 
   const code = codeOf(body);
   if (res.status === 503 || body === null) throw new ApiError("unavailable", res.status, detailOf(body), code);
-  if (res.status >= 400 && res.status < 500) throw new ApiError("rejected", res.status, detailOf(body), code);
+  if (res.status >= 400 && res.status < 500) {
+    throw new ApiError("rejected", res.status, detailOf(body), code, retryAfterOf(res.headers.get("Retry-After")));
+  }
   throw new ApiError("failed", res.status, "", code);
+}
+
+/** Retry-After in whole seconds (the backend only sends that form). Anything else -> null. */
+export function retryAfterOf(header: string | null): number | null {
+  const value = header?.trim() ?? "";
+  if (!/^\d+$/.test(value)) return null;
+  const seconds = Number(value);
+  return seconds > 0 ? seconds : null;
 }
 
 function codeOf(body: unknown): string | null {
@@ -102,10 +121,13 @@ function detailOf(body: unknown): string {
 }
 
 /** POST /api/bill/read. The file goes straight to the backend, which reads it in memory. */
-export async function readBill(file: File): Promise<BillReadData> {
+/** One photo/PDF, or several pages of the same document (read page by page and merged by the backend). */
+export async function readBill(input: File | File[]): Promise<BillReadData> {
+  const files = Array.isArray(input) ? input : [input];
   const form = new FormData();
-  form.append("file", file, file.name);
-  const data = await request<BillReadData>("/api/bill/read", { method: "POST", body: form }, READ_TIMEOUT_MS);
+  if (files.length === 1) form.append("file", files[0], files[0].name);
+  else files.forEach((f) => form.append("files", f, f.name));
+  const data = await request<BillReadData>(withSimulation("/api/bill/read", currentSimulation()), { method: "POST", body: form }, READ_TIMEOUT_MS);
   const raw = data.fields as Record<string, Partial<BillField> | null | undefined> | null | undefined;
   const complete =
     raw &&
@@ -138,12 +160,40 @@ export async function readBill(file: File): Promise<BillReadData> {
     seconds,
     quality: qualityOf(data.quality),
     unreadable: data.unreadable === true,
+    injection: injectionOf(data.injection),
     weak_fields: strings(data.weak_fields),
+    triage: parseTriage(data.triage),
+    page_count: pageCount(data, files.length),
   };
+}
+
+function pageCount(data: BillReadData, uploaded: number): number {
+  const pages = (data as { pages?: { count?: unknown } }).pages;
+  return typeof pages?.count === "number" && pages.count > 0 ? pages.count : uploaded;
 }
 
 function strings(v: unknown): string[] {
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+}
+
+type InjectionSpan = InjectionScan["spans"][number];
+
+function spansOf(v: unknown): InjectionSpan[] {
+  if (!Array.isArray(v)) return [];
+  return v
+    .filter((x): x is Record<string, unknown> => !!x && typeof x === "object")
+    .map((x) => ({
+      reason: typeof x.reason === "string" ? x.reason : "",
+      page: typeof x.page === "number" ? x.page : null,
+      text: typeof x.text === "string" ? x.text : "",
+    }));
+}
+
+/** S1: the backend's hidden-instruction scan. Missing or malformed means "not scanned" (null), never "clean". */
+export function injectionOf(raw: unknown): InjectionScan | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  return { flagged: r.flagged === true, reasons: strings(r.reasons), spans: spansOf(r.spans), notes: spansOf(r.notes) };
 }
 
 /** Missing quality means "not checked" (PDFs, older backends): never a warning by itself. */
@@ -164,7 +214,11 @@ export async function readEob(file: File): Promise<EobReadData> {
   if (!data.document || !Array.isArray(data.document.claims) || data.document.claims.length === 0) {
     throw new ApiError("failed", 200);
   }
-  return { ...data, fields_to_confirm: Array.isArray(data.fields_to_confirm) ? data.fields_to_confirm : [] };
+  return {
+    ...data,
+    fields_to_confirm: Array.isArray(data.fields_to_confirm) ? data.fields_to_confirm : [],
+    injection: injectionOf(data.injection),
+  };
 }
 
 function cents(value: string): number | null {
@@ -239,6 +293,8 @@ export interface FollowUpLetterRequest {
   service_date: string;
   application_date: string;
   documents: Array<"income" | "residency" | "tax" | "bank" | "insurance" | "benefits">;
+  /** Optional: adds the same "How this was decided" block as the application (re-run on the server). */
+  decision_inputs?: { hospital_slug: string; household_size: number; annual_income: number; state: string };
 }
 
 export async function downloadFollowUpLetter(body: FollowUpLetterRequest): Promise<void> {
@@ -301,6 +357,7 @@ export async function checkEligibility(body: EligibilityRequest): Promise<Eligib
     caveats: Array.isArray(data.caveats) ? data.caveats.filter((c) => typeof c === "string") : [],
     disclaimer: typeof data.disclaimer === "string" ? data.disclaimer : "",
     source_url: typeof data.source_url === "string" ? data.source_url : null,
+    decision: isDecision(data.decision) ? data.decision : undefined,
   };
 }
 
@@ -343,6 +400,8 @@ export interface PacketRequest {
   kind?: "application" | "appeal";
   /** Optional SNAP/Medicaid/WIC answer: adds the benefit letter to the checklist. */
   benefits?: boolean;
+  /** The state the eligibility check used; the PDF's "How this was decided" block re-runs the same rule. */
+  state?: string;
 }
 
 /** POST /api/packet. The PDF is built in memory on the backend and handed straight to the browser. */
@@ -387,7 +446,7 @@ export async function downloadPacket(body: PacketRequest): Promise<void> {
 
 /** POST /api/policy/read with a pasted link (only when GET /api/config says live_mode). */
 export function readPolicyUrl(url: string): Promise<PolicyReadData> {
-  return policyRequest("/api/policy/read", {
+  return policyRequest(withSimulation("/api/policy/read", currentSimulation()), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ url }),
@@ -398,7 +457,7 @@ export function readPolicyUrl(url: string): Promise<PolicyReadData> {
 export function readPolicyFile(file: File): Promise<PolicyReadData> {
   const form = new FormData();
   form.append("file", file, file.name);
-  return policyRequest("/api/policy/read", { method: "POST", body: form });
+  return policyRequest(withSimulation("/api/policy/read", currentSimulation()), { method: "POST", body: form });
 }
 
 export interface ManualPolicyRequest {
@@ -434,6 +493,8 @@ async function policyRequest(path: string, init: RequestInit): Promise<PolicyRea
     needs_checking: strings(data.needs_checking),
     seconds: typeof data.seconds === "number" ? data.seconds : 0,
     beta: data.beta === true,
+    injection: injectionOf(data.injection),
+    provenance: data.provenance ?? null,
   };
 }
 
@@ -454,19 +515,39 @@ function groundedField(raw: unknown): GroundedField {
 
 export interface HospitalHit extends Hospital {
   city: string | null;
+  /** From the national CMS list: "policy" = a policy we read covers it; "none" = no policy yet. Absent for the
+   *  curated list (always "policy"). */
+  status?: "policy" | "none";
+  /** Set for national-list hospitals: the facility, with its phone number for the "not listed" screen. */
+  cms?: CmsFacility;
 }
 
-/** GET /api/hospitals/search?q=. [] means no match. Throws ApiError when the search itself fails. */
+/** GET /api/hospitals/search?q=. [] means no match. Throws ApiError when the search itself fails.
+ *  Policies we read come first; then every other US hospital (CMS). A hospital with no policy yet gets the
+ *  placeholder slug `cms-<CCN>` and must go to the "not listed" path, never to an eligibility check. */
 export async function searchHospitals(q: string, signal?: AbortSignal): Promise<HospitalHit[]> {
   const rows = await request<unknown>(`/api/hospitals/search?q=${encodeURIComponent(q)}`, { signal }, SEARCH_TIMEOUT_MS);
   if (!Array.isArray(rows)) throw new ApiError("failed", 200);
-  return rows
-    .filter((h): h is Record<string, unknown> => !!h && typeof h === "object")
-    .filter((h) => typeof h.slug === "string" && typeof h.name === "string")
-    .map((h) => ({
-      slug: h.slug as string,
-      name: h.name as string,
-      state: typeof h.state === "string" ? h.state : "",
-      city: typeof h.city === "string" ? h.city : null,
-    }));
+  const seen = new Set<string>();
+  const hits: HospitalHit[] = [];
+  for (const h of rows) {
+    if (!h || typeof h !== "object") continue;
+    const r = h as Record<string, unknown>;
+    if (typeof r.name !== "string") continue;
+    const cms = r.source === "cms" ? asCmsFacility(r) : null;
+    const slug = typeof r.slug === "string" ? r.slug : cms ? `cms-${cms.ccn}` : null;
+    if (!slug) continue;
+    const key = cms ? `cms-${cms.ccn}` : slug;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    hits.push({
+      slug,
+      name: r.name,
+      state: typeof r.state === "string" ? r.state : "",
+      city: typeof r.city === "string" ? r.city : null,
+      status: r.status === "none" ? "none" : "policy",
+      ...(cms ? { cms } : {}),
+    });
+  }
+  return hits;
 }

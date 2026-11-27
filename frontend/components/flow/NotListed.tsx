@@ -5,6 +5,7 @@ import { FileUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import type { ManualPolicyRequest } from "@/lib/api";
+import { lookupCms, type CmsFacility } from "@/lib/cmsPick";
 import { useT, type MessageKey } from "@/lib/i18n";
 import {
   checkLimit,
@@ -77,6 +78,17 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
 
   const current = (): NotListedDraft => ({ url, hospital, state, free, discount });
   const name = hospital.trim();
+  // The hospital's own phone number from the national CMS list, when we can tell which hospital it is.
+  const [facility, setFacility] = useState<CmsFacility | null>(null);
+  const lookupName = draft.hospital.trim();
+  const lookupState = draft.state.trim();
+  useEffect(() => {
+    let live = true;
+    lookupCms(lookupName, lookupState).then((f) => live && setFacility(f && f.phone ? f : null));
+    return () => {
+      live = false;
+    };
+  }, [lookupName, lookupState]);
 
   // Coming back from a failed read: land on the way forward that was offered. Runs after the heading's own focus.
   useEffect(() => {
@@ -162,7 +174,7 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
 
       <ol className="paths">
         <li>
-          <h3>{t("notlisted.step1_title")}</h3>
+          <h2>{t("notlisted.step1_title")}</h2>
           {liveMode ? (
             <form onSubmit={readLink} noValidate>
               <div className="form-field mt-0">
@@ -224,16 +236,20 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
         </li>
 
         <li>
-          <h3>{t("notlisted.step2_title")}</h3>
+          <h2>{t("notlisted.step2_title")}</h2>
           <ul className="find-list">
             <li>{t("notlisted.find_search", { hospital: name || t("notlisted.your_hospital") })}</li>
             <li>{t("notlisted.find_billing")}</li>
-            <li>{t("notlisted.find_call")}</li>
+            <li>
+              {facility
+                ? t("notlisted.call_hospital", { hospital: facility.name, city: facility.city, phone: facility.phone })
+                : t("notlisted.find_call")}
+            </li>
           </ul>
         </li>
 
         <li>
-          <h3>{t("notlisted.step3_title")}</h3>
+          <h2>{t("notlisted.step3_title")}</h2>
           <p className="m-0">
             {t("notlisted.dollarfor_body")}{" "}
             <a className="text-link" href={DOLLAR_FOR_URL} target="_blank" rel="noopener noreferrer">
@@ -245,9 +261,9 @@ export function NotListed({ entrance, reduce, liveMode, draft, focus = null, onR
       </ol>
 
       <section className="manual-limits" aria-labelledby={`${id}-manual-title`}>
-        <h3 id={`${id}-manual-title`} ref={manualHeading} tabIndex={-1}>
+        <h2 id={`${id}-manual-title`} ref={manualHeading} tabIndex={-1}>
           {t("notlisted.manual_title")}
-        </h3>
+        </h2>
         <p className="hint mt-0">{t("notlisted.manual_sub")}</p>
         <form onSubmit={submitLimits} noValidate>
           <div className="form-field">

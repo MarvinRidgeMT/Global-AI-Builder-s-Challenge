@@ -1,0 +1,8 @@
+{
+  "policies_read": 22,
+  "hospitals_covered_by_a_policy": 142,
+  "irs_filing_estimates": 0,
+  "hospitals_searchable": 5435,
+  "cms_released": "2026-11-12",
+  "source": "scripts/coverage_counts.py (cache/policies/index.json, data/cms_policy_links.json, data/cms_hospitals.meta.json)"
+}

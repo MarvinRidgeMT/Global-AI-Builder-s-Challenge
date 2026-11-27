@@ -11,7 +11,9 @@ client = TestClient(app_module.app)
 def test_eob_read_endpoint(monkeypatch):
     result = SimpleNamespace(to_dict=lambda: {"document": {"plan_name": {}, "claims": []}, "fields_to_confirm": []})
     monkeypatch.setattr(app_module.eob_reader, "read_eob", lambda data, content_type: result)
-    response = client.post("/api/eob/read", files={"file": ("eob.png", b"image bytes", "image/png")})
+    # Real PNG magic bytes: the API now checks the type from the bytes before reserving AI spend (S4).
+    png = b"\x89PNG\r\n\x1a\n" + b"image bytes"
+    response = client.post("/api/eob/read", files={"file": ("eob.png", png, "image/png")})
     assert response.status_code == 200
     assert response.json()["success"] is True
 

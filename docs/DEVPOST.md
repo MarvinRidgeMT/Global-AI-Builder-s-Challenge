@@ -39,7 +39,14 @@ claim measurable and every failure handled:
   the PDF is password-protected or empty, or the download times out, plus "type the limits yourself" as a last resort.
 - **Failure handling:** blurry-photo detection with "Retake" or "Enter by hand" (pre-filled with what was read),
   retries with backoff when the AI is down, input checks, all through one shared status component.
-- **"My hospital isn't listed":** fuzzy hospital search, how to find the policy, and a link to Dollar For.
+- **Messy bills (EvoHacks II judges' feedback):** glare, folds, cut-off and rotated photos, multi-page bills, page 2
+  only, several accounts, payment plans, collections letters, Spanish bills, insurance statements and non-medical bills.
+  The AI reports what it sees; plain code decides what to do. On 16 test documents BillBack handled all 16 correctly
+  and read 59 of 60 printed fields right; the one miss went to the patient to confirm.
+- **Every U.S. hospital (judges' feedback):** search covers all 5,435 hospitals on the CMS list. 142 are covered by one
+  of the 22 policies we read; the rest get their phone number, how to find the policy and live mode. Matching a bill to
+  a hospital: 214 of 222 right and 0 wrong across four test sets, including 15 made-up names that must match nothing.
+- **"My hospital isn't listed":** search, how to find the policy, and a link to Dollar For.
 - **Tests:** exactly 200% of the poverty line, $1 over, households of 1, 8, 9+ and 20, Alaska and Hawaii, the official
   2026 poverty table, and 10 households end to end.
 
@@ -54,7 +61,7 @@ page and confidence. It never decides eligibility: a plain-Python rules engine d
 guidelines. Anything under 0.8 confidence, any quote code can't find in the PDF, and any number that fails a sanity check
 goes to the patient or is reported as "we can't tell".
 
-**Why this model:** on our 12 test bills the AI read 57 of 60 fields, against 37 of 60 for a Tesseract-OCR-plus-rules baseline. They tie on clean bills; on the photos patients actually take the baseline drops to 27–70% (angled, crumpled, dim, blurry) while the AI stays at 80–100%. More important for patients: the baseline returned 15 wrong values (an amount off by 9 cents, a date read as "99/21/2026") with nothing to flag them, while the AI's 3 misses were all blanks it marked as unsure, on a deliberately very blurry photo our image check flagged. It costs about one cent and 2.8 seconds per bill. TODO(team): finalize with the paragraph in RESULTS.md section 1.
+**Why this model:** on our 12 test bills the AI read 57 of 60 fields, against 37 of 60 for a Tesseract-OCR-plus-rules baseline. They tie on clean bills; on the photos patients actually take the baseline drops to 27–70% (angled, crumpled, dim, blurry) while the AI stays at 80–100%. More important for patients: the baseline returned 15 wrong values (an amount off by 9 cents, a date read as "99/21/2026") with nothing to flag them, while the AI's 3 misses were all blanks it marked as unsure, on a deliberately very blurry photo our image check flagged. It costs about two cents and 5.1 s per bill (it now also reports what kind of document it is, so messy uploads can be handled). TODO(team): finalize with the paragraph in RESULTS.md section 1.
 
 **During development** we used Claude Code. Its work was checked by tests and known answers, and the log of what those
 checks caught is in `docs/AI_DEV_LOG.md`. Examples: a test we added found a real policy (Novant) whose free-care limit
@@ -73,16 +80,18 @@ Results (from `docs/RESULTS.md`; bills and households are fictional):
 |---|---|
 | Bill fields correct, AI vs. Tesseract baseline | 57/60 (95%) vs. 37/60 (62%) |
 | Wrong bill values returned, AI vs. baseline (blanks not counted) | 0 vs. 15 |
-| Time and cost per bill (AI) | 2.8 s, $0.0098 |
+| Time and cost per bill (AI) | 5.1 s, $0.0195 |
 | Policy fields correct (of 120) | pending (no person-verified key yet) |
 | Policy quotes found word for word in the PDF | 64/67 |
 | Policy fields flagged “needs checking” | 34/110 (precision: pending) |
-| Patient asked to confirm (AI reads, code checks, patient confirms) | bill fields 6/60; policy fields flagged “needs checking”: 34/110; wrong bill fields that got past the confirm step: **0** of 3 |
+| Patient asked to confirm (AI reads, code checks, patient confirms) | bill fields 7/60; policy fields flagged “needs checking”: 34/110; wrong bill fields that got past the confirm step: **0** of 3 |
 | A person vs. BillBack (finding the 6 policy fields) | By hand: pending (TODO(team): stopwatch rows) · BillBack: 9.7 s per new policy (cached hospital ~0 s) · fields correct: pending (person-verified key) |
 | Policy income limits, AI reader vs. regex baseline | agree on 24/38 fields (19 policies); which is right: pending (no person-verified key yet) |
 | Repeat runs identical (5× each, 3 bills + 3 policies; values the app uses) | 30/30 runs; eligibility 15/15. Unseen live-mode hospitals (3× each): 6/9 runs; eligibility 9/9 |
 | Households correct end to end | 9/10 |
-| Tests | 516 passed, 5 skipped in 22.01s |
+| Messy documents handled correctly | 16/16 (15 cases); fields 59/60 (98%) |
+| Hospital matching: right / wrong (all sets) | 214/222 right, 0 wrong |
+| Tests | 1110 passed, 5 skipped, 1 xfailed in 54.38s |
 
 Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
 
@@ -99,6 +108,8 @@ Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
   Oregon) and failed with a clear message on a fourth whose page is drawn by JavaScript. Its answers for them haven't
   been hand-checked yet, and a discount rule sometimes flips between "stated" and "unclear" across repeat reads
   (eligibility identical in 9 of 9 runs).
+- Only 22 policies are read so far (covering 142 of 5,435 hospitals). A bill showing only a PO box and a state may not
+  match a hospital (only 12 of 20 did in our test); none matched the wrong hospital, and the patient picks from search.
 - An honest miss: on our deliberately very blurry photo the AI left 3 of 5 fields blank (marked unsure); the image check
   flagged it, so the patient retakes it or types it in. Agreement between the AI and a regex baseline on policy limits
   (24 of 38) is reported as agreement, not accuracy.
@@ -160,10 +171,57 @@ What changed, by day (generated from `git log`; regenerate with `python scripts/
 
 **2026-11-24**
 
+- `a626385` feat(security): shared PDF structure check (JavaScript, attachments, annotations, encryption)
+- `e9d459f` feat(security): shared PDF structure check (JavaScript, attachments, annotations, encryption)
+- `81e64c4` fix: judge IP-literal policy links by code, not the OS resolver
 - `371fa5d` eval(R3, V2): failure table (detection rule, message, tests; checks the tests exist); cost vs the $0.05 target; person vs BillBack line
+- `8624f73` feat(S5): upload hardening, metadata stripped before the model, no patient values in logs
+- `ce3f163` eval(S5): privacy_logs.json at 8624f73 (12 steps, 0 patient values in logs at DEBUG)
+- `b60315b` feat(S1): prompt-injection detector, visible-text-only reading, flagged docs go to the patient
+- `900ad3e` test: property-based tests on the rules engine (Hypothesis)
+- `04d6c2c` feat(S3): security headers on every page and API response; per-request CSP nonce
+- `8c70368` feat(S5): insurance-statement (EOB) uploads get the same checks as bills
+- `63690b6` eval(S5): privacy_logs.json at 8c70368 (14 steps incl. EOB reader, 0 leaks)
+- `c8ab3be` feat(S1): insurance statements scanned too; warning on bill, policy and insurance screens; proof
+- `e1c54d0` feat(S2): verifiable receipts + decision record anyone can replay
 - `86e25f2` test: R1 bill-read stub accepts the client argument from the R3 trigger
+- `3f18b13` fix(a4_demo): relative PYTHON path works (the shot list's own command failed with exit 127); RESULTS refreshed on main
+- `fba28ba` feat(S4): per-IP token buckets with Retry-After, daily AI spend cap and kill switch
+- `3173cf7` fix(S1): review findings — images, covered text, false positives, speed, cache, hook
+- `21adc7f` feat(E5.1): BillBack as an MCP server + OpenAPI docs at /api/docs
+- `1adfc99` feat(U1): evidence map on the result screen (bill → policy quote → coded rule → result)
+- `f4c3f09` fix(S3): review findings: 500s keep the headers, no API docs in production, upgrade-insecure-requests
+- `e8eeefc` fix(S4): review findings: junk uploads can't spend, worst-case holds, bounded IP table
+- `f7156d6` feat(U1): carry a live policy's injection flag to the result's evidence map
+- `ef73d04` fix(S1): the live-policy warning never reached the screen
+- `c9a8e9d` refactor(U1): PolicyReadData carries injection now that S1 is merged in
+- `3d6dd97` feat(R3): demo-only blurry sample and ?simulate=ai_down passthrough
+- `d77b954` feat(R1): saved-results badge driven only by the API's source/cached
+- `24a06f6` feat(R2,V3): 'Try sample 2' (Marshfield) and the 'All you need' line
+- `777994f` test(R1,R3,V3): Playwright specs in EN and ES with real API shapes
+- `d37f7c1` test(R2): sample 2 end to end in Spanish, packet PDF checked via the real backend
+- `237d00f` fix: phone pages were ~1350px wide (sr-only table ignored its 1px width)
+- `b9b6bd9` feat(D2): one status pattern on the PR #2 screens; /states shows every state
+- `c5aee87` feat(R2): keep a live policy's PDF in session memory so its page can be shown
+- `6ee6e5a` feat(R2): hand_check.json from live_mode_check.csv (counts only checked rows)
+- `80b6005` feat(R2): split-screen review for a live policy read, with the hand-check chip
+- `9ddd21b` test: pick Spanish only after hydration (fixes a first-load flake)
+- `0811adf` fix(R2, R3): cap the live-PDF memory store by total bytes; blurry photo gets the real photo check in cache-only demo mode
+- `f8891f9` fix(states): close the prompt-injection section before the live-review one (rebase conflict)
+- `ad56a19` feat(irs): harvest latest Form 990 with Schedule H per EIN from IRS bulk XML (resumable, CRC-checked)
+- `03467e7` feat(irs): nationwide Schedule H facility dataset (2,284 orgs, 3,772 facilities) + shared parser
+- `442e421` fix(irs): link Section B by reporting-group letter first (FacilityNum is often a count); explicit Part I reader; fixture tests
+- `1bb6d00` feat(irs): conservative IRS->CMS link (2,105 CMS hospitals), estimate_for_cms lookup, coverage + link-check evals
+- `114e9a4` fix(irs): review findings: no lone-letter or count-as-line links, finite/positive percents only, checkboxes never a 1% limit, UTF-16 refused, stricter group-letter rule
+- `416f46b` eval(G1b): IRS filing vs the hospital's own read policy: 11/13 free, 5/8 discount; every disagreement listed
+- `da7f37b` eval(G1b): re-run on the reviewed IRS data
+- `2976c45` feat(G2): bulk-read 200 targeted policies with the live reader: 97 read, 103 failures listed, $4.15; IRS agreement 67/85 free, 59/81 discount
+- `eefcad1` feat(G2): run the S1 hidden-instruction detector on every bulk read; 8 flagged (all hidden text) excluded and listed: 89 read, 221 CMS hospitals
+- `b0acdfc` eval(G4): second independent check with the Citations API (plain-text call; code compares numbers and pages)
+- `2e7e775` eval(G4): Citations API second check on 82 policies: agrees 67/70 free, 55/68 discount, same page 127/138; $4.92
+- `8e2f233` eval(G4): exclude the 8 detector-flagged policies: agrees 61/64 free, 50/62 discount, same page 114/125 (spend still counted)
 
-Plus 27 docs, results and chore commits. Full list: `git log --since=2026-11-23 --no-merges`.
+Plus 51 docs, results and chore commits. Full list: `git log --since=2026-11-23 --no-merges`.
 <!-- changes:end -->
 
 ## AI disclosure

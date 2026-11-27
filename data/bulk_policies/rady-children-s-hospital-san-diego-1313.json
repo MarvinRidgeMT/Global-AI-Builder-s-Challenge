@@ -1,0 +1,151 @@
+{
+ "bytes": 243387,
+ "cms_ids": [
+  "053303"
+ ],
+ "cost_usd": 0.04811,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:23+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://www.rchsd.org/documents/2021/07/cpm-7-11-financial-assistance-program-policy.pdf/"
+ },
+ "extraction_warnings": [],
+ "fetched_url": "https://www.rchsd.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+ "final_url": "https://www.rchsd.org/documents/2021/07/cpm-7-11-financial-assistance-program-policy.pdf/",
+ "input_tokens": 18755,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202631339349303453"
+  }
+ ],
+ "kind": "pdf",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 1060,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:06:52+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.8,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.85,
+    "page": 8,
+    "quote": "Up to 400% 100% Charity Care Up to 450% 75% Discounted Payment Up to 550% 50% Discounted Payment",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 550.0,
+   "tiers": [
+    {
+     "description": "Uninsured patients: 75% Discounted Payment (above 400%, up to 450% FPL). Insured/CSBP patients with High Medical Costs or non-covered charges also get 75% discount in this band.",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 450.0,
+     "fpl_min_percent": 400.0,
+     "value": 75.0
+    },
+    {
+     "description": "Uninsured patients only: 50% Discounted Payment (above 450%, up to 550% FPL).",
+     "discount_type": "percent_off",
+     "fpl_max_percent": 550.0,
+     "fpl_min_percent": 450.0,
+     "value": 50.0
+    }
+   ]
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": 13,
+    "quote": "Self-Pay Patients whose patient/Family Income does not exceed 400% of the FPL will receive Charity Care",
+    "status": "stated",
+    "verified": true
+   },
+   "fpl_max_percent": 400.0
+  },
+  "hospital_name": "Rady Children's Hospital-San Diego",
+  "hospital_state": "CA",
+  "how_to_apply": "Submit a complete Financial Assistance Application to the Financial Counseling Department: 858-966-4005; 3020 Children's Way, MC 5055, San Diego, CA 92123-4282; https://www.rchsd.org/patients-visitors/financial-assistance/",
+  "income_basis": "fpl_percent",
+  "insured_patients_eligible": true,
+  "needs_human_review": true,
+  "policy_effective_date": "January 2025",
+  "presumptive_eligibility": "Patients may be presumed eligible via a third-party screening tool or homeless/refugee status, subject to the same FPL requirements.",
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.85,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 18,
+   "retrieved_at": "2026-11-24",
+   "sha256": "4f9317693f5b1a04915b707689dcb767a44be2ded41f45513475f35b7e04f867",
+   "url": "https://www.rchsd.org/documents/2021/07/cpm-7-11-financial-assistance-program-policy.pdf/"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "Insured and uninsured CSBP patients qualify only with High Medical Costs or non-covered charges and income at or below 450% FPL; the table for them lists 100% discounted payment up to 400% and 75% up to 450%.",
+   "Patients with High Medical Costs qualify regardless of income level.",
+   "Section 4.2.4 is referenced for a timeframe but does not appear in the policy; no application deadline is stated. The policy only says final ineligibility is not determined until at least 150 days from initial billing.",
+   "Charity care may be denied for non-medically necessary services; cosmetic services at sole discretion.",
+   "Outside providers such as anesthesiologists, radiologists and hospitalists are not covered by the FAP.",
+   "Retirement and deferred-compensation plans are excluded from income calculations, but no asset test is described."
+  ]
+ },
+ "seconds": 6.85,
+ "sha256": "4f9317693f5b1a04915b707689dcb767a44be2ded41f45513475f35b7e04f867",
+ "source_url": "https://www.rchsd.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "053303",
+  "ein": "951691313",
+  "facility_indexes": "1",
+  "facility_name": "RADY CHILDREN'S HOSPITAL SAN DIEGO",
+  "object_id": "202631339349303453",
+  "org_name": "RADY CHILDREN'S HOSPITAL SAN DIEGO",
+  "rank": "38",
+  "raw_fap_url": "HTTPS://WWW.RCHSD.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+  "reason": "a: presumptive-eligibility state CA",
+  "state": "CA",
+  "tax_year": "2024",
+  "url": "https://www.rchsd.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}

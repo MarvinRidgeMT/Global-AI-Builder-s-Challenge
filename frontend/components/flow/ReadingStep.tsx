@@ -19,9 +19,13 @@ import {
   type FieldName,
   type ManualInitial,
 } from "@/lib/types";
+import { foundPlan, NO_TRIAGE } from "@/lib/triage";
+import { DocumentFound } from "./DocumentFound";
 import { HospitalSearch, type HospitalPick } from "./HospitalSearch";
+import { InjectionWarning } from "./InjectionWarning";
 import { BlurryBanner, ReadErrorBanner, UnreadableBanner } from "./ReadingBanners";
 import { ReadAloud } from "./ReadAloud";
+import { SavedResultsBadge } from "./SavedResultsBadge";
 import { StepCard, StepHeading, type Entrance } from "./StepCard";
 
 const REVEAL_GAP_S = 0.42;
@@ -48,6 +52,8 @@ interface ReadingStepProps {
   /** To the manual form, prefilled with whatever was read. */
   onManual: (initial?: ManualInitial) => void;
   onSample: () => void;
+  /** More pages of the same document (the "page 2 of 2" case). Not offered when absent. */
+  onAddPages?: (files: File[]) => void;
 }
 
 const localeOf = (lang: Lang) => (lang === "es" ? "es-US" : "en-US");
@@ -65,6 +71,8 @@ export function ReadingStep(props: ReadingStepProps) {
   const { entrance, reduce, reading, sample, onRetry, onRetake, onManual, onSample } = props;
   const { t, lang } = useI18n();
   const [state, setState] = useState<State>({ phase: "loading" });
+  // The patient's answer on the "what we found" step (an account or amount they picked), or null before it.
+  const [afterFound, setAfterFound] = useState<BillReadData | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -78,7 +86,10 @@ export function ReadingStep(props: ReadingStepProps) {
   }, [reading]);
 
   // An unreadable photo keeps the "Reading" heading, so focus goes to the banner that explains it.
-  const checking = state.phase === "ready" && !state.data.unreadable;
+  const ready = state.phase === "ready" ? state.data : null;
+  const triage = ready?.triage ?? NO_TRIAGE;
+  const finding = ready !== null && !ready.unreadable && afterFound === null && foundPlan(triage) !== null;
+  const checking = ready !== null && !ready.unreadable && !finding;
 
   return (
     <StepCard step={2} entrance={entrance} reduce={reduce}>
@@ -87,8 +98,8 @@ export function ReadingStep(props: ReadingStepProps) {
           <p>{t("reading.sample_banner")}</p>
         </StatusBanner>
       )}
-      <StepHeading key={checking ? "check" : "reading"}>
-        {checking ? t("reading.check_title") : t("reading.title")}
+      <StepHeading key={finding ? "found" : checking ? "check" : "reading"}>
+        {finding ? t("found.title") : checking ? t("reading.check_title") : t("reading.title")}
       </StepHeading>
 
       {state.phase === "loading" && (
@@ -116,7 +127,19 @@ export function ReadingStep(props: ReadingStepProps) {
         />
       )}
 
-      {checking && <Confirm {...props} data={state.data} />}
+      {finding && ready && (
+        <DocumentFound
+          data={ready}
+          triage={triage}
+          pagesSoFar={ready.page_count ?? 1}
+          onContinue={setAfterFound}
+          onRetake={onRetake}
+          onManual={() => onManual(manualInitialFrom(ready, lang))}
+          onAddPages={props.onAddPages ?? (() => onRetake())}
+        />
+      )}
+
+      {checking && ready && <Confirm {...props} data={afterFound ?? ready} />}
     </StepCard>
   );
 }
@@ -217,7 +240,9 @@ function Confirm({
   const quality = data.quality;
   return (
     <>
+      <SavedResultsBadge provenance={data.provenance} />
       {quality.checked && !quality.ok && <BlurryBanner reasons={quality.reasons} />}
+      <InjectionWarning scan={data.injection} kind="bill" />
       <p className="status-line" role="status">
         {revealed ? (
           <span>

@@ -7,6 +7,17 @@ def _escape(text: str) -> str:
     return text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
 
 
+# Pages grow to fit their text: text off the page edge counts as hidden (backend/security/injection.py), so a
+# long unwrapped test line must still land on the page. 11 pt Helvetica is at most ~6.7 pt per character.
+_CHAR_PT, _LEADING, _MARGIN = 6.7, 14, 50
+
+
+def _page_size(lines: list[str]) -> tuple[int, int]:
+    width = max(612, int(2 * _MARGIN + _CHAR_PT * max((len(ln) for ln in lines), default=0)))
+    height = max(792, int(2 * _MARGIN + _LEADING * (len(lines) + 1)))
+    return width, height
+
+
 def make_pdf(pages: list[str]) -> bytes:
     """One PDF page per string; each line of the string becomes a text line. '' = blank page."""
     objects: list[bytes] = []
@@ -19,14 +30,15 @@ def make_pdf(pages: list[str]) -> bytes:
     objects.append(f"<< /Type /Pages /Kids [{kids}] /Count {n_pages} >>".encode())
     for i, text in enumerate(pages):
         content_id = page_ids[i] + 1
+        lines = [ln for ln in text.split("\n")] if text else []
+        width, height = _page_size(lines)
         objects.append(
             (
-                f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+                f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {width} {height}] "
                 f"/Resources << /Font << /F1 {font_id} 0 R >> >> /Contents {content_id} 0 R >>"
             ).encode()
         )
-        lines = [ln for ln in text.split("\n")] if text else []
-        ops = ["BT", "/F1 11 Tf", "14 TL", "50 740 Td"]
+        ops = ["BT", "/F1 11 Tf", f"{_LEADING} TL", f"{_MARGIN} {height - _MARGIN - 2} Td"]
         for line in lines:
             ops.append(f"({_escape(line)}) Tj T*")
         ops.append("ET")

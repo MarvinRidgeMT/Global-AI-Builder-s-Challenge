@@ -154,3 +154,21 @@ def post_validate(rules: PolicyRules, pages: dict[int, str]) -> PolicyRules:
     data["review_fields"] = review
     data["needs_human_review"] = bool(review) or (rules.uses_income_table and rules.free_care.fpl_max_percent is None)
     return PolicyRules.model_validate(data)
+
+
+INJECTION_CONFIDENCE_CAP = SANITY_CONFIDENCE_CAP
+
+
+def flag_injection(rules: PolicyRules, warning: str) -> PolicyRules:
+    """The document tried to instruct the AI (backend/security/injection.py): every field goes to the patient to check.
+
+    No value is changed; confidence is capped below the review threshold so nothing is used without a person's check.
+    """
+    data = rules.model_dump()
+    for name in EVIDENCE_FIELDS:
+        ev = data[name]["evidence"]
+        ev["confidence"] = min(ev["confidence"], INJECTION_CONFIDENCE_CAP)
+    data["warnings"] = list(dict.fromkeys([*data["warnings"], warning]))
+    data["review_fields"] = list(EVIDENCE_FIELDS)
+    data["needs_human_review"] = True
+    return PolicyRules.model_validate(data)

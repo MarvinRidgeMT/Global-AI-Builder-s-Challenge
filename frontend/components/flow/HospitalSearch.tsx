@@ -3,7 +3,8 @@
 import { useEffect, useId, useState, type KeyboardEvent } from "react";
 import { Search } from "lucide-react";
 import { StatusBanner } from "@/components/ui/StatusBanner";
-import { searchHospitals } from "@/lib/api";
+import { searchHospitals, type HospitalHit } from "@/lib/api";
+import { setCmsPick, type CmsFacility } from "@/lib/cmsPick";
 import { NOT_LISTED, useHospitals } from "@/lib/hospitals";
 import { useT } from "@/lib/i18n";
 import { filterHospitals } from "@/lib/search";
@@ -26,7 +27,7 @@ interface HospitalSearchProps {
   showRequired: boolean;
 }
 
-type Remote = { q: string; hits: Hospital[] } | null;
+type Remote = { q: string; hits: HospitalHit[] } | null;
 
 const label = (h: Hospital) => (h.state ? `${h.name} (${h.state})` : h.name);
 
@@ -46,9 +47,12 @@ export function HospitalSearch({ value, onChange, matched, matchFailed = false, 
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [remote, setRemote] = useState<Remote>(null);
+  // A hospital from the national list with no policy yet: the value is NOT_LISTED, but we keep its name on show.
+  const [noPolicy, setNoPolicy] = useState<CmsFacility | null>(null);
 
   const chosen = value && value !== NOT_LISTED ? value : null;
-  const shown = query ?? (chosen ? label(chosen) : value === NOT_LISTED ? t("hospital.not_listed") : "");
+  const notListedLabel = noPolicy ? `${noPolicy.name} (${noPolicy.state})` : t("hospital.not_listed");
+  const shown = query ?? (chosen ? label(chosen) : value === NOT_LISTED ? notListedLabel : "");
   const q = (query ?? "").trim();
   const wantsRemote = q.length >= MIN_REMOTE_CHARS;
 
@@ -60,7 +64,7 @@ export function HospitalSearch({ value, onChange, matched, matchFailed = false, 
       searchHospitals(q, controller.signal).then(
         (hits) => setRemote({ q, hits }),
         () => {
-          if (!controller.signal.aborted) setRemote({ q, hits: filterHospitals(all, q) });
+          if (!controller.signal.aborted) setRemote({ q, hits: filterHospitals(all, q).map((h) => ({ ...h, city: null })) });
         },
       );
     }, DEBOUNCE_MS);
@@ -92,7 +96,12 @@ export function HospitalSearch({ value, onChange, matched, matchFailed = false, 
   }
 
   function pick(next: HospitalPick) {
-    onChange(next);
+    const hit = next && next !== NOT_LISTED ? (next as HospitalHit) : null;
+    const cmsOnly = hit?.status === "none" && hit.cms ? hit.cms : null;
+    setNoPolicy(cmsOnly);
+    setCmsPick(cmsOnly);
+    // No policy yet: this is the "not listed" path (how to get the policy, the hospital's phone, live mode).
+    onChange(cmsOnly ? NOT_LISTED : next);
     setQuery(null);
     setOpen(false);
     setActive(-1);
@@ -190,7 +199,7 @@ export function HospitalSearch({ value, onChange, matched, matchFailed = false, 
         <ul className="combo-list" id={listId} role="listbox" aria-label={t("hospital.label")}>
           {options.map((opt, i) => {
             const isNotListed = opt === NOT_LISTED;
-            const h = isNotListed ? null : (opt as Hospital);
+            const h = isNotListed ? null : (opt as HospitalHit);
             const selected = isNotListed ? value === NOT_LISTED : chosen?.slug === h?.slug;
             return (
               <li
@@ -206,8 +215,15 @@ export function HospitalSearch({ value, onChange, matched, matchFailed = false, 
               >
                 {h ? (
                   <>
-                    <span>{h.name}</span>
-                    {h.state && <small>{h.state}</small>}
+                    <span>
+                      {h.name}
+                      {h.cms && (
+                        <span className={h.status === "none" ? "hit-status none" : "hit-status"}>
+                          {t(h.status === "none" ? "hospital.status_none" : "hospital.status_policy")}
+                        </span>
+                      )}
+                    </span>
+                    <small>{[h.city, h.state].filter(Boolean).join(", ")}</small>
                   </>
                 ) : (
                   <span>{t("hospital.not_listed")}</span>
@@ -228,7 +244,7 @@ export function HospitalSearch({ value, onChange, matched, matchFailed = false, 
           </StatusBanner>
         ) : value === NOT_LISTED ? (
           <StatusBanner variant="info" size="compact">
-            {t("hospital.not_listed_hint")}
+            {noPolicy ? t("hospital.no_policy_hint", { hospital: noPolicy.name }) : t("hospital.not_listed_hint")}
           </StatusBanner>
         ) : value === null && matchFailed ? (
           <p className="hint">{t("hospital.no_match")}</p>

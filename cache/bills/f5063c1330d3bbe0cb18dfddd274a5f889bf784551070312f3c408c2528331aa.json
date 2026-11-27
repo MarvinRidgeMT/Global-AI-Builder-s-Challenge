@@ -1,0 +1,161 @@
+{
+  "fields": {
+    "hospital_name": {
+      "value": null,
+      "confidence": 0.0,
+      "note": "No hospital name on this continuation page.",
+      "normalized": null
+    },
+    "hospital_address": {
+      "value": null,
+      "confidence": 0.0,
+      "note": "No address on this page.",
+      "normalized": null
+    },
+    "amount_due": {
+      "value": "$7,093.40",
+      "confidence": 0.97,
+      "note": "",
+      "normalized": 709340
+    },
+    "service_date": {
+      "value": null,
+      "confidence": 0.0,
+      "note": "No service date visible on this page.",
+      "normalized": null
+    },
+    "account_number": {
+      "value": "UCH-6604193",
+      "confidence": 0.97,
+      "note": "",
+      "normalized": null
+    }
+  },
+  "fields_to_confirm": [
+    "hospital_name",
+    "hospital_address",
+    "amount_due",
+    "service_date",
+    "account_number"
+  ],
+  "seconds": 3.54,
+  "model": "claude-sonnet-5-5",
+  "quality": {
+    "ok": true,
+    "checked": true,
+    "reasons": [],
+    "sharpness": 653.0,
+    "brightness": 216.8,
+    "width": 1600,
+    "height": 1985
+  },
+  "unreadable": false,
+  "weak_fields": [
+    "hospital_name",
+    "hospital_address",
+    "service_date"
+  ],
+  "document": {
+    "doc_type": "itemized_statement",
+    "doc_type_confidence": 0.7,
+    "doc_type_evidence": "Itemized charges (continued)",
+    "sender_name": "",
+    "page_label": "Page 2 of 2",
+    "has_hospital_header": false,
+    "language": "en",
+    "accounts": [],
+    "amounts": {
+      "amount_due": {
+        "value": "$7,093.40",
+        "confidence": 0.97,
+        "quote": "AMOUNT DUE $7,093.40",
+        "normalized": 709340
+      },
+      "account_balance": {
+        "value": null,
+        "confidence": 0.0,
+        "quote": "",
+        "normalized": null
+      },
+      "insurance_pending": {
+        "value": null,
+        "confidence": 0.0,
+        "quote": "",
+        "normalized": null
+      },
+      "monthly_payment": {
+        "value": null,
+        "confidence": 0.0,
+        "quote": "",
+        "normalized": null
+      }
+    },
+    "original_creditor": {
+      "hospital_name": null,
+      "account_number": null
+    },
+    "obscured_fields": []
+  },
+  "triage": {
+    "action": "add_page",
+    "holds_values": true,
+    "doc_type": "itemized_statement",
+    "params": {
+      "amount_quote": "AMOUNT DUE $7,093.40",
+      "missing_pages": [
+        1
+      ],
+      "total_pages": 2
+    },
+    "notes": [
+      "itemized_line"
+    ],
+    "confirm": [
+      "hospital_name",
+      "hospital_address",
+      "amount_due",
+      "service_date",
+      "account_number"
+    ],
+    "reasons": [
+      "page labels ['Page 2 of 2']"
+    ]
+  },
+  "rotation": {
+    "degrees": 0,
+    "checked": true,
+    "line_ratio": 0.21,
+    "updown": 0.17
+  },
+  "timings": {
+    "bill_read_s": 3.54
+  },
+  "injection": {
+    "flagged": false,
+    "reasons": [],
+    "spans": [],
+    "notes": []
+  },
+  "pages": {
+    "count": 1,
+    "labels": [
+      "Page 2 of 2"
+    ],
+    "field_pages": {
+      "hospital_name": [],
+      "hospital_address": [],
+      "amount_due": [
+        1
+      ],
+      "service_date": [],
+      "account_number": [
+        1
+      ]
+    },
+    "conflicts": {},
+    "skipped": 0,
+    "rotations": [
+      0
+    ]
+  }
+}

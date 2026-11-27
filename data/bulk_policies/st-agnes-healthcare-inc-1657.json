@@ -1,0 +1,136 @@
+{
+ "cms_ids": [
+  "210011"
+ ],
+ "cost_usd": 0.02047,
+ "detector": {
+  "detector": "backend/security/injection.py (S1) @ 3173cf7",
+  "flagged": false,
+  "notes": [],
+  "reasons": [],
+  "scanned_at": "2026-11-24T13:18:32+00:00",
+  "sha256_matches_read": true,
+  "spans": [],
+  "status": "scanned",
+  "url": "https://healthcare.ascension.org/financial-assistance"
+ },
+ "extraction_warnings": [
+  "read from a web page, not a PDF"
+ ],
+ "fetched_url": "https://healthcare.ascension.org/financial-assistance",
+ "final_url": "https://healthcare.ascension.org/financial-assistance",
+ "input_tokens": 7927,
+ "irs_facilities": [
+  {
+   "facility_index": 1,
+   "object_id": "202601329349307405"
+  }
+ ],
+ "kind": "html_text",
+ "model": "claude-sonnet-5-5",
+ "output_tokens": 462,
+ "reader_version": "live-mode reader @ be6359c",
+ "retrieved_at": "2026-11-24T12:08:04+00:00",
+ "robots": "robots.txt allows",
+ "rules": {
+  "application_window": {
+   "counted_from": null,
+   "days": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "asset_test": {
+   "applies": null,
+   "details": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   }
+  },
+  "discount": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null,
+   "tiers": []
+  },
+  "free_care": {
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "fpl_max_percent": null
+  },
+  "hospital_name": "Ascension",
+  "hospital_state": null,
+  "how_to_apply": null,
+  "income_basis": "unclear",
+  "insured_patients_eligible": null,
+  "needs_human_review": true,
+  "policy_effective_date": null,
+  "presumptive_eligibility": null,
+  "residency": {
+   "area": null,
+   "evidence": {
+    "confidence": 0.9,
+    "page": null,
+    "quote": "",
+    "status": "not_stated",
+    "verified": null
+   },
+   "required": null
+  },
+  "review_fields": [
+   "free_care",
+   "discount",
+   "application_window"
+  ],
+  "schema_version": "1.0",
+  "source": {
+   "page_count": 1,
+   "retrieved_at": "2026-11-24",
+   "sha256": "6382095c93258a1b12af707c0fc242440e8ab99b4a26b0fe77f17105b7bd138b",
+   "url": "https://healthcare.ascension.org/financial-assistance"
+  },
+  "uses_income_table": false,
+  "warnings": [
+   "read from a web page, not a PDF",
+   "This page is only a landing page for Ascension's financial assistance program and lists sites of care by state; it does not contain the actual Financial Assistance Policy terms (FPL thresholds, discounts, assets, residency, application window).",
+   "Each state and site of care has its own policy, which must be obtained separately."
+  ]
+ },
+ "seconds": 4.0,
+ "sha256": "6382095c93258a1b12af707c0fc242440e8ab99b4a26b0fe77f17105b7bd138b",
+ "source_url": "https://healthcare.ascension.org/financial-assistance",
+ "status": "read_ok",
+ "target": {
+  "cms_ids": "210011",
+  "ein": "520591657",
+  "facility_indexes": "1",
+  "facility_name": "St Agnes Healthcare",
+  "object_id": "202601329349307405",
+  "org_name": "St Agnes Healthcare Inc",
+  "rank": "106",
+  "raw_fap_url": "https://healthcare.ascension.org/financial-assistance",
+  "reason": "a: presumptive-eligibility state MD",
+  "state": "MD",
+  "tax_year": "2024",
+  "url": "https://healthcare.ascension.org/financial-assistance"
+ },
+ "user_agent": "BillBack research bot (hackathon project); contact: TODO(A)"
+}
