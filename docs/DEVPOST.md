@@ -39,7 +39,14 @@ claim measurable and every failure handled:
   the PDF is password-protected or empty, or the download times out, plus "type the limits yourself" as a last resort.
 - **Failure handling:** blurry-photo detection with "Retake" or "Enter by hand" (pre-filled with what was read),
   retries with backoff when the AI is down, input checks, all through one shared status component.
-- **"My hospital isn't listed":** fuzzy hospital search, how to find the policy, and a link to Dollar For.
+- **Messy bills (EvoHacks II judges' feedback):** glare, folds, cut-off and rotated photos, multi-page bills, page 2
+  only, several accounts, payment plans, collections letters, Spanish bills, insurance statements and non-medical bills.
+  The AI reports what it sees; plain code decides what to do. On 16 test documents BillBack handled all 16 correctly
+  and read 59 of 60 printed fields right; the one miss went to the patient to confirm.
+- **Every U.S. hospital (judges' feedback):** search covers all 5,435 hospitals on the CMS list. 142 are covered by one
+  of the 22 policies we read; the rest get their phone number, how to find the policy and live mode. Matching a bill to
+  a hospital: 214 of 222 right and 0 wrong across four test sets, including 15 made-up names that must match nothing.
+- **"My hospital isn't listed":** search, how to find the policy, and a link to Dollar For.
 - **Tests:** exactly 200% of the poverty line, $1 over, households of 1, 8, 9+ and 20, Alaska and Hawaii, the official
   2026 poverty table, and 10 households end to end.
 
@@ -77,12 +84,14 @@ Results (from `docs/RESULTS.md`; bills and households are fictional):
 | Policy fields correct (of 120) | pending (no person-verified key yet) |
 | Policy quotes found word for word in the PDF | 64/67 |
 | Policy fields flagged “needs checking” | 34/110 (precision: pending) |
-| Patient asked to confirm (AI reads, code checks, patient confirms) | bill fields 6/60; policy fields flagged “needs checking”: 34/110; wrong bill fields that got past the confirm step: **0** of 3 |
+| Patient asked to confirm (AI reads, code checks, patient confirms) | bill fields 7/60; policy fields flagged “needs checking”: 34/110; wrong bill fields that got past the confirm step: **0** of 3 |
 | A person vs. BillBack (finding the 6 policy fields) | By hand: pending (TODO(team): stopwatch rows) · BillBack: 9.7 s per new policy (cached hospital ~0 s) · fields correct: pending (person-verified key) |
 | Policy income limits, AI reader vs. regex baseline | agree on 24/38 fields (19 policies); which is right: pending (no person-verified key yet) |
 | Repeat runs identical (5× each, 3 bills + 3 policies; values the app uses) | 30/30 runs; eligibility 15/15. Unseen live-mode hospitals (3× each): 6/9 runs; eligibility 9/9 |
 | Households correct end to end | 9/10 |
-| Tests | 904 passed, 5 skipped, 1 xfailed in 51.00s |
+| Messy documents handled correctly | 16/16 (15 cases); fields 59/60 (98%) |
+| Hospital matching: right / wrong (all sets) | 214/222 right, 0 wrong |
+| Tests | 1110 passed, 5 skipped, 1 xfailed in 54.38s |
 
 Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
 
@@ -99,6 +108,8 @@ Full tables, every miss and how each number was produced: `docs/RESULTS.md`.
   Oregon) and failed with a clear message on a fourth whose page is drawn by JavaScript. Its answers for them haven't
   been hand-checked yet, and a discount rule sometimes flips between "stated" and "unclear" across repeat reads
   (eligibility identical in 9 of 9 runs).
+- Only 22 policies are read so far (covering 142 of 5,435 hospitals). A bill showing only a PO box and a state may not
+  match a hospital (only 12 of 20 did in our test); none matched the wrong hospital, and the patient picks from search.
 - An honest miss: on our deliberately very blurry photo the AI left 3 of 5 fields blank (marked unsure); the image check
   flagged it, so the patient retakes it or types it in. Agreement between the AI and a regex baseline on policy limits
   (24 of 38) is reported as agreement, not accuracy.
