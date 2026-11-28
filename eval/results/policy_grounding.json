@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-24T17:31:42+00:00",
+  "generated_at": "2026-11-27T08:10:38+00:00",
   "model": "claude-sonnet-5-5",
-  "git_commit": "a638219+uncommitted",
+  "git_commit": "5dfd047+uncommitted",
   "flags": {
     "policies": 22,
     "fields": 110,
@@ -184,10 +184,18 @@
     ]
   },
   "accuracy": {
-    "status": "pending",
-    "verified_rows": 0,
+    "status": "measured",
+    "verified_rows": 87,
     "key_rows": 102,
-    "target_fields": 120
+    "target_fields": 120,
+    "correct": 58,
+    "policies_scored": 16,
+    "flagged_rows": 30,
+    "flagged_and_wrong": 12,
+    "precision": 0.4,
+    "wrong_rows": 29,
+    "wrong_and_flagged": 12,
+    "recall": 0.41379310344827586
   },
   "note": "flags recomputed in code on cached reads; no model call"
 }

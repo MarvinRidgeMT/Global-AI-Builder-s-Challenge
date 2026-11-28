@@ -325,7 +325,8 @@ class EligibilityEngine:
 
             # Collect missing facts and unresolved rules
             missing_facts.update(eval_result.missing_conditions)
-            unresolved_rules.update(eval_result.failed_conditions)
+            # failed_conditions are NOT_SATISFIED (hard failures), not unresolved
+            # unresolved_rules should only contain UNKNOWN conditions from missing_conditions
 
             # Check if this tier qualifies
             if eval_result.qualifies:
@@ -401,7 +402,13 @@ class EligibilityEngine:
         # No tier qualified
         result.tier_evaluations = tier_evaluations
         result.missing_facts = sorted(missing_facts)
+        # unresolved_rules only contains UNKNOWN conditions (from missing_conditions)
         result.unresolved_rules = sorted(unresolved_rules)
+
+        # Collect all failed required conditions across all tiers
+        failed_required_conditions = set()
+        for te in tier_evaluations:
+            failed_required_conditions.update(te.failed_conditions)
 
         # Determine if we can rule out eligibility
         income_exceeds_all = all(
@@ -415,6 +422,15 @@ class EligibilityEngine:
                 f"Household income (${household.annual_income_usd:,.0f}) exceeds all assistance "
                 f"thresholds in this policy. FPL reference: ${fpl_amount:,.0f} "
                 f"({year} {region}, household size {household.household_size})."
+            )
+        elif failed_required_conditions:
+            # Failed a hard requirement (e.g., residency, asset test) - probably not eligible
+            result.status = EligibilityStatus.PROBABLY_NOT_ELIGIBLE
+            failed_list = ", ".join(sorted(failed_required_conditions))
+            result.explanation = (
+                f"Household income (${household.annual_income_usd:,.0f}) would qualify, but "
+                f"a required condition is not met: {failed_list}. "
+                f"FPL reference: ${fpl_amount:,.0f} ({year} {region}, household size {household.household_size})."
             )
         else:
             result.status = EligibilityStatus.NEEDS_MORE_INFORMATION
@@ -446,10 +462,10 @@ class EligibilityEngine:
         eval_result.income_qualifies = income_qualifies
         eval_result.income_comparison = comparison
 
-        # If threshold couldn't be determined (e.g., missing table row), treat as unresolved
+        # If threshold couldn't be determined (e.g., missing table row), treat as unknown (missing info)
         if income_qualifies is None:
             eval_result.missing_conditions.append(f"threshold_determination: {comparison}")
-            eval_result.failed_conditions.append(f"threshold_determination: {comparison}")
+            # Do NOT add to failed_conditions - this is unknown, not a hard failure
             eval_result.all_conditions_met = False
             eval_result.qualifies = False
             return eval_result

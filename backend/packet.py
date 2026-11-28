@@ -254,7 +254,8 @@ def _money(value: float, lang: Lang) -> str:
 def _today(lang: Lang, today: date) -> str:
     if lang == "es":
         return f"{today.day} de {_MONTHS_ES[today.month - 1]} de {today.year}"
-    return today.strftime("%B %-d, %Y")
+    # Windows doesn't support %-d (no leading zero); use day attribute directly
+    return f"{today.strftime('%B')} {today.day}, {today.year}"
 
 
 def find_phone(how_to_apply: Optional[str]) -> Optional[str]:
