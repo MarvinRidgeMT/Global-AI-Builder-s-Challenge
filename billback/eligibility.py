@@ -327,6 +327,9 @@ class EligibilityEngine:
             missing_facts.update(eval_result.missing_conditions)
             # failed_conditions are NOT_SATISFIED (hard failures), not unresolved
             # unresolved_rules should only contain UNKNOWN conditions from missing_conditions
+            for mc in eval_result.missing_conditions:
+                if "threshold_determination" in mc:
+                    unresolved_rules.add(mc)
 
             # Check if this tier qualifies
             if eval_result.qualifies:
