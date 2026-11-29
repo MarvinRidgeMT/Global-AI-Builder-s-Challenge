@@ -1121,3 +1121,68 @@
   background: var(--status-warning-bg);
   color: var(--status-warning-fg);
 }
+
+/* "Ask someone to help me" (components/AskForHelp.tsx) */
+.ask-help {
+  margin-top: 16px;
+}
+.ask-help-panel {
+  display: grid;
+  gap: 10px;
+  max-width: 640px;
+  background: var(--card);
+}
+.ask-help-panel .extra-title {
+  margin: 0;
+  font-size: 18px;
+}
+.ask-help-panel .extra-title:focus {
+  outline: none;
+}
+.ask-help-panel .extra-title:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.ask-help-lang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ask-help-lang legend {
+  width: 100%;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.ask-help-lang label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.ask-help-label {
+  font-weight: 600;
+}
+.ask-help-message {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.ask-help-panel .btn-row {
+  align-items: center;
+}
+.ask-help-panel .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ask-help-note {
+  font-size: 14px;
+}

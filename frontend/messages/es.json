@@ -981,5 +981,22 @@
   "helper.result.fine": "Probablemente califica, pero no es una garantía. El hospital toma la decisión final.",
   "helper.plain.asset_test": "si cuentan sus ahorros o propiedades",
   "helper.decision.word.probably_not_eligible": "probablemente no califica",
-  "helper.result.title.probably_not_eligible": "Probablemente no califica aquí"
+  "helper.result.title.probably_not_eligible": "Probablemente no califica aquí",
+  "askhelp.button": "Pedirle ayuda a alguien",
+  "askhelp.title": "Pide ayuda a alguien",
+  "askhelp.sub": "Envía esto a un familiar, amigo o vecino. El enlace abre BillBack listo para que te ayude.",
+  "askhelp.lang_label": "Idioma del mensaje",
+  "askhelp.label": "Mensaje para enviar",
+  "askhelp.message": "¿Me ayudas a revisar una factura del hospital? Esta herramienta gratis revisa si puedo recibir atención gratis o con descuento: {link}",
+  "askhelp.email_subject": "¿Me ayudas con una factura del hospital?",
+  "askhelp.share": "Compartir…",
+  "askhelp.copy": "Copiar mensaje",
+  "askhelp.text": "Enviar por mensaje de texto",
+  "askhelp.email": "Enviar por correo",
+  "askhelp.copied_title": "Mensaje copiado",
+  "askhelp.copied": "Pégalo en un mensaje de texto, correo o chat.",
+  "askhelp.copy_failed_title": "No pudimos copiarlo",
+  "askhelp.copy_failed": "Selecciona el mensaje de arriba y cópialo tú.",
+  "askhelp.privacy": "El mensaje no lleva datos de tu factura. BillBack no envía ni guarda nada: tú lo envías.",
+  "askhelp.close": "Cerrar"
 }

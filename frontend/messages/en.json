@@ -981,5 +981,22 @@
   "helper.result.fine": "Likely eligible — not a guarantee. The hospital makes the final decision.",
   "helper.plain.asset_test": "whether savings or property count",
   "helper.decision.word.probably_not_eligible": "probably not eligible",
-  "helper.result.title.probably_not_eligible": "Probably not eligible here"
+  "helper.result.title.probably_not_eligible": "Probably not eligible here",
+  "askhelp.button": "Ask someone to help me",
+  "askhelp.title": "Ask someone to help you",
+  "askhelp.sub": "Send this to a family member, friend or neighbor. The link opens BillBack ready for them to help you.",
+  "askhelp.lang_label": "Message language",
+  "askhelp.label": "Message to send",
+  "askhelp.message": "Can you help me look at a hospital bill? This free tool checks if I can get free or discounted care: {link}",
+  "askhelp.email_subject": "Can you help me with a hospital bill?",
+  "askhelp.share": "Share…",
+  "askhelp.copy": "Copy message",
+  "askhelp.text": "Send as a text",
+  "askhelp.email": "Send as an email",
+  "askhelp.copied_title": "Message copied",
+  "askhelp.copied": "Paste it into a text, email or chat.",
+  "askhelp.copy_failed_title": "We couldn't copy it",
+  "askhelp.copy_failed": "Select the message above and copy it yourself.",
+  "askhelp.privacy": "The message has no details from your bill. BillBack doesn't send or save anything: you send it yourself.",
+  "askhelp.close": "Close"
 }

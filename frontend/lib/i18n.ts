@@ -79,6 +79,13 @@ export function I18nProvider({ children, initialLang = "en", syncDocument = true
   return createElement(I18nContext.Provider, { value }, children);
 }
 
+/** A message in a given language, outside the page's own language (falls back to English like t). */
+export function messageIn(lang: Lang, key: MessageKey, vars?: Record<string, string | number>): string {
+  const template = MESSAGES[lang][key] ?? en[key] ?? key;
+  if (!vars) return template;
+  return template.replace(/\{(\w+)\}/g, (match, name: string) => (name in vars ? String(vars[name]) : match));
+}
+
 export function useI18n(): I18nValue {
   const ctx = useContext(I18nContext);
   if (!ctx) throw new Error("useI18n must be used inside <I18nProvider>");

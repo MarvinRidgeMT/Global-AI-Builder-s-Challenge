@@ -1,9 +1,10 @@
 "use client";
 
+import { AskForHelp } from "@/components/AskForHelp";
 import { useT } from "@/lib/i18n";
 
 /** The short three-step explainer below the fold. */
-export function HowItWorks() {
+export function HowItWorks({ askHelp = false }: { askHelp?: boolean }) {
   const t = useT();
   return (
     <section className="how" id="how" aria-labelledby="how-title">
@@ -25,6 +26,7 @@ export function HowItWorks() {
       <p className="trust">
         <strong>{t("how.trust_title")}</strong> {t("how.trust")}
       </p>
+      {askHelp && <AskForHelp />}
     </section>
   );
 }

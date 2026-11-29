@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
+import { AskForHelp } from "@/components/AskForHelp";
 import { Stamp } from "@/components/hero/Stamp";
 import { Glossary } from "@/components/accessibility/Glossary";
 import { Button } from "@/components/ui/button";
@@ -590,6 +591,7 @@ function Verdict({
         </p>
       )}
       <PacketStatus key={packet} state={packet} onRetry={() => getPacket(lastKind)} />
+      {!navigator && <AskForHelp />}
 
       {helpLine}
     </>
