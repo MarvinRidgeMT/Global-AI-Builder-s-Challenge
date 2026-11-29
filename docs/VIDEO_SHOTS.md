@@ -61,3 +61,11 @@ rules". Click California: the map glides left and the panel lists its three poli
 **See hospitals on the map** or California again: it zooms in. Click the Fremont dot: that policy's limits and time to
 apply. **Back** twice, or Escape twice, returns to the full map. Limits are live from `/api/hospitals`; counts are from
 `frontend/lib/map_data.json`.)
+
+## Ask-for-help shot (Sparkathon)
+
+Ask someone to help me: phone (390×844), home page → scroll past "How it works" → tap **Ask someone to help me** → the
+ready message (switch it to Español) → **Share…** (or **Send as a text**) → on the second phone, open the link: BillBack
+starts with "I'm helping someone else" on. (No bill needed and no backend call: the message holds only the link, and
+`?helper=1` is gone from the address bar once the page has opened. Voice-over: "If you're the one with the bill, tap
+'Ask someone to help me' to send a family member or friend a ready message.")

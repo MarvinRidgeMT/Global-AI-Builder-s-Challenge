@@ -232,5 +232,20 @@
   "state.MP": "Northern Mariana Islands",
   "state.PR": "Puerto Rico",
   "state.VI": "U.S. Virgin Islands",
-  "map.dot_label_unknown": "{name}, {state}: walang sinabing limitasyon sa kita para sa libreng pangangalaga ang patakaran"
+  "map.dot_label_unknown": "{name}, {state}: walang sinabing limitasyon sa kita para sa libreng pangangalaga ang patakaran",
+  "askhelp.button": "Humingi ng tulong sa iba",
+  "askhelp.title": "Humingi ng tulong sa iba",
+  "askhelp.sub": "Ipadala ito sa kapamilya, kaibigan o kapitbahay. Bubuksan ng link ang BillBack na handa na para tulungan ka nila.",
+  "askhelp.lang_label": "Wika ng mensahe",
+  "askhelp.label": "Mensaheng ipapadala",
+  "askhelp.share": "Ibahagi…",
+  "askhelp.copy": "Kopyahin ang mensahe",
+  "askhelp.text": "Ipadala bilang text",
+  "askhelp.email": "Ipadala bilang email",
+  "askhelp.copied_title": "Nakopya ang mensahe",
+  "askhelp.copied": "I-paste ito sa text, email o chat.",
+  "askhelp.copy_failed_title": "Hindi namin ito nakopya",
+  "askhelp.copy_failed": "Piliin ang mensahe sa itaas at ikaw na ang kumopya.",
+  "askhelp.privacy": "Walang detalye mula sa bill mo ang mensahe. Walang ipinapadala o sine-save ang BillBack: ikaw mismo ang magpapadala.",
+  "askhelp.close": "Isara"
 }

@@ -232,5 +232,20 @@
   "state.MP": "Quần đảo Bắc Mariana",
   "state.PR": "Puerto Rico",
   "state.VI": "Quần đảo Virgin thuộc Mỹ",
-  "map.dot_label_unknown": "{name}, {state}: chính sách không nêu giới hạn thu nhập để được chăm sóc miễn phí"
+  "map.dot_label_unknown": "{name}, {state}: chính sách không nêu giới hạn thu nhập để được chăm sóc miễn phí",
+  "askhelp.button": "Nhờ ai đó giúp tôi",
+  "askhelp.title": "Nhờ ai đó giúp bạn",
+  "askhelp.sub": "Gửi tin nhắn này cho người thân, bạn bè hoặc hàng xóm. Đường liên kết mở BillBack sẵn sàng để họ giúp bạn.",
+  "askhelp.lang_label": "Ngôn ngữ của tin nhắn",
+  "askhelp.label": "Tin nhắn để gửi",
+  "askhelp.share": "Chia sẻ…",
+  "askhelp.copy": "Sao chép tin nhắn",
+  "askhelp.text": "Gửi bằng tin nhắn",
+  "askhelp.email": "Gửi bằng email",
+  "askhelp.copied_title": "Đã sao chép tin nhắn",
+  "askhelp.copied": "Dán vào tin nhắn, email hoặc cuộc trò chuyện.",
+  "askhelp.copy_failed_title": "Chúng tôi không sao chép được",
+  "askhelp.copy_failed": "Hãy chọn tin nhắn ở trên và tự sao chép.",
+  "askhelp.privacy": "Tin nhắn không có chi tiết nào từ hóa đơn của bạn. BillBack không gửi hay lưu gì cả: bạn tự gửi.",
+  "askhelp.close": "Đóng"
 }

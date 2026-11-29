@@ -6,7 +6,7 @@ import { CharityMap } from "@/components/CharityMap";
 import { DevPanel } from "@/components/DevPanel";
 import { Footer } from "@/components/Footer";
 import { HowItWorks } from "@/components/HowItWorks";
-import { helperFromSearch } from "@/lib/askHelp";
+import { helperFromSearch, withoutHelperParam } from "@/lib/askHelp";
 import { Nav } from "@/components/Nav";
 import { TranslationNotice } from "@/components/TranslationNotice";
 import { Hero } from "@/components/hero/Hero";
@@ -132,6 +132,12 @@ function FlowInner() {
   const fromHelpLink = useSyncExternalStore(noSubscribe, () => helperFromSearch(window.location.search), () => false);
   const [navigatorToggle, setNavigatorMode] = useState<boolean | null>(null);
   const navigatorMode = navigatorToggle ?? fromHelpLink;
+  // Opened from a help link: turn the toggle on as a click would (set while rendering, so there is no second pass
+  // through an effect), then take ?helper=1 out of the address bar, so a refresh doesn't force helper mode on again.
+  if (fromHelpLink && navigatorToggle === null) setNavigatorMode(true);
+  useEffect(() => {
+    if (fromHelpLink) window.history.replaceState(null, "", withoutHelperParam(window.location.href));
+  }, [fromHelpLink]);
   const [navigatorCases, setNavigatorCases] = useState<NavigatorCase[]>([]);
   const activeCase = useRef<string | null>(null);
   const caseCount = useRef(0);

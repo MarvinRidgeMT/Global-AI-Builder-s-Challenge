@@ -232,5 +232,20 @@
   "state.MP": "北马里亚纳群岛",
   "state.PR": "波多黎各",
   "state.VI": "美属维尔京群岛",
-  "map.dot_label_unknown": "{name}，{state}：政策未说明免费医疗的收入上限"
+  "map.dot_label_unknown": "{name}，{state}：政策未说明免费医疗的收入上限",
+  "askhelp.button": "请别人帮我",
+  "askhelp.title": "请别人帮您",
+  "askhelp.sub": "把这条消息发给家人、朋友或邻居。链接会打开 BillBack，方便他们帮您。",
+  "askhelp.lang_label": "消息语言",
+  "askhelp.label": "要发送的消息",
+  "askhelp.share": "分享…",
+  "askhelp.copy": "复制消息",
+  "askhelp.text": "用短信发送",
+  "askhelp.email": "用电子邮件发送",
+  "askhelp.copied_title": "消息已复制",
+  "askhelp.copied": "粘贴到短信、电子邮件或聊天中。",
+  "askhelp.copy_failed_title": "我们无法复制",
+  "askhelp.copy_failed": "请选中上面的消息，自己复制。",
+  "askhelp.privacy": "消息中没有您账单的任何信息。BillBack 不会发送或保存任何内容：由您自己发送。",
+  "askhelp.close": "关闭"
 }

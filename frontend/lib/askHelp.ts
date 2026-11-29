@@ -17,6 +17,16 @@ export function helperFromSearch(search: string): boolean {
   return new URLSearchParams(search).get(HELPER_PARAM) === "1";
 }
 
+/**
+ * The same address without the help-link parameter, as a path for history.replaceState.
+ * Everything else in the address (other parameters, the #section) is kept.
+ */
+export function withoutHelperParam(href: string): string {
+  const url = new URL(href);
+  url.searchParams.delete(HELPER_PARAM);
+  return url.pathname + url.search + url.hash;
+}
+
 /** A text-message link that opens the phone's messages app with the body filled in (works on iOS and Android). */
 export function smsHref(body: string): string {
   return `sms:?&body=${encodeURIComponent(body)}`;

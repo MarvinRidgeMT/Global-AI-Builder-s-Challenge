@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { helpLink, mailtoHref, smsHref } from "@/lib/askHelp";
@@ -19,11 +19,22 @@ export function AskForHelp() {
   const [messageLang, setMessageLang] = useState<MessageLang>(lang === "es" ? "es" : "en");
   const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
   const id = useId();
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  // Focus moves once: to the panel's heading when it opens, back to the button when it closes.
+  // (Not on every render, or choosing a language or copying would pull the keyboard back to the heading.)
+  useEffect(() => {
+    if (open) titleRef.current?.focus();
+    else if (wasOpen.current) buttonRef.current?.focus();
+    wasOpen.current = open;
+  }, [open]);
 
   if (!open) {
     return (
       <div className="ask-help">
-        <Button variant="ghost" onClick={() => setOpen(true)} aria-expanded={false}>
+        <Button ref={buttonRef} variant="ghost" onClick={() => setOpen(true)} aria-expanded={false}>
           {t("askhelp.button")}
         </Button>
       </div>
@@ -55,7 +66,7 @@ export function AskForHelp() {
 
   return (
     <section className="extra-box ask-help-panel" id={`${id}-panel`} aria-labelledby={`${id}-title`}>
-      <h3 className="extra-title" id={`${id}-title`} tabIndex={-1} ref={(el) => el?.focus()}>
+      <h3 className="extra-title" id={`${id}-title`} tabIndex={-1} ref={titleRef}>
         {t("askhelp.title")}
       </h3>
       <p>{t("askhelp.sub")}</p>
