@@ -1,0 +1,768 @@
+{
+  "meta": {
+    "generated_on": "2026-11-24",
+    "generated_by": "scripts/map_data.py",
+    "totals": {
+      "policies": 22,
+      "free_min": 200.0,
+      "free_max": 400.0,
+      "searchable": 5435,
+      "covered": 142
+    },
+    "source": {
+      "counts": "data/cms_hospitals.csv, data/cms_policy_links.json, cache/policies/index.json, data/state_laws.json",
+      "best_free": "free_max_percent of each saved policy (backend/policies.py), the same value /api/hospitals returns",
+      "place": "US Census Bureau, 2025 Gazetteer Files, Places (2025_Gaz_place_national.txt)",
+      "cms_zip": "US Census Bureau, 2025 Gazetteer Files, ZIP Code Tabulation Areas (2025_Gaz_zcta_national.txt), for the ZIP of the linked CMS hospital",
+      "policy_zip": "US Census Bureau, 2025 Gazetteer Files, ZIP Code Tabulation Areas (2025_Gaz_zcta_national.txt), for the ZIP of the mailing address in the policy's own text",
+      "gazetteer_url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer"
+    }
+  },
+  "states": {
+    "AK": {
+      "searchable": 25,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "AL": {
+      "searchable": 99,
+      "covered": 3,
+      "policies": [
+        "usa-health"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "AR": {
+      "searchable": 90,
+      "covered": 2,
+      "policies": [
+        "baptist-memorial-health-care-corporation"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "AS": {
+      "searchable": 1,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "AZ": {
+      "searchable": 108,
+      "covered": 18,
+      "policies": [
+        "banner-health"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "CA": {
+      "searchable": 378,
+      "covered": 5,
+      "policies": [
+        "banner-health",
+        "los-angeles-county-department-of-health-services",
+        "washington-hospital-healthcare-system"
+      ],
+      "best_free": 400.0,
+      "law": true
+    },
+    "CO": {
+      "searchable": 96,
+      "covered": 16,
+      "policies": [
+        "banner-health",
+        "children-s-hospital-colorado",
+        "uchealth"
+      ],
+      "best_free": 250.0,
+      "law": false
+    },
+    "CT": {
+      "searchable": 36,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "DC": {
+      "searchable": 11,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "DE": {
+      "searchable": 13,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "FL": {
+      "searchable": 223,
+      "covered": 6,
+      "policies": [
+        "baptist-health-south-florida",
+        "baycare-health-system"
+      ],
+      "best_free": 300.0,
+      "law": false
+    },
+    "GA": {
+      "searchable": 148,
+      "covered": 6,
+      "policies": [
+        "emory-healthcare"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "GU": {
+      "searchable": 2,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "HI": {
+      "searchable": 23,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "IA": {
+      "searchable": 118,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "ID": {
+      "searchable": 49,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "IL": {
+      "searchable": 193,
+      "covered": 4,
+      "policies": [
+        "deaconess-regional-healthcare-services-illinois-inc-heartlan",
+        "heartland-health-services"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "IN": {
+      "searchable": 145,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "KS": {
+      "searchable": 139,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "KY": {
+      "searchable": 103,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "LA": {
+      "searchable": 162,
+      "covered": 12,
+      "policies": [
+        "ochsner-health"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "MA": {
+      "searchable": 85,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "MD": {
+      "searchable": 56,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": true
+    },
+    "ME": {
+      "searchable": 36,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "MI": {
+      "searchable": 150,
+      "covered": 1,
+      "policies": [
+        "marshfield-clinic-health-system"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "MN": {
+      "searchable": 136,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "MO": {
+      "searchable": 119,
+      "covered": 14,
+      "policies": [
+        "mercy-mercy-revenue-cycle"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "MP": {
+      "searchable": 1,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "MS": {
+      "searchable": 109,
+      "covered": 5,
+      "policies": [
+        "baptist-memorial-health-care-corporation"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "MT": {
+      "searchable": 63,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "NC": {
+      "searchable": 121,
+      "covered": 14,
+      "policies": [
+        "duke-university-health-system",
+        "novant-health-north-carolina-hospitals-provider-based-clinic"
+      ],
+      "best_free": 300.0,
+      "law": false
+    },
+    "ND": {
+      "searchable": 47,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "NE": {
+      "searchable": 93,
+      "covered": 2,
+      "policies": [
+        "banner-health",
+        "boys-town-national-research-hospital"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "NH": {
+      "searchable": 27,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "NJ": {
+      "searchable": 79,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": true
+    },
+    "NM": {
+      "searchable": 45,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "NV": {
+      "searchable": 46,
+      "covered": 1,
+      "policies": [
+        "banner-health"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "NY": {
+      "searchable": 193,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "OH": {
+      "searchable": 193,
+      "covered": 3,
+      "policies": [
+        "adena-health-system"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "OK": {
+      "searchable": 135,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "OR": {
+      "searchable": 62,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": true
+    },
+    "PA": {
+      "searchable": 188,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "PR": {
+      "searchable": 59,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "RI": {
+      "searchable": 13,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "SC": {
+      "searchable": 66,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "SD": {
+      "searchable": 61,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "TN": {
+      "searchable": 121,
+      "covered": 4,
+      "policies": [
+        "baptist-memorial-health-care-corporation"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "TX": {
+      "searchable": 470,
+      "covered": 13,
+      "policies": [
+        "texas-health-resources-texas-health"
+      ],
+      "best_free": 250.0,
+      "law": false
+    },
+    "UT": {
+      "searchable": 52,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "VA": {
+      "searchable": 98,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "VI": {
+      "searchable": 2,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "VT": {
+      "searchable": 17,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "WA": {
+      "searchable": 101,
+      "covered": 1,
+      "policies": [
+        "uw-medicine-harborview-medical-center-uw-medical-center-airl"
+      ],
+      "best_free": 300.0,
+      "law": true
+    },
+    "WI": {
+      "searchable": 143,
+      "covered": 9,
+      "policies": [
+        "fort-healthcare-inc",
+        "marshfield-clinic-health-system"
+      ],
+      "best_free": 200.0,
+      "law": false
+    },
+    "WV": {
+      "searchable": 55,
+      "covered": 0,
+      "policies": [],
+      "best_free": null,
+      "law": false
+    },
+    "WY": {
+      "searchable": 31,
+      "covered": 3,
+      "policies": [
+        "banner-health"
+      ],
+      "best_free": 200.0,
+      "law": false
+    }
+  },
+  "laws": {
+    "WA": {
+      "summary_en": "Washington law requires free hospital care up to 300% of the poverty line at large hospital systems (75% off up to 350%, 50% off up to 400%), and free care up to 200% at other hospitals (75% off up to 250%, 50% off up to 300%)",
+      "summary_es": "La ley de Washington exige atención hospitalaria gratis hasta el 300% de la línea de pobreza en los sistemas hospitalarios grandes (75% de descuento hasta el 350%, 50% hasta el 400%), y gratis hasta el 200% en los demás hospitales (75% de descuento hasta el 250%, 50% hasta el 300%)",
+      "citation": "RCW 70.170.060",
+      "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=70.170.060",
+      "checked_on": "2026-11-22"
+    },
+    "CA": {
+      "summary_en": "California's Hospital Fair Pricing Act says patients without insurance, or with high medical costs, whose family income is up to 400% of the poverty line qualify for charity or discounted care",
+      "summary_es": "La Ley de Precios Justos de Hospitales de California dice que los pacientes sin seguro, o con gastos médicos altos, cuyo ingreso familiar llega hasta el 400% de la línea de pobreza califican para atención gratuita o con descuento",
+      "citation": "Health & Safety Code §§127400–127446 (Hospital Fair Pricing Act)",
+      "url": "https://hcai.ca.gov/affordability/hospital-fair-billing-program/hospital-bill-complaint-program/frequently-asked-questions/",
+      "checked_on": "2026-11-22"
+    },
+    "MD": {
+      "summary_en": "Maryland law requires free hospital care for family income up to 200% of the poverty line, and lower costs from 201% to 300% (75% off up to 250%, 60% off up to 300%)",
+      "summary_es": "La ley de Maryland exige atención hospitalaria gratis con un ingreso familiar de hasta el 200% de la línea de pobreza, y costos más bajos del 201% al 300% (75% de descuento hasta el 250%, 60% hasta el 300%)",
+      "citation": "Md. Code, Health-General §19-214.1",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&section=19-214.1",
+      "checked_on": "2026-11-22"
+    },
+    "OR": {
+      "summary_en": "Oregon law requires nonprofit hospitals to give free care up to 200% of the poverty line, and at least 75% off up to 300%, 50% off up to 350% and 25% off up to 400%",
+      "summary_es": "La ley de Oregón exige que los hospitales sin fines de lucro den atención gratis hasta el 200% de la línea de pobreza, y por lo menos 75% de descuento hasta el 300%, 50% hasta el 350% y 25% hasta el 400%",
+      "citation": "ORS 442.614",
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors442.html",
+      "checked_on": "2026-11-22"
+    },
+    "NJ": {
+      "summary_en": "New Jersey's Charity Care Program gives free hospital care up to 200% of the poverty line and reduced charges from 201% to 300%, with asset limits ($7,500 for one person, $15,000 for a family)",
+      "summary_es": "El programa Charity Care de Nueva Jersey da atención hospitalaria gratis hasta el 200% de la línea de pobreza y cobros reducidos del 201% al 300%, con límites de bienes ($7,500 por persona, $15,000 por familia)",
+      "citation": "N.J. Charity Care Program (N.J.A.C. 10:52)",
+      "url": "https://nj.gov/health/hcf/charity-care/overview/",
+      "checked_on": "2026-11-22"
+    }
+  },
+  "points": [
+    {
+      "slug": "adena-health-system",
+      "name": "Adena Health System",
+      "state": "OH",
+      "source_url": "https://www.adena.org/docs/default-source/default-document-library/financial-assistance-policy.pdf?sfvrsn=2b0b72c7_3",
+      "city": "Chillicothe",
+      "lon": -82.9961,
+      "lat": 39.3405,
+      "source": "place"
+    },
+    {
+      "slug": "banner-health",
+      "name": "Banner Health",
+      "state": "AZ",
+      "source_url": "https://www.bannerhealth.com/-/media/Files/Project/BH/Patients-Visitors/Billing/Financial-Assistance/2025-documents/Banner-Health-Financial-Assistance-Policy-for-Hospital-Patients-770-v6092925100125.pdf",
+      "city": "Phoenix",
+      "lon": -112.0901,
+      "lat": 33.5722,
+      "source": "place"
+    },
+    {
+      "slug": "baptist-health-south-florida",
+      "name": "Baptist Health South Florida",
+      "state": "FL",
+      "source_url": "https://baptisthealth.net/patient-resources/billing-and-financial-assistance/financial-assistance-program/-/media/Documents/Patient-Resources/Financial-Assistance/Feb-2025/BHSF35514--Financial-Assistance-Policy-ENG-9262024-FINAL-updated-income-levels-2025-v2.pdf",
+      "city": "Miami",
+      "lon": -80.2986,
+      "lat": 25.7025,
+      "source": "cms_zip",
+      "ccn": "100154",
+      "hospital": "SOUTH MIAMI HOSPITAL",
+      "zip": "33143"
+    },
+    {
+      "slug": "baptist-memorial-health-care-corporation",
+      "name": "Baptist Memorial Health Care Corporation",
+      "state": "TN",
+      "source_url": "https://www.och.org/wp-content/uploads/2025/10/S-FI-3025-15-Hospital-Financial-Assist-Policy-Final-05-25.pdf",
+      "city": "Memphis",
+      "lon": -89.9685,
+      "lat": 35.1092,
+      "source": "place"
+    },
+    {
+      "slug": "baycare-health-system",
+      "name": "BayCare Health System",
+      "state": "FL",
+      "source_url": "https://baycare.org/-/media/project/baycare/consumer-portal/billing-and-insurance/financial-assistance/financial-assistance-policies/26-12663-financial-full-policy-english.pdf",
+      "city": "Wesley Chapel",
+      "lon": -82.3709,
+      "lat": 28.2483,
+      "source": "cms_zip",
+      "ccn": "100362",
+      "hospital": "BAYCARE HOSPITAL WESLEY CHAPEL",
+      "zip": "33544"
+    },
+    {
+      "slug": "boys-town-national-research-hospital",
+      "name": "Boys Town National Research Hospital",
+      "state": "NE",
+      "source_url": "https://media.boystown.org/image/upload/v1755542976/Financial-Assistance-Policy.pdf",
+      "city": "Omaha",
+      "lon": -96.0535,
+      "lat": 41.2627,
+      "source": "place"
+    },
+    {
+      "slug": "children-s-hospital-colorado",
+      "name": "Children's Hospital Colorado",
+      "state": "CO",
+      "source_url": "https://www.childrenscolorado.org/globalassets/your-visit/financial-assistance-payment-plan-english.pdf",
+      "city": "Aurora",
+      "lon": -104.8372,
+      "lat": 39.7467,
+      "source": "cms_zip",
+      "ccn": "063301",
+      "hospital": "CHILDREN'S HOSPITAL COLORADO",
+      "zip": "80045"
+    },
+    {
+      "slug": "deaconess-regional-healthcare-services-illinois-inc-heartlan",
+      "name": "Deaconess Regional Healthcare Services Illinois, Inc. (Heartland Regional Medical Center)",
+      "state": "IL",
+      "source_url": "https://redbudregional.com/wp-content/uploads/2025/12/DRHSI-Financial-Assistance-Policy-102725-final.pdf",
+      "city": "Marion",
+      "lon": -88.9146,
+      "lat": 37.7112,
+      "source": "cms_zip",
+      "ccn": "140184",
+      "hospital": "HEARTLAND REGIONAL MEDICAL CENTER",
+      "zip": "62959"
+    },
+    {
+      "slug": "duke-university-health-system",
+      "name": "Duke University Health System",
+      "state": "NC",
+      "source_url": "https://www.dukehealth.org/sites/default/files/general_page/DUHSFinancialAssistanceApplication-English_2021.pdf",
+      "city": "Durham",
+      "lon": -78.9821,
+      "lat": 36.0251,
+      "source": "cms_zip",
+      "ccn": "340030",
+      "hospital": "DUKE UNIVERSITY HOSPITAL",
+      "zip": "27705"
+    },
+    {
+      "slug": "emory-healthcare",
+      "name": "Emory Healthcare",
+      "state": "GA",
+      "source_url": "https://www.emoryhealthcare.org/-/media/Project/EH/Emory/ui/pdfs/financial-information/13-hospitals-policies-regarding-charity-care-reduced-cost-services/financial-assistance-policy-20260521.pdf",
+      "city": "Atlanta",
+      "lon": -84.3252,
+      "lat": 33.7946,
+      "source": "cms_zip",
+      "ccn": "110010",
+      "hospital": "EMORY UNIVERSITY HOSPITAL",
+      "zip": "30322"
+    },
+    {
+      "slug": "fort-healthcare-inc",
+      "name": "Fort HealthCare, Inc.",
+      "state": "WI",
+      "source_url": "https://www.forthealthcare.com/wp-content/uploads/2025/03/Financial-Assistance-Policy-2025-Final-English-1.pdf",
+      "city": "Fort Atkinson",
+      "lon": -88.8455,
+      "lat": 42.924,
+      "source": "place"
+    },
+    {
+      "slug": "heartland-health-services",
+      "name": "Heartland Health Services",
+      "state": "IL",
+      "source_url": "https://www.hhsil.com/file/21/English%20FA%20Application%20002.pdf",
+      "city": "Peoria",
+      "lon": -89.6529,
+      "lat": 40.7052,
+      "source": "policy_zip",
+      "zip": "61604"
+    },
+    {
+      "slug": "los-angeles-county-department-of-health-services",
+      "name": "Los Angeles County Department of Health Services",
+      "state": "CA",
+      "source_url": "https://file.lacounty.gov/SDSInter/dhs/1131808_PolicyDocument.pdf",
+      "city": "Sylmar",
+      "lon": -118.3823,
+      "lat": 34.3266,
+      "source": "cms_zip",
+      "ccn": "050040",
+      "hospital": "LAC/OLIVE VIEW-UCLA MEDICAL CENTER",
+      "zip": "91342"
+    },
+    {
+      "slug": "marshfield-clinic-health-system",
+      "name": "Marshfield Clinic Health System",
+      "state": "WI",
+      "source_url": "https://www.marshfieldclinic.org/-/media/marshfieldclinic/files/shared/financial-assistance-policy-english.pdf",
+      "city": "Marshfield",
+      "lon": -90.1717,
+      "lat": 44.6633,
+      "source": "place"
+    },
+    {
+      "slug": "mercy-mercy-revenue-cycle",
+      "name": "Mercy (Mercy Revenue Cycle)",
+      "state": "MO",
+      "source_url": "https://www.mercy.net/content/dam/mercy/en/pdf/hospital-and-health-services-financial-assistance-program.pdf",
+      "city": "Saint Louis",
+      "lon": -90.4554,
+      "lat": 38.658,
+      "source": "cms_zip",
+      "ccn": "260020",
+      "hospital": "MERCY HOSPITAL ST LOUIS",
+      "zip": "63141"
+    },
+    {
+      "slug": "novant-health-north-carolina-hospitals-provider-based-clinic",
+      "name": "Novant Health (North Carolina Hospitals, Provider-based clinics)",
+      "state": "NC",
+      "source_url": "https://www.novanthealth.org/globalassets/buttons-and-documents-ctaslinks/documents-pdfs/financial-assistance-policy-nc-hospitals.pdf?v=2",
+      "city": "Charlotte",
+      "lon": -80.6989,
+      "lat": 35.2457,
+      "source": "cms_zip",
+      "ccn": "340190",
+      "hospital": "NOVANT HEALTH MINT HILL MEDICAL CENTER",
+      "zip": "28215"
+    },
+    {
+      "slug": "ochsner-health",
+      "name": "Ochsner Health",
+      "state": "LA",
+      "source_url": "https://ochsner-craft.s3.amazonaws.com/www/static/English_OHS.REV.042-1-1-2025-09232025.pdf",
+      "city": "Lafayette",
+      "lon": -92.0548,
+      "lat": 30.171,
+      "source": "cms_zip",
+      "ccn": "190002",
+      "hospital": "OCHSNER LAFAYETTE GENERAL MEDICAL CENTER",
+      "zip": "70503"
+    },
+    {
+      "slug": "texas-health-resources-texas-health",
+      "name": "Texas Health Resources (Texas Health)",
+      "state": "TX",
+      "source_url": "https://www.texashealth.org/-/media/Project/THR/shared/Documents/PDFs/Business-Office/Financial-Assistance/Financial-Assistance-Policy/Financial-Assistance-THR-System-Policy.pdf",
+      "city": "Arlington",
+      "lon": -97.1392,
+      "lat": 32.7551,
+      "source": "cms_zip",
+      "ccn": "450064",
+      "hospital": "TEXAS HEALTH ARLINGTON MEMORIAL HOSPITAL",
+      "zip": "76012"
+    },
+    {
+      "slug": "uchealth",
+      "name": "UCHealth",
+      "state": "CO",
+      "source_url": "https://uchealth-wp-uploads.s3.amazonaws.com/wp-content/uploads/2025/04/07133352/Financial-Assistance-Policy_03-27-2025-English.pdf",
+      "city": "Fort Collins",
+      "lon": -105.0295,
+      "lat": 40.6469,
+      "source": "cms_zip",
+      "ccn": "060010",
+      "hospital": "POUDRE VALLEY HOSPITAL",
+      "zip": "80524"
+    },
+    {
+      "slug": "usa-health",
+      "name": "USA Health",
+      "state": "AL",
+      "source_url": "https://www.usahealthsystem.com/uploads/pdfs/financial-assistance/usa-financial-assistance-policy-202505.pdf",
+      "city": "Mobile",
+      "lon": -88.1079,
+      "lat": 30.6682,
+      "source": "place"
+    },
+    {
+      "slug": "uw-medicine-harborview-medical-center-uw-medical-center-airl",
+      "name": "UW Medicine (Harborview Medical Center, UW Medical Center, Airlift Northwest, UW Physicians, UW Medicine Primary Care)",
+      "state": "WA",
+      "source_url": "https://doh.wa.gov/sites/default/files/2024-02/CCPUW.pdf",
+      "city": "Seattle",
+      "lon": -122.3322,
+      "lat": 47.6005,
+      "source": "cms_zip",
+      "ccn": "500064",
+      "hospital": "HARBORVIEW MEDICAL CENTER",
+      "zip": "98104"
+    },
+    {
+      "slug": "washington-hospital-healthcare-system",
+      "name": "Washington Hospital Healthcare System",
+      "state": "CA",
+      "source_url": "https://www.washingtonhealth.com/documents/financial-assistance-charity-care-policy-2026.pdf",
+      "city": "Fremont",
+      "lon": -121.9568,
+      "lat": 37.5014,
+      "source": "cms_zip",
+      "ccn": "050195",
+      "hospital": "WASHINGTON HOSPITAL",
+      "zip": "94538"
+    }
+  ]
+}

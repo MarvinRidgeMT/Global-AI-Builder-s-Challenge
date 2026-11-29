@@ -53,3 +53,11 @@ a box that isn't shown scores 0. Timings are the proposal in `docs/RUBRIC_PLAN.m
 | Property tests (5 s) | Terminal: `python eval/engine_properties.py` | "2236 cases across 7 properties, 1 failing (0 unexpected)"; the known failure is the one reported to B | Live, plain code (no AI, no network) | A2, A3 |
 | Batch table filling (8 s) | Navigator mode ("I'm helping someone else") → Check my bill → **Check several bills at once** → **Try a batch (8 sample bills)** | Rows go Waiting → Reading… → Read two at a time; hospital, deadline, fields to confirm, insured-patients flag fill in; then **Review** one row → result → back to the table → **Download everything** (one ZIP) | Bills are **saved** readings in demo mode (say so); matching, deadlines and the rules engine run live | Community Impact (caseworkers), V2, D2 |
 | Blurry photo caught before upload (5 s) | Check my bill → choose `eval/data/bills/bill_12_very_blurry.jpg` | "This photo looks blurry" appears at once with **Retake the photo** / **Use this photo anyway**; the network panel shows nothing sent | Live, plain code in the browser (no AI, nothing uploaded) | R3, Accessibility |
+
+## Map shot (from the map redesign session)
+
+Map: click California → panel → zoom → dot → back to the full map. (Home page, scroll to "Same bill, very different
+rules". Click California: the map glides left and the panel lists its three policies and the state law. Click
+**See hospitals on the map** or California again: it zooms in. Click the Fremont dot: that policy's limits and time to
+apply. **Back** twice, or Escape twice, returns to the full map. Limits are live from `/api/hospitals`; counts are from
+`frontend/lib/map_data.json`.)
