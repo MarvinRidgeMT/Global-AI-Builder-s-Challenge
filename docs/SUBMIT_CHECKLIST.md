@@ -24,7 +24,7 @@ seen it work. Claude Code doesn't change repo visibility, deploy, post or submit
 
 ## Devpost
 - [ ] The five required answers, the AI disclosure and "Built during the event" (`docs/DEVPOST.md`).
-- [ ] Demo URL, video URL and code URL (`https://github.com/MarvinRidgeMT/Global-AI-Builder-s-Challenge`) filled in; no `TODO` left (`grep -n TODO docs/DEVPOST.md README.md`).
+- [ ] Demo URL, video URL and code URL (`https://github.com/MarvinRidgeMT/cscbillback`) filled in; no `TODO` left (`grep -n TODO docs/DEVPOST.md README.md`).
 - [ ] All members on the Devpost roster, and **each** filled in the Participant Contact & Sponsor Opt-In form.
 - [ ] Four category awards selected: Health & Wellness, Multimodal, Community Impact, Accessibility.
 - [x] Organizers confirmed double submission (EvoHacks II project upgraded here) is OK.

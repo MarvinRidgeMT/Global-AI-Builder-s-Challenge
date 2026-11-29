@@ -21,7 +21,7 @@ test("/navigators reads in EN and ES, passes axe, works by keyboard and prints w
   }
   for (const fact of ACCURACY) await expect(page.getByText(fact.value, { exact: false }).first()).toBeVisible();
   await expect(page.getByText("Likely eligible — not a guarantee.").first()).toBeVisible();
-  await expect(page.getByText("Batch mode (several bills at once): coming soon.")).toBeVisible();
+  await expect(page.getByText("Batch mode (several bills at once): turn on “I'm helping someone else”, then choose “Check several bills at once” on the upload screen.")).toBeVisible();
   await expect(page.getByText("A feedback address is coming soon.")).toBeVisible();
   await expect(page.getByRole("link", { name: /Go to Dollar For/ })).toHaveAttribute("href", "https://dollarfor.org");
   await audit(page, "/navigators EN");

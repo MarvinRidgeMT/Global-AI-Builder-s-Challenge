@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useT } from "@/lib/i18n";
 
 const DOLLAR_FOR_URL = "https://dollarfor.org";
-const REPO_URL = "https://github.com/MarvinRidgeMT/Global-AI-Builder-s-Challenge";
+const REPO_URL = "https://github.com/MarvinRidgeMT/cscbillback";
 
 /** Who made this, what we do with data (nothing), and where the numbers come from. */
 export function Footer() {

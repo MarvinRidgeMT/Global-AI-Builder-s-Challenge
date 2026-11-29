@@ -73,7 +73,7 @@ function Body() {
           <p>{t("navigators.several_body", { toggle: t("navigator.toggle") })}</p>
           <p>{t("navigator.memory_note")}</p>
           <p className="mb-0">
-            {BATCH_ROUTE ? <Link className="text-link" href={BATCH_ROUTE}>{t("navigators.batch_link")}</Link> : t("navigators.batch_soon")}
+            {BATCH_ROUTE ? <Link className="text-link" href={BATCH_ROUTE}>{t("navigators.batch_link")}</Link> : t("navigators.batch_how", { toggle: t("navigator.toggle"), open: t("batch.open") })}
           </p>
         </section>
 

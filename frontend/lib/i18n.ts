@@ -15,6 +15,7 @@ import es from "@/messages/es.json";
 import vi from "@/messages/vi.json";
 import zhCN from "@/messages/zh-CN.json";
 import tl from "@/messages/tl.json";
+import { helperKeyFor } from "./helperVoice";
 
 export type Lang = "en" | "es" | "vi" | "zh-CN" | "tl";
 export type MessageKey = keyof typeof en;
@@ -86,4 +87,21 @@ export function useI18n(): I18nValue {
 
 export function useT(): Translate {
   return useI18n().t;
+}
+
+/**
+ * "I'm helping someone else": inside this provider, strings about the patient use their `helper.` version
+ * ("People in their household", "Their deadline"). Off: the provider passes everything through unchanged.
+ */
+export function HelperVoice({ on, children }: { on: boolean; children: ReactNode }) {
+  const parent = useI18n();
+  const value = useMemo<I18nValue>(() => {
+    if (!on) return parent;
+    const catalog = MESSAGES[parent.lang];
+    const inLang = (k: string) => (catalog as Record<string, string | undefined>)[k] !== undefined;
+    const inEnglish = (k: string) => (en as Record<string, string | undefined>)[k] !== undefined;
+    const t: Translate = (key, vars) => parent.t(helperKeyFor(key, inLang, inEnglish) as MessageKey, vars);
+    return { ...parent, t };
+  }, [on, parent]);
+  return createElement(I18nContext.Provider, { value }, children);
 }

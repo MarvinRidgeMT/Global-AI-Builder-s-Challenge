@@ -6,7 +6,7 @@ a person can fill in. The EvoHacks II text is kept in the root `DEVPOST.md`.
 
 - Demo: TODO(team): demo URL
 - Video: TODO(team): video URL
-- Code: https://github.com/MarvinRidgeMT/Global-AI-Builder-s-Challenge
+- Code: https://github.com/MarvinRidgeMT/cscbillback
 
 ---
 

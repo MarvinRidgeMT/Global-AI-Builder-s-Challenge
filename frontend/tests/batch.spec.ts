@@ -94,7 +94,7 @@ test("batch mode: 8 sample bills -> triage table -> review one -> result in the 
   await press(page, "Looks right");
   await expect(page.getByRole("heading", { name: "About the person you're helping" })).toBeVisible();
   await page.getByLabel("Yearly household income, before taxes").fill("20,000");
-  await press(page, "See my result");
+  await press(page, "See their result");
   const resultHeading = page.getByRole("heading", { level: 1 });
   await expect(resultHeading).toHaveText(/They (likely|probably)|not clear enough/, { timeout: 20_000 });
 

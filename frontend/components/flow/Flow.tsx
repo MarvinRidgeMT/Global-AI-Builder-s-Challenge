@@ -17,7 +17,7 @@ import type { BatchRow } from "@/lib/batch";
 import { checkEligibility, manualPolicy, readBill, readEob, readPolicyFile, readPolicyUrl, estimatePolicy } from "@/lib/api";
 import type { LiveAction } from "@/lib/errors";
 import { useLiveMode } from "@/lib/hospitals";
-import { I18nProvider, useI18n, type MessageKey } from "@/lib/i18n";
+import { HelperVoice, I18nProvider, useI18n, type MessageKey } from "@/lib/i18n";
 import { MOCK_BILL_READ, MOCK_EOB_READ } from "@/lib/mock";
 import { useParallax, useReducedMotionPref } from "@/lib/motion";
 import type { NavigatorCase } from "@/lib/navigator";
@@ -466,6 +466,7 @@ function FlowInner() {
             <Button variant="ghost" onClick={openBatch}>{t("batch.return", { n: batch.rows.length })}</Button>
           </div>
         )}
+        <HelperVoice on={navigatorMode}>
         <main>
           <AnimatePresence mode="wait">
             {step === "hero" && (
@@ -622,6 +623,7 @@ function FlowInner() {
             )}
           </AnimatePresence>
         </main>
+        </HelperVoice>
       </div>
       <HowItWorks />
       <CharityMap
