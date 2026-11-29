@@ -41,10 +41,10 @@ test("navigator cases stay in memory and download one ZIP", async ({ page }) => 
   await page.getByRole("button", { name: "Compare bill and insurance" }).click();
   await expect(page.getByRole("heading", { name: "About the person you're helping" })).toBeVisible();
   await page.getByLabel("Yearly household income, before taxes").fill("20,000");
-  await page.getByRole("button", { name: "See my result" }).click();
+  await page.getByRole("button", { name: "See their result" }).click();
 
   await expect(page.getByRole("heading", { name: "They likely qualify for a $0 bill" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "You might also qualify for Medicaid" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "They might also qualify for Medicaid" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Apply through Ohio" })).toHaveAttribute("href", /medicaid\.ohio\.gov/);
   await expect(page.getByRole("heading", { name: "Cases in this tab" })).toBeVisible();
   await expect(page.getByText("Result ready")).toBeVisible();

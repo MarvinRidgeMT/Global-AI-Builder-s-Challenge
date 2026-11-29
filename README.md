@@ -198,7 +198,7 @@ Need help now? [Dollar For](https://dollarfor.org) helps people apply for free, 
 Needs Python 3.11+ and Node 20+.
 
 ```bash
-git clone https://github.com/MarvinRidgeMT/Global-AI-Builder-s-Challenge.git
+git clone https://github.com/MarvinRidgeMT/cscbillback.git
 cd Global-AI-Builder-s-Challenge
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt

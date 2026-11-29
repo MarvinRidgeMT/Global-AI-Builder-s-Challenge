@@ -1,7 +1,7 @@
 # Deploy runbook: the new repo on Vercel
 
 **For:** Anish (deploys are a person's job; Claude Code never deploys to production).
-**Goal:** `MarvinRidgeMT/Global-AI-Builder-s-Challenge` live in under 15 minutes, behaving like local.
+**Goal:** `MarvinRidgeMT/cscbillback` live in under 15 minutes, behaving like local.
 **Written:** Tue Nov 24, 2026 by session 7 (release captain). Every Vercel step below was checked against the docs
 linked next to it on that date. Owner of this file: session 7; living status is in [RELEASE.md](RELEASE.md).
 
@@ -37,7 +37,7 @@ This is how the EvoHacks build was deployed (commit `2e66259`: `vercel.json`, `a
 
 Do this once per project: first the **backend**, then the **front end**.
 
-1. Vercel → the project → **Settings → Git** → connect `MarvinRidgeMT/Global-AI-Builder-s-Challenge`.
+1. Vercel → the project → **Settings → Git** → connect `MarvinRidgeMT/cscbillback`.
    If the repo isn't listed, the Vercel GitHub App isn't installed on the org: install it there; a non-owner's
    request goes to the org owners for approval ([docs](https://vercel.com/docs/git/vercel-for-github)).
 2. **Settings → Build and Deployment** ([docs](https://vercel.com/docs/builds/configure-a-build)):
@@ -62,7 +62,7 @@ Do this once per project: first the **backend**, then the **front end**.
 
 ## Option B: two new projects (new URLs)
 
-Vercel → **Add New… → Project** → import `MarvinRidgeMT/Global-AI-Builder-s-Challenge` twice
+Vercel → **Add New… → Project** → import `MarvinRidgeMT/cscbillback` twice
 ([docs](https://vercel.com/docs/git)): once with Root Directory empty and preset Other (name it `billback-api`),
 once with Root Directory `frontend` and preset Next.js. Then steps 3–8 of option A. Put the new front-end URL in
 `docs/DEVPOST.md` and the README.
@@ -72,7 +72,7 @@ once with Root Directory `frontend` and preset Next.js. Then steps 3–8 of opti
 No Git connection needed; same two projects. The Vercel CLI isn't installed on Anish's Mac, so use `npx`:
 
 ```bash
-git clone https://github.com/MarvinRidgeMT/Global-AI-Builder-s-Challenge /tmp/bb-deploy-clean
+git clone https://github.com/MarvinRidgeMT/cscbillback /tmp/bb-deploy-clean
 ```
 ```bash
 cd /tmp/bb-deploy-clean && npx vercel@latest link && npx vercel@latest --prod
