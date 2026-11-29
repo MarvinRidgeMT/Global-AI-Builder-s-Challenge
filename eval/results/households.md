@@ -22,11 +22,11 @@ B's 20 synthetic policies x 10 households = 200 combinations, compared with `dat
 | HH-009 | 17/20 |
 | HH-010 | 14/20 |
 
-## Answers that change when moving from 2024 to 2026 poverty numbers (0) â€” B please confirm
+## Answers that change when moving from 2024 to 2026 poverty numbers (0) — B please confirm
 
 | Policy | Household | Key (2024) | 2026 result |
 |---|---|---|---|
-| â€” | none | | |
+| — | none | | |
 
 ## Same status but other details differ under 2026 (6)
 

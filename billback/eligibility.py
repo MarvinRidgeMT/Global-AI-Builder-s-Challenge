@@ -316,6 +316,9 @@ class EligibilityEngine:
         # Evaluate each tier in priority order
         tier_evaluations = []
         missing_facts = set()
+        # unresolved_rules: when a tier qualifies, only include failed conditions from THAT matching tier.
+        # When no tier qualifies, include failed conditions from all tiers where income_qualifies is True
+        # (tiers the household qualified for income-wise but failed conditions).
         unresolved_rules = set()
         higher_tier_pending = False  # True if a higher tier has missing (not failed) conditions
 
@@ -323,14 +326,17 @@ class EligibilityEngine:
             eval_result = self._evaluate_tier(tier, household, fpl_amount, year, region)
             tier_evaluations.append(eval_result)
 
-            # Collect missing facts and unresolved rules
+            # Collect missing facts (always accumulate)
             missing_facts.update(eval_result.missing_conditions)
-            # unresolved_rules keeps its meaning from before PR #56 (B's 200-row key depends on it): every failed
-            # condition, plus an income threshold that couldn't be determined (now tracked as missing, not failed).
-            unresolved_rules.update(eval_result.failed_conditions)
+            # Collect threshold determination missing info
             for mc in eval_result.missing_conditions:
                 if "threshold_determination" in mc:
                     unresolved_rules.add(mc)
+            # Collect failed conditions from tiers where income qualifies (household met income threshold)
+            # but conditions failed. Do NOT collect from tiers where income_qualifies is False
+            # (household didn't meet income threshold for that tier).
+            if eval_result.income_qualifies is True:
+                unresolved_rules.update(eval_result.failed_conditions)
 
             # Check if this tier qualifies
             if eval_result.qualifies:
@@ -349,10 +355,17 @@ class EligibilityEngine:
                     result.evidence = self._build_evidence(None, None, household, fpl_amount, year, region)
                     return result
 
+                # Tier qualifies: unresolved_rules should include failed conditions from ALL tiers
+                # where income_qualifies was True (accumulated in unresolved_rules throughout loop)
+                # Also include any threshold_determination missing conditions from the matching tier
+                matching_unresolved = set(unresolved_rules)
+                for mc in eval_result.missing_conditions:
+                    if "threshold_determination" in mc:
+                        matching_unresolved.add(mc)
                 result.matching_tier = tier
                 result.tier_evaluations = tier_evaluations
                 result.missing_facts = sorted(missing_facts)
-                result.unresolved_rules = sorted(unresolved_rules)
+                result.unresolved_rules = sorted(matching_unresolved)
                 result.evidence = self._build_evidence(tier, eval_result, household, fpl_amount, year, region)
 
                 income_str = f"${household.annual_income_usd:,.0f}"
