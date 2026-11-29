@@ -954,6 +954,99 @@ class TestRegressionFixes:
         assert len(tier_evidence) == 1
 
 
+class TestHardRequirementFailures:
+    """A failed required condition rules a household out only when every tier is ruled out (PR #56, E2E-10)."""
+
+    @staticmethod
+    def _policy(*tiers):
+        policy = HospitalPolicy(
+            policy_id="TEST-HARD",
+            hospital_name="Residency Hospital",
+            facility_names=["Residency Hospital"],
+            state="WI",
+            source_url="https://example.com/hard.pdf",
+            retrieval_date="2024-01-15",
+            default_fpl_year=2024,
+            default_region="contiguous",
+        )
+        policy.tiers = list(tiers)
+        return policy
+
+    @staticmethod
+    def _fpl_tier(tier_id, tier_type, percent, priority, conditions):
+        return AssistanceTier(
+            tier_id=tier_id,
+            name=tier_id,
+            type=tier_type,
+            threshold_type=ThresholdType.FPL_PERCENTAGE,
+            threshold_value=Decimal(percent),
+            inclusivity=Inclusivity.INCLUSIVE,
+            discount_percent=None if tier_type == "free" else Decimal("50"),
+            conditions=conditions,
+            priority=priority,
+        )
+
+    @staticmethod
+    def _wi_residency():
+        return PolicyCondition(name="residency", description="Wisconsin residents", required=True, verified_value="WI")
+
+    def test_only_tier_fails_residency_is_probably_not_eligible(self, synthetic_resolver):
+        """E2E-10 shape: income qualifies, but the household lives outside the policy's state."""
+        policy = self._policy(self._fpl_tier("free-200", "free", "200", 0, [self._wi_residency()]))
+        household = HouseholdFacts(household_size=2, annual_income_usd=Decimal("30000"), residency_state="TX")
+        result = EligibilityEngine(synthetic_resolver).evaluate(policy, household)
+
+        assert result.status == EligibilityStatus.PROBABLY_NOT_ELIGIBLE
+        assert "residency" in result.explanation
+        assert result.matching_tier is None
+
+    def test_failed_tier_plus_unknown_tier_needs_more_information(self, synthetic_resolver):
+        """One tier fails residency, but another tier only lacks a fact: it could still apply."""
+        policy = self._policy(
+            self._fpl_tier("free-200", "free", "200", 0, [self._wi_residency()]),
+            self._fpl_tier("disc-400", "discounted", "400", 1, [
+                PolicyCondition(name="insurance status", description="Uninsured", required=True,
+                                verified_value="uninsured"),
+            ]),
+        )
+        household = HouseholdFacts(household_size=2, annual_income_usd=Decimal("30000"), residency_state="TX")
+        result = EligibilityEngine(synthetic_resolver).evaluate(policy, household)
+
+        assert result.status == EligibilityStatus.NEEDS_MORE_INFORMATION
+        assert "insurance status" in result.missing_facts
+
+    def test_failed_tier_plus_missing_table_row_needs_more_information(self, synthetic_resolver):
+        """One tier fails residency, another tier's income table has no row for this household size."""
+        table_tier = AssistanceTier(
+            tier_id="disc-table",
+            name="Discount - Income Table",
+            type="discounted",
+            threshold_type=ThresholdType.FIXED_INCOME_TABLE,
+            threshold_value=Decimal("1"),
+            inclusivity=Inclusivity.INCLUSIVE,
+            discount_percent=Decimal("50"),
+            scope={"income_table": {"1": "40000", "2": "50000"}},
+            priority=1,
+        )
+        policy = self._policy(self._fpl_tier("free-200", "free", "200", 0, [self._wi_residency()]), table_tier)
+        household = HouseholdFacts(household_size=3, annual_income_usd=Decimal("30000"), residency_state="TX")
+        result = EligibilityEngine(synthetic_resolver).evaluate(policy, household)
+
+        assert result.status == EligibilityStatus.NEEDS_MORE_INFORMATION
+        assert any("threshold_determination" in r for r in result.unresolved_rules)
+
+    def test_failed_tier_plus_tier_over_income_is_probably_not_eligible(self, synthetic_resolver):
+        """Every tier is ruled out: one by residency, the other by income."""
+        policy = self._policy(
+            self._fpl_tier("free-200", "free", "200", 0, [self._wi_residency()]),
+            self._fpl_tier("disc-100", "discounted", "100", 1, []),
+        )
+        household = HouseholdFacts(household_size=2, annual_income_usd=Decimal("30000"), residency_state="TX")
+        result = EligibilityEngine(synthetic_resolver).evaluate(policy, household)
+
+        assert result.status == EligibilityStatus.PROBABLY_NOT_ELIGIBLE
+
+
 class TestEdgeCases:
     """Additional edge cases."""
 
