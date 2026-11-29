@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import { CharityMap } from "@/components/CharityMap";
 import { DevPanel } from "@/components/DevPanel";
 import { Footer } from "@/components/Footer";
 import { HowItWorks } from "@/components/HowItWorks";
+import { helperFromSearch } from "@/lib/askHelp";
 import { Nav } from "@/components/Nav";
 import { TranslationNotice } from "@/components/TranslationNotice";
 import { Hero } from "@/components/hero/Hero";
@@ -51,6 +52,9 @@ import { ResultStep } from "./ResultStep";
 import type { Entrance } from "./StepCard";
 import { UploadStep } from "./UploadStep";
 import { useBatch } from "./useBatch";
+
+/** The URL doesn't change while the app runs, so there is nothing to subscribe to. */
+const noSubscribe = () => () => {};
 
 type Step = "hero" | "upload" | "batch" | "reading" | "insurance" | "manual" | "notListed" | "livePolicy" | "questions" | "result";
 
@@ -123,7 +127,11 @@ function FlowInner() {
   const [answers, setAnswers] = useState<AnswersDraft>(EMPTY_DRAFT);
   const [billFromPolicy, setBillFromPolicy] = useState(false);
   const liveMode = useLiveMode();
-  const [navigatorMode, setNavigatorMode] = useState(false);
+  // A help link (?helper=1, from "Ask someone to help me") opens the app with helper mode on. Read through
+  // useSyncExternalStore so the server's page (no URL) and the browser's first render still match.
+  const fromHelpLink = useSyncExternalStore(noSubscribe, () => helperFromSearch(window.location.search), () => false);
+  const [navigatorToggle, setNavigatorMode] = useState<boolean | null>(null);
+  const navigatorMode = navigatorToggle ?? fromHelpLink;
   const [navigatorCases, setNavigatorCases] = useState<NavigatorCase[]>([]);
   const activeCase = useRef<string | null>(null);
   const caseCount = useRef(0);
@@ -625,7 +633,7 @@ function FlowInner() {
         </main>
         </HelperVoice>
       </div>
-      <HowItWorks />
+      <HowItWorks askHelp={!navigatorMode} />
       <CharityMap
         onCheckBill={() => {
           if (step !== "hero") return;
