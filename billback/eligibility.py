@@ -325,8 +325,9 @@ class EligibilityEngine:
 
             # Collect missing facts and unresolved rules
             missing_facts.update(eval_result.missing_conditions)
-            # failed_conditions are NOT_SATISFIED (hard failures), not unresolved
-            # unresolved_rules should only contain UNKNOWN conditions from missing_conditions
+            # unresolved_rules keeps its meaning from before PR #56 (B's 200-row key depends on it): every failed
+            # condition, plus an income threshold that couldn't be determined (now tracked as missing, not failed).
+            unresolved_rules.update(eval_result.failed_conditions)
             for mc in eval_result.missing_conditions:
                 if "threshold_determination" in mc:
                     unresolved_rules.add(mc)
@@ -405,13 +406,19 @@ class EligibilityEngine:
         # No tier qualified
         result.tier_evaluations = tier_evaluations
         result.missing_facts = sorted(missing_facts)
-        # unresolved_rules only contains UNKNOWN conditions (from missing_conditions)
         result.unresolved_rules = sorted(unresolved_rules)
 
         # Collect all failed required conditions across all tiers
         failed_required_conditions = set()
         for te in tier_evaluations:
             failed_required_conditions.update(te.failed_conditions)
+
+        # A failed requirement only rules the household out when EVERY tier is ruled out: over its income
+        # limit, or failing a required condition. A tier that is still unknown (a missing fact, or a missing
+        # income-table row) could still apply, so the answer stays needs_more_information.
+        every_tier_ruled_out = bool(tier_evaluations) and all(
+            te.income_qualifies is False or bool(te.failed_conditions) for te in tier_evaluations
+        )
 
         # Determine if we can rule out eligibility
         income_exceeds_all = all(
@@ -426,7 +433,7 @@ class EligibilityEngine:
                 f"thresholds in this policy. FPL reference: ${fpl_amount:,.0f} "
                 f"({year} {region}, household size {household.household_size})."
             )
-        elif failed_required_conditions:
+        elif failed_required_conditions and every_tier_ruled_out:
             # Failed a hard requirement (e.g., residency, asset test) - probably not eligible
             result.status = EligibilityStatus.PROBABLY_NOT_ELIGIBLE
             failed_list = ", ".join(sorted(failed_required_conditions))
