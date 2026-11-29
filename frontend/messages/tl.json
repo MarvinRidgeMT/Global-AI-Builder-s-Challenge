@@ -119,7 +119,6 @@
   "map.tip_discount": "Diskuwento: hanggang {pct}",
   "map.free_none": "Libreng pangangalaga: walang sinabing limitasyon ang patakaran",
   "map.discount_none": "Diskuwento: walang sinabing limitasyon ang patakaran",
-  "map.dot_label_none": "{name}, {state}: hindi sinabi ang limitasyon sa libreng pangangalaga",
   "map.table_caption": "Mga ospital na nabasa namin ang patakaran, kasama ang limitasyon sa kita bilang porsiyento ng poverty line",
   "map.col_hospital": "Ospital",
   "map.col_state": "Estado",
@@ -232,5 +231,6 @@
   "state.GU": "Guam",
   "state.MP": "Northern Mariana Islands",
   "state.PR": "Puerto Rico",
-  "state.VI": "U.S. Virgin Islands"
+  "state.VI": "U.S. Virgin Islands",
+  "map.dot_label_unknown": "{name}, {state}: walang sinabing limitasyon sa kita para sa libreng pangangalaga ang patakaran"
 }

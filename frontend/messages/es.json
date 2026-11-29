@@ -240,7 +240,6 @@
   "map.tip_discount": "Descuentos: hasta {pct}",
   "map.free_none": "Atención gratis: la política no indica un límite",
   "map.discount_none": "Descuentos: la política no indica un límite",
-  "map.dot_label_none": "{name}, {state}: el límite para atención gratis no se indica",
   "map.table_caption": "Hospitales cuyas políticas leímos, con sus límites de ingreso como porcentaje de la línea de pobreza",
   "map.col_hospital": "Hospital",
   "map.col_state": "Estado",

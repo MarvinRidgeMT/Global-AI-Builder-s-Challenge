@@ -119,7 +119,6 @@
   "map.tip_discount": "折扣：上限 {pct}",
   "map.free_none": "免费医疗：政策未说明上限",
   "map.discount_none": "折扣：政策未说明上限",
-  "map.dot_label_none": "{name}，{state}：未说明免费医疗上限",
   "map.table_caption": "我们已阅读其政策的医院，以及以贫困线百分比表示的收入上限",
   "map.col_hospital": "医院",
   "map.col_state": "州",
@@ -232,5 +231,6 @@
   "state.GU": "关岛",
   "state.MP": "北马里亚纳群岛",
   "state.PR": "波多黎各",
-  "state.VI": "美属维尔京群岛"
+  "state.VI": "美属维尔京群岛",
+  "map.dot_label_unknown": "{name}，{state}：政策未说明免费医疗的收入上限"
 }

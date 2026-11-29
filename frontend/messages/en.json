@@ -240,7 +240,6 @@
   "map.tip_discount": "Discounts: up to {pct}",
   "map.free_none": "Free care: the policy doesn't state a limit",
   "map.discount_none": "Discounts: the policy doesn't state a limit",
-  "map.dot_label_none": "{name}, {state}: free-care limit not stated",
   "map.table_caption": "Hospitals whose policies we've read, with their income limits as a percent of the poverty line",
   "map.col_hospital": "Hospital",
   "map.col_state": "State",

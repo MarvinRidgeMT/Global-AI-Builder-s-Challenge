@@ -125,7 +125,7 @@ export function UsMap({ atlas, view, limits, reduce, onState, onDot }: UsMapProp
               !row
                 ? `${p.name}, ${stateName(p.state, t)}`
                 : row.free === null
-                  ? t("map.dot_label_none", { name: p.name, state: stateName(p.state, t) })
+                  ? t("map.dot_label_unknown", { name: p.name, state: stateName(p.state, t) })
                   : t("map.dot_label", { name: p.name, state: stateName(p.state, t), free: `${Math.round(row.free)}%` })
             }
             onClick={() => onDot(p.slug)}

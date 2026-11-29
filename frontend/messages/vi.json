@@ -119,7 +119,6 @@
   "map.tip_discount": "Giảm giá: đến {pct}",
   "map.free_none": "Chăm sóc miễn phí: chính sách không nêu giới hạn",
   "map.discount_none": "Giảm giá: chính sách không nêu giới hạn",
-  "map.dot_label_none": "{name}, {state}: không nêu giới hạn chăm sóc miễn phí",
   "map.table_caption": "Các bệnh viện có chính sách chúng tôi đã đọc, với giới hạn thu nhập tính theo phần trăm ngưỡng nghèo",
   "map.col_hospital": "Bệnh viện",
   "map.col_state": "Tiểu bang",
@@ -232,5 +231,6 @@
   "state.GU": "Guam",
   "state.MP": "Quần đảo Bắc Mariana",
   "state.PR": "Puerto Rico",
-  "state.VI": "Quần đảo Virgin thuộc Mỹ"
+  "state.VI": "Quần đảo Virgin thuộc Mỹ",
+  "map.dot_label_unknown": "{name}, {state}: chính sách không nêu giới hạn thu nhập để được chăm sóc miễn phí"
 }
