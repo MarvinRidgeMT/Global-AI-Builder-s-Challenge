@@ -138,12 +138,21 @@ function detailOf(body: unknown): string {
 
 /** POST /api/bill/read. The file goes straight to the backend, which reads it in memory. */
 /** One photo/PDF, or several pages of the same document (read page by page and merged by the backend). */
+/** Files the site loaded from its own samples (the batch button). Their reads ask for the saved reading (?sample=1). */
+const siteSamples = new WeakSet<File>();
+export function markSiteSample(file: File): File {
+  siteSamples.add(file);
+  return file;
+}
+
 export async function readBill(input: File | File[]): Promise<BillReadData> {
+  const sample = !Array.isArray(input) && siteSamples.has(input);
   const files = await shrunk(Array.isArray(input) ? input : [input]);
   const form = new FormData();
   if (files.length === 1) form.append("file", files[0], files[0].name);
   else files.forEach((f) => form.append("files", f, f.name));
-  const data = await request<BillReadData>(withSimulation("/api/bill/read", currentSimulation()), { method: "POST", body: form }, READ_TIMEOUT_MS);
+  const path = sample ? "/api/bill/read?sample=1" : "/api/bill/read";
+  const data = await request<BillReadData>(withSimulation(path, currentSimulation()), { method: "POST", body: form }, READ_TIMEOUT_MS);
   const raw = data.fields as Record<string, Partial<BillField> | null | undefined> | null | undefined;
   const complete =
     raw &&

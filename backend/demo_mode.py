@@ -27,6 +27,9 @@ from backend.policy_reader.cache import REPO_ROOT
 BILL_CACHE_DIR = REPO_ROOT / "cache" / "bills"
 UI_SAMPLES_DIR = REPO_ROOT / "frontend" / "public" / "samples"
 UI_SAMPLES_MANIFEST = BILL_CACHE_DIR / "ui_samples.json"
+# The batch button's eight bills are byte-for-byte copies of sample_bills/, which the evals send to the real reader,
+# so they are answered from the cache only when the site marks the request as its own sample (?sample=1).
+UI_BATCH_DIR = UI_SAMPLES_DIR / "batch"
 
 
 def _flag(name: str, default: str = "0") -> bool:
@@ -63,26 +66,44 @@ def _ui_sample_hashes() -> frozenset[str]:
     return frozenset(json.loads(UI_SAMPLES_MANIFEST.read_text()).get("samples", {}).values())
 
 
-def ui_sample_bill(sha256: str) -> Optional[dict[str, Any]]:
-    """The saved reading of one of the site's own sample bills, or None for any other upload."""
-    return cached_bill(sha256) if sha256 in _ui_sample_hashes() else None
+@lru_cache(maxsize=1)
+def _batch_sample_hashes() -> frozenset[str]:
+    if not UI_SAMPLES_MANIFEST.exists():
+        return frozenset()
+    return frozenset(json.loads(UI_SAMPLES_MANIFEST.read_text()).get("batch_samples", {}).values())
+
+
+def ui_sample_bill(sha256: str, site_sample: bool = False) -> Optional[dict[str, Any]]:
+    """The saved reading of one of the site's own sample bills, or None for any other upload. The batch samples count
+    only when the site marks the request as its own sample (site_sample): the same files from the evals still reach the
+    reader."""
+    if sha256 in _ui_sample_hashes() or (site_sample and sha256 in _batch_sample_hashes()):
+        return cached_bill(sha256)
+    return None
 
 
 def write_ui_samples_manifest() -> dict[str, str]:
     """Every file in frontend/public/samples that has a saved reading in cache/bills, by name -> sha256."""
-    samples = {}
-    for path in sorted(UI_SAMPLES_DIR.iterdir()):
-        if path.is_file():
-            sha = hashlib.sha256(path.read_bytes()).hexdigest()
-            if cached_bill(sha) is not None:
-                samples[path.name] = sha
+    def saved(folder: Path) -> dict[str, str]:
+        found = {}
+        for path in sorted(folder.iterdir()) if folder.is_dir() else []:
+            if path.is_file():
+                sha = hashlib.sha256(path.read_bytes()).hexdigest()
+                if cached_bill(sha) is not None:
+                    found[path.name] = sha
+        return found
+
+    samples = saved(UI_SAMPLES_DIR)
+    batch = saved(UI_BATCH_DIR)
     UI_SAMPLES_MANIFEST.write_text(json.dumps({
         "about": "The site's own sample bills (frontend/public/samples) with a saved reading in cache/bills. "
                  "backend/app.py answers these from the cache in every mode. "
                  "Rewrite with: python -m backend.demo_mode --write-ui-samples",
-        "samples": samples}, indent=2) + "\n")
+        "samples": samples,
+        "batch_samples": batch}, indent=2) + "\n")
     _ui_sample_hashes.cache_clear()
-    return samples
+    _batch_sample_hashes.cache_clear()
+    return {**samples, **{f"batch/{k}": v for k, v in batch.items()}}
 
 
 if __name__ == "__main__":

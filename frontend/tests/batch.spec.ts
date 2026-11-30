@@ -29,7 +29,7 @@ function fileBytes(route: Route): Buffer {
 
 async function serveCachedReads(page: Page, first429For?: string) {
   let sent429 = false;
-  await page.route("**/api/bill/read", async (route) => {
+  await page.route("**/api/bill/read*", async (route) => {
     const name = /filename="([^"]+)"/.exec(route.request().postDataBuffer()?.toString("latin1") ?? "")?.[1];
     if (first429For && name === first429For && !sent429) {
       sent429 = true;

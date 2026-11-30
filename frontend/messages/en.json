@@ -86,6 +86,7 @@
   "result.next.dollarfor": "Dollar For can look at your case for free.",
   "result.next.call": "Call the billing office and ask for a financial assistance application.",
   "result.fine": "Likely eligible — not a guarantee. The hospital makes the final decision.",
+  "result.fine_other": "This isn't a final answer. The hospital makes the final decision.",
   "result.get_app": "Get my application",
   "result.start_over": "Start over",
   "result.sample_banner": "Sample result: made-up example data, not a real decision.",

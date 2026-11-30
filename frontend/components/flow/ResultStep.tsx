@@ -406,7 +406,9 @@ function Verdict({
                   n: household,
                 })}
           </p>
-          <p className="disclaimer">{t("result.fine")}</p>
+          <p className="disclaimer">
+            {t(data.status === "likely_free" || data.status === "likely_discounted" ? "result.fine" : "result.fine_other")}
+          </p>
         </div>
       </div>
 

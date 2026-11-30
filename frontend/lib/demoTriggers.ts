@@ -26,7 +26,7 @@ export function currentSimulation(): Simulation | null {
 }
 
 export function withSimulation(path: string, simulation: Simulation | null): string {
-  return simulation ? `${path}?simulate=${simulation}` : path;
+  return simulation ? `${path}${path.includes("?") ? "&" : "?"}simulate=${simulation}` : path;
 }
 
 /** Real fixtures sent through the real endpoints. The blurry one is eval/data/bills/bill_12_very_blurry.jpg. */

@@ -86,6 +86,7 @@
   "result.next.dollarfor": "Dollar For puede revisar tu caso gratis.",
   "result.next.call": "Llama a la oficina de facturación y pide una solicitud de asistencia financiera.",
   "result.fine": "Probablemente calificas, pero no es una garantía. El hospital toma la decisión final.",
+  "result.fine_other": "Esto no es una respuesta final. El hospital toma la decisión final.",
   "result.get_app": "Obtener mi solicitud",
   "result.start_over": "Empezar de nuevo",
   "result.sample_banner": "Resultado de ejemplo: datos inventados, no es una decisión real.",

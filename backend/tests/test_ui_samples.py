@@ -54,6 +54,37 @@ def test_manifest_lists_exactly_the_ui_samples_that_have_a_saved_reading():
                if p.is_file() and demo_mode.cached_bill(_sha(p)) is not None}
     assert manifest["samples"] == on_disk, "rerun: python -m backend.demo_mode --write-ui-samples"
     assert {"sample-bill.jpg", "sample-bill-2.jpg"} <= set(on_disk)
+    batch_dir = UI_SAMPLES / "batch"
+    batch = {p.name: _sha(p) for p in sorted(batch_dir.iterdir()) if p.is_file() and demo_mode.cached_bill(_sha(p)) is not None}
+    assert manifest["batch_samples"] == batch, "rerun: python -m backend.demo_mode --write-ui-samples"
+    assert len(batch) == len([p for p in batch_dir.iterdir() if p.is_file()]), "every batch sample needs a saved reading"
+
+
+BATCH_NAMES = sorted(p.name for p in (UI_SAMPLES / "batch").iterdir() if p.is_file())
+
+
+@pytest.mark.parametrize("name", BATCH_NAMES)
+def test_batch_sample_marked_by_the_site_is_served_from_its_saved_reading(name, reader_calls):
+    data = (UI_SAMPLES / "batch" / name).read_bytes()
+    kind = "application/pdf" if name.endswith(".pdf") else "image/jpeg"
+    resp = client.post("/api/bill/read", params={"sample": "1"}, files={"file": (name, data, kind)})
+    body = resp.json()
+    assert resp.status_code == 200, body
+    assert body["cached"] == ["sample_bill"] and body["data"]["cached"] is True
+    assert reader_calls == []
+
+
+def test_batch_sample_without_the_site_mark_still_reaches_the_reader(reader_calls):
+    """The same bytes as sample_bills/ (used by the evals): without ?sample=1 they go to the real reader."""
+    data = (UI_SAMPLES / "batch" / "bill_01_clean.jpg").read_bytes()
+    resp = client.post("/api/bill/read", files={"file": ("bill_01_clean.jpg", data, "image/jpeg")})
+    assert resp.status_code == 400 and len(reader_calls) == 1
+
+
+def test_sample_flag_does_not_unlock_other_uploads(reader_calls):
+    resp = client.post("/api/bill/read", params={"sample": "1"},
+                       files={"file": ("x.jpg", b"\xff\xd8\xff" + b"not a sample" * 50, "image/jpeg")})
+    assert resp.json().get("source") != "cache"
 
 
 @pytest.mark.parametrize("name", ["sample-bill.jpg", "sample-bill-2.jpg"])
