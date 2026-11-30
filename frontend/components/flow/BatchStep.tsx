@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import type { BatchCounts, BatchRow } from "@/lib/batch";
 import type { Deadline } from "@/lib/deadline";
-import { ApiError } from "@/lib/api";
+import { ApiError, markSiteSample } from "@/lib/api";
 import { apiErrorText } from "@/lib/errorText";
 import { isFileProblem } from "@/lib/errors";
 import { useI18n, type Lang, type MessageKey, type Translate } from "@/lib/i18n";
@@ -89,7 +89,7 @@ export function BatchStep(props: BatchStepProps) {
         const res = await fetch(`/samples/batch/${name}`);
         if (!res.ok) throw new Error("sample missing");
         const type = name.endsWith(".pdf") ? "application/pdf" : "image/jpeg";
-        return new File([await res.blob()], name, { type });
+        return markSiteSample(new File([await res.blob()], name, { type }));
       }));
       if (!alive.current) return;
       setSampleState("idle");

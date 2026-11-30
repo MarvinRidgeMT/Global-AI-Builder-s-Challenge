@@ -311,8 +311,9 @@ def _photo_check_only(data: bytes) -> Optional[dict[str, Any]]:
 
 @app.post("/api/bill/read", dependencies=[Depends(rate_limit.rate_limited("bill_read"))])
 async def bill_read(file: Optional[UploadFile] = File(None), files: Optional[list[UploadFile]] = File(None),
-                    simulate: Optional[str] = None) -> dict[str, Any]:
+                    simulate: Optional[str] = None, sample: bool = False) -> dict[str, Any]:
     """Multipart 'file' (one photo or PDF) or 'files' (1-4 pages of one document). In memory only; never saved.
+    `sample=1`: the site's batch button sent one of its own sample bills (answered from its saved reading).
     `simulate=ai_down` only works with DEMO_TRIGGERS=1 (backend/demo_triggers.py): the real retry path, then ai_unavailable."""
     parts = ([file] if file else []) + list(files or [])
     if not parts:
@@ -323,11 +324,11 @@ async def bill_read(file: Optional[UploadFile] = File(None), files: Optional[lis
     key = demo_mode.upload_key([d for d, _ in datas])
     outage = demo_triggers.client_for(simulate)
     # The site's own sample bills are single photos: match on the one upload's hash (multi-page uploads never are).
-    sample = (demo_mode.ui_sample_bill(hashlib.sha256(datas[0][0]).hexdigest())
+    hit_sample = (demo_mode.ui_sample_bill(hashlib.sha256(datas[0][0]).hexdigest(), site_sample=sample)
               if outage is None and len(datas) == 1 else None)
-    if sample is not None:  # the site's own sample bill: its saved reading, disclosed (R1), no model, no budget
+    if hit_sample is not None:  # the site's own sample bill: its saved reading, disclosed (R1), no model, no budget
         paused = {"ai_paused": True} if spend.paused_reason() else {}  # S4: the UI still says AI is paused
-        return _envelope({**sample, "cached": True, **paused}, cached=["sample_bill"])
+        return _envelope({**hit_sample, "cached": True, **paused}, cached=["sample_bill"])
     if demo_mode.bill_cache_only() and outage is None:
         hit = demo_mode.cached_bill(key)
         if hit is None:

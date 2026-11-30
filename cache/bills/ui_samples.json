@@ -7,5 +7,15 @@
     "sample-bill-2.jpg": "9faf186bf9495fa387496e5d01725ac3fb3b7cdbc803dfb291e5340b89368dca",
     "sample-bill.jpg": "c7782bd6968756235f45e0822b88ed82c7780e4e45a572ba0793d57a60f66ba5",
     "sample-bill.png": "71646c82b83718e273e96de9a4c192c38e484165196539e68ba2f62a6c3c1a40"
+  },
+  "batch_samples": {
+    "bill_01_clean.jpg": "d2da08d7b2893103ca59ed4cd0371ca897f708eed46d17396306c5f42dc10b71",
+    "bill_02_text.pdf": "d422aa7d489ca1c6cd24c74589b2b2ef890d3a417eec6e57e5aea540f2a92f06",
+    "bill_03_angled.jpg": "be8050e50b90e12a2ded308ceefe3def9c624e849f3abcdaec523d5826229668",
+    "bill_04_angled_blur.jpg": "9faf186bf9495fa387496e5d01725ac3fb3b7cdbc803dfb291e5340b89368dca",
+    "bill_05_crumpled.jpg": "3499b800b28686146b9cc3a6e1acca56de2030c635e282a324633d9f504ba10c",
+    "bill_06_crumpled.jpg": "c47f9be2c43a421e6c331a4757b2d7c82e69fc285cac011d72fbc54cb4a70f00",
+    "bill_07_dim.jpg": "2413b76dd47e6041972880e69f4d80dd2e5730d3ae418687c39935c4a1b8d635",
+    "bill_08_dim_angled.jpg": "08c25d73c5c5165c58db002ae10e4655831ad2d4abf313e9df70f46fb53e06fd"
   }
 }
