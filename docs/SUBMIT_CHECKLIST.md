@@ -2,7 +2,7 @@
 
 Freeze **Wed Nov 25, 11:59pm ET** · docs polish Fri · submit **Sat Nov 28 by 1:00pm ET**. Tick a box only after you've
 seen it work. Claude Code doesn't change repo visibility, deploy, post or submit; Anish and B do those.
-(The root `SUBMIT_CHECKLIST.md` is the EvoHacks II one, kept as history.)
+(The root `SUBMIT_CHECKLIST.md` is the first version's, kept as history.)
 
 ## Repo
 - [ ] Repo public (Anish flips it: Settings → General → Change visibility).
@@ -27,7 +27,7 @@ seen it work. Claude Code doesn't change repo visibility, deploy, post or submit
 - [ ] Demo URL, video URL and code URL (`https://github.com/MarvinRidgeMT/cscbillback`) filled in; no `TODO` left (`grep -n TODO docs/DEVPOST.md README.md`).
 - [ ] All members on the Devpost roster, and **each** filled in the Participant Contact & Sponsor Opt-In form.
 - [ ] Four category awards selected: Health & Wellness, Multimodal, Community Impact, Accessibility.
-- [x] Organizers confirmed double submission (EvoHacks II project upgraded here) is OK.
+- [x] Organizers confirmed double submission (an upgraded earlier project) is OK.
 
 ## People-only items still open (from `docs/RUBRIC_PLAN.md`)
 - [ ] B: verify the policy answer key (`python -m eval.verify_serve`) → re-run `run_all.py --offline`.

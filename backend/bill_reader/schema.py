@@ -1,6 +1,6 @@
 """Bill fields contract. Deliberately has NO patient name, date of birth or insurance member fields.
 
-The five fields are unchanged since EvoHacks II. `document` (week 2) describes the document itself so plain code
+The five fields are unchanged since the first version. `document` (week 2) describes the document itself so plain code
 (triage.py) can handle messy uploads: collections letters, page 2 of 2, several accounts, payment plans, EOBs.
 """
 

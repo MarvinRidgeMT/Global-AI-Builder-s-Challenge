@@ -60,7 +60,7 @@ Sources: policies read = 22 curated (cache/policies) + 89 bulk-read (eval/result
 or volunteer helping them, can use to read the policy and fill in the application in a minute." Don't disparage other
 projects and don't name hackathon rivals.
 
-## What's new since EvoHacks II (each with its evidence)
+## What's new since the first version (each with its evidence)
 
 - **Every nonprofit hospital's IRS filing, read nationwide**: what 2,284 hospital organizations told the IRS about
   their free and discounted care limits, linked to the CMS hospital list without guessing. Evidence:

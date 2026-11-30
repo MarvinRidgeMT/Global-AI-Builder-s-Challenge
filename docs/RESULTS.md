@@ -287,7 +287,7 @@ Read in memory only (nothing cached), the way the app does it: 3 of 4 links work
 
 - **Did not work:** https://www.billingsclinic.com/care-at-billings-clinic/your-visit/billing-insurance-financial-information/financial-assistance/: `no_pdf_link`: no financial assistance policy found on that page
 
-## 10. Messy documents (EvoHacks II judges' feedback)
+## 10. Messy documents
 
 _Run 2026-11-24T13:15:07+00:00, model `claude-sonnet-5-5`, commit `1ad10ff+uncommitted`._
 
@@ -324,7 +324,7 @@ Every miss:
 
 Fields not read correctly (each was blank or sent to the patient to confirm unless listed as a miss above): messy_01_glare `amount_due`.
 
-## 11. Every US hospital (EvoHacks II judges' feedback)
+## 11. Every US hospital
 
 Hospitals searchable: **5,435**, every hospital registered with Medicare ([CMS Hospital General Information](https://data.cms.gov/provider-data/dataset/xubh-q36u), released 2026-11-12). 142 of them are covered by a policy we read: 94 named in the policy itself and 48 by the system's name in the policy's states (`scripts/link_cms_to_policies.py`; no fuzzy links). Every other hospital gets the "not listed" path with its phone number from CMS.
 

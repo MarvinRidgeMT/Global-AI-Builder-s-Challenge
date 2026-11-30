@@ -3,7 +3,7 @@
 # BillBack Expansion Research — Complete Package
 
 **Prepared:** November 22, 2026  
-**Purpose:** Consolidated research deliverable for EvoHacks II  
+**Purpose:** Consolidated research deliverable for BillBack  
 **Scope:** Research only; no application code or team repository files were changed.
 
 ## Contents
@@ -48,7 +48,7 @@ Competitor references: Dollar For evidence in *Health Affairs Scholar*, November
 # Expanding BillBack: national research report
 
 **Prepared:** November 22, 2026  
-**Scope:** desk research for EvoHacks II; no legal advice and no application code  
+**Scope:** desk research for BillBack; no legal advice and no application code  
 **Method:** primary statutes, regulations, agency data, peer-reviewed research, and current official product pages were preferred. “Current” means verified as of the access date. Where a market actor’s scale or pricing could not be independently confirmed, it is marked unverified.
 
 ## Executive conclusion

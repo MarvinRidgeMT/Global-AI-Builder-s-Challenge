@@ -4,7 +4,7 @@ How we used AI coding tools while building BillBack, and how a person or a test 
 One entry per piece of AI-written work that was checked. Entries are honest: if a check passed the first time, it says so.
 
 Commit hashes are this repository's (`MarvinRidgeMT/Global-AI-Builder-s-Challenge`). The same commits first landed in
-the EvoHacks repo (`MarvinRidgeMT/BillBack`, frozen) under different hashes; run metadata in `eval/results/*.json` from
+the original repo (`MarvinRidgeMT/BillBack`, frozen) under different hashes; run metadata in `eval/results/*.json` from
 before Nov 24 still names those original hashes.
 
 **15-second proof for the video:** `scripts/a4_demo.sh` checks out the code from before entry 9's fix in a temporary

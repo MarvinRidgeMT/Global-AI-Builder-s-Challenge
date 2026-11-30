@@ -7,7 +7,7 @@ Take a photo of a hospital bill. BillBack reads it, finds that hospital's financ
 - Demo: TODO_DEMO_URL
 - Video: TODO_VIDEO_URL
 
-Built at EvoHacks II (Nov 22, 2026) and upgraded during the Global AI Builder's Challenge (Nov 23–28, 2026): see [what changed](#built-during-the-events).
+Built November 22–29, 2026: see [how it was built](#how-it-was-built).
 
 ## The problem
 
@@ -118,7 +118,7 @@ On 16 messy documents (glare, folds, cut-off photos, rotated pages, page 2 only,
 
 On the 12 test bills the AI and an OCR baseline (Tesseract + rules) tie on clean bills; on angled, crumpled, dim and blurry photos the baseline falls to 27–70% while the AI stays at 80–100%, and the baseline returns 15 wrong values with nothing to flag them against the AI's 0. Pending, and said so instead of estimated: policy-reader accuracy against a key a person verified (none verified yet) and the grounding check's precision (needs the same key).
 
-Earlier results from EvoHacks II (Nov 22), kept for history:
+Earlier results from the first version (Nov 22), kept for history:
 
 | Test | Measured | Target | Result |
 |---|---|---|---|
@@ -302,11 +302,11 @@ curl -s localhost:8000/api/eligibility -H 'content-type: application/json' \
 
 - **Synthetic data:** 20 synthetic policies, 10 households and the engine answer key (`data/policies/HOSP-*.json`, `data/households/`, `data/answer_key.json`), and 10 sample bills (`sample_bills/`). **All bills and households are fictional.**
 
-## Built during the events
+## How it was built
 
-All application code in this repository was written during EvoHacks II (from Nov 22, 2026) and the Global AI Builder's Challenge (Nov 21–28, 2026). The commit history is the proof: the first commit is `ffe1677 2026-11-22 00:11:53 (ET, UTC−5)`, the demo build is tagged `demo-freeze`, and the submitted version is tagged `v1.0-submission`.
+All application code in this repository was written from Nov 22, 2026 onward. The commit history is the proof: the first commit is `ffe1677 2026-11-22 00:11:53 (ET, UTC−5)`, the demo build is tagged `demo-freeze`, and the submitted version is tagged `v1.0-submission`.
 
-Things we used that existed before the event:
+Things we used that existed before we started:
 - **Python libraries** (`requirements.txt`): FastAPI, Uvicorn, python-multipart, Anthropic SDK, Google GenAI SDK (optional provider), pdfplumber, pytesseract, pdf2image, httpx, pydantic, RapidFuzz, python-dotenv, pytest, ReportLab, Pillow, pillow-heif, pypdf.
 - **Front-end libraries** (`frontend/package.json`): Next.js, React, Tailwind CSS, Motion, Lucide icons, Base UI, shadcn, class-variance-authority, tw-animate-css; fonts Anton and DM Sans (Google Fonts via `next/font`).
 - **APIs:** Anthropic Claude API (Claude Sonnet 5.5) for reading bills and policies.
@@ -315,7 +315,7 @@ Things we used that existed before the event:
 - **Tools:** we used Claude Code (an AI coding assistant) while building. The prompts we gave it are in `docs/process/`; how we checked what it wrote is in [docs/AI_DEV_LOG.md](docs/AI_DEV_LOG.md).
 - **Eval tools:** Tesseract OCR (the baseline in `eval/baselines/`, not used by the app).
 
-**What changed Nov 23–28 (Global AI Builder's Challenge),** one commit per item (`git log --since=2026-11-23`):
+**What changed Nov 23–28,** one commit per item (`git log --since=2026-11-23`):
 - One command for every number: `python eval/run_all.py` writes [docs/RESULTS.md](docs/RESULTS.md) (AI vs. Tesseract baseline by photo condition, policy accuracy vs. a person-verified key, grounding-check flags and precision, repeat-run consistency, 10 households end to end, time and cost).
 - Grounded policy reader view (value, source quote, page, confidence, needs-checking per rule), tighter sanity checks, and a test that found a policy shape our schema can't hold (Novant).
 - Failure handling: blurry-photo check, retries with a time budget, error codes with English and Spanish messages, household input checks (1–20 people).

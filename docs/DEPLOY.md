@@ -15,7 +15,7 @@ browser ──> FRONT END project (root: frontend/, Next.js)      e.g. billback-
                                                                    vercel.json: maxDuration, includeFiles
 ```
 
-This is how the EvoHacks build was deployed (commit `2e66259`: `vercel.json`, `api/index.py`, `.vercelignore`,
+This is how the first build was deployed (commit `2e66259`: `vercel.json`, `api/index.py`, `.vercelignore`,
 `frontend/vercel.json`, both projects created with the Vercel CLI, not connected to Git). The live site today
 (`billback-ten.vercel.app`) still serves that build; baseline: [`eval/results/smoke_live_baseline.json`](../eval/results/smoke_live_baseline.json).
 
@@ -172,7 +172,7 @@ into RELEASE.md (S3's TODO); session 7 runs Lighthouse and saves `eval/results/l
 
 **Deployments** (or the Production Deployment tile) → **Instant Rollback** → pick the previous production
 deployment → Confirm ([docs](https://vercel.com/docs/instant-rollback)). On Hobby you can roll back only to the
-**immediately previous** deployment; after Option A that is the old EvoHacks build. Roll back **both** projects
+**immediately previous** deployment; after Option A that is the old first build. Roll back **both** projects
 together (a new front end may call API fields an old backend lacks). Rollback doesn't change environment variables,
 and it turns off auto-assigning production domains until you **promote** again (`vercel promote <url>` or the
 dashboard's Promote).

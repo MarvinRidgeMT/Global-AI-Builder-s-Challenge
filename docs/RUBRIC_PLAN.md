@@ -48,7 +48,7 @@ Points are the rubric's where the brief gives them. Status: ✅ shown and proven
 | **A1** justified AI choice | 6 | 🟡 | Bills: AI 57/60 vs Tesseract 37/60, 0 vs 15 wrong values | Policy regex baseline vs AI reader (agreement until B's key lands); Gemini: no key on this machine → note stays; benchmark card image; finalize "Why" (⏳ A approves wording) | R; ⏳ A | 2:50 |
 | **A2** AI reads, code decides, confirm < 0.8 | keep | 🟡 | Bill fields < 0.8: 6/60; 0 wrong values not sent to the patient | RESULTS row incl. messy bills (W2) and policy "needs checking"; prove 0 wrong values would pass without the confirm step; README architecture Mermaid | R | 1:10, 3:05 |
 | **A3** accuracy + limits | 8 | ⏳ | Bills 57/60; households 9/10; policy fields **pending** | Faster `eval/verify/index.html` (Y/N keys, quote boxed on page image, progress, CSV export, verified_by); `run_all.py` fills person-verified accuracy + grounding precision + every miss when B's CSV lands; E2E-10 options for B; Limits section from real misses | R; ⏳ B verifies key, decides E2E-10 | 3:05, 3:35 |
-| **A4** human-checked AI dev | 6 | 🟡 | `docs/AI_DEV_LOG.md` 12 entries (**hashes point at the frozen EvoHacks repo**, see below) | Fix hashes to this repo's commits; `scripts/a4_demo.sh` (pre-fix fails → post-fix passes, 15 s); ⏳ team's own story | R; ⏳ all | 3:20 |
+| **A4** human-checked AI dev | 6 | 🟡 | `docs/AI_DEV_LOG.md` 12 entries (**hashes point at the frozen original repo**, see below) | Fix hashes to this repo's commits; `scripts/a4_demo.sh` (pre-fix fails → post-fix passes, 15 s); ⏳ team's own story | R; ⏳ all | 3:20 |
 | **V1** problem + evidence | keep | 🟡 | README/DEVPOST cite KFF $2.7B, Urban 26.6% (unverified links) | Recheck each fact in primary sources → `docs/research/week2-facts.md`; drop what can't be verified | R | 0:00 |
 | **V2** supported advantage | 5 | ⏳ | BillBack: 9.7 s/new policy, ~0 s cached, 2.8 s/bill | ⏳ `eval/manual_timing.csv` (3 people × 3 policies); auto table; per-step timings for every flow; cost per bill/policy (policy $0.047–0.053 vs $0.05 target, stated honestly); cite Dollar For reading by hand (verify) | R; ⏳ team stopwatch | 3:05 |
 | **V3** usable by intended users | 4 | 🟡 | Search, "not listed", manual entry | "All you need" line in UI + README (EN/ES); Playwright: "not listed" always ends with phone/how-to/Dollar For | R | 2:30 |
@@ -58,7 +58,7 @@ Points are the rubric's where the brief gives them. Status: ✅ shown and proven
 | **D4** | keep | ✅ | 390px layout, reduced motion | keep | — | — |
 | Award: Health & Wellness | — | 🔴 | insurance mode (PR #2), Medicaid referral (Ohio, verified scope) | paragraph + evidence + timestamp in DEVPOST | R | 1:40 |
 | Award: Multimodal | — | 🟡 | photos + PDFs + EOBs + read-aloud; A1 benchmark on photos | paragraph | R | 1:55, 2:50 |
-| Award: Community Impact | — | 🔴 | EvoHacks 1st place, nonprofit plan, navigator mode | paragraph; nationwide counts from W2 | R; W2 numbers | 2:30 |
+| Award: Community Impact | — | 🔴 | nonprofit plan, navigator mode | paragraph; nationwide counts from W2 | R; W2 numbers | 2:30 |
 | Award: Accessibility | — | 🟡 | axe (PR #2), easy-read, glossary, EN/ES, read-aloud | paragraph with counts from `docs/ACCESSIBILITY.md` | R | 0:45, 2:30 |
 
 ## Findings so far (Nov 23)
@@ -68,7 +68,7 @@ Points are the rubric's where the brief gives them. Status: ✅ shown and proven
    `income_basis`. So the Marshfield 3/5 is an informational field. Plan: report "values the engine uses" separately
    (5/5 for all three policies from the saved run's own difference lists), keep `income_basis` in a separate
    "informational fields" column, and add a test that flipping `income_basis` never changes eligibility.
-2. **The AI dev log cites commit hashes from the frozen EvoHacks repo.** This repo's PR #1 is a re-grouped copy, so
+2. **The AI dev log cites commit hashes from the frozen original repo.** This repo's PR #1 is a re-grouped copy, so
    `bb0e0a0` → `b00d172`, `d72382e` → `5daf9f5`, `960fd30` → `d7522f6`, `79bbf02` → `fc709a3`, `2c2aa87` → `0dd2c62`,
    `a2c4d0d` → `07e6e2d`, `368bbb8` → `e07d318`, `537cd5d` → `761e8ac`, `01fc4b1` → `988c4be`. A judge clicking an
    old hash here gets a 404. Fix in the A4 branch (and RESULTS' run metadata keeps the commit it ran on, which is fine).
@@ -158,7 +158,7 @@ Found by `backend/tests/test_engine_properties.py` (Hypothesis, 2,236 cases, 6 o
 | B, A, C | Stopwatch: 3 people × 3 policies, minutes to find the 6 fields | `eval/manual_timing.csv` | V2 |
 | A | Hand-check the live-mode rules for the 3 unseen hospitals | `eval/results/live_mode_check.csv` `hand_check` column | R2 demanding |
 | A | Approve the "Why Claude Sonnet 5.5" wording | `docs/RESULTS.md` §1 | A1 |
-| all | The team's own AI-assisted story from the EvoHacks weekend | `docs/AI_DEV_LOG.md` | A4 |
+| all | The team's own AI-assisted story from the first build weekend | `docs/AI_DEV_LOG.md` | A4 |
 | C | Screen-reader pass (VoiceOver/TalkBack) on the new screens | — | D2 |
 | C | Capture `/states` montage and record the shots in `docs/VIDEO_SHOTS.md` | — | D2, all |
 | Anish | Flip repo public, deploy, submit | — | checklist |

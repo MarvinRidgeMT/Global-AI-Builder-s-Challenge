@@ -339,7 +339,7 @@ _Owns `docs/RELEASE.md` (the living dashboard: merge queue, decisions, deploy st
 
 ### Requests to other sessions
 - **Week-2 (#14, #17):** rebase onto `main` (S4/S5/R1 landed in `app.py`, `bill_reader/`, `UploadStep.tsx`,
-  `rate_limit.py`, `errors.ts`); file list in RELEASE.md §1. These are the EvoHacks judges' two asks, so they're the
+  `rate_limit.py`, `errors.ts`); file list in RELEASE.md §1. These are the reviewers' two asks, so they're the
   highest-value rebase left. **#32:** RELEASE.md §5 recommends #37's merged IRS data as the one source of truth; #32's 20
   extra hospitals and 2 disagreements are listed in `eval/results/irs_compare_pr32.json` for a hand check.
 - **Law & reach (#25, #33):** rebase; #33 after #45 (same `packet.py` lines).

@@ -64,7 +64,7 @@ Use `superpowers:writing-plans` for a quick outline, then `humanizer:humanizer` 
 8. **Run it locally:** exact commands from a fresh clone (Python venv, `pip install -r requirements.txt`, `brew install tesseract poppler`, `cp .env.example .env`, backend + frontend start commands, `pytest`). **Actually test these in a fresh clone in /tmp** and fix anything that breaks.
 9. **API:** `/api/bill/read`, `/api/policy/read`, `/api/eligibility`, `/api/packet` with request/response examples (check the real route names).
 10. **Data:** list of the 20 hospitals with state, policy URL and download date (from B's `sources.csv`); FPL source; "all bills are fictional."
-11. **Built during EvoHacks II:** see 3c.
+11. **How it was built:** see 3c.
 12. **Team:** A (Anish), B, C and what each built (ask me for names/handles).
 
 **3b. `DEVPOST.md`**: copy-paste-ready text for each Devpost field:

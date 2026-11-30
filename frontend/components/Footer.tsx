@@ -6,15 +6,13 @@ import { useT } from "@/lib/i18n";
 const DOLLAR_FOR_URL = "https://dollarfor.org";
 const REPO_URL = "https://github.com/MarvinRidgeMT/cscbillback";
 
-/** Who made this, what we do with data (nothing), and where the numbers come from. */
+/** What we do with data (nothing), and where the numbers come from. */
 export function Footer() {
   const t = useT();
   const external = { target: "_blank", rel: "noopener noreferrer" } as const;
   return (
     <footer className="site-footer">
       <p>
-        <span>{t("footer.built")}</span>
-        <span aria-hidden="true"> · </span>
         <span>{t("footer.no_store")}</span>
         <span aria-hidden="true"> · </span>
         <span>{t("footer.not_advice")}</span>

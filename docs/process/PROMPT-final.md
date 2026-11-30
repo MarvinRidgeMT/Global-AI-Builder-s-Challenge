@@ -94,7 +94,7 @@ Only use numbers from `eval/results/SUMMARY.md`. Run `humanizer:humanizer` (or a
 8. **Run it locally:** exact macOS commands from a fresh clone (venv, `pip install -r requirements.txt`, optional `brew install tesseract poppler`, `cp .env.example .env` + `ANTHROPIC_API_KEY`, `DEMO_CACHE_ONLY=1`, backend + frontend start commands, `pytest`). **Test these in a fresh clone in `/tmp`** and fix what breaks.
 9. **API:** each route with a request/response example (real route names).
 10. **Data:** the hospitals (name, state, policy URL, download date, from `sources.csv` and B's list); 2026 HHS poverty guidelines (Federal Register 2026-00755); "all bills and households are fictional".
-11. **Built during EvoHacks II:** see below.
+11. **How it was built:** see below.
 12. **Team:** Anish (A): AI + backend, policy reader, bill reader, FPL, integration. B: eligibility engine, policies, answer key, households, eval. C: front end, sample bills, design, video. Ask Anish for real names/GitHub handles; leave `TODO_NAME` until then.
 
 **`DEVPOST.md`**, copy-paste-ready for each Devpost field: name, tagline (≤ 60 chars), Inspiration / What it does / How we built it / Challenges / Accomplishments / What we learned / What's next (3–6 specific sentences each, with real numbers), "Built with" tags, sponsor tools (none unless actually used).

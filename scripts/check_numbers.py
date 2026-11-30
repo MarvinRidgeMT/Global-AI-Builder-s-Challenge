@@ -22,8 +22,8 @@ SOURCES = [REPO / "docs" / "RESULTS.md", *sorted((REPO / "eval" / "results").glo
 
 # number -> where it comes from (not a script run in eval/results)
 ALLOWED = {
-    "11/12": "hand spot-check of 2 policies during EvoHacks II (README 'Policy reader accuracy')",
-    "29/30": "EvoHacks II re-run of 2 policies (README, history section)",
+    "11/12": "hand spot-check of 2 policies in the first version (README 'Policy reader accuracy')",
+    "29/30": "first-version re-run of 2 policies (README, history section)",
     "35/36": "B's AI-written six-policy key, reported as a cross-check (eval/cross_check/README.md)",
     "17/20": "policies readable out of B's list (eval/verify/README.md)",
     "3/20": "policies not readable out of B's list (eval/verify/README.md)",
