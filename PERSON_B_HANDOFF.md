@@ -9,7 +9,7 @@ Branch: `person-b-eligibility` | Date: 2026-11-22
 
 ```powershell
 # Navigate to project
-cd C:\Users\abhi1_gxlm8t4\Documents\EvoHacks2
+cd <your BillBack folder>
 
 # Activate virtual environment
 .venv\Scripts\Activate.ps1
@@ -316,7 +316,7 @@ The backend needs `data/fpl_2026.json` (HHS 2026 guidelines) for production. Tes
 ## 3.6 Running Backend Integration Tests
 
 ```powershell
-cd C:\Users\abhi1_gxlm8t4\Documents\EvoHacks2
+cd <your BillBack folder>
 .venv\Scripts\Activate.ps1
 
 # Run all backend tests (includes integration + e2e)
@@ -333,7 +333,7 @@ python -m pytest backend/tests/test_eligibility_stub.py::test_e2e_sample_rules_d
 
 | # | Task | Command / Action | Expected Outcome |
 |---|------|------------------|------------------|
-| 1 | **Verify environment** | `cd EvoHacks2 && .venv\Scripts\Activate.ps1 && python -c "import billback; print('OK')"`` | Imports without error |
+| 1 | **Verify environment** | `cd <your BillBack folder> && .venv\Scripts\Activate.ps1 && python -c "import billback; print('OK')"`` | Imports without error |
 | 2 | **Run full test suite** | `python -m pytest tests/test_eligibility.py -v` | **36 passed** |
 | 3 | **Run evaluation** | `python scripts/evaluate.py` | **200/200 match** answer key |
 | 4 | **Validate scorer** | `python -m billback.scorer data/policies` | **20 policies × 100/100** |

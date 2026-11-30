@@ -57,8 +57,8 @@ None.
 
 ---
 
-## Built during the event (required statement)
-All application code in this repository was written during EvoHacks II. The commit history is the proof: the first commit is `ffe1677` (2026-11-22 00:11:53 ET), the demo build is tagged `demo-freeze`, and the submitted version is tagged `v1.0-submission`.
+## How it was built
+All application code in this repository was written from Nov 22, 2026 onward. The commit history is the proof: the first commit is `ffe1677` (2026-11-22 00:11:53 ET), the demo build is tagged `demo-freeze`, and the submitted version is tagged `v1.0-submission`.
 
 Pre-existing things we used:
 - Python libraries from `requirements.txt`: FastAPI, Uvicorn, python-multipart, Anthropic SDK, Google GenAI SDK (optional provider), pdfplumber, pytesseract, pdf2image, httpx, pydantic, RapidFuzz, python-dotenv, pytest, ReportLab, Pillow, pillow-heif, pypdf.

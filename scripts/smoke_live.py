@@ -280,7 +280,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("base_url")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    ap.add_argument("--label", default="", help="free text saved with the run, e.g. 'baseline: old EvoHacks build'")
+    ap.add_argument("--label", default="", help="free text saved with the run, e.g. 'baseline: old build'")
     ap.add_argument("--skip-rate-limit", action="store_true", help="don't send the requests that trigger a 429")
     args = ap.parse_args(argv)
 

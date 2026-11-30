@@ -31,9 +31,9 @@ The `TODO(team)` list for the whole upgrade is at the end of this file.
 | 10 test households "worked out by hand", run "through the real pipeline with cached policies" | B's hand-worked key (`data/answer_key.json`) covers B's 20 *synthetic* policies. We keep that and add `eval/data/households.json`: 10 households, each paired with a sample bill and its *real cached* policy, with the arithmetic written out per household (FPL line, % FPL, the policy threshold). Those expectations were worked out by Claude Code from the policy limits, not by running the engine, and are marked `checked_by: TODO(team)`. |
 | Tesseract baseline on every bill | Homebrew on the build Mac belongs to another user account, so Tesseract + Poppler were installed without admin rights with micromamba into `~/.local/ocr` (conda-forge, Tesseract 5.5.4). The baseline ran on all 12 bills. The deployed app does not need Tesseract. |
 | Retry with backoff, 30 s total | Bill reads: 3 tries, 30 s total. Policy reads take 8–40 s per call, so they get 3 tries within 120 s. Both values are constants in one place. |
-| "Built during the event Nov 23–28" | The project was first built at EvoHacks II (Nov 22). The README keeps that history and adds a dated "Changed during the Global AI Builder's Challenge" list generated from `git log`. |
+| "Built during the event Nov 23–28" | The project was first built on Nov 22. The README keeps that history and adds a dated "Changed during the Global AI Builder's Challenge" list generated from `git log`. |
 | Household size over 20 is invalid | API and UI now accept 1–20 (was 1–30 in the API, 1–12 in the UI stepper). |
-| `docs/DEVPOST.md` | The root `DEVPOST.md` was written for EvoHacks II. The new draft for this challenge goes in `docs/DEVPOST.md`; the root file is left as history. |
+| `docs/DEVPOST.md` | The root `DEVPOST.md` was written for the first version. The new draft for this challenge goes in `docs/DEVPOST.md`; the root file is left as history. |
 
 B's engine (`billback/eligibility.py`) is not edited. C's UI is edited because the brief asks for it (shared status component,
 live mode, search); every new string goes through `frontend/messages/{en,es}.json`.

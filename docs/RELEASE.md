@@ -22,7 +22,7 @@ onto `main`: no conflicts, pytest 985 passed, 5 skipped, 1 xfailed.** Full per-m
 | 7 | #35 L3 /navigators | 5 | clean | not reported | **merge after CI** | CI |
 | 8 | #39 G3 chatbot vs BillBack | 6 | clean | 6/6 green | **merge now, then #45** | Anish |
 | 9 | #45 packet deadline line | Anish's commit | clean | 6/6 green | **merge right after #39** (§4) | Anish |
-| 10 | #14 messy bills (EvoHacks judges' ask) | week-2 | conflicts: `backend/app.py`, `UploadStep.tsx`, `StatesGallery.tsx` | none on the new base | **needs rebase by week-2** (down from 14 files) | week-2 |
+| 10 | #14 messy bills (reviewers' ask) | week-2 | conflicts: `backend/app.py`, `UploadStep.tsx`, `StatesGallery.tsx` | none on the new base | **needs rebase by week-2** (down from 14 files) | week-2 |
 | 11 | #17 nationwide CMS (stacked on #14; judges' ask) | week-2 | same 3 files | unstable | **after #14**, rebase by week-2 | week-2 |
 | 12 | #33 L2 auto-screening | 5 | `backend/app.py`, `packet.py`, `test_policy_page.py`, `StatesGallery.tsx` | old run red (old CI scanned all branches) | **needs rebase by session 5, after #45** | session 5 |
 | 13 | #25 L1 Medicaid date | 5 | `SESSIONS.md`, `globals.css`, `FollowUpKit.tsx`, `ResultStep.tsx`, `StatesGallery.tsx`, `en.json`, `es.json` | none | **needs rebase by session 5** | session 5 |
@@ -116,7 +116,7 @@ and B: check those 2 by hand; if #32's rule finds real extra filers, feed them t
 
 | | Status |
 |---|---|
-| Live site | `billback-ten.vercel.app` still serves the **old EvoHacks build** (cached ≈ 44 h; `/trust`, `/navigators` 404) |
+| Live site | `billback-ten.vercel.app` still serves the **old first build** (cached ≈ 44 h; `/trust`, `/navigators` 404) |
 | Baseline smoke test (old build) | 5 PASS · 5 FAIL · 4 WARN (`eval/results/smoke_live_baseline.json`, on #48) |
 | Runbook | `docs/DEPLOY.md` on #48 |
 | Production CSP check (local `next build` + `next start`) | 41 passed, **0 CSP violations**; only the 6 `/states` specs fail, as expected with `/states` hidden |

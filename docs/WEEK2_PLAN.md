@@ -5,7 +5,7 @@ and the rubric box it earns. Deviations from the brief are listed below (the rep
 
 **Freeze: Wed Nov 25, 11:59 pm ET.** Thu = fixes and eval reruns only. Fri = docs polish. Submit Sat by 1:00 pm ET.
 
-EvoHacks II judges asked for (1) clearer edge-case handling for messy bills and (2) policy coverage for more regional and
+Reviewers asked for (1) clearer edge-case handling for messy bills and (2) policy coverage for more regional and
 non-profit hospital systems nationwide. Section 2 answers (1); section 3 answers (2).
 
 ## Status, Nov 24 (early morning ET)
@@ -43,7 +43,7 @@ non-profit hospital systems nationwide. Section 2 answers (1); section 3 answers
 
 | Brief says | What we do instead, and why |
 |---|---|
-| Rebase PR #1 "2 small commits" | `main` is a merge of the EvoHacks history with GitHub's one-line `README.md` commit; the merge kept our README, so the rebase replayed all 17 commits with no conflicts and **the file tree is byte-identical** to the pre-rebase branch. Commit hashes changed, so hashes quoted in `docs/AI_DEV_LOG.md` and in `eval/results/*.json` (`commit` field) point at pre-rebase commits. They stay reachable (PR #1 timeline and the frozen `evohacks` repo); the old → new map is in the appendix. Results files keep the hash they were run at; nothing is rewritten. |
+| Rebase PR #1 "2 small commits" | `main` is a merge of the original repo's history with GitHub's one-line `README.md` commit; the merge kept our README, so the rebase replayed all 17 commits with no conflicts and **the file tree is byte-identical** to the pre-rebase branch. Commit hashes changed, so hashes quoted in `docs/AI_DEV_LOG.md` and in `eval/results/*.json` (`commit` field) point at pre-rebase commits. They stay reachable (PR #1 timeline and the frozen original repo); the old → new map is in the appendix. Results files keep the hash they were run at; nothing is rewritten. |
 | Messy test set: 15 documents | **16 documents for 15 cases**: case 15 asks for both a utility bill and an insurance EOB, which need different behaviors, so each is its own document. RESULTS reports `x/16 documents (15 cases)`. |
 | Orientation: "try 0/90/180/270 if text confidence is low" | The rotation check runs on every photo before the model call (≈50 ms in plain code, no second model call): projection profiles decide sideways vs upright, an ascender/descender asymmetry test decides 0 vs 180. It only rotates on a clear margin, and it is tested to leave all 12 existing bills untouched. Cheaper than reading, failing, rotating and reading again. |
 | Multi-page "1–4 images or a multi-page PDF" | Photos: 1–4 images, each read separately (parallel), merged in plain code with page provenance. PDFs: text PDFs are split per page and merged the same way; a **scanned** multi-page PDF is sent as one PDF and the model reports a page number per field. (Rendering PDF pages to images needs Poppler, which the Vercel function doesn't have.) |
@@ -172,7 +172,7 @@ Claude Code's lean: **B** (safer for patients, since a wrong "no" stops someone 
 ## 5. Docs for judges — Wed night, polish Fri
 
 `docs/RESULTS.md` (regenerated: messy x/16, hospitals searchable / estimates / policies read, Schedule H agreement, match rate,
-cost before/after the page filter, verified policy accuracy once B is done) · `README.md` (🏆 1st place EvoHacks II + the judges'
+cost before/after the page filter, verified policy accuracy once B is done) · `README.md` (the reviewers'
 two suggestions and what changed; Mermaid with doc triage, CMS, Schedule H; Limits; dated change list from `git log`) ·
 `docs/DEVPOST.md` (five answers + AI disclosure + nonprofit partnership plan, numbers from RESULTS) · `docs/VIDEO_SHOTS.md`
 (click path + fixture + expected screen for every segment of the 3:55 script).

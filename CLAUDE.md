@@ -1,4 +1,4 @@
-# BillBack — EvoHacks II (Claude Code project memory)
+# BillBack (Claude Code project memory)
 
 I'm Anish, **Person A (AI + backend)** on a 3-person team. Hard deadline: Devpost submit **1:30pm ET Sunday Nov 22, 2026** (real deadline 3:00pm ET). Every hour counts — ship the simplest thing that passes the next gate.
 

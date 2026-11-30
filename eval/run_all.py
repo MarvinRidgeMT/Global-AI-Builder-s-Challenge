@@ -579,7 +579,7 @@ def _rule_lines(rule: str) -> list[str]:
 
 
 def messy_section(m: Optional[dict[str, Any]]) -> list[str]:
-    lines = ["## 10. Messy documents (EvoHacks II judges' feedback)", ""]
+    lines = ["## 10. Messy documents", ""]
     if not m or not m.get("rows"):
         return lines + [f"Not run yet: `python -m eval.bench_messy_bills` ({TODO} needs an API key).", ""]
     s = m["summary"]
@@ -610,7 +610,7 @@ def coverage_section(match: Optional[dict[str, Any]]) -> list[str]:
     """Section 11: hospitals searchable nationwide, policy links, and how well bills are matched."""
     import json as _json
 
-    lines = ["## 11. Every US hospital (EvoHacks II judges' feedback)", ""]
+    lines = ["## 11. Every US hospital", ""]
     meta_path = REPO / "data" / "cms_hospitals.meta.json"
     if meta_path.exists():
         meta = _json.loads(meta_path.read_text())
