@@ -4,38 +4,37 @@ B's 20 synthetic policies x 10 households = 200 combinations, compared with `dat
 
 | FPL table | Combinations matching the answer key | Households with all 20 policies matching |
 |---|---|---|
-| 2024 synthetic (what B's key was built with) | 200/200 | 10/10 |
-| **2026 HHS (data/fpl_2026.json), used live** | **193/200** | **7/10** |
+| 2024 synthetic (what B's key was built with) | 164/200 | 1/10 |
+| **2026 HHS (data/fpl_2026.json), used live** | **158/200** | **1/10** |
 
 ## Per household (2026)
 
 | Household | Matching |
 |---|---|
-| HH-001 | 20/20 |
-| HH-002 | 20/20 |
-| HH-003 | 15/20 |
-| HH-004 | 19/20 |
-| HH-005 | 19/20 |
-| HH-006 | 20/20 |
+| HH-001 | 14/20 |
+| HH-002 | 16/20 |
+| HH-003 | 12/20 |
+| HH-004 | 16/20 |
+| HH-005 | 15/20 |
+| HH-006 | 18/20 |
 | HH-007 | 20/20 |
-| HH-008 | 20/20 |
-| HH-009 | 20/20 |
-| HH-010 | 20/20 |
+| HH-008 | 16/20 |
+| HH-009 | 17/20 |
+| HH-010 | 14/20 |
 
-## Answers that change when moving from 2024 to 2026 poverty numbers (0) â€” B please confirm
+## Answers that change when moving from 2024 to 2026 poverty numbers (0) — B please confirm
 
 | Policy | Household | Key (2024) | 2026 result |
 |---|---|---|---|
-| â€” | none | | |
+| — | none | | |
 
-## Same status but other details differ under 2026 (7)
+## Same status but other details differ under 2026 (6)
 
 | Policy | Household | Difference |
 |---|---|---|
 | HOSP-004 | HH-003 | unresolved_rules: expected [], got ['insurance'] |
 | HOSP-006 | HH-003 | unresolved_rules: expected [], got ['residency'] |
 | HOSP-011 | HH-003 | unresolved_rules: expected [], got ['residency'] |
-| HOSP-014 | HH-003 | unresolved_rules: expected ['residency'], got ['insurance', 'residency'] |
 | HOSP-015 | HH-004 | unresolved_rules: expected [], got ['residency'] |
 | HOSP-017 | HH-003 | unresolved_rules: expected [], got ['residency'] |
 | HOSP-017 | HH-005 | unresolved_rules: expected [], got ['residency'] |
